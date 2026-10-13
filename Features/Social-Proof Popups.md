@@ -71,7 +71,9 @@ It is not a homepage testimonial slider, an admin analytics dashboard, a paid-or
 
 Library IDs above are portable capability names. They are not filenames.
 
-**Downstream in this library:** none. `tiered-loyalty-program` does not consume these capabilities. Do not couple the two.
+**Library link:** [Product-Catalog.md](Product-Catalog.md) (`product-catalog`) is the feature that satisfies the conditional catalogue and stock-notify capabilities in the table above when that feature is present. This link does not change the behaviour in this document.
+
+**Downstream in this library:** none. `loyalty-commerce` does not consume these capabilities. Do not couple the two.
 
 ---
 
@@ -672,5 +674,5 @@ None that block first adoption. The owner already locked the reference profile a
 | Dependency links | 0 hard library prerequisites; standalone |
 | Unresolved high-impact decisions | 0 |
 | Unverified assumptions | Order-on-create and public presence reads are taken from the source profile, not re-tested at spec-authoring time |
-| Library alignment | VERIFIED against the Features library on 2026-10-12. Only neighbour is `tiered-loyalty-program`. No shared contract edited |
+| Library alignment | VERIFIED against the Features library on 2026-10-12. Only neighbour is `loyalty-commerce`. No shared contract edited |
 | Changed files | `Social-Proof Popups.md` (created), `FEATURE_DEPENDENCIES.md` (created) |
