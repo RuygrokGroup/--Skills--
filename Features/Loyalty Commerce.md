@@ -25,7 +25,7 @@ provides:
   - tier-agnostic-spend-unlock
 ```
 
-**Version:** 3.0  
+**Version:** 3.3  
 **Document type:** Platform-agnostic product, behaviour, and implementation specification  
 **Intended audience:** Software engineering teams and AI coding agents  
 **Portability:** Any commerce, booking, subscription, marketplace, or service platform  
@@ -43,7 +43,7 @@ Implement this feature **inside the destination project**, using its existing da
 3. **Separate point concepts.** Reward Points are spendable and do not expire by age. Loyalty Points measure recent eligible activity and roll off after the rolling window. Do not treat them as the same balance.
 4. **One reward price.** Each reward item has a single Reward Point price. Tier changes which items a member may redeem (`minimumTier`). It does not change that price.
 5. **Centralise calculations.** Every UI, checkout, admin action, scheduled task, and email uses the same server-side policy service. Never trust a client-submitted point cost, tier, shipping fee, or order total.
-6. **Keep commercial parameters configurable.** Thresholds, earning rates, the shared reward price, retention ratio, campaign rules, the optional spend-unlock amount, and email timing are versioned configuration, not scattered literals.
+6. **Keep commercial parameters configurable.** Thresholds, earning rates, the shared reward price, retention ratio, the optional spend-unlock amount, and email timing are versioned configuration, not scattered literals. Do not add complimentary tier-gift campaigns.
 7. **Payments stay an adapter.** Do not require a named payment processor. If none is configured, checkout shows **Checkout unavailable** and does not pretend to capture funds. If one is already configured, keep that processor's capture, webhooks, and refunds fully working and wire this flow through it.
 8. **Delivery stays an adapter.** Discover what the destination business actually offers. Do not install a fixed set of shipping products from any source project.
 9. **Ask before inventing commercial choices.** Before enabling an order-value unlock, ask the owner for the threshold amount and the benefit. Do not derive either from a loyalty tier. Present the optional loyalty UX menu in §9 and implement only what is selected. The commerce path in §8 and the receipt result page are in scope for this specification.
@@ -57,7 +57,7 @@ A three-tier loyalty program plus the purchase path that feeds it:
 - rolling-window Loyalty Points that decide membership;
 - tier-specific earning rates and reward **access**, with one shared Reward Point price per item;
 - a lower retention threshold after a tier is earned;
-- retention interventions, forecasts, warnings, and protection;
+- retention forecasts, warnings, and protection;
 - cart, customer and delivery details, a payment-agnostic checkout, and a single order-result page.
 
 ### What this system is not
@@ -82,13 +82,13 @@ It is not a fixed product catalogue, a named payment provider, a fixed delivery 
 |---|---|
 | `spendable-reward-points` | A non-age-expiring point balance that decreases only by redemption, reversal, or an audited correction. |
 | `rolling-loyalty-points` | A 720-hour qualification balance derived from ledger cohorts, not a second wallet. |
-| `tier-evaluation` | Earned tier, effective tier, retention hysteresis, promotions, and protection, from one state machine. |
+| `tier-evaluation` | Earned tier, effective tier, retention hysteresis, and protection, from one state machine. |
 | `shared-price-reward-catalogue` | Each reward has one `rewardPointPrice` and a `minimumTier`. Locked items are not claimable. |
 | `cart-session` | A durable client cart of sellable lines, quantities, and applied coupons, with server-priced totals. |
 | `checkout-draft` | Contact, delivery method, and address captured before payment and restored after refresh. |
 | `payment-processor-adapter` | `isConfigured`, start, confirm or webhook, idempotency, and refund. Unconfigured means checkout unavailable. |
-| `order-result-receipt` | One result surface with processing, printing, and complete stages, and dynamic success, payment-failure, or stock-conflict content. |
-| `post-purchase-loyalty-panel` | After a successful paid order, either an at-risk retention panel or an upgrade-path panel, using post-order points. |
+| `order-result-receipt` | One result surface with processing, printing, and complete stages, dynamic success, payment-failure, or stock-conflict content, and a Reward Points won or missed-out confirmation on successful paid orders. |
+| `post-purchase-loyalty-panel` | After a successful paid order for a signed-in member, either an at-risk retention panel or an upgrade-path panel, using post-order points. Guests see the miss-out confirmation on the receipt instead. |
 | `order-addon-window` | A server-enforced window to add paid lines to that order without a second shipping charge. |
 | `tier-agnostic-spend-unlock` | Optional. One order-value threshold and one benefit set for every cart, independent of tier. |
 
@@ -109,9 +109,8 @@ Library IDs above are portable capability names. They are not filenames. `produc
 | **Earn rate** | How much qualifying purchase value earns 1 RP at the tier in force before that purchase. |
 | **Reward entitlement** | Permission to claim an item because the effective tier meets `minimumTier`, the item is available, and the member can pay the single RP price. |
 | **Shared reward price** | The one RP cost of an item. It does not vary by tier. |
-| **Effective tier** | Tier used for access and RP earning after earned tier, promotional grants, and valid protection. |
+| **Effective tier** | Tier used for access and RP earning after earned tier and valid protection. |
 | **Earned tier** | Tier justified only by rolling LP and maintenance policy, excluding time-limited overrides. |
-| **Promotion** | Time-limited higher effective tier without inventing LP or RP. |
 | **Grace / protection period** | Temporary preservation of a previous effective tier after an otherwise qualifying downgrade, with a clear expiry. |
 | **Checkout draft** | Server-or-client persisted contact and delivery choices for the cart that is about to be paid. |
 | **Payment processor adapter** | The destination's existing way to take, confirm, and refund money. This feature does not name the vendor. |
@@ -169,7 +168,7 @@ Example: 90 eligible units for an already-qualified Gold member awards 90 LP and
 
 ### 4.3 Credits, bonuses, and overrides
 
-Admin-issued RP are `reward_only` by default and do not inflate LP. Qualifying LP adjustments need a reason, signed amount, issuer, timestamp, and expiry semantics. A tier promotion does not fabricate LP or RP.
+Admin-issued RP are `reward_only` by default and do not inflate LP. Qualifying LP adjustments need a reason, signed amount, issuer, timestamp, and expiry semantics. Do not grant a temporary complimentary tier; tier changes come from LP, maintenance, or protection only.
 
 ### 4.4 Refunds, cancellations, chargebacks, and corrections
 
@@ -203,7 +202,7 @@ Reference policy:
 
 ### 5.2 Earned-tier history
 
-A new Bronze customer with 240 LP is not Silver just because 240 exceeds Silver's 228 retention threshold. Keep `earnedTier`, `earnedTierSince`, `lastEvaluatedAt`, and `highestEarnedTier` (analytics only). Promotions and grace do not set `earnedTier`.
+A new Bronze customer with 240 LP is not Silver just because 240 exceeds Silver's 228 retention threshold. Keep `earnedTier`, `earnedTierSince`, `lastEvaluatedAt`, and `highestEarnedTier` (analytics only). Grace does not set `earnedTier`.
 
 ```text
 function evaluateEarnedTier(currentEarnedTier, rollingLP, policy):
@@ -227,18 +226,17 @@ Generalise this to ordered tier configuration. Do not hard-code three tiers in a
 ### 5.3 Effective tier precedence
 
 1. Compute earned tier from LP and earned-tier state.
-2. Apply an active promotional grant if it is higher.
-3. Apply valid grace if it is higher than the result so far.
-4. `effectiveTier = max(earnedTier, activePromotionTier, activeProtectedTier)`.
-5. A temporary promotion or grace never lowers an organically earned tier.
+2. Apply valid grace if it is higher than the earned tier.
+3. `effectiveTier = max(earnedTier, activeProtectedTier)`.
+4. Grace never lowers an organically earned tier.
 
-Privilege checks use the effective tier. Labels must say whether status is earned, promotional, or protected, and until when.
+Privilege checks use the effective tier. Labels must say whether status is earned or protected, and until when. There is no gifted or complimentary promotional tier in this feature.
 
 ### 5.4 Transitions
 
-One transition function serves purchases, refunds, nightly jobs, promotion grant and expiry, and grace start and end. Persist previous and new earned and effective tiers. Send a status message when the customer's effective experience changes, not on every evaluator run.
+One transition function serves purchases, refunds, nightly jobs, and grace start and end. Persist previous and new earned and effective tiers. Send a status message when the customer's effective experience changes, not on every evaluator run.
 
-Promotional status and protection do not silently renew maintenance rights. At expiry, organic LP governs.
+Protection does not silently renew maintenance rights. At expiry, organic LP governs.
 
 ---
 
@@ -246,7 +244,7 @@ Promotional status and protection do not silently renew maintenance rights. At e
 
 ### 6.1 Scope
 
-Expose a read-only projection of LP and effective tier for the next 7 days from cohort expiry. Assume no further purchases, refunds, admin actions, or new grants, and say so. Include known ends of active promotions and protection.
+Expose a read-only projection of LP and effective tier for the next 7 days from cohort expiry. Assume no further purchases, refunds, or admin actions, and say so. Include known ends of active protection.
 
 For each checkpoint: rolling LP by cohort, LP leaving the window, projected LP, projected earned and effective tier, and LP needed to retain versus LP needed to requalify. Those are different numbers. If LP maps to spend, an extra-spend figure is an estimate only.
 
@@ -323,9 +321,18 @@ Stepper labels, reference copy:
 - Each line shows name, image or a neutral placeholder, line total, quantity, unit price, and any quantity-break saving the catalogue already defines. Quantity controls cannot exceed live stock. At the cap, the increase control is disabled and says that maximum stock is reached.
 - Remove offers a short undo, reference default 4 seconds, then the line is gone. Undo restores that line if stock still allows it.
 - Order summary: merchandise subtotal, applied coupons, optional spend-unlock progress from §8.6, and total of merchandise after coupons. Shipping is not final on the cart unless the destination already prices it there; the reference default prices delivery on the details step.
-- Signed-in customers see a loyalty status chip: current effective tier and the RP and LP this cart is projected to earn, using the same earn functions as the server. The chip does not change prices or unlock eligibility. Guests see a neutral prompt to sign in for membership status, not a fake tier.
+- Reward Points projection banner, specified below. It does not change prices or unlock eligibility.
 - Primary action continues to customer details.
 - Continue browsing returns to the catalogue.
+
+**Reward Points projection banner.** CORE on a destination that takes paid orders. Show it on this cart, again on customer details (§8.2), and after a successful paid order on the order-result receipt (§8.4). The figure is Reward Points only. Do not show Loyalty Points in this banner. Cart and details use a projection. The receipt uses the posted award when the customer is signed in, or the missed-out projection when they are not.
+
+- Compute `N` with the same server earn function as §4.2: `floor(eligibleSpend / spendPerRewardPoint[tier])` on the eligible merchandise basis. Tax, shipping, and the other exclusions in §4.1 stay out. Recalculate when lines, coupons, or that basis change. Do not trust a client-submitted `N`.
+- The banner is a projection until points post after a successful payment. Do not say the points are already awarded.
+- **Signed in:** use the pre-purchase effective tier. Copy states that the customer is earning **N Reward Points** with this order (for example, “earning 42 Reward Points”). An optional tier label may sit beside it. The RP figure in this banner is the projection that matters.
+- **Not signed in:** use the Bronze rate so a number still exists. Copy states that the customer is not signed in and is missing out on **N Reward Points** (for example, “missing out on 42 Reward Points”), with a sign-in action. Do not invent a tier label for a guest.
+- Hide the banner when the paid cart is empty. Omit it on a reward-redemption cart. It is not a claim about points being spent.
+- The signed-in versus miss-out state and the number `N` are available as text, not by colour alone.
 
 **Persistence.** Cart lines and coupons survive refresh in durable client storage. Marketing “hold” timers, if the destination already has them, are OPTIONAL and must not claim that warehouse stock is reserved unless a real reservation exists.
 
@@ -359,6 +366,8 @@ Quote failures, incomplete addresses, and methods that do not serve the address 
 **Draft persistence.** Contact, address, method, hub, and quoted fee are stored with the checkout draft for both paid and reward carts so a refresh does not drop them.
 
 **Summary.** Line list, coupons on the paid path, delivery line once a method is chosen, merchandise or points subtotal, and amount due. Reward checkout shows points for the goods and money due only for delivery or other cash fees.
+
+**Reward Points projection banner.** On a paid cart, show the same banner from §8.1 in this summary, visible without leaving the page. Signed-in copy is that the customer is earning **N Reward Points** with this order. Guest copy is that the customer is not signed in and is missing out on **N Reward Points**, with a sign-in action. `N` and the rate rules are those in §8.1, including Bronze for guests and the pre-purchase effective tier when signed in. Omit the banner on reward checkout and when the paid cart is empty.
 
 **Validation before continue.** Incomplete contact, missing hub when required, or an ineligible delivery method blocks continue and names the gap.
 
@@ -412,7 +421,15 @@ Respect reduced motion: if the customer prefers reduced motion, show the final s
 
 - The receipt confirms the order number, lines, totals, delivery summary, and amount paid.
 - Send the order confirmation email. The email indicator follows the rule above.
-- Then show the loyalty panel in §8.5 and, for paid catalogue orders, the add-on window.
+- Show the Reward Points confirmation banner below (same currency rules as §8.1: Reward Points only, no Loyalty Points in this banner).
+- Then show the loyalty panel in §8.5 when the customer is signed in and points for this order have been posted, and, for paid catalogue orders, the add-on window.
+
+**Reward Points confirmation banner.** CORE on successful paid catalogue (or other eligible paid) orders. Omit on payment failure, on reward-redemption-only placements, and when the outcome is not a successful payment.
+
+- **Signed in:** After this order's Reward Points have been posted, state that the customer **won** (or earned) **N Reward Points** with this order, where `N` is the ledger amount awarded for this order, not a second client-side guess. Example copy: “You won 42 Reward Points with this order.”
+- **Not signed in (guest):** Points are not awarded. State that the customer **missed out on N Reward Points** with this order, where `N` is the Bronze-rate projection on the same eligible basis used in §8.1 / §4.2. Example copy: “You missed out on 42 Reward Points with this order.” Include a control that takes them to the destination's dedicated create-account or join-the-program page: a button, or an inline text link, or both. Do not invent a tier label. Do not claim the missed points were stored for later unless the host already has a verified claim-after-signup flow.
+- The signed-in versus miss-out state, the number `N`, and the join action (when shown) are available as text and keyboard-reachable controls, not by colour alone.
+- The join or create-account destination URL and whether that page also enrols the loyalty program are PROJECT-DEPENDENT. Use the host's existing account or loyalty join route; do not invent a second account product.
 
 **Stock conflict, same page.**
 
@@ -430,7 +447,7 @@ While payment or stock allocation is still unknown, remain on `processing`. Move
 
 ### 8.5 Post-purchase loyalty panel
 
-Show this only after a **successful** paid order, after this order's RP and LP have been posted. Use the forecast service. Two mutually exclusive presentations:
+Show this only after a **successful** paid order for a **signed-in** member, after this order's RP and LP have been posted. Guests see the miss-out confirmation banner in §8.4 instead of this panel; they do not get an at-risk or next-tier forecast that pretends they have a membership. Use the forecast service. Two mutually exclusive presentations:
 
 **At risk.** The member's earned tier is above Bronze and, after this order, rolling LP is still below that tier's retention threshold, or the forecast shows the earned tier dropping inside the horizon. Show current LP, the retention threshold, the day the tier is projected to drop, and the benefits that would be lost. If they already meet retention, do not use this panel.
 
@@ -482,8 +499,8 @@ The loyalty engine, entitlement checks, and disclosures are CORE. The commerce f
 
 | ID | Module | Outcome | Status |
 |---|---|---|---|
-| UX-01 | Membership status summary | Effective tier, and whether it is earned, gifted, or protected, with expiry | Ask |
-| UX-02 | Dual balances | RP versus LP, with the correct expiry story | Ask. Required disclosure wherever points are already shown |
+| UX-01 | Membership status summary | Effective tier, and whether it is earned or protected, with expiry | Ask |
+| UX-02 | Dual balances | RP versus LP, with the correct expiry story | Ask for account screens. Cart and customer-details Reward Points projection is already required by §8; do not ask again whether to show it, and do not add Loyalty Points to that banner |
 | UX-03 | Upgrade and retention progress | LP to the next entry threshold, and LP to keep the current tier | Ask |
 | UX-04 | Seven-day outlook | Forecast of roll-offs and likely changes | Ask |
 | UX-05 | Purchase-to-protect estimator | Extra LP or spend to hold a tier until a chosen time | Ask |
@@ -491,8 +508,8 @@ The loyalty engine, entitlement checks, and disclosures are CORE. The commerce f
 | UX-07 | Shared reward price | The one RP price on items the member may buy. Locked items explain the tier gate and do not show a second price | Ask |
 | UX-08 | Locked reward previews | Higher-tier items visible, not purchasable, with an explanation | Ask |
 | UX-09 | History | RP activity separate from LP cohorts | Ask |
-| UX-10 | Post-purchase loyalty panel | The panel in §8.5. Implement it with the receipt page even if other modules are declined | Selected with §8 |
-| UX-11 | Gift and protection explanation | Labels for temporary upgrade or grace | Ask |
+| UX-10 | Post-purchase loyalty panel | The panel in §8.5, plus the Reward Points won / missed-out confirmation banner in §8.4. Implement both with the receipt page even if other modules are declined | Selected with §8 |
+| UX-11 | Protection explanation | Labels for grace / protected status | Ask |
 | UX-12 | Downgrade-risk notice | Dismissible warning on a later visit | Ask |
 | UX-13 | Help | Two currencies, qualification, maintenance, rewards, expiry | Ask |
 | UX-14 | Responsive layout | The selected modules work on small screens | Ask |
@@ -511,43 +528,16 @@ Selected interactive modules support keyboard use, visible focus, text alternati
 
 ---
 
-## 10. Automated targeted complimentary tier promotions
+## 10. Complimentary tier promotions — not in this feature
 
-### 10.1 Purpose and limits
+Complimentary or gifted tier promotions are **out of scope**. Do not implement:
 
-An operator-enabled daily job may grant a temporary higher tier, usually Gold, to quiet or below-target customers. The grant is not LP, does not reset earned tier, and is not permanent. The email explains the gift, the end time, the benefits, and what is required to keep the tier.
+- time-limited higher-tier gifts for quiet or below-target members;
+- daily promotion-selection jobs, campaign budgets, or promotional cooldowns;
+- gift-to-earned conversion at a fraction of entry LP;
+- gift or complimentary-tier emails.
 
-Do not run this as a blanket daily giveaway. Prevent spam, repeat grants, and targeting on protected characteristics.
-
-### 10.2 Eligibility signals
-
-Examples: account age, inactivity, order frequency, rolling spend, lifetime spend, an inactive promotion, exclusions, contact preferences, and subscription state where that product exists. Do not use sensitive traits.
-
-Reference settings, not mandatory until configured: account age at least 30 days; no eligible purchase for at least 21 days or 30-day spend below an operator goal; no Gold earned status; no active grant; cooldown at least 90 days; daily and monetary caps. A campaign needs an explicit end. It does not run without the required caps.
-
-### 10.3 Daily job
-
-1. Take a lock or an idempotent job key for the day.
-2. Load the enabled campaign, budgets, caps, and eligibility version.
-3. Find candidates from indexed metrics.
-4. Recheck each candidate atomically.
-5. Respect exclusions, consent, and holdouts.
-6. Write a bounded tier grant with reason, campaign, start, end, and cooldown.
-7. Recompute effective tier and enqueue one grant notification.
-8. Send through the outbox. Delivery failure is separate from the grant.
-9. Log counts, cost, and reactivation.
-
-At expiry, recompute from organic status. A gifted tier does not by itself receive 65% maintenance. The reference conversion rule is in §10.4.
-
-### 10.4 Converting a gift into earned status
-
-Reference default: `conversionEnabled = true` for these campaigns. The campaign sets `targetTier`, `grantEndsAt`, `conversionEndsAt` (default: grant expiry), `conversionRatio = 0.65`, and `oncePerGrant = true`.
-
-While the conversion window is open, an active grant converts if `rollingLP >= ceil(targetTier.entryLP * conversionRatio)` (Silver 228, Gold 488 on the reference thresholds). The metric is the rolling window, not only points earned during the gift, unless the campaign says otherwise.
-
-Evaluate at LP changes and at `conversionEndsAt`, including activity effective at that instant (`effectiveAt <= conversionEndsAt`). On success, set `earnedTier` to at least the target, record `PROMOTIONAL_CONVERSION`, and apply normal retention afterward. This is not synthetic LP. On failure, the gift ends and full entry is required again.
-
-One conversion per grant. Cooldown, budget, and a disable switch are mandatory. If conversion lands on 488 LP, say how soon cohorts may drop below retention. Do not describe it as guaranteed long-term status.
+Tier changes come from rolling LP and maintenance (§5), or from seven-day protection (§11). Effective tier never includes a promotional grant overlay.
 
 ---
 
@@ -563,11 +553,11 @@ When earned tier would fall and the member qualifies, and this status event has 
 
 Apply protection automatically, before the downgrade is shown as final. One message explains the buffer, the end timestamp, and how to requalify. Do not stack extensions. Reference cooldown is 90 days. A real earn can restore status before grace ends.
 
-At expiry, recompute. If they have not requalified, one downgrade notice is sent. During grace, organically reclaiming the higher tier requires the full entry threshold once earned status has already dropped, unless a documented conversion offer applies.
+At expiry, recompute. If they have not requalified, one downgrade notice is sent. During grace, organically reclaiming the higher tier requires the full entry threshold once earned status has already dropped.
 
 ### 11.3 Collisions
 
-If a Gold promotion overlaps Silver grace, effective tier is Gold. Timers stay independent. Neither promotion nor grace removes earned benefits. A second drop during the same protection does not start another period. Expiry follows timestamps, not a midnight-only job.
+A second drop during the same protection does not start another period. Grace does not invent a higher tier than the one being protected. Expiry follows timestamps, not a midnight-only job.
 
 ---
 
@@ -581,7 +571,6 @@ Reference sequence:
 - Optional reminders at three days and one day if the risk remains and caps allow.
 - One upgrade or downgrade notice per meaningful transition.
 - Protection replaces a contradictory immediate downgrade warning.
-- One gift email; an advance expiry notice is optional.
 
 The warning includes current status, forecasted tier and time, LP expected to expire, the maintenance or re-entry target, the shortfall, benefits at risk, and a link to membership status. Say that the forecast assumes no further purchases or adjustments.
 
@@ -593,13 +582,13 @@ Idempotency key shape: `customerId + eventType + projectedEventAt + forecastVers
 
 ### 13.1 Program settings
 
-Authorised admins configure tier names and order, entry thresholds, retention ratio and rounding, earning sources, RP rates, each reward's `minimumTier` and single `rewardPointPrice`, forecast horizon, jobs, warnings, grace, promotion budgets, the optional spend-unlock threshold and benefits, delivery-method adapters already chosen for the business, apology-credit rules, and timezone.
+Authorised admins configure tier names and order, entry thresholds, retention ratio and rounding, earning sources, RP rates, each reward's `minimumTier` and single `rewardPointPrice`, forecast horizon, jobs, warnings, grace, the optional spend-unlock threshold and benefits, delivery-method adapters already chosen for the business, apology-credit rules, and timezone. Do not offer complimentary tier-gift campaign settings.
 
-Validation: Bronze entry is 0; higher entries strictly increase; retention factor default 0.65; retention LP is less than or equal to entry LP; RP divisors and reward prices are positive; campaign dates and caps are valid. Version every change with the actor and effective time.
+Validation: Bronze entry is 0; higher entries strictly increase; retention factor default 0.65; retention LP is less than or equal to entry LP; RP divisors and reward prices are positive. Version every change with the actor and effective time.
 
 ### 13.2 Member view
 
-Show effective tier, earned tier, LP, available RP, upcoming roll-off, promotion and grace, claims, and emails. Staff can see the cohorts behind a tier. Adjustments need a reason and permission and go through the ledger. Failed notifications can be retried without awarding points again.
+Show effective tier, earned tier, LP, available RP, upcoming roll-off, grace, claims, and emails. Staff can see the cohorts behind a tier. Adjustments need a reason and permission and go through the ledger. Failed notifications can be retried without awarding points again.
 
 ### 13.3 Catalogue administration
 
@@ -617,7 +606,7 @@ Conceptual records, not required table names.
 
 ### 14.1 `LoyaltyProgramConfig`
 
-`version`, `activeFrom`, `timezone`, `rollingWindowHours` (720), `pointPrecision`, `roundingMode`, `baseLPEarnRate`, `qualifyingSources`, `tiers[]` of `{id, order, entryLP, retentionRatio, spendPerRP, benefits}`, `notificationPolicy`, `promotionPolicy`, `protectionPolicy`, `forecastDays`, `addonWindowMinutes` (10), `stockConflictDecisionWindowMinutes` (60), `spendUnlock` nullable `{thresholdMinor, eligibleBasis, benefits[]}`, `updatedBy`, `updatedAt`.
+`version`, `activeFrom`, `timezone`, `rollingWindowHours` (720), `pointPrecision`, `roundingMode`, `baseLPEarnRate`, `qualifyingSources`, `tiers[]` of `{id, order, entryLP, retentionRatio, spendPerRP, benefits}`, `notificationPolicy`, `protectionPolicy`, `forecastDays`, `addonWindowMinutes` (10), `stockConflictDecisionWindowMinutes` (60), `spendUnlock` nullable `{thresholdMinor, eligibleBasis, benefits[]}`, `updatedBy`, `updatedAt`.
 
 ### 14.2 `MemberLoyaltyState`
 
@@ -632,8 +621,6 @@ Snapshots must reconcile to the ledger.
 RP redemption does not create LP. Reversals point at the original cohort.
 
 ### 14.4 Tier records
-
-`TierGrant`: id, customer, target tier, reason, campaign, start, end, granted by, status, cooldown, notification key.
 
 `TierProtection`: id, customer, protected tier, trigger transition, start, end, evidence, status, policy version.
 
@@ -653,7 +640,7 @@ RP redemption does not create LP. Reversals point at the original cohort.
 
 `NotificationOutbox`: id, customer, event type, dedupe key, payload, status, attempts, not before, sent at, provider id, error.
 
-Optional: `PromotionCampaign`, `CustomerActivityMetrics`, `ProgramAuditEvent`, `AdminOverride`, `OfferExperiment`, `SubscriptionTenureEvidence`.
+Optional: `CustomerActivityMetrics`, `ProgramAuditEvent`, `AdminOverride`, `OfferExperiment`, `SubscriptionTenureEvidence`.
 
 ---
 
@@ -667,18 +654,17 @@ Logical capabilities, not required function names.
 | `reversePointsForActivity` | Refund or correction | Reverse original cohorts. Maintain RP offsets. Dedupe. |
 | `calculateRollingLP` | Read or evaluation | Sum cohorts inside the window. |
 | `evaluateMemberTier` | Earn, reversal, adjustment, admin | Entry, retention, and effective-tier precedence. |
-| `forecastMemberTier` | Panel, warnings, daily job | Replay expiries and timed overrides for 7 days. |
+| `forecastMemberTier` | Panel, warnings, daily job | Replay cohort expiries and protection ends for 7 days. |
 | `redeemRewardItem` | Claim | Tier gate and the single RP price. Atomic spend. |
 | `quoteCart` | Cart and checkout reads | Server prices, coupons, stock caps, spend unlock. |
 | `placeOrder` | Checkout submit | Idempotent order. Payment adapter if money is due. Stock allocation. |
 | `resolveStockConflict` | Customer choice or deadline | Refund through the adapter. Default shortfall cancel if abandoned. |
 | `amendOrderWithinWindow` | Add-on action | Accept lines only inside the 10-minute window and while amendable. |
 | `runDailyTierReconciliation` | Daily | Repair stale snapshots. Do not be the only expiry path. |
-| `runDailyPromotionSelection` | Daily | Bounded gifts and one notification each. |
 | `applyTierProtection` | Eligible downgrade | One 7-day grace. No stacking. |
 | `runRiskNotificationPlanner` | Daily and on forecast change | Queue or suppress risk and tier messages. |
-| `expireTimedBenefits` | Schedule or request time | End promo or protection, then recompute. |
-| `dispatchNotificationOutbox` | Worker | Deliver and retry without a second grant. |
+| `expireTimedBenefits` | Schedule or request time | End protection, then recompute. |
+| `dispatchNotificationOutbox` | Worker | Deliver and retry without a second award or status change. |
 | `reconcileLedgerAndBalances` | Schedule or admin | Find drift and correct it with an audit trail. |
 
 Store timestamps in UTC. Choose a daily hour in the platform timezone for batch work. Entitlements are also checked at request time. Jobs are resumable, paginated, retryable, and observable.
@@ -697,8 +683,6 @@ Brand and sender come from the host.
 |---|---|---|
 | Earned upgrade | You've reached {tier} | Benefits and a link to progress. |
 | Earned downgrade | Membership is now {tier} | LP window, lost benefits, re-entry target. |
-| Promotion gift | Complimentary {tier} | Gift versus earned, start and end, conversion rule. |
-| Promotion expiry warning | Complimentary access ends soon | Exact end, forecasted next tier, how to requalify. |
 | Protection applied | {tier} held for 7 more days | End timestamp and the re-entry target. |
 | Tier-risk warning | {tier} may change on {date} | Expiring LP, shortfall, benefits at risk. |
 
@@ -743,14 +727,14 @@ Order and payment emails are specified in §8.7. They are separate templates.
 - Gold at 488 stays. Gold at 487 becomes Silver under the reference fallback. Gold at 227 becomes Bronze.
 - A former Gold member now Bronze with 300 LP needs 350 to re-enter Silver.
 - Silver at 749 stays Silver. 750 becomes Gold.
-- Promotional Gold without LP does not create permanent Gold maintenance.
+- A temporary complimentary Gold grant is not available and must not be implemented.
 
 ### 18.3 Forecast
 
 - An LP cohort leaves at 720 hours. RP does not.
 - A multi-day drop is computed in order, not from today's tier alone.
 - A new purchase clears a stale warning.
-- Protection and promotion ends are separate effective-tier events.
+- Protection ends are effective-tier events distinct from organic LP drop.
 - Maintenance deficit and re-entry deficit are labelled differently.
 
 ### 18.4 Catalogue
@@ -766,19 +750,23 @@ Order and payment emails are specified in §8.7. They are separate templates.
 - An empty cart explains itself and links back to the catalogue.
 - Quantity cannot exceed stock. Remove can be undone inside the undo window.
 - Guest and every tier see the same spend-unlock threshold when that option is on. No tier changes `T`.
+- On a populated paid cart, a signed-in customer sees that they are earning N Reward Points with this order. N uses the pre-purchase effective tier and the §4.2 earn function. Loyalty Points are not shown in that banner.
+- A guest on the same cart sees that they are not signed in and are missing out on N Reward Points, where N uses the Bronze rate, plus a sign-in action. No guest tier label is shown.
+- Customer details shows the same earn or miss-out banner, and N matches the cart for the same cart and identity.
+- Changing lines or coupons recalculates N. An empty paid cart hides the banner. A reward-redemption cart omits it.
 - Refresh restores the checkout draft.
 - With no payment processor, checkout shows Checkout unavailable and places no paid order.
 - With a processor already configured, a successful pay still completes through that processor and reaches the receipt page.
 - Payment failure prints the failure receipt, keeps the cart, sends the failure email, and awards no points.
 - Stock conflict prints on the same page. The customer can refund the shortfall or the whole order. Silence until the deadline cancels only the shortfall.
-- Success prints the paid receipt, sends confirmation, and shows either the at-risk panel or the next-tier panel, not both.
+- Success prints the paid receipt, sends confirmation, and shows the Reward Points confirmation banner: signed-in members see that they won N Reward Points matching the ledger award for that order; guests see that they missed out on N Reward Points at the Bronze rate, with a button or inline link to the create-account or join-program page.
+- For a signed-in success, after points post, show either the at-risk panel or the next-tier panel, not both. Guests do not receive that panel.
 - An add inside 10 minutes attaches to the same order without a second delivery charge. An add after 10 minutes is rejected.
 - The email indicator stays pending until send succeeds.
 
 ### 18.6 Retention automation
 
-- The daily promotion job is logically once per day under retries.
-- A gift does not mint LP and expires to the correct earned tier.
+- No complimentary tier-gift job or promotional conversion path exists.
 - Eligible protection is one 7-day period and does not stack.
 - The code does not assume subscription tables exist.
 - Notifications send once per meaningful event.
@@ -805,18 +793,18 @@ Order and payment emails are specified in §8.7. They are separate templates.
 9. Gold to Bronze and Bronze to Gold may happen in one evaluation.
 10. Threshold edits are versioned. Say whether they apply immediately or later.
 11. Do not delete contractual benefits or valid claims without a decision.
-12. Gifts have an end and a conversion rule.
-13. Two paid periods means two completed paid periods, not a trial.
-14. Separate operational mail from marketing consent.
-15. Outstanding RP is a liability to reconcile, not a licence to delete rows.
-16. Multi-currency stores the original currency and the rate used at earn time.
-17. The shared RP price and tier are fixed at atomic claim time.
-18. Refund loops, grant farming, duplicate accounts, and rapid checkout retries are limited and monitored.
-19. Closed or banned accounts follow existing eligibility law and policy.
-20. Public terms cover the LP window, RP non-expiry, exclusions, retention, and overrides.
-21. Spend unlock, if absent, is omitted. If present, one threshold serves every tier.
-22. No processor means checkout unavailable, not a simulated payment.
-23. Stock conflict never depends on a second route.
+12. Two paid periods means two completed paid periods, not a trial.
+13. Separate operational mail from marketing consent.
+14. Outstanding RP is a liability to reconcile, not a licence to delete rows.
+15. Multi-currency stores the original currency and the rate used at earn time.
+16. The shared RP price and tier are fixed at atomic claim time.
+17. Refund loops, duplicate accounts, and rapid checkout retries are limited and monitored.
+18. Closed or banned accounts follow existing eligibility law and policy.
+19. Public terms cover the LP window, RP non-expiry, exclusions, retention, and overrides.
+20. Spend unlock, if absent, is omitted. If present, one threshold serves every tier.
+21. No processor means checkout unavailable, not a simulated payment.
+22. Stock conflict never depends on a second route.
+23. Complimentary tier gifts and gift-to-earned conversion are not offered.
 
 ---
 
@@ -827,9 +815,9 @@ Order and payment emails are specified in §8.7. They are separate templates.
 - Migration that preserves RP and records how LP history was handled.
 - Ledger, tier machine, forecast, shared-price redemption, and refunds.
 - Cart, draft, delivery adapter filled with the business's real methods, payment adapter, and the receipt page with all three outcomes.
-- Loyalty panel and 10-minute add-on window on successful paid orders.
+- Loyalty panel (signed-in) and 10-minute add-on window on successful paid orders, plus the Reward Points won / missed-out confirmation banner (with join or create-account action when the customer missed out).
 - Only the §9 modules the owner selected, plus UX-10 because the receipt page includes it.
-- Admin configuration, daily jobs, promotion, protection, and the outbox.
+- Admin configuration, daily jobs, protection, and the outbox. No complimentary tier-gift campaign.
 - Tests in §18 actually run, with the commands and results reported.
 - Spend unlock left off unless the owner supplied both the amount and the benefit.
 
@@ -843,7 +831,7 @@ The work is not done if it only adds a tier badge.
 >
 > Everyone starts at Bronze. Silver and Gold take more Loyalty Points. Higher tiers earn Reward Points faster and can redeem rewards that lower tiers cannot. The point price of a reward is the same for everyone allowed to redeem it. After you earn Silver or Gold, you keep it at 65% of the usual entry amount. If you drop, getting it back normally takes the full entry amount.
 >
-> After you pay, you can see whether your tier is safe or what you still need for the next one. For a short time you can add to that order without paying delivery again.
+> After you pay, you see how many Reward Points you won with that order, or, if you were not signed in, how many you missed out on and a way to create an account or join the program. Signed-in members can also see whether their tier is safe or what they still need for the next one. For a short time you can add to that order without paying delivery again.
 
 ---
 
@@ -855,7 +843,7 @@ The work is not done if it only adds a tier badge.
 - RP do not age-expire. LP roll off after 720 hours.
 - One RP price per reward. Locked tiers are not given a fake cheaper or dearer price.
 - No spend unlock that changes by tier, and none at all until the owner sets the amount and the benefit.
-- Campaigns are capped. Grace does not stack.
+- No complimentary tier promotions. Grace does not stack.
 - Checkout does not invent a processor. A configured processor stays intact.
 - Stock trouble stays on the receipt page.
 - Unselected §9 modules are not built. §8 still is, where the destination takes orders.
@@ -866,7 +854,7 @@ The work is not done if it only adds a tier badge.
 
 | Class | Meaning | Examples | Agent behaviour |
 |---|---|---|---|
-| **CORE** | Correctness invariants | Separate RP and LP; shared reward price; `minimumTier` enforcement; idempotent ledger; receipt outcomes; checkout unavailable when no processor; one spend threshold if unlocks exist | Implement, or stop and report a conflict |
+| **CORE** | Correctness invariants | Separate RP and LP; shared reward price; `minimumTier` enforcement; idempotent ledger; receipt outcomes; checkout unavailable when no processor; one spend threshold if unlocks exist; Reward Points earn / miss-out banner on cart, customer details, and successful order confirmation (with join or create-account action when the customer missed out); no complimentary tier gifts | Implement, or stop and report a conflict |
 | **REFERENCE DEFAULT** | Starting numbers | Silver 350, Gold 750, retain 65%, 720 hours, 10-minute add-on, 1-hour conflict window, 4-second undo | Use unless the owner overrides |
 | **OPTIONAL** | Off until selected | §9 modules other than the receipt loyalty panel, frequently-bought-together, marketing hold timer, spend unlock until configured | Ask. Leave off |
 | **PROJECT-DEPENDENT** | Host-specific | Delivery methods, payment vendor, currency, earn moment, guest checkout, apology credit amount, account pages | Audit and map. Ask when the choice is commercial |
@@ -891,43 +879,30 @@ function reconcileMember(member, t, triggeringEvent):
     LP = computeRollingLP(ledger, (t - window, t])
 
     earned = evaluateNormalEarnedTier(member.earnedTier, LP, policy)
-
-    grants = getActiveGrantsAndDeadlineEligibleGrants(member, t)
-    for grant in grants:
-        if grant.conversionEnabled and not grant.converted:
-            if LP >= ceil(grant.targetTier.entryLP * grant.conversionRatio)
-               and activityIsInsideConversionDeadline(grant, t):
-                earned = maxTier(earned, grant.targetTier)
-                recordOneTimePromotionalConversion(grant, t)
-
-    earned = evaluateNormalEarnedTier(earned, LP, policy)
     protection = createOrLoadQualifyingProtection(member, earned, t)
-    effective = maxTier(earned, maxValidActiveGrantTier(grants, t), validProtectionTier(protection, t))
+    effective = maxTier(earned, validProtectionTier(protection, t))
 
     atomicallyPersistIfChanged(member, LP, earned, effective, transitionsAndOutbox, expectedVersion)
     return effective
 ```
 
-A purchase timestamped exactly on the conversion deadline counts. Reversing an earlier purchase removes that cohort even if a grant is active. Do not publish status from a stale snapshot.
-
-Conversion at 488 LP may then use Gold's 65% rule. The RP rate on the converting purchase stays the pre-purchase tier.
+Do not load promotional grants or run gift-to-earned conversion. Reversing an earlier purchase removes that cohort. Do not publish status from a stale snapshot. The RP rate on a purchase stays the pre-purchase effective tier.
 
 ### 24.2 Truth table
 
-| Previous earned | LP | Active Gold gift? | Conversion open? | Expected earned | Effective tier |
-|---|---:|---|---|---|---|
-| Bronze | 349 | No | No | Bronze | Bronze |
-| Bronze | 350 | No | No | Silver | Silver |
-| Bronze | 487 | Yes | Yes | Silver | Gold (gifted) |
-| Bronze | 488 | Yes | Yes | Gold (converted) | Gold (earned) |
-| Bronze | 488 | No | No | Silver | Silver |
-| Silver | 228 | No | No | Silver | Silver |
-| Silver | 227 | No | No | Bronze | Bronze |
-| Gold | 488 | No | No | Gold | Gold |
-| Gold | 487 | No | No | Silver | Silver |
-| Gold | 227 | No | No | Bronze | Bronze |
+| Previous earned | LP | Expected earned | Effective tier (no grace) |
+|---|---:|---|---|
+| Bronze | 349 | Bronze | Bronze |
+| Bronze | 350 | Silver | Silver |
+| Bronze | 488 | Silver | Silver |
+| Bronze | 750 | Gold | Gold |
+| Silver | 228 | Silver | Silver |
+| Silver | 227 | Bronze | Bronze |
+| Gold | 488 | Gold | Gold |
+| Gold | 487 | Silver | Silver |
+| Gold | 227 | Bronze | Bronze |
 
-When grace is active, effective tier may sit above earned tier. Test that separately.
+When grace is active, effective tier may sit above earned tier. Test that separately. There is no gifted-tier column.
 
 ---
 
@@ -938,7 +913,6 @@ forecast(member, now, horizon = 7 days, hypotheticalEarns = []):
     state = loadCurrentEarnedTierAndOverrides(member, now)
     events = sortedUnique(
         each LP cohort expiry at earnAt + 720 hours,
-        grant and conversion deadlines,
         grace ends,
         policy effective dates inside the horizon,
         hypothetical earns
@@ -962,9 +936,7 @@ Inputs need a source, currency, date, and policy version. Use ranges, not a fake
 
 Let `V` be eligible spend, `RP(V, t)` the points earned at tier `t`, and `c_i / rewardPointPrice` a cost-per-point sensitivity for item `i`. Do not add full outstanding RP and 100% redemption cost as two expenses. This is not accounting advice.
 
-There is no tier discount factor in the reward price. Tier mix still changes cost because higher tiers earn RP faster and can redeem more of the catalogue.
-
-Campaign controls: daily and total caps, budget, per-customer cooldown, emergency disable. Score only configured business signals. Unknown data stays unknown, not zero. Do not run selection until caps, duration, and budget exist.
+There is no tier discount factor in the reward price. Tier mix still changes cost because higher tiers earn RP faster and can redeem more of the catalogue. Do not model complimentary tier-gift campaign cost; that mechanism is out of scope.
 
 The economics check is CORE as a validation the operator can run. A graphical simulator is OPTIONAL.
 
@@ -984,10 +956,12 @@ The economics check is CORE as a validation the operator can run. A graphical si
 | Wired processor | Existing capture and refund still succeed |
 | Payment failure email | One failure email; indicator confirms only after accept |
 | Stock conflict | Resolved on the receipt page; deadline cancels shortfall only |
-| Loyalty panel | At-risk copy only below retention; otherwise next-tier copy |
+| Loyalty panel | Signed-in only. At-risk copy only below retention; otherwise next-tier copy |
 | Add-on window | Accepted before 10 minutes; rejected after |
 | Spend unlock | Same `T` for Bronze and Gold; omitted when not configured |
-| Gift conversion | 487 LP stays gifted; 488 converts; expiry returns to full entry |
+| RP projection banner | Cart and details: signed-in earning N at the effective tier; guest missing out on N at the Bronze rate. Same N on both surfaces. Hidden when the paid cart is empty. Omitted on reward checkout. No Loyalty Points in the banner |
+| RP confirmation banner | Successful paid order: signed-in won N matching the ledger award; guest missed out on N at the Bronze rate with a button or inline link to create an account or join the program. Omitted on payment failure and reward-only placements. Guests do not get the §8.5 forecast panel |
+| No complimentary gifts | No promotional grant, conversion, or gift email path |
 | Protection | One 7-day grant; no stack |
 | Forecast | Replay matches the live evaluator |
 | Optional UX | Unselected §9 modules are absent |
@@ -1025,18 +999,18 @@ Report the audit, the decision table, files changed, tests run and their results
 | REQ-003 | One RP price; `minimumTier` still locks items | §18.4, §27 shared price and locked reward |
 | REQ-004 | 65% retention hysteresis | §18.2 |
 | REQ-005 | Stateful 7-day forecast | §18.3, §25 |
-| REQ-006 | Cart lines, stock cap, undo, summary, tier chip | §18.5 |
-| REQ-007 | Contact, delivery adapter, persisted draft | §18.5 |
+| REQ-006 | Cart lines, stock cap, undo, summary, RP earn / miss-out banner | §18.5 |
+| REQ-007 | Contact, delivery adapter, persisted draft, same RP banner on customer details | §18.5 |
 | REQ-008 | Checkout unavailable, or existing processor left working | §18.5, §27 |
-| REQ-009 | Receipt stages and three outcomes on one page | §18.5 |
+| REQ-009 | Receipt stages and three outcomes on one page; RP won / missed-out confirmation banner | §18.5, §27 |
 | REQ-010 | Payment failure: cart retry, email, send indicator | §18.5 |
 | REQ-011 | Stock conflict actions, refund preview, deadline default | §18.5 |
-| REQ-012 | At-risk versus next-tier panel after points post | §18.5 |
+| REQ-012 | Signed-in at-risk versus next-tier panel after points post; guests get miss-out banner with join link instead | §18.5 |
 | REQ-013 | 10-minute add-on without a second delivery charge | §18.5 |
 | REQ-014 | Optional spend unlock, one threshold for every tier | §18.5, §8.6 |
 | REQ-015 | Order and failure emails; status pipeline | §8.7, §18.5 |
-| REQ-016 | Promotions, protection, risk mail | §18.6 |
+| REQ-016 | No complimentary tier gifts; protection and risk mail | §10, §18.6 |
 | REQ-017 | Idempotent ledger, refunds, concurrency | §18.1, §18.7 |
 | REQ-018 | No source-shop vertical, region, or carrier as a requirement | §22; review of §8 |
 
-Changed files for this revision: `Loyalty Commerce.md` (renamed from `Tiered-Loyalty Program.md`; id `loyalty-commerce`), `FEATURE_DEPENDENCIES.md`.
+Changed files for version 3.3: `Loyalty Commerce.md` only (complimentary / gifted tier promotions removed from scope; effective tier is earned plus protection only). `FEATURE_DEPENDENCIES.md` and neighbour specs were not changed.
