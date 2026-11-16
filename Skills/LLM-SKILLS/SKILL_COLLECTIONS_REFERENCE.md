@@ -12,10 +12,10 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (201 verified skills)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (209 verified skills)
 - **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
-- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (81 active rules)
-- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (89 native skills)
+- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (89 active rules)
+- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (97 native skills)
 
 ---
 
@@ -38,6 +38,7 @@ All skill harvesting, distillation, and integration follows four foundational ru
 | :--- | :--- | :--- | :---: |
 | **LLM-SKILLS Core** | [LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
 | **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Completed (6 Tier-1 Skills Ingested)** |
+| **Agent Skills** (Addy Osmani) | [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main) | Full lifecycle engineering from spec to ship: constraints, doubt, SDD, code simplification, source-driven. | **Completed (8 Tier-1 Skills Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -72,6 +73,46 @@ All skill harvesting, distillation, and integration follows four foundational ru
 | `caveman-discover`, `manage`, `optimize`, `setup`, `evidence-review` | Skills | **Tier 4** | Discarded (Proprietary Caveman SaaS/proxy tools) | None (Out of scope) |
 | `ultracave` & `megacave` | Skills | **Tier 4** | Folded into `token-compression` documentation | Documented in `skills/token-compression/SKILL.md` |
 
+### Collection Intake: `agent-skills-main` (Candidate #2)
+- **Source Path:** [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main)
+- **Author:** Addy Osmani (`addyosmani/agent-skills`, v0.6.16)
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
+- **Primary Domain:** Production-Grade Engineering Lifecycle (Spec to Ship, Quality Contracts, Adversarial Verification)
+- **Total Audited Items:** 25 skills, 4 subagents, 9 commands, 11 hooks & scripts
+
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`constraint-driven-development`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + floor guard & quality gate | `skills/constraint-driven-development/SKILL.md`<br>`.cursor/rules/constraint-driven-development.mdc`<br>`.cursor/skills/constraint-driven-development/SKILL.md` |
+| **`doubt-driven-development`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill | `skills/doubt-driven-development/SKILL.md`<br>`.cursor/rules/doubt-driven-development.mdc`<br>`.cursor/skills/doubt-driven-development/SKILL.md` |
+| **`code-simplification`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill | `skills/code-simplification/SKILL.md`<br>`.cursor/rules/code-simplification.mdc`<br>`.cursor/skills/code-simplification/SKILL.md` |
+| **`source-driven-development`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill | `skills/source-driven-development/SKILL.md`<br>`.cursor/rules/source-driven-development.mdc`<br>`.cursor/skills/source-driven-development/SKILL.md` |
+| **`interview-me`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill | `skills/interview-me/SKILL.md`<br>`.cursor/rules/interview-me.mdc`<br>`.cursor/skills/interview-me/SKILL.md` |
+| **`spec-driven-development`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill | `skills/spec-driven-development/SKILL.md`<br>`.cursor/rules/spec-driven-development.mdc`<br>`.cursor/skills/spec-driven-development/SKILL.md` |
+| **`deprecation-and-migration`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill | `skills/deprecation-and-migration/SKILL.md`<br>`.cursor/rules/deprecation-and-migration.mdc`<br>`.cursor/skills/deprecation-and-migration/SKILL.md` |
+| **`idea-refine`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + ideation frameworks | `skills/idea-refine/SKILL.md`<br>`.cursor/rules/idea-refine.mdc`<br>`.cursor/skills/idea-refine/SKILL.md` |
+| `api-and-interface-design` | Skill | **Tier 3** | Discarded as redundant with existing `api-design` and `contract-first` | None |
+| `browser-testing-with-devtools` | Skill | **Tier 3** | Discarded as redundant with existing `browser-qa` and DevTools plugin | None |
+| `ci-cd-and-automation` | Skill | **Tier 3** | Discarded as redundant with existing `deployment-patterns` and `delivery-gate` | None |
+| `code-review-and-quality` | Skill | **Tier 3** | Discarded as redundant with `code-reviewer` agent and `coding-standards` | None |
+| `context-engineering` | Skill | **Tier 3** | Discarded as redundant with `strategic-compact` and `context-budget` | None |
+| `debugging-and-error-recovery` | Skill | **Tier 3** | Discarded as redundant with `investigate-first` and `agent-introspection-debugging` | None |
+| `documentation-and-adrs` | Skill | **Tier 3** | Discarded as redundant with `architecture-decision-records` | None |
+| `frontend-ui-engineering` | Skill | **Tier 3** | Discarded as redundant with `frontend-patterns` and `frontend-design-direction` | None |
+| `git-workflow-and-versioning` | Skill | **Tier 3** | Discarded as redundant with `git-workflow` and `github-ops` | None |
+| `incremental-implementation` | Skill | **Tier 3** | Discarded as redundant with `lean-build` and `surgical-patch` | None |
+| `observability-and-instrumentation` | Skill | **Tier 3** | Discarded as redundant with `observability-readiness.js` and `canary-watch` | None |
+| `performance-optimization` | Skill | **Tier 3** | Discarded as redundant with `react-performance` and `latency-critical-systems` | None |
+| `planning-and-task-breakdown` | Skill | **Tier 3** | Discarded as redundant with `planner` agent and `plan-orchestrate` | None |
+| `security-and-hardening` | Skill | **Tier 3** | Discarded as redundant with `security-reviewer` agent and `security-review` | None |
+| `shipping-and-launch` | Skill | **Tier 3** | Discarded as redundant with `delivery-gate` and `production-audit` | None |
+| `test-driven-development` | Skill | **Tier 3** | Discarded as redundant with `tdd-guide` agent and `tdd-workflow` | None |
+| `using-agent-skills` | Skill | **Tier 4** | Discarded (Proprietary meta-skill superseded by `agent-sort` and `skill-scout`) | None |
+| `code-reviewer`, `security-auditor`, `test-engineer`, `web-performance-auditor` | Agents | **Tier 3** | Discarded (100% covered by 45 core agents) | None |
+| `build`, `code-simplify`, `constraints`, `planning`, `review`, `ship`, `spec`, `test`, `webperf` | Commands | **Tier 4** | Discarded (External Claude plugin TOML commands; canonical surface is `skills/`) | None |
+| `simplify-ignore.sh` / `SIMPLIFY-IGNORE.md` | Hooks | **Tier 2** | Integrated as documented block protection pattern in `skills/code-simplification/` | Documented in `skills/code-simplification/SKILL.md` |
+| `sdd-cache-pre.sh`, `sdd-cache-post.sh` | Hooks | **Tier 2** | Integrated as documented HTTP revalidation pattern in `skills/source-driven-development/` | Documented in `skills/source-driven-development/SKILL.md` |
+
 ---
 
 ## 5. Valuable Implementation Points & Insights Backlog
@@ -85,6 +126,11 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 | **VIP-03** | **Stop-and-Verify Safety Gate** | Community Agent Patterns | Blocks agent from concluding a task until test suites and build checks execute successfully. | Adapt into `skills/verification-loop/` | Backlog |
 | **VIP-04** | **Schema-First API Validation** | Industry Practice | Strict Zod/TypeBox schema validation at boundaries with runtime type checking. | Enhance `skills/api-design/` | Backlog |
 | **VIP-05** | **Agent Memory Vault Sync** | ECC Memory Framework | Shared context handoffs across separate agent turns and sessions using structured JSON. | Active in `skills/unified-memory/` | Complete |
+| **VIP-06** | **Diff-Scoped Floor Guard** | `agent-skills-main` | Catches silent bar-lowering: `.skip` tests, stripped assertions, suppressed checks (`@ts-ignore`), and deleted rules. | Ported in `skills/constraint-driven-development/` | Complete |
+| **VIP-07** | **Adversarial Doubt Protocol** | `agent-skills-main` | Cross-examines non-trivial branching and boundary decisions with a fresh-context persona biased to disprove. | Ported in `skills/doubt-driven-development/` | Complete |
+| **VIP-08** | **Phase 0 Capability Mapping** | `agent-skills-main` | Mandatory decomposition of multi-capability initiatives into modular tables with stable IDs before specifying. | Ported in `skills/spec-driven-development/` | Complete |
+| **VIP-09** | **HTTP Revalidation Citation Cache** | `agent-skills-main` | Transparent HTTP caching for doc fetches using `ETag` and `304 Not Modified` conditional revalidation. | Documented in `skills/source-driven-development/` | Complete |
+| **VIP-10** | **Block-Level Simplify Protection** | `agent-skills-main` | `/* simplify-ignore-start */` masking preventing refactoring models from mutating manually unrolled/perf code. | Documented in `skills/code-simplification/` | Complete |
 
 ---
 

@@ -21,13 +21,23 @@ The collection is designed for the collective actions required to develop, scale
 
 ### Where This Collection Comes From
 1. **Consolidated Core Foundation:** Bootstrapped from a modern polyglot core, heavily pruned to strip away non-stack runtimes (legacy Java/Spring, PHP/Laravel, .NET, C++, Swift/Kotlin native mobile, and extraneous open-source repository overhead).
-2. **Cherry-Picked External Collections:** Systematically harvested high-leverage capabilities from external repositories and sister collections. For example, from **Caveman Code** we extracted 6 core discipline skills:
-   - `surgical-patch`: Zero-drift bug remediation modifying only the narrowest responsible layer.
-   - `investigate-first`: Evidence-based diagnosis strictly separating symptoms from causes prior to editing.
-   - `verify-and-stop`: Scope-locked validation stopping immediately upon satisfying acceptance criteria.
-   - `token-compression`: High-density, fluff-free communication preserving 100% technical facts and diffs.
-   - `safe-refactor`: Behavior-preserving structural changes with buildable intermediate states.
-   - `lean-build`: Anti-overengineering constraints eliminating speculative provider factories and config bloat.
+2. **Cherry-Picked External Collections:** Systematically harvested high-leverage capabilities from external repositories and sister collections:
+   - **From Caveman Code (Candidate #1):**
+     - `surgical-patch`: Zero-drift bug remediation modifying only the narrowest responsible layer.
+     - `investigate-first`: Evidence-based diagnosis strictly separating symptoms from causes prior to editing.
+     - `verify-and-stop`: Scope-locked validation stopping immediately upon satisfying acceptance criteria.
+     - `token-compression`: High-density, fluff-free communication preserving 100% technical facts and diffs.
+     - `safe-refactor`: Behavior-preserving structural changes with buildable intermediate states.
+     - `lean-build`: Anti-overengineering constraints eliminating speculative provider factories and config bloat.
+   - **From Agent Skills by Addy Osmani (Candidate #2):**
+     - `constraint-driven-development`: Written quality contracts (`CONSTRAINTS.md`) and automated floor guards catching silenced checks, deleted tests, or weakened thresholds.
+     - `doubt-driven-development`: Adversarial review protocol (CLAIM $\rightarrow$ EXTRACT $\rightarrow$ DOUBT $\rightarrow$ RECONCILE $\rightarrow$ STOP) biased to disprove before non-trivial decisions stand.
+     - `code-simplification`: Dedicated complexity and nesting reduction pass with block-level `simplify-ignore` protection.
+     - `source-driven-development`: Authoritative documentation grounding and citation protocol (DETECT $\rightarrow$ FETCH $\rightarrow$ IMPLEMENT $\rightarrow$ CITE) with HTTP revalidation caching.
+     - `interview-me`: Disciplined one-question-at-a-time requirement elicitation with attached hypotheses until reaching ~95% confidence before planning or coding.
+     - `spec-driven-development`: Forward SDD lifecycle featuring Phase 0 Capability Map modular decomposition and gated PRD specifications.
+     - `deprecation-and-migration`: Safely sunsetting code, API deprecation, and zero-downtime database and service migrations (expand/contract, dual-write).
+     - `idea-refine`: Structured divergent/convergent ideation using SCAMPER, HMW, Inversion, and Pre-mortem frameworks.
 3. **Continuous Modular Ingestion:** Governed by the 5-phase lifecycle documented in [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md) and tracked in [SKILL_COLLECTIONS_REFERENCE.md](./SKILL_COLLECTIONS_REFERENCE.md).
 
 ---
@@ -137,7 +147,7 @@ The Ruygrok Group platform architecture is structured across a decoupled, multi-
 
 ## 4. How LLM-SKILLS Powers This Infrastructure
 
-The 201 skills and 45 specialized subagents in this repository map directly onto Ruygrok Group's platform stack:
+The 209 skills and 45 specialized subagents in this repository map directly onto Ruygrok Group's platform stack:
 
 | Infrastructure Pillar | Technology | Primary Mapped Skills & Agents |
 | :--- | :--- | :--- |
@@ -148,6 +158,12 @@ The 201 skills and 45 specialized subagents in this repository map directly onto
 | **Concurrency & Tooling** | Go, Cloud Infrastructure | `go-reviewer`, `go-build-resolver`, `security-review` |
 | **Storage & Edge Logic** | Cloudflare Workers, R2 | `cloudflare-workers` patterns, presigned URL patterns, edge routing |
 | **Execution Discipline** | Cross-Cutting Platform Dev | `surgical-patch`, `investigate-first`, `verify-and-stop`, `safe-refactor`, `lean-build`, `token-compression` |
+| **Quality Contracts & Floor Guard** | Automated Quality Gates | `constraint-driven-development`, `quality-gate.mjs`, `floor-guard` |
+| **Adversarial Verification** | Architecture & Invariant Review | `doubt-driven-development`, `verification-loop` |
+| **Code Simplification & Refactoring** | Complexity & Nesting Reduction | `code-simplification`, `safe-refactor`, `refactor-cleaner` |
+| **Grounded Implementation** | Official Documentation Authority | `source-driven-development`, `documentation-lookup` |
+| **Requirements & Ideation** | User Intent & Specification | `interview-me`, `spec-driven-development`, `idea-refine`, `product-capability` |
+| **System Lifecycle & Deprecation** | Zero-Downtime Migration & Sunsetting | `deprecation-and-migration`, `database-migrations` |
 
 ---
 
@@ -163,16 +179,24 @@ LLM-SKILLS/
 ├── AGENTS.md                          <-- Agent orchestration rules and workflow gates
 ├── CLAUDE.md                          <-- Direct harness instructions for Claude Code
 ├── skills/                            <-- Canonical skill home (Antigravity & Claude Code)
+│   ├── constraint-driven-development/SKILL.md
+│   ├── doubt-driven-development/SKILL.md
+│   ├── code-simplification/SKILL.md
+│   ├── source-driven-development/SKILL.md
+│   ├── interview-me/SKILL.md
+│   ├── spec-driven-development/SKILL.md
+│   ├── deprecation-and-migration/SKILL.md
+│   ├── idea-refine/SKILL.md
 │   ├── surgical-patch/SKILL.md
 │   ├── investigate-first/SKILL.md
 │   ├── verify-and-stop/SKILL.md
 │   ├── token-compression/SKILL.md
 │   ├── safe-refactor/SKILL.md
 │   ├── lean-build/SKILL.md
-│   └── ... (201 total active skills)
+│   └── ... (209 total active skills)
 ├── .cursor/
-│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc)
-│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md)
+│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (89 active rules)
+│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (97 native skills)
 │   └── agents/                        <-- Cursor agent personas
 ├── agents/                            <-- 45 specialized subagent definitions
 └── commands/                          <-- Slash command compatibility shims
