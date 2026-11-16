@@ -57,7 +57,7 @@ Trigger this skill whenever:
 
 ## Bad vs. Good Practice Examples
 
-### ❌ BAD: Scope Creep & Drive-By Cleanup
+### [BAD]: Scope Creep & Drive-By Cleanup
 ```typescript
 // Changing formatting, renaming identifiers, and adding unrequested helpers
 - export function calculateDiscount(price: number, code: string): number {
@@ -73,7 +73,7 @@ Trigger this skill whenever:
 + };
 ```
 
-### ✅ GOOD: Surgical Patch
+### [GOOD]: Surgical Patch
 ```typescript
 export function calculateDiscount(price: number, code: string): number {
 -   if (code == "SUMMER") return price * 0.9;

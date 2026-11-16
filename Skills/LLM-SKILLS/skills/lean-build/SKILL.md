@@ -63,7 +63,7 @@ Trigger this skill whenever:
 
 ## Bad vs. Good Example
 
-### ❌ BAD: Speculative Overengineering
+### [BAD]: Speculative Overengineering
 ```typescript
 // Prompt: "Add an endpoint to send an SMS verification code"
 // AI introduces a generic notification engine with multiple providers, pub/sub queues, and factory patterns
@@ -73,7 +73,7 @@ export class KafkaNotificationQueue { ... }
 export class MultiRegionTwilioProvider implements NotificationProvider { ... }
 ```
 
-### ✅ GOOD: Lean Build
+### [GOOD]: Lean Build
 ```typescript
 // Uses existing Twilio client and SMS service directly
 export async function sendVerificationSms(to: string, code: string): Promise<{ success: boolean }> {

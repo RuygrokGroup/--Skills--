@@ -29,8 +29,8 @@ Trigger this skill whenever:
 ### 1. Answer First
 Deliver the direct payload first, then the mechanism, then the immediate next step.
 - **Pattern:** `[entity] [action] [reason]. [next step].`
-- **❌ Bad:** "Sure! I'd be happy to help with that. Looking closely at your code, the reason the authentication is failing is because..."
-- **✅ Good:** "Auth failure in `middleware.ts`. Expiry check uses `<` instead of `<=`. Patch applied."
+- **[BAD]:** "Sure! I'd be happy to help with that. Looking closely at your code, the reason the authentication is failing is because..."
+- **[GOOD]:** "Auth failure in `middleware.ts`. Expiry check uses `<` instead of `<=`. Patch applied."
 
 ### 2. Kill Conversational Ceremony
 Strip all conversational padding:

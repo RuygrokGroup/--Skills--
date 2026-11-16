@@ -48,6 +48,12 @@ Use agents proactively without user prompt:
 - Complex feature requests → **planner**
 - Code just written/modified → **code-reviewer**
 - Bug fix or new feature → **tdd-guide**
+- Ambiguous bugs or regressions → **investigate-first** skill
+- Targeted bug remediation → **surgical-patch** skill
+- Structural refactoring → **safe-refactor** skill
+- Narrow feature execution → **lean-build** skill
+- Verification & completion gates → **verify-and-stop** skill
+- Token-dense communication → **token-compression** skill
 - Architectural decision → **architect**
 - Security-sensitive code → **security-reviewer**
 - Brownfield project onboarding → **spec-miner**
@@ -107,9 +113,15 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 ## Development Workflow
 
 1. **Plan** — Use planner agent, identify dependencies and risks, break into phases
-2. **TDD** — Use tdd-guide agent, write tests first, implement, refactor
-3. **Review** — Use code-reviewer agent immediately, address CRITICAL/HIGH issues
-4. **Capture knowledge in the right place**
+2. **Diagnose & Implement**:
+   - For ambiguous bugs: run `investigate-first` to prove mechanism before touching code
+   - For targeted fixes: execute `surgical-patch` at the narrowest responsible layer (zero drive-by cleanup)
+   - For structural changes: use `safe-refactor` with buildable intermediate states and dual proof
+   - For new features: execute `lean-build` with strict anti-overengineering constraints
+   - For test coverage: use `tdd-guide` agent (Red → Green → Refactor, 80%+ coverage)
+3. **Verify** — Use `verify-and-stop` for scope-locked acceptance proof without post-green churn
+4. **Review** — Use code-reviewer agent immediately, address CRITICAL/HIGH issues
+5. **Capture knowledge in the right place**
    - Personal debugging notes, preferences, and temporary context → auto memory
    - Team/project knowledge (architecture decisions, API changes, runbooks) → the project's existing docs structure
    - If the current task already produces the relevant docs or code comments, do not duplicate the same information elsewhere
