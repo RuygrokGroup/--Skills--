@@ -6,6 +6,7 @@ const { execFileSync } = require("node:child_process")
 
 const rootDir = path.resolve(__dirname, "..")
 const opencodeDir = path.join(rootDir, ".opencode")
+if (!fs.existsSync(opencodeDir)) { process.exit(0); }
 const distDir = path.join(opencodeDir, "dist")
 
 fs.rmSync(distDir, { recursive: true, force: true })

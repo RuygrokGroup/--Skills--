@@ -26,10 +26,7 @@
 |---------|-------------|
 | `/test-coverage` | Analyze coverage, identify gaps, and generate missing tests toward the target threshold |
 | `/go-test` | TDD workflow for Go (table-driven, 80%+ coverage with `go test -cover`) |
-| `/kotlin-test` | TDD for Kotlin (Kotest + Kover) |
 | `/rust-test` | TDD for Rust (cargo test, `cargo-llvm-cov`) |
-| `/cpp-test` | TDD for C++ (GoogleTest + gcov/lcov) |
-| `/flutter-test` | Run Flutter/Dart tests (unit, widget, golden, integration), report and fix failures |
 | `/react-test` | TDD for React (React Testing Library, Vitest or Jest, coverage targets) |
 
 ---
@@ -41,12 +38,8 @@
 | `/code-review` | Code review — local uncommitted changes or GitHub PR (pass PR number/URL for PR mode) |
 | `/python-review` | Python — PEP 8, type hints, security, idiomatic patterns |
 | `/go-review` | Go — idiomatic patterns, concurrency safety, error handling |
-| `/kotlin-review` | Kotlin — null safety, coroutine safety, clean architecture |
 | `/rust-review` | Rust — ownership, lifetimes, unsafe usage |
-| `/cpp-review` | C++ — memory safety, modern idioms, concurrency |
-| `/flutter-review` | Flutter/Dart — widget best practices, state management, accessibility, security |
 | `/react-review` | React/JSX — hook correctness, render performance, server/client boundaries, accessibility |
-| `/vue-review` | Vue.js — Composition API correctness, reactivity, composable patterns, template security, accessibility, performance |
 | `/fastapi-review` | FastAPI — async correctness, dependency injection, Pydantic schemas, security |
 
 ---
@@ -57,11 +50,7 @@
 |---------|-------------|
 | `/build-fix` | Detect and fix build errors — delegates to the right build-resolver agent automatically |
 | `/go-build` | Fix Go build errors and `go vet` warnings |
-| `/kotlin-build` | Fix Kotlin/Gradle compiler errors |
 | `/rust-build` | Fix Rust build + borrow checker issues |
-| `/cpp-build` | Fix C++ CMake and linker problems |
-| `/gradle-build` | Fix Gradle errors for Android / KMP |
-| `/flutter-build` | Fix Dart analyzer errors and Flutter build failures |
 | `/react-build` | Fix React build failures (Vite, webpack, Next.js, CRA, Parcel, esbuild, Bun) |
 
 ---

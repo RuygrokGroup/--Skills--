@@ -102,30 +102,61 @@
 
 <p align="center"><a href="#install-ecc">Jump to install ↓</a></p>
 
-# ECC
+# Curated Skill Collection & Agent Harness
 
-Your agent can write code, but ECC gives it a coordinated engineering system and toolbox: it plans before it builds, verifies changes with tests, reviews its own work from a fresh context, remembers what matters, and turns repeated wins into reusable skills and workflows.
+> **Upstream Origin:** Originally derived from [Everything Claude Code (ECC)](https://github.com/affaan-m/ecc) by Affaan Mustafa.  
+> **Repository Purpose:** Consolidated, curated, and optimized specifically for high-performance polyglot engineering across **Cursor**, **Claude Code**, and **Antigravity**.
 
 ```text
 plan -> test -> implement -> review -> verify -> remember -> improve
 ```
 
-Instead of rebuilding that process in every prompt, you install it once and make it part of how your agent works.
+---
 
-> Optimize the context window. Persist everything else.
+## 📌 Upstream Origin & Consolidation Overview
 
-ECC is MIT-licensed open source. It works best with Claude Code today, has a supported Codex sync path, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed, GitHub Copilot, Antigravity, Qwen, and other harnesses. See the [support status matrix](#platform-support) before assuming feature parity.
+This repository originally held the complete upstream distribution of [Everything Claude Code (ECC)](https://github.com/affaan-m/ecc). Upstream ECC is an ambitious "universal" agent harness designed to support 15+ different editor environments and dozens of broad enterprise language stacks (including Java, Spring Boot, Quarkus, PHP, Laravel, C#, .NET, C++, Swift, Kotlin, Flutter, Django, and niche domain databases).
 
-Access to 67 agents, 281 skills, and 94 legacy command shims, plus hooks, rules, memory, continuous learning, and AgentShield security scanning. The agents are specialized for planning, review, build repair, security, architecture, and domain work.
+### Why We Polished & Consolidated This Collection
 
-| Included         |       Count | What it gives you                                                                    |
-| ---------------- | ----------: | ------------------------------------------------------------------------------------ |
-| Agents           |   67 agents | Planning, review, build repair, security, architecture, and domain work              |
-| Skills           |  281 skills | TDD, research, security, docs, frontend, data, ML, operations, and more              |
-| Commands         | 94 commands | Convenient entry points while ECC moves to a skills-first surface                    |
-| Hooks and memory |     Runtime | Enforcement, session summaries, continuous learning, instincts, and context controls |
-| Rules            |   Selective | Always-loaded standards you choose by language or project                            |
-| AgentShield      |    Included | Scanning for prompts, hooks, MCP config, permissions, secrets, and agent files       |
+While upstream ECC is an exhaustive catalog, its all-in-one approach introduces significant friction for modern polyglot projects:
+
+1. **Context Window & Token Bloat:** Loading descriptions for 281 skills, 67 agents, and 160 Cursor markdown rules consumed substantial prompt tokens. In Cursor especially, the engine auto-injected matching rules into chats for languages never used in our projects (e.g. Swift, Kotlin, Java, PHP, C++).
+2. **Multi-Harness Disk & Search Clutter:** Upstream ECC cloned full physical directory copies across 15+ different editor harnesses (`.kiro`, `.opencode`, `.codex`, `.trae`, `.zed`, etc.), totaling over 798 duplicate files in `.cursor/` alone. This severely bloated local vector databases and polluted codebase search results with duplicate hits.
+3. **Agent Routing Ambiguity:** Monolithic catalogs caused coordinator agents to misroute requests (e.g., dispatching Python tasks to Django instead of FastAPI, or mobile requests to native Kotlin instead of React Native).
+
+### What We Did to Polish the Repository
+
+Through a comprehensive two-stage consolidation and audit (documented in [`plan_skill_consolidation.md`](./plan_skill_consolidation.md)), we pruned away dormant ecosystems and tuned the entire collection around our active architecture:
+
+* **Focused Modern Polyglot Profile:**
+  * **Web & Fullstack:** React, Next.js, TypeScript, modern web APIs, CSS/Tailwind, performance/LCP.
+  * **Core Serverless API & ORM:** Node.js, Fastify, NestJS, TypeScript, Drizzle ORM, Neon Postgres pooling.
+  * **Systems & High-Compute:** **Rust** (memory safety, zero-cost abstractions, low-latency execution, CPU-bound calculation).
+  * **Concurrency & Networking:** **Go** (goroutines, channels, microservices, cloud-native tooling).
+  * **Data, ML & Heavy Compute:** **Python & FastAPI** (async data pipelines, Cloud Run jobs, BigQuery integration).
+  * **Mobile:** **React Native & Expo** (cross-platform TypeScript).
+* **Multi-Harness Pruning (Tri-Harness Focus):**
+  * Archived **12 unused editor harness folders** (`.kiro/`, `.opencode/`, `.codex/`, `.codebuddy/`, `.trae/`, `.zed/`, `.hermes/`, `.kimi/`, `.openclaw/`, `.qwen/`, etc.), eliminating **259 completely dead-weight files** from local indexing.
+  * Dedicated the active configuration strictly to **Cursor** (`.cursor/`), **Claude Code** (`.claude/` + root), and **Antigravity** (`.gemini/` + root).
+* **The Synchronized Dual-Prune (`.cursor/` + Root):**
+  * Pruned `.cursor/rules/` from 160 rules down to **75 active rules** (a **53.1% cut in auto-injected rules**), retaining only `common`, `golang`, `python`, `react`, `rust`, `typescript`, and `web`.
+  * Pruned duplicate skills, agents, and commands inside `.cursor/` in exact parity with the root repository.
+* **Non-Destructive Archival:**
+  * All 690 non-stack skills, inactive agents, legacy commands, and repository marketing files (`SPONSORS.md`, `README.zh-CN.md`, `install.ps1`, `ecc_dashboard.py`) were relocated into a structured `archive/` folder, ensuring 100% reversibility and zero data loss.
+
+### Active Repository Inventory (Post-Consolidation)
+
+| Asset Category | Upstream ECC | Consolidated Active Library | Net Reduction | What it gives you |
+| :--- | :---: | :---: | :---: | :--- |
+| **Skills (`skills/`)** | 281 skills | **195 skills** | **-30.6%** | TDD, API design, security, Next.js, Rust, Go, Python, React Native |
+| **Agents (`agents/`)** | 67 agents | **45 agents** | **-32.8%** | Specialized reviewers: TS, Rust, Go, FastAPI, React, Database, Security |
+| **Commands (`commands/`)** | 94 commands | **83 commands** | **-11.7%** | Clean slash-command surface with zero broken shims |
+| **Cursor Rules (`.cursor/rules/`)** | 160 rules | **75 rules** | **-53.1%** | Only active language standards auto-injected into Cursor chat |
+| **Supported Harnesses** | 15+ harnesses | **3 harnesses** | **-73.3%** | Dedicated strictly to **Cursor**, **Claude Code**, and **Antigravity** |
+| **Staged in `archive/`** | 0 files | **690 files** | — | Preserved safely on disk with instant single-move rollback |
+
+---
 
 ## Install ECC
 
@@ -911,16 +942,16 @@ This repo is the raw code. The guides explain everything.
 
 ```text
 ECC/
-|-- agents/           # 67 specialized subagents for delegation
-|-- skills/           # 281 reusable workflows loaded on demand
-|-- commands/         # 94 maintained slash-command shims
-|-- rules/            # opt-in common and language standards
+|-- agents/           # 45 specialized subagents for delegation (TS, Rust, Go, Python, React, DB)
+|-- skills/           # 195 reusable workflows loaded on demand
+|-- commands/         # 83 maintained slash-command shims
+|-- rules/            # opt-in common and active polyglot standards
 |-- hooks/            # runtime automation and enforcement
 |-- scripts/          # install, repair, sync, orchestration, and checks
-|-- .claude-plugin/   # Claude Code marketplace manifest
-|-- .codex/           # Codex reference configuration and agent roles
-|-- .opencode/        # OpenCode plugin, commands, and instructions
-|-- .cursor/          # Cursor rules and hook adapter
+|-- .cursor/          # Cursor rules (75), skills, and agents (synced & pruned)
+|-- .claude/          # Claude Code session cache & settings
+|-- .gemini/          # Antigravity agent configuration
+|-- archive/          # Non-destructive staging for dormant languages & harnesses (690 files)
 |-- docs/             # public setup, architecture, and operating guides
 ```
 

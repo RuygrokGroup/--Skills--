@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCommands": 94,
+  "totalCommands": 83,
   "commands": [
     {
       "command": "aside",
@@ -55,49 +55,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/cost-report.md"
-    },
-    {
-      "command": "cpp-build",
-      "description": "Fix C++ build errors, CMake issues, and linker problems incrementally. Invokes the cpp-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "cpp-build-resolver"
-      ],
-      "allAgents": [
-        "cpp-build-resolver"
-      ],
-      "skills": [
-        "cpp-coding-standards"
-      ],
-      "path": "commands/cpp-build.md"
-    },
-    {
-      "command": "cpp-review",
-      "description": "Comprehensive C++ code review for memory safety, modern C++ idioms, concurrency, and security. Invokes the cpp-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "cpp-reviewer"
-      ],
-      "allAgents": [
-        "cpp-reviewer"
-      ],
-      "skills": [
-        "cpp-coding-standards",
-        "cpp-testing"
-      ],
-      "path": "commands/cpp-review.md"
-    },
-    {
-      "command": "cpp-test",
-      "description": "Enforce TDD workflow for C++. Write GoogleTest tests first, then implement. Verify coverage with gcov/lcov.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "cpp-testing",
-        "tdd-workflow"
-      ],
-      "path": "commands/cpp-test.md"
     },
     {
       "command": "ecc-guide",
@@ -207,53 +164,6 @@
       "path": "commands/feature-dev.md"
     },
     {
-      "command": "flutter-build",
-      "description": "Fix Dart analyzer errors and Flutter build failures incrementally. Invokes the dart-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "dart-build-resolver"
-      ],
-      "allAgents": [
-        "dart-build-resolver"
-      ],
-      "skills": [
-        "flutter-dart-code-review"
-      ],
-      "path": "commands/flutter-build.md"
-    },
-    {
-      "command": "flutter-review",
-      "description": "Review Flutter/Dart code for idiomatic patterns, widget best practices, state management, performance, accessibility, and security. Invokes the flutter-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "flutter-reviewer"
-      ],
-      "allAgents": [
-        "flutter-reviewer"
-      ],
-      "skills": [
-        "flutter-dart-code-review"
-      ],
-      "path": "commands/flutter-review.md"
-    },
-    {
-      "command": "flutter-test",
-      "description": "Run Flutter/Dart tests, report failures, and incrementally fix test issues. Covers unit, widget, golden, and integration tests.",
-      "type": "testing",
-      "primaryAgents": [
-        "dart-build-resolver",
-        "flutter-reviewer"
-      ],
-      "allAgents": [
-        "dart-build-resolver",
-        "flutter-reviewer"
-      ],
-      "skills": [
-        "flutter-dart-code-review"
-      ],
-      "path": "commands/flutter-test.md"
-    },
-    {
       "command": "gan-build",
       "description": "Run a generator/evaluator build loop for implementation tasks with bounded iterations and scoring.",
       "type": "orchestration",
@@ -313,15 +223,6 @@
         "tdd-workflow"
       ],
       "path": "commands/go-test.md"
-    },
-    {
-      "command": "gradle-build",
-      "description": "Fix Gradle build errors for Android and KMP projects",
-      "type": "build",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/gradle-build.md"
     },
     {
       "command": "harness-audit",
@@ -409,49 +310,6 @@
         "jira-integration"
       ],
       "path": "commands/jira.md"
-    },
-    {
-      "command": "kotlin-build",
-      "description": "Fix Kotlin/Gradle build errors, compiler warnings, and dependency issues incrementally. Invokes the kotlin-build-resolver agent for minimal, surgical fixes.",
-      "type": "testing",
-      "primaryAgents": [
-        "kotlin-build-resolver"
-      ],
-      "allAgents": [
-        "kotlin-build-resolver"
-      ],
-      "skills": [
-        "kotlin-patterns"
-      ],
-      "path": "commands/kotlin-build.md"
-    },
-    {
-      "command": "kotlin-review",
-      "description": "Comprehensive Kotlin code review for idiomatic patterns, null safety, coroutine safety, and security. Invokes the kotlin-reviewer agent.",
-      "type": "testing",
-      "primaryAgents": [
-        "kotlin-reviewer"
-      ],
-      "allAgents": [
-        "kotlin-reviewer"
-      ],
-      "skills": [
-        "kotlin-patterns",
-        "kotlin-testing"
-      ],
-      "path": "commands/kotlin-review.md"
-    },
-    {
-      "command": "kotlin-test",
-      "description": "Enforce TDD workflow for Kotlin. Write Kotest tests first, then implement. Verify 80%+ coverage with Kover.",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "kotlin-testing",
-        "tdd-workflow"
-      ],
-      "path": "commands/kotlin-test.md"
     },
     {
       "command": "learn-eval",
@@ -1007,56 +865,19 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/update-docs.md"
-    },
-    {
-      "command": "vue-review",
-      "description": "Comprehensive Vue.js code review for Composition API correctness, reactivity, composable patterns, template security, accessibility, and Vue-specific performance. Invokes the vue-reviewer agent (and typescript-reviewer alongside on .vue/.ts changes).",
-      "type": "testing",
-      "primaryAgents": [
-        "typescript-reviewer",
-        "vue-reviewer"
-      ],
-      "allAgents": [
-        "typescript-reviewer",
-        "vue-reviewer"
-      ],
-      "skills": [
-        "vue-patterns"
-      ],
-      "path": "commands/vue-review.md"
     }
   ],
   "statistics": {
     "byType": {
-      "build": 2,
+      "build": 1,
       "general": 10,
       "orchestration": 11,
       "planning": 2,
       "refactoring": 1,
       "review": 15,
-      "testing": 53
+      "testing": 43
     },
     "topAgents": [
-      {
-        "agent": "dart-build-resolver",
-        "count": 2
-      },
-      {
-        "agent": "flutter-reviewer",
-        "count": 2
-      },
-      {
-        "agent": "typescript-reviewer",
-        "count": 2
-      },
-      {
-        "agent": "cpp-build-resolver",
-        "count": 1
-      },
-      {
-        "agent": "cpp-reviewer",
-        "count": 1
-      },
       {
         "agent": "go-build-resolver",
         "count": 1
@@ -1066,15 +887,35 @@
         "count": 1
       },
       {
-        "agent": "kotlin-build-resolver",
-        "count": 1
-      },
-      {
-        "agent": "kotlin-reviewer",
-        "count": 1
-      },
-      {
         "agent": "planner",
+        "count": 1
+      },
+      {
+        "agent": "python-reviewer",
+        "count": 1
+      },
+      {
+        "agent": "react-build-resolver",
+        "count": 1
+      },
+      {
+        "agent": "react-reviewer",
+        "count": 1
+      },
+      {
+        "agent": "rust-build-resolver",
+        "count": 1
+      },
+      {
+        "agent": "rust-reviewer",
+        "count": 1
+      },
+      {
+        "agent": "security-reviewer",
+        "count": 1
+      },
+      {
+        "agent": "typescript-reviewer",
         "count": 1
       }
     ],
@@ -1092,15 +933,7 @@
         "count": 4
       },
       {
-        "skill": "tdd-workflow",
-        "count": 4
-      },
-      {
         "skill": "accessibility",
-        "count": 3
-      },
-      {
-        "skill": "flutter-dart-code-review",
         "count": 3
       },
       {
@@ -1112,11 +945,19 @@
         "count": 3
       },
       {
-        "skill": "cpp-coding-standards",
+        "skill": "ecc-guide",
         "count": 2
       },
       {
-        "skill": "cpp-testing",
+        "skill": "golang-patterns",
+        "count": 2
+      },
+      {
+        "skill": "golang-testing",
+        "count": 2
+      },
+      {
+        "skill": "plan-canvas",
         "count": 2
       }
     ]
