@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 231 skills, 83 commands, and automated workflows.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 233 skills, 83 commands, and automated workflows.
 
 ## Core Principles
 
@@ -72,6 +72,7 @@ Use agents proactively without user prompt:
 - Code review feedback processing & technical pushback → **receiving-code-review** skill
 - Frontend visual styling & distinctive aesthetic direction → **frontend-design** / **frontend-design-direction** skill
 - Vibecoded or AI-styled UI remediation / redline polish → **unslop** skill
+- Production website craft, 1440x900 viewport math, trade palettes, copy-lint & finish gate → **design-taste-frontend** skill
 - Word document creation, formatting, or redlining → **docx** skill
 - Excel spreadsheet modeling, analysis, or recalculation → **xlsx** skill
 - Presentation slide deck engineering & layouts → **pptx** skill
@@ -186,7 +187,7 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ```
 agents/          — 45 specialized subagents
-skills/          — 231 workflow skills and domain knowledge
+skills/          — 233 workflow skills and domain knowledge
 commands/        — 83 slash commands
 hooks/           — Trigger-based automations
 rules/           — Always-follow guidelines (common + per-language)

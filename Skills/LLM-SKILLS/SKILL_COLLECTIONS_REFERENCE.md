@@ -12,10 +12,10 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (232 verified skills)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (233 verified skills)
 - **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
 - **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (99 active rules)
-- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (121 native skills)
+- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (122 native skills)
 
 ---
 
@@ -104,6 +104,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | **Anthropic Official Skills** | [skills-main/](file:///Users/alexanderruygrok/Desktop/skills-main) | Production Office Document processing (Word, Excel, PowerPoint, PDF), MCP server engineering & evals, skill authoring, visual theming, collaborative spec coauthoring, internal comms, Claude API (Go, TS, Python). | **Completed (11 Tier-1 + 2 Tier-2 Skills Ingested)** |
 | **Superpowers** (Jesse Vincent) | [superpowers-main/](file:///Users/alexanderruygrok/Desktop/superpowers-main) | Autonomous agent execution lifecycle, subagent-driven development, on-disk progress ledgering, git worktrees, systematic debugging, review reception, visual companion. | **Completed (9 Tier-1 + 3 Tier-2 Skills Ingested)** |
 | **unslop** (Damir Sokolovsky) | [unslop-main/](file:///Users/alexanderruygrok/Desktop/unslop-main) | Surgical anti-slop UI remediation, 9-pass redline protocol, 4px spacing scale, neutral ramps, RTL isolation, and path traversal security. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
+| **taste-skill** (Leonxlnx) | [taste-skill-main/](file:///Users/alexanderruygrok/Desktop/taste-skill-main) | High-end frontend website engineering, 1440x900 viewport math, trade palettes, copy-lint, headless Chrome gate. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -277,6 +278,34 @@ The entire skill collection directly anchors the engineering execution of the **
 | `agents/openai.yaml` | Agent Config | **Tier 4** | Discarded (ChatGPT web UI schema; superseded by native harness configs) | None |
 | `CITATION.cff`, `LICENSE` | Repo Meta | **Tier 4** | Discarded file; CC BY 4.0 attribution preserved in `SKILL.md` frontmatter and docs | `skills/unslop/SKILL.md` |
 
+### Collection Intake: `taste-skill-main` (Candidate #7)
+- **Source Path:** [taste-skill-main/](file:///Users/alexanderruygrok/Desktop/taste-skill-main)
+- **Author:** Leonxlnx (`Leonxlnx/taste-skill`, v2.5.1)
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
+- **Primary Domain:** High-End Frontend Web Architecture, 1440x900 Viewport Geometry, Trade Planning Archetypes, Headless Chrome CDP Verification Loop, Anti-Slop Copy Linting, Build Finish Gate
+- **Total Audited Items:** 1 skill, 22 reference specifications, 2 token databases, 10 scripts, 11 layout templates, complete UI/diagram/motion/shader asset suites, 3 test suites, 3 manifests
+
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`design-taste-frontend`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill (Unicode sanitized, ASCII badges, collision immunity from `skills/taste/`, mapped to Ruygrok Group Next.js / React 19 / Cloudflare stack) | `skills/design-taste-frontend/SKILL.md`<br>`.cursor/rules/design-taste-frontend.mdc`<br>`.cursor/skills/design-taste-frontend/SKILL.md` |
+| **`references/`** (22 Markdown Guides) | Reference Suite | **Tier 1** | Ported complete 22-guide specification suite (viewport geometry, trade planning, copy registers/tells/moves, cards, diagrams, photography, brand icons, effects budget, scenes, finish gate, performance) | `skills/design-taste-frontend/references/*`<br>`.cursor/skills/design-taste-frontend/references/*` |
+| **`library/`** (`palettes.json`, `type.json`) | Token Data | **Tier 1** | Ported static trade color palettes and Google Fonts pairing databases (68KB JSON) | `skills/design-taste-frontend/library/*` |
+| **`scripts/`** (10 Node 22+ Utilities) | Tool Engine | **Tier 1** | Ported zero-dependency script engine (`start.mjs`, `consistency.mjs`, `gate.mjs`, `copy-lint.mjs`, `perf.mjs`, `shoot.mjs`, `photos.mjs`, `icons.mjs`, `effects.mjs`, `moments.mjs`) | `skills/design-taste-frontend/scripts/*` |
+| **`assets/` Runtime Core** | Component Kit | **Tier 1** | Ported pure code templates (`starter.html`, `system.css`, `system.js`), layout engine (`deal.mjs`, `check.mjs`, 11 `hero-*.html`), UI fragments, diagrams, motion, effects, photos/icons metadata indexes; pruned all 30MB+ binary media bloat (`photos/img`, `layout/img`, `objects`, `icons/demo`, `scenes`, `moments`) | `skills/design-taste-frontend/assets/*` |
+| **`tests/text-encoding.mjs`** | Test Suite | **Tier 1** | Ported UTF-8 encoding and mojibake integrity test | `tests/skills/design-taste-frontend-encoding.test.js` |
+| **`rules/common/coding-style.md`** | Core Rule | **Tier 2** | Ingested Production Website Layout & Viewport Geometry Standards (1440x900 screen math, equal edges, trade effect budget, quiet micro-interactions, no photo captions) | `rules/common/coding-style.md` |
+| **`AGENTS.md`** | Master Spec | **Tier 2** | Added proactive routing entry for `design-taste-frontend` under Agent Orchestration | `AGENTS.md` |
+| **`README.md`** | Architecture Spec | **Tier 2** | Documented `design-taste-frontend` under Provenance and Platform Frontend Engineering capabilities | `README.md` |
+| **VIP-29 to VIP-32** | Technique Backlog | **Tier 1** | Extracted and added to Section 6 VIP Backlog | `SKILL_COLLECTIONS_REFERENCE.md` |
+| Upstream Media Bloat (`photos/img`, `layout/img`, `objects`, `icons/demo`, `scenes`, `moments`) | Binary Media | **Tier 4** | Excluded / Pruned (~33MB binary media bloat stripped from assets) | None |
+| Root `assets/` (Sponsor logos, wordmarks, app screenshots) | Binary Assets | **Tier 4** | Excluded (sponsor logos, desktop app screenshots, wordmarks) | None |
+| Root `.claude-plugin/`, `.agents/plugins/`, `.codex-plugin/` | Manifests | **Tier 4** | Discarded (standalone marketplace wrappers; canonical surface is `skills/`) | None |
+| Root `install.sh` | Shell Script | **Tier 4** | Discarded (standalone symlink installer for local directories) | None |
+| Root `.github/` (`FUNDING.yml`, `check-skills.yml`) | CI Config | **Tier 4** | Discarded (upstream repo CI) | None |
+| Root `examples/` (`night-dates.webp`, etc.) | Binary Images | **Tier 4** | Excluded (sample screenshots; patterns captured in references) | None |
+| `tests/frontmatter.mjs` & `tests/kit-clean.mjs` | External CI Tests | **Tier 4** | Discarded (uninstalled npm dependencies & 20-min CI run; covered by repo CI) | None |
+
 ---
 
 ## 6. Valuable Implementation Points & Insights Backlog
@@ -313,6 +342,10 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 | **VIP-26** | **The "One Bright Element & Quiet Chrome" Law** | `unslop-main` (`unslop`) | Confines high saturation, rendering richness, and visual craft strictly to 1–2 content moments; keeps navigation, controls, and surfaces strictly neutral. | Ported in `skills/unslop/` & `rules/common/` | Complete |
 | **VIP-27** | **RTL Logical Property & BDI Isolation Guardrail** | `unslop-main` (`unslop`) | Enforces `dir="rtl"` with logical inline properties (`ms-*`, `me-*`) and `<bdi>` wrappers on mixed Latin/number text to prevent bidirectional layout corruption. | Ported in `skills/unslop/references/rtl.md` | Complete |
 | **VIP-28** | **Canonical Story-Path Symlink & Traversal Protection** | `unslop-main` (`unslop`) | Enforces realpath resolution and relative boundary checks to safely serve local UI assets without path traversal vulnerability. | Ported in `skills/unslop/scripts/story-path.mjs` | Complete |
+| **VIP-29** | **Viewport-Locked 1440x900 Section Geometry** | `taste-skill-main` (`design-taste-frontend`) | Eliminates ambiguous section heights; enforces exactly 1 or 2 desktop screens per section (`--h: 1` or `2`) and equal left/right margins. | Ported in `skills/design-taste-frontend/references/layout-v4.md` | Complete |
+| **VIP-30** | **Vertical-Specific Effect Budgeting** | `taste-skill-main` (`design-taste-frontend`) | WebGL and shaders strictly capped at 4 contexts on Software/Gaming/Tech; places, shops, and services receive typography and photography with zero WebGL. | Ported in `skills/design-taste-frontend/references/effects-usage.md` | Complete |
+| **VIP-31** | **Zero-Dependency Headless Chrome CDP Verification Loop** | `taste-skill-main` (`design-taste-frontend`) | Automated verification engine using Node 22+ and Chrome DevTools Protocol across 1440, 1024, 820, 768, 390 viewports with element visual crops. | Ported in `skills/design-taste-frontend/scripts/consistency.mjs` | Complete |
+| **VIP-32** | **Anti-Slop Copy Linter & Accountable Build Gate** | `taste-skill-main` (`design-taste-frontend`) | Detects LLM buzzwords, passive cliches, and marketing residue; enforces build gate that blocks completion until all defects are fixed or waived in `waivers.json`. | Ported in `skills/design-taste-frontend/scripts/gate.mjs` | Complete |
 
 ---
 

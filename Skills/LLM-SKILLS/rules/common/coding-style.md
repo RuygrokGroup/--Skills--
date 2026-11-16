@@ -103,6 +103,15 @@ When building or refining UI for websites and webapps:
 - **RTL Readiness:** Always use CSS logical properties (`margin-inline-start`, `padding-inline-end`, `ms-*`, `me-*`, `rounded-s-*`) and isolate mixed Latin/numeric text with `<bdi>` in bidirectional layouts.
 - **Numeric Formatting:** Use tabular figures (`tabular-nums`) and consistent formatting across related statistics.
 
+## Production Website Layout & Viewport Geometry (`design-taste-frontend`)
+
+When building marketing websites, landing pages, or platform storefronts:
+- **One Section Per Screen:** At desktop (1440x900), the hero stands alone on screen 1; each subsequent section is exactly 1 or 2 screens tall (`--h: 1` or `2`). No next section header peeking over the fold.
+- **Equal Margins & Edges:** Every section content block anchors to `.wrap` container boundaries or grid columns. Asymmetric margins and horizontal spills are forbidden.
+- **Trade-Appropriate Effect Budget:** Shaders and 3D scenes are strictly permitted on technical/gaming pages (capped at 4 live WebGL contexts with static mobile fallbacks). Cafes, shops, studios, and professional services receive photography and typography with zero WebGL.
+- **Quiet Micro-Interactions:** Linked cards lift 2px, photos zoom 1.02–1.03 inside frames, buttons step on hover and press on click. No 3D card tilt, carousels, or timed tabs.
+- **No Photo Captions:** Never place explanatory captions or apologies under visuals. Credits go into one expandable footer line (`photos.mjs credits`).
+
 ## Code Quality Checklist
 
 Before marking work complete:
@@ -113,6 +122,7 @@ Before marking work complete:
 - [ ] Passed Senior Engineer Simplicity Test (no unrequested abstractions)
 - [ ] Orthogonal edit immunity preserved (100% diff traceability, zero drive-by cleanup)
 - [ ] Anti-slop frontend standards verified (4px scale, quiet chrome, one bright element)
+- [ ] Production website viewport geometry verified (1440x900 screen math, equal edges, trade effect budget)
 - [ ] Proper error handling
 - [ ] No hardcoded values (use constants or config)
 - [ ] No mutation (immutable patterns used)
