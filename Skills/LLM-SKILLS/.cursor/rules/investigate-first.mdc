@@ -1,0 +1,14 @@
+---
+description: "Investigate first: diagnose ambiguous bugs and failures with evidence before editing product code"
+alwaysApply: false
+---
+
+# Investigate First Protocol
+
+Gather evidence and prove the mechanism before editing code.
+
+## Core Mandates
+1. **No Edits During Investigation:** Use read-only inspection, reproduction tests, and log analysis to isolate the defect.
+2. **Symptom vs. Cause:** Isolate the exact layer where the failure originates, not just where it bubbles up.
+3. **Falsification Ranking:** Test cheapest-to-disprove hypotheses first.
+4. **Evidence-Backed Report:** State the proven root cause with exact file citations before starting fixes.

@@ -50,18 +50,24 @@ All skill harvesting, distillation, and integration follows three foundational r
 ## 4. Collection Intake Audits & Implementation Logs
 
 ### Collection Intake: `caveman-main` (Candidate #1)
-- **Source Path:** [caveman-main/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/caveman-main)
-- **Evaluation Status:** Ready for Audit (Awaiting User Signal)
+- **Source Path:** [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main)
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Token & Cost Compression, High-Efficiency Coding Agent Workflow
-- **Initial Candidate Inventory:**
-  - `skills/caveman-compress`: Token minimization in prompt context.
-  - `skills/surgical-patch`: Zero-drift code editing guidelines.
-  - `skills/verify-and-stop`: Tight stop-and-verify loop prior to turn completion.
-  - `skills/safe-refactor`: Refactoring guardrails with automated blast-radius checks.
-  - `skills/lean-build`: Minimal build output parsing to save token windows.
-  - `skills/cavecrew`: Multi-agent lightweight division of labor.
+- **Total Audited Items:** 22 skills, 3 subagents, 10 commands
 
-*(Detailed 4-Tier Audit will be recorded here when executing intake on `caveman-main`)*
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`surgical-patch`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule | `skills/surgical-patch/SKILL.md`<br>`.cursor/rules/surgical-patch.mdc` |
+| **`investigate-first`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule | `skills/investigate-first/SKILL.md`<br>`.cursor/rules/investigate-first.mdc` |
+| **`verify-and-stop`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule | `skills/verify-and-stop/SKILL.md`<br>`.cursor/rules/verify-and-stop.mdc` |
+| **`token-compression`** (`caveman`) | Skill | **Tier 1** | Ported as canonical skill + Cursor rule | `skills/token-compression/SKILL.md`<br>`.cursor/rules/token-compression.mdc` |
+| **`safe-refactor`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule | `skills/safe-refactor/SKILL.md`<br>`.cursor/rules/safe-refactor.mdc` |
+| **`lean-build`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule | `skills/lean-build/SKILL.md`<br>`.cursor/rules/lean-build.mdc` |
+| `caveman-commit` | Skill | **Tier 2** | Terse Conventional Commits guidance | Referenced in `rules/common/git-workflow.md` |
+| `cavecrew` (`builder`, `investigator`, `reviewer`) | Agents | **Tier 3** | Discarded as redundant with ECC agents | None (covered by 45 core agents) |
+| `caveman-discover`, `manage`, `optimize`, `setup`, `evidence-review` | Skills | **Tier 4** | Discarded (Proprietary Caveman SaaS/proxy tools) | None (Out of scope) |
+| `ultracave` & `megacave` | Skills | **Tier 4** | Folded into `token-compression` documentation | Documented in `skills/token-compression/SKILL.md` |
 
 ---
 

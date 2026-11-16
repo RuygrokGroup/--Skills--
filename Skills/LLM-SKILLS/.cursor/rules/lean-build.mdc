@@ -1,0 +1,15 @@
+---
+description: "Lean build: build narrow, complete feature slices with anti-overengineering constraints and zero speculative abstractions"
+alwaysApply: false
+---
+
+# Lean Build Protocol
+
+Build feature outcomes that fit the system without overengineering.
+
+## Core Mandates
+1. **Narrow & Complete:** Fulfill requested acceptance criteria completely; omit unrequested features.
+2. **No Speculative Abstractions:** No generic provider factories, unrequested modes, or premature config options.
+3. **Reuse Existing Seams:** Follow existing folder structure, database models, and service conventions.
+4. **Coherent Slice:** Wire cleanly through responsible layers (route $\rightarrow$ service $\rightarrow$ database).
+5. **Stop on Acceptance:** Halt as soon as the acceptance test passes.
