@@ -12,7 +12,7 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (231 verified skills)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (232 verified skills)
 - **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
 - **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (99 active rules)
 - **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (121 native skills)
@@ -103,6 +103,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | **Andrej Karpathy Guidelines** | [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main) | Behavioral coding guardrails, defect prevention, simplicity first, surgical changes, goal-driven execution. | **Completed (1 Tier-1 Skill + Ref Distilled)** |
 | **Anthropic Official Skills** | [skills-main/](file:///Users/alexanderruygrok/Desktop/skills-main) | Production Office Document processing (Word, Excel, PowerPoint, PDF), MCP server engineering & evals, skill authoring, visual theming, collaborative spec coauthoring, internal comms, Claude API (Go, TS, Python). | **Completed (11 Tier-1 + 2 Tier-2 Skills Ingested)** |
 | **Superpowers** (Jesse Vincent) | [superpowers-main/](file:///Users/alexanderruygrok/Desktop/superpowers-main) | Autonomous agent execution lifecycle, subagent-driven development, on-disk progress ledgering, git worktrees, systematic debugging, review reception, visual companion. | **Completed (9 Tier-1 + 3 Tier-2 Skills Ingested)** |
+| **unslop** (Damir Sokolovsky) | [unslop-main/](file:///Users/alexanderruygrok/Desktop/unslop-main) | Surgical anti-slop UI remediation, 9-pass redline protocol, 4px spacing scale, neutral ramps, RTL isolation, and path traversal security. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -252,6 +253,30 @@ The entire skill collection directly anchors the engineering execution of the **
 | `using-superpowers` | Skill | **Tier 4** | Excluded. Harness meta-bootstrap wrapper superseded by `AGENTS.md` and native configs | None |
 | `diagnosing-superpowers` | Skill | **Tier 4** | Excluded. Proprietary bug reporting tool for upstream Superpowers repository; superseded by `agent-introspection-debugging` | None |
 
+### Collection Intake: `unslop-main` (Candidate #6)
+- **Source Path:** [unslop-main/](file:///Users/alexanderruygrok/Desktop/unslop-main)
+- **Author:** Damir Sokolovsky (`@heydamir`, CC BY 4.0, [heydamir.design/unslop](https://heydamir.design/unslop))
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
+- **Primary Domain:** Surgical Anti-Slop UI Remediation, 9-Pass Redline Sequence, Spacing Scales, Neutral Ramps, RTL BDI Isolation, Path Traversal Security
+- **Total Audited Items:** 1 skill, 6 reference guides, 3 utility scripts, 3 test suites, 3 demo HTML pages, 5 WebP reference assets, 2 marketplace manifests
+
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`unslop`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill (Unicode sanitized, CC BY 4.0 credited, aligned to Ruygrok Group React/Next.js/Cloudflare stack) | `skills/unslop/SKILL.md`<br>`.cursor/rules/unslop.mdc`<br>`.cursor/skills/unslop/SKILL.md` |
+| **`references/`** (`signs.md`, `tokens.md`, `visuals.md`, `rtl.md`, `effects.md`, `refs.md`) | Reference Suite | **Tier 1** | Ported complete reference library (AI-slop tells catalog, 4px spacing, Graphite/Warm/Ink neutral ramps, product hero visuals, Arabic/Hebrew RTL `<bdi>` isolation, canvas glyph matrix algorithms, case study analyses) | `skills/unslop/references/*`<br>`.cursor/skills/unslop/references/*` |
+| **`scripts/`** (`story-path.mjs`, `snapshot.mjs`, `story.mjs`) | Utility Scripts | **Tier 1** | Ported script automation suite (directory traversal boundary defense, live page/DOM snapshotting, and story video/preview generator) | `skills/unslop/scripts/*` |
+| **`test/story-path.test.mjs`** | Test Suite | **Tier 1** | Ported standalone unit test suite verifying symlink and path traversal protection with native `node:test` (100% pass) | `tests/skills/unslop-story-path.test.mjs` |
+| **`rules/common/coding-style.md`** | Core Rule | **Tier 2** | Ingested Anti-Slop Frontend & Interface Design Standards (4px scale, quiet chrome, one bright element law, line icon discipline, RTL logical properties, tabular figures) | `rules/common/coding-style.md` |
+| **`AGENTS.md`** | Master Spec | **Tier 2** | Added proactive routing entry for `unslop` under Agent Orchestration | `AGENTS.md` |
+| **`README.md`** | Architecture Spec | **Tier 2** | Documented `unslop` under Provenance and Platform Frontend Engineering capabilities | `README.md` |
+| **VIP-25 to VIP-28** | Technique Backlog | **Tier 1** | Extracted and added to Section 6 VIP Backlog | `SKILL_COLLECTIONS_REFERENCE.md` |
+| `examples/` (`hero.html`, `dashboard.html`, `store.html`) | Demo HTML | **Tier 3** | Excluded (standalone demo mockups; core principles captured in reference markdown) | None |
+| `examples/assets/blob.webp` & `refs/*.webp` | Binary Images | **Tier 3** | Excluded (binary asset bloat; visual principles fully documented in text) | None |
+| `.claude-plugin/` (`plugin.json`, `marketplace.json`) | Manifests | **Tier 4** | Discarded (standalone marketplace wrapper; canonical surface is `skills/`) | None |
+| `agents/openai.yaml` | Agent Config | **Tier 4** | Discarded (ChatGPT web UI schema; superseded by native harness configs) | None |
+| `CITATION.cff`, `LICENSE` | Repo Meta | **Tier 4** | Discarded file; CC BY 4.0 attribution preserved in `SKILL.md` frontmatter and docs | `skills/unslop/SKILL.md` |
+
 ---
 
 ## 6. Valuable Implementation Points & Insights Backlog
@@ -284,6 +309,10 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 | **VIP-22** | **Rulings, Not Stalls** | `superpowers-main` (`subagent-driven-development`) | Forbids parking autonomous sessions on trivial ambiguities; requires logging a structured ruling (`Ruling: <decision> - <why> - <cost if wrong>`) and proceeding. | Ported in `skills/subagent-driven-development/` | Complete |
 | **VIP-23** | **Anti-Sycophancy Review Reception** | `superpowers-main` (`receiving-code-review`) | Eliminates performative praise ("You're totally right!", "Great point!") and requires technical verification before implementation, YAGNI checks, and evidence-based pushback. | Ported in `skills/receiving-code-review/` | Complete |
 | **VIP-24** | **Terminal-Driven Visual Companion** | `superpowers-main` (`brainstorming`) | Zero-dependency Node.js HTTP/WebSocket server pushing live HTML fragments to a browser tab for real-time visual UI exploration in terminal harnesses (Claude Code & Cursor). | Ported in `skills/brainstorming/scripts/` | Complete |
+| **VIP-25** | **9-Layer Redline Pass Protocol** | `unslop-main` (`unslop`) | Systematic layer-by-layer audit & redesign (Spacing -> Color -> Icons -> Copy -> Type -> Layout -> Details -> Visuals -> Motion) eliminating arbitrary, chaotic UI drift. | Ported in `skills/unslop/` | Complete |
+| **VIP-26** | **The "One Bright Element & Quiet Chrome" Law** | `unslop-main` (`unslop`) | Confines high saturation, rendering richness, and visual craft strictly to 1–2 content moments; keeps navigation, controls, and surfaces strictly neutral. | Ported in `skills/unslop/` & `rules/common/` | Complete |
+| **VIP-27** | **RTL Logical Property & BDI Isolation Guardrail** | `unslop-main` (`unslop`) | Enforces `dir="rtl"` with logical inline properties (`ms-*`, `me-*`) and `<bdi>` wrappers on mixed Latin/number text to prevent bidirectional layout corruption. | Ported in `skills/unslop/references/rtl.md` | Complete |
+| **VIP-28** | **Canonical Story-Path Symlink & Traversal Protection** | `unslop-main` (`unslop`) | Enforces realpath resolution and relative boundary checks to safely serve local UI assets without path traversal vulnerability. | Ported in `skills/unslop/scripts/story-path.mjs` | Complete |
 
 ---
 

@@ -93,6 +93,16 @@ Split large functions into focused pieces with clear responsibilities.
 - Match existing style, quotes, indentation, and conventions exactly
 - Remove only self-created orphaned imports or variables; leave pre-existing dead code untouched unless requested
 
+## Anti-Slop Frontend & Interface Design Standards
+
+When building or refining UI for websites and webapps:
+- **Spacing Scale:** Strictly adhere to the 4px scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64px). Never use arbitrary one-off values (e.g., `mt-[13px]`).
+- **Surface & Chrome Restraint:** Keep chrome, navigation, borders, and cards on quiet neutral ramps (Graphite, Warm, or Ink). Never use decorative purple/violet gradients, glows, or colored drop-shadows on chrome.
+- **One Bright Element Law:** Confine high saturation and visual craft to 1–2 content moments (a rich chart, a rendered product object, or an authentic hero scene).
+- **Icon Discipline:** Use one unified line icon set (e.g., Lucide) at consistent size and stroke. Never use emoji as UI decorations, status badges, or navigation markers.
+- **RTL Readiness:** Always use CSS logical properties (`margin-inline-start`, `padding-inline-end`, `ms-*`, `me-*`, `rounded-s-*`) and isolate mixed Latin/numeric text with `<bdi>` in bidirectional layouts.
+- **Numeric Formatting:** Use tabular figures (`tabular-nums`) and consistent formatting across related statistics.
+
 ## Code Quality Checklist
 
 Before marking work complete:
@@ -102,6 +112,7 @@ Before marking work complete:
 - [ ] No deep nesting (>4 levels)
 - [ ] Passed Senior Engineer Simplicity Test (no unrequested abstractions)
 - [ ] Orthogonal edit immunity preserved (100% diff traceability, zero drive-by cleanup)
+- [ ] Anti-slop frontend standards verified (4px scale, quiet chrome, one bright element)
 - [ ] Proper error handling
 - [ ] No hardcoded values (use constants or config)
 - [ ] No mutation (immutable patterns used)

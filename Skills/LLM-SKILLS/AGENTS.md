@@ -71,6 +71,7 @@ Use agents proactively without user prompt:
 - Root-cause diagnostics & flaky test isolation → **systematic-debugging** skill
 - Code review feedback processing & technical pushback → **receiving-code-review** skill
 - Frontend visual styling & distinctive aesthetic direction → **frontend-design** / **frontend-design-direction** skill
+- Vibecoded or AI-styled UI remediation / redline polish → **unslop** skill
 - Word document creation, formatting, or redlining → **docx** skill
 - Excel spreadsheet modeling, analysis, or recalculation → **xlsx** skill
 - Presentation slide deck engineering & layouts → **pptx** skill

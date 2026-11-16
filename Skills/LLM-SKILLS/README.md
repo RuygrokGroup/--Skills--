@@ -62,6 +62,8 @@ The collection is designed for the collective actions required to develop, scale
      - `dispatching-parallel-agents`: Domain-isolated concurrent subagent partitioning with zero history inheritance and integration verification.
      - `systematic-debugging`: Root-cause first debugging ("no fixes without root cause first"), condition-based waiting for flaky async/E2E tests, defense-in-depth, and test polluter isolation.
      - `receiving-code-review`: Anti-sycophantic review reception eliminating performative praise ("You're totally right!"), enforcing technical verification before edits, YAGNI checks, and evidence-based pushback.
+   - **From unslop by Damir Sokolovsky (Candidate #6):**
+     - `unslop`: Surgical anti-slop UI remediation and redline review turning vibecoded, AI-looking screens into crafted interfaces with product-grounded character. Enforces the 9-pass sequence (Spacing -> Color -> Icons -> Copy -> Type -> Layout -> Details -> Visuals -> Motion), the "One Bright Element & Quiet Chrome" law, Graphite/Warm/Ink neutral ramps, strict 4px spacing scale, and robust Right-to-Left (RTL) logical property and `<bdi>` isolation. Includes path-traversal secure asset resolution (`story-path.mjs`) and optional morphing story transition scripts.
 3. **Continuous Modular Ingestion:** Governed by the 5-phase lifecycle documented in [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md) and tracked in [SKILL_COLLECTIONS_REFERENCE.md](./SKILL_COLLECTIONS_REFERENCE.md).
 
 ---
@@ -215,6 +217,7 @@ LLM-SKILLS/
 │   ├── subagent-driven-development/SKILL.md
 │   ├── executing-plans/SKILL.md
 │   ├── finishing-a-development-branch/SKILL.md
+│   ├── unslop/SKILL.md
 │   ├── using-git-worktrees/SKILL.md
 │   ├── dispatching-parallel-agents/SKILL.md
 │   ├── systematic-debugging/SKILL.md
@@ -233,7 +236,7 @@ LLM-SKILLS/
 │   ├── token-compression/SKILL.md
 │   ├── safe-refactor/SKILL.md
 │   ├── lean-build/SKILL.md
-│   └── ... (231 total active skills)
+│   └── ... (232 total active skills)
 ├── .cursor/
 │   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (99 active rules)
 │   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (121 native skills)
