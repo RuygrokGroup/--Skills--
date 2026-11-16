@@ -35,6 +35,8 @@ The Feature Implementation Workflow describes the development pipeline: research
    - Implement minimal code to pass tests (GREEN) — pass the Senior Engineer Simplicity Test
    - Refactor cleanly with orthogonal edit immunity (IMPROVE)
    - Verify 80%+ coverage
+   - **Frontend UI Quality:** Explicitly test and handle all 5 Data Contract states (`Loading`, `Empty`, `Error`, `Ready`, `Partial`)
+   - **Public Website SEO Invariants:** Enforce crawlable `<a href="...">` links, Next.js `<Image priority>` on LCP heroes (never lazy-load LCP), genuine HTTP status codes (`200`, `301`/`308`, `404`/`410` without soft-404s), and preservation of direct `gtag.js` tracking without GTM
 
 3. **Code Review & Reception**
    - Use **code-reviewer** agent immediately after writing code

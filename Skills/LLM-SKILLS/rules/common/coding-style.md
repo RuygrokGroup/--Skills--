@@ -130,6 +130,25 @@ When designing inside Figma files via Figma MCP:
 - **Auto-Layout Everywhere:** Every frame containing child layers must enforce auto-layout with padding and gap bound to `spacing/*` variables (`GAP` scope).
 - **Full Component State Sets:** Interactive buttons must provide all 25 variants (5 types: Primary, Secondary, Tertiary, Error, Warning x 5 states: Default, Hover, Pressed, Focus, Disabled). Inputs must provide Error and Filled states.
 
+## Responsive Design System Breakpoints & Ergonomics (`responsive-design-system`)
+
+When building responsive layouts, pages, components, or writing CSS/Tailwind:
+- **4-Tier Breakpoint Geometry:** Mobile (`<= 768px`), Tablet (`768px < width <= 1024px`), Laptop (`1024px < width <= 1920px`), Desktop (`> 1920px`). No arbitrary one-off breakpoints.
+- **Mobile-First Progressive Enhancement:** Base styles apply to Mobile; use `@media (min-width: 769px)`, `@media (min-width: 1025px)`, and `@media (min-width: 1921px)` to progressively enhance upward.
+- **Container Queries for Component Autonomy:** Outer shells use `@media`; interior components (cards, sidebars, panels) use `@container` to adapt to immediate container width.
+- **Mobile Touch Ergonomics:** Interactive controls must meet minimum 44x44px touch target bounds. Form inputs on mobile must have `font-size >= 16px` to prevent iOS Safari auto-zoom.
+- **Fluid Math:** Prefer `clamp()`, `min()`, `max()`, and CSS Grid `auto-fit`/`minmax` over rigid fixed pixel widths. Layouts must remain fully functional at 200% text zoom.
+
+## Frontend Architecture & UI/UX Standards (`frontend-architecture`)
+
+When building frontend applications, components, or client interactions:
+- **Architecture Split:** Public websites run Next.js App Router with ISR edge caching on Cloudflare; private web applications run Vite React SPA with CSR.
+- **Zero-Value Number Input Interaction:** If a number input defaults to `0`, focus empties the field for immediate typing; defocusing an empty field reverts it back to `0`.
+- **Input Constraints & Pointer Discipline:** Enforce strict min/max character limits, universal text truncation, and `cursor: pointer` on all interactive actions.
+- **Optimistic UI Error Recovery:** Assume success immediately for user actions; on error, trigger a non-disruptive popup modal with an inline retry loop while keeping the user locked on their current page context.
+- **The 5-State Data Contract:** Every asynchronous UI component must explicitly handle `loading`, `empty`, `error`, `ready`, and `partial` states.
+- **The Zero-LocalStorage Law:** Private user tokens (WorkOS JWTs) and sensitive session data must live strictly in memory or `sessionStorage`. Storing private auth tokens in `localStorage` is strictly forbidden.
+
 ## Code Quality Checklist
 
 Before marking work complete:
@@ -143,6 +162,8 @@ Before marking work complete:
 - [ ] Production website viewport geometry verified (1440x900 screen math, equal edges, trade effect budget)
 - [ ] Landing page conversion structure verified (1:1:1 intent, benefit-first copy, nested radius formula)
 - [ ] Figma design token hygiene verified (2-layer tokens, auto-layout, living Foundations frame)
+- [ ] Responsive breakpoints & mobile ergonomics verified (<=768px, 44x44px touch targets, no iOS zoom)
+- [ ] Frontend architecture invariants verified (Zero-value inputs, 5 Data Contract states, zero-localStorage auth law)
 - [ ] Proper error handling
 - [ ] No hardcoded values (use constants or config)
 - [ ] No mutation (immutable patterns used)

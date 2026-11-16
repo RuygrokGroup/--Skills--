@@ -106,6 +106,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | **unslop** (Damir Sokolovsky) | [unslop-main/](file:///Users/alexanderruygrok/Desktop/unslop-main) | Surgical anti-slop UI remediation, 9-pass redline protocol, 4px spacing scale, neutral ramps, RTL isolation, and path traversal security. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
 | **taste-skill** (Leonxlnx) | [taste-skill-main/](file:///Users/alexanderruygrok/Desktop/taste-skill-main) | High-end frontend website engineering, 1440x900 viewport math, trade palettes, copy-lint, headless Chrome gate. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
 | **AI Design Skills** (elayadesign) | [ai-design-skills-main/](file:///Users/alexanderruygrok/Desktop/ai-design-skills-main) | High-converting landing page architecture, conversion copywriting, token snapping, Figma MCP canvas design. | **Completed (2 Tier-1 Skills Ingested)** |
+| **Frontend Extra Skills** | [Frontend-Extra-Skills/](file:///Users/alexanderruygrok/Desktop/Frontend-Extra-Skills) | 4-tier responsive breakpoints, proactive build-time website SEO & Next.js metadata, frontend architecture & 5 Data Contract states. | **Completed (3 Tier-1 Skills Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -329,6 +330,26 @@ The entire skill collection directly anchors the engineering execution of the **
 | `.github/workflows/validate-skills.yml` | CI Config | **Tier 4** | Discarded (upstream repo CI) | None |
 | `README.md`, `LICENSE` | Repo Meta | **Tier 4** | Discarded file; MIT attribution preserved in `SKILL.md` frontmatter and docs | `skills/landing-page-design/SKILL.md` |
 
+### Collection Intake: `Frontend-Extra-Skills` (Candidate #9)
+- **Source Path:** [Frontend-Extra-Skills/](file:///Users/alexanderruygrok/Desktop/Frontend-Extra-Skills)
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
+- **Primary Domain:** Responsive Breakpoint Geometry, Proactive Build-Time Website SEO & Next.js Metadata, Core Frontend Architecture & UI/UX Presentation Standards
+- **Total Audited Items:** 3 skills, 4-tier breakpoint geometry, Next.js App Router metadata patterns, 5 Data Contract states, zero-localStorage private auth caching
+- **Excluded Items:** Film-grain SVG gradient noise excluded per user instruction
+
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`responsivedesignsystem`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill (`responsive-design-system`). Enforces 4-tier breakpoint geometry (Mobile `<=768px`, Tablet `768-1024px`, Laptop `1024-1920px`, Desktop `>1920px`), mobile-first CSS/Tailwind, container queries, mobile touch ergonomics (44x44px min touch targets, iOS 16px input zoom prevention), and fluid clamp scaling. | `skills/responsive-design-system/SKILL.md`<br>`.cursor/rules/responsive-design-system.mdc`<br>`.cursor/skills/responsive-design-system/SKILL.md` |
+| **`websiteseosystem`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill (`website-seo-system`). Proactive build-time SEO standard grounded in Next.js 15+ App Router (`generateMetadata`, `app/sitemap.ts`, `app/robots.ts`, `<Image priority>` on hero/LCP, server JSON-LD injection), edge cache headers, and tracking preservation with direct `gtag.js` without GTM. | `skills/website-seo-system/SKILL.md`<br>`.cursor/rules/website-seo-system.mdc`<br>`.cursor/skills/website-seo-system/SKILL.md` |
+| **Root `SKILL.md`** | Architecture Spec | **Tier 1** | Ported as canonical skill + Cursor rule & native skill (`frontend-architecture`). Governs the Next.js (Websites) vs Vite React (Webapps) split, Critical First Paint & prefetching (Option A/B), Zero-Value number input interaction cycle, optimistic UI modal retry loop, 4 Pillars of Frontend Architecture, 5 Data Contract states, and the Zero-LocalStorage Law for private auth data. | `skills/frontend-architecture/SKILL.md`<br>`.cursor/rules/frontend-architecture.mdc`<br>`.cursor/skills/frontend-architecture/SKILL.md` |
+| **`VIP-35 to VIP-38`** | Techniques | **Tier 1** | Extracted and added to Section 6 VIP Backlog | `SKILL_COLLECTIONS_REFERENCE.md` |
+| **`rules/common/coding-style.md`** | Core Rule | **Tier 2** | Ingested 4-tier responsive breakpoints, mobile ergonomics, Zero-Value input cycle, 5 Data Contract states, and Zero-LocalStorage law | `rules/common/coding-style.md` |
+| **`rules/common/development-workflow.md`** | Core Rule | **Tier 2** | Ingested Build-Time Website SEO Invariants (crawlable links, LCP priority, no soft-404, direct gtag.js preservation) | `rules/common/development-workflow.md` |
+| **`AGENTS.md`** | Master Spec | **Tier 2** | Added proactive routing entries for `responsive-design-system`, `website-seo-system`, and `frontend-architecture` under Agent Orchestration | `AGENTS.md` |
+| **`README.md`** | Architecture Spec | **Tier 2** | Documented `Frontend-Extra-Skills` intake under Provenance and Platform Frontend Engineering capabilities | `README.md` |
+| Film-grain SVG gradient noise | Visual Effect | **Tier 4** | Excluded per user design instruction | None |
+
 ---
 
 ## 6. Valuable Implementation Points & Insights Backlog
@@ -371,6 +392,10 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 | **VIP-32** | **Anti-Slop Copy Linter & Accountable Build Gate** | `taste-skill-main` (`design-taste-frontend`) | Detects LLM buzzwords, passive cliches, and marketing residue; enforces build gate that blocks completion until all defects are fixed or waived in `waivers.json`. | Ported in `skills/design-taste-frontend/scripts/gate.mjs` | Complete |
 | **VIP-33** | **The 1:1:1 Landing Page Intent Law & Conversion Architecture** | `ai-design-skills-main` (`landing-page-design`) | One offer -> one audience -> one primary action above the fold. Batched intake questions, benefit-first copy ("Cut reporting from 4h to 15m"), objection handling as a primary section, nested radius formula (`inner = outer - gap`), and scroll-triggered tagline reveals. | Ported in `skills/landing-page-design/` & `rules/common/` | Complete |
 | **VIP-34** | **Living Foundations Frame & Two-Layer Variable Architecture** | `ai-design-skills-main` (`figma-designer`) | Two-layer token architecture (`Core Colors` with 10+ shade palettes -> `Color System` semantic tokens with Light/Dark modes), auto-layout and bound variables everywhere (`GAP` and `CORNER_RADIUS` scopes), live canvas `Foundations` frame where swatches auto-update, and full 25-variant button matrices. | Ported in `skills/figma-designer/` & `rules/common/` | Complete |
+| **VIP-35** | **The Zero-Value Number Input Interaction Cycle** | `Frontend-Extra-Skills` (`frontend-architecture`) | Numeric inputs defaulting to `0` clear on focus so user types immediately without backspacing `0`; defocusing an empty field reverts it back to `0`. | Ported in `skills/frontend-architecture/` & `rules/common/` | Complete |
+| **VIP-36** | **The 5-State UI Data Contract Matrix** | `Frontend-Extra-Skills` (`frontend-architecture`) | Explicit TypeScript discriminated union (`loading`, `empty`, `error`, `ready`, `partial`) eliminating runtime property crashes and layout shift across all asynchronous components. | Ported in `skills/frontend-architecture/` & `rules/common/` | Complete |
+| **VIP-37** | **The Zero-LocalStorage Law for Auth & Private Session Data** | `Frontend-Extra-Skills` (`frontend-architecture`) | WorkOS JWTs and private user data strictly held in memory or `sessionStorage`; storing private auth tokens in persistent `localStorage` is forbidden to guarantee fresh auth checks on browser restart. | Ported in `skills/frontend-architecture/` & `rules/common/` | Complete |
+| **VIP-38** | **4-Tier Breakpoint Geometry & Container Query Autonomy** | `Frontend-Extra-Skills` (`responsive-design-system`) | Mobile (`<=768px`), Tablet (`768-1024px`), Laptop (`1024-1920px`), Desktop (`>1920px`) combined with container queries (`@container`) for autonomous component reflow. | Ported in `skills/responsive-design-system/` & `rules/common/` | Complete |
 
 ---
 

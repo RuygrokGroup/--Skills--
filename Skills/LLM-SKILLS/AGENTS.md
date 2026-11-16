@@ -75,6 +75,9 @@ Use agents proactively without user prompt:
 - Production website craft, 1440x900 viewport math, trade palettes, copy-lint & finish gate → **design-taste-frontend** skill
 - Marketing landing page creation, conversion copy & layout selection → **landing-page-design** skill
 - Figma design canvas, 2-layer design tokens & auto-layout component systems → **figma-designer** skill
+- Mobile-first responsive layouts, 4-tier breakpoints & fluid clamp scaling → **responsive-design-system** skill
+- Proactive build-time website SEO, Next.js metadata & crawlability invariants → **website-seo-system** skill
+- Frontend & UI/UX architecture, 4 pillars, 5 Data Contract states & session caching → **frontend-architecture** skill
 - Word document creation, formatting, or redlining → **docx** skill
 - Excel spreadsheet modeling, analysis, or recalculation → **xlsx** skill
 - Presentation slide deck engineering & layouts → **pptx** skill
