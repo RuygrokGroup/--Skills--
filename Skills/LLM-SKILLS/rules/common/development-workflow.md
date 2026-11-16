@@ -14,17 +14,26 @@ The Feature Implementation Workflow describes the development pipeline: research
    - **Search for adaptable implementations:** Look for open-source projects that solve 80%+ of the problem and can be forked, ported, or wrapped.
    - Prefer adopting or porting a proven approach over writing net-new code when it meets the requirement.
 
-1. **Plan First**
+1. **Plan First & Goal-Driven Execution**
    - Use **planner** agent to create implementation plan
+   - State explicit assumptions; halt and clarify whenever ambiguity exists
+   - Convert tasks into declarative, verifiable goals rather than open-ended tasks
+   - For multi-step tasks, state explicit step gates:
+     ```text
+     1. [Step] -> verify: [check]
+     2. [Step] -> verify: [check]
+     3. [Step] -> verify: [check]
+     ```
    - Generate planning docs before coding: PRD, architecture, system_design, tech_doc, task_list
    - Identify dependencies and risks
    - Break down into phases
 
-2. **TDD Approach**
+2. **TDD Approach (Test-First Verification)**
    - Use **tdd-guide** agent
-   - Write tests first (RED)
-   - Implement to pass tests (GREEN)
-   - Refactor (IMPROVE)
+   - For bugs: write a failing test reproducing the defect first; verify it fails before touching code
+   - For features: write tests first (RED)
+   - Implement minimal code to pass tests (GREEN) — pass the Senior Engineer Simplicity Test
+   - Refactor cleanly with orthogonal edit immunity (IMPROVE)
    - Verify 80%+ coverage
 
 3. **Code Review**

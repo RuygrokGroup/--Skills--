@@ -38,6 +38,8 @@ The collection is designed for the collective actions required to develop, scale
      - `spec-driven-development`: Forward SDD lifecycle featuring Phase 0 Capability Map modular decomposition and gated PRD specifications.
      - `deprecation-and-migration`: Safely sunsetting code, API deprecation, and zero-downtime database and service migrations (expand/contract, dual-write).
      - `idea-refine`: Structured divergent/convergent ideation using SCAMPER, HMW, Inversion, and Pre-mortem frameworks.
+   - **From Andrej Karpathy Guidelines (Candidate #3):**
+     - `karpathy-guidelines`: Epistemological and behavioral coding guardrails enforcing explicit assumption surfacing, the Senior Engineer Simplicity Test, orthogonal edit immunity (100% diff traceability to prompt), and declarative goal-driven execution loops (`[Step] -> verify: [check]`).
 3. **Continuous Modular Ingestion:** Governed by the 5-phase lifecycle documented in [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md) and tracked in [SKILL_COLLECTIONS_REFERENCE.md](./SKILL_COLLECTIONS_REFERENCE.md).
 
 ---
@@ -147,7 +149,7 @@ The Ruygrok Group platform architecture is structured across a decoupled, multi-
 
 ## 4. How LLM-SKILLS Powers This Infrastructure
 
-The 209 skills and 45 specialized subagents in this repository map directly onto Ruygrok Group's platform stack:
+The 210 skills and 45 specialized subagents in this repository map directly onto Ruygrok Group's platform stack:
 
 | Infrastructure Pillar | Technology | Primary Mapped Skills & Agents |
 | :--- | :--- | :--- |
@@ -157,6 +159,7 @@ The 209 skills and 45 specialized subagents in this repository map directly onto
 | **Data & ML Workflows** | Python, FastAPI, BigQuery | `fastapi-reviewer`, `python-reviewer`, `mle-workflow`, `mle-reviewer` |
 | **Concurrency & Tooling** | Go, Cloud Infrastructure | `go-reviewer`, `go-build-resolver`, `security-review` |
 | **Storage & Edge Logic** | Cloudflare Workers, R2 | `cloudflare-workers` patterns, presigned URL patterns, edge routing |
+| **Behavioral Coding Guardrails** | Defect Prevention & Operating Mindset | `karpathy-guidelines`, `surgical-patch`, `verify-and-stop`, `lean-build` |
 | **Execution Discipline** | Cross-Cutting Platform Dev | `surgical-patch`, `investigate-first`, `verify-and-stop`, `safe-refactor`, `lean-build`, `token-compression` |
 | **Quality Contracts & Floor Guard** | Automated Quality Gates | `constraint-driven-development`, `quality-gate.mjs`, `floor-guard` |
 | **Adversarial Verification** | Architecture & Invariant Review | `doubt-driven-development`, `verification-loop` |
@@ -179,6 +182,7 @@ LLM-SKILLS/
 ├── AGENTS.md                          <-- Agent orchestration rules and workflow gates
 ├── CLAUDE.md                          <-- Direct harness instructions for Claude Code
 ├── skills/                            <-- Canonical skill home (Antigravity & Claude Code)
+│   ├── karpathy-guidelines/SKILL.md
 │   ├── constraint-driven-development/SKILL.md
 │   ├── doubt-driven-development/SKILL.md
 │   ├── code-simplification/SKILL.md
@@ -193,10 +197,10 @@ LLM-SKILLS/
 │   ├── token-compression/SKILL.md
 │   ├── safe-refactor/SKILL.md
 │   ├── lean-build/SKILL.md
-│   └── ... (209 total active skills)
+│   └── ... (210 total active skills)
 ├── .cursor/
-│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (89 active rules)
-│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (97 native skills)
+│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (90 active rules)
+│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (98 native skills)
 │   └── agents/                        <-- Cursor agent personas
 ├── agents/                            <-- 45 specialized subagent definitions
 └── commands/                          <-- Slash command compatibility shims

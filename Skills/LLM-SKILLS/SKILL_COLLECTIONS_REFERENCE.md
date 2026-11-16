@@ -12,10 +12,10 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (209 verified skills)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (210 verified skills)
 - **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
-- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (89 active rules)
-- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (97 native skills)
+- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (90 active rules)
+- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (98 native skills)
 
 ---
 
@@ -39,6 +39,7 @@ All skill harvesting, distillation, and integration follows four foundational ru
 | **LLM-SKILLS Core** | [LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
 | **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Completed (6 Tier-1 Skills Ingested)** |
 | **Agent Skills** (Addy Osmani) | [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main) | Full lifecycle engineering from spec to ship: constraints, doubt, SDD, code simplification, source-driven. | **Completed (8 Tier-1 Skills Ingested)** |
+| **Andrej Karpathy Guidelines** | [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main) | Behavioral coding guardrails, defect prevention, simplicity first, surgical changes, goal-driven execution. | **Completed (1 Tier-1 Skill + Ref Distilled)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -113,6 +114,25 @@ All skill harvesting, distillation, and integration follows four foundational ru
 | `simplify-ignore.sh` / `SIMPLIFY-IGNORE.md` | Hooks | **Tier 2** | Integrated as documented block protection pattern in `skills/code-simplification/` | Documented in `skills/code-simplification/SKILL.md` |
 | `sdd-cache-pre.sh`, `sdd-cache-post.sh` | Hooks | **Tier 2** | Integrated as documented HTTP revalidation pattern in `skills/source-driven-development/` | Documented in `skills/source-driven-development/SKILL.md` |
 
+### Collection Intake: `andrej-karpathy-skills-main` (Candidate #3)
+- **Source Path:** [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main)
+- **Author:** Forrest Chang (`forrestchang/andrej-karpathy-skills`, v1.0.0, derived from Andrej Karpathy's observations)
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
+- **Primary Domain:** Behavioral Coding Guidelines, Defect Prevention, Epistemological Guardrails, Simplicity First
+- **Total Audited Items:** 1 skill, 1 Cursor rule, 1 Claude instruction, 1 Cursor guide, 1 comprehensive Examples walkthrough (9 case studies), 2 plugin manifests, 2 Readme files
+
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`karpathy-guidelines`** | Skill | **Tier 1** | Standardized into canonical skill + Cursor rule + Cursor native skill with 100% multi-harness parity | `skills/karpathy-guidelines/SKILL.md`<br>`.cursor/rules/karpathy-guidelines.mdc`<br>`.cursor/skills/karpathy-guidelines/SKILL.md` |
+| **`EXAMPLES.md`** | Reference Guide | **Tier 2** | Sanitized raw emojis to ASCII markers (`[PASS]`, `[FAIL]`) and ported as deep 9-case reference asset | `skills/karpathy-guidelines/references/examples.md` |
+| **`rules/common/coding-style.md`** | Core Rule | **Tier 2** | Ingested "Senior Engineer Simplicity Test" and "Orthogonal Edit Immunity" (diff traceability) | `rules/common/coding-style.md` |
+| **`rules/common/development-workflow.md`** | Core Rule | **Tier 2** | Ingested "Goal-Driven Execution Protocols" (`[Step] -> verify: [check]`) and test-first defect reproduction | `rules/common/development-workflow.md` |
+| **`AGENTS.md`** | Master Spec | **Tier 2** | Added proactive routing entry for `karpathy-guidelines` under Agent Orchestration | `AGENTS.md` |
+| **VIP-11, VIP-12, VIP-13** | Technique Backlog | **Tier 1** | Extracted and added to Section 5 VIP Backlog | `SKILL_COLLECTIONS_REFERENCE.md` |
+| `.claude-plugin/plugin.json`, `marketplace.json` | Manifests | **Tier 4** | Discarded (Upstream standalone marketplace wrapper; superseded by repo core) | None |
+| `README.zh.md`, `CURSOR.md`, `CLAUDE.md` | Standalone Docs | **Tier 4** | Discarded (Redundant with repository root docs and multi-harness sync layers) | None |
+
 ---
 
 ## 5. Valuable Implementation Points & Insights Backlog
@@ -131,6 +151,9 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 | **VIP-08** | **Phase 0 Capability Mapping** | `agent-skills-main` | Mandatory decomposition of multi-capability initiatives into modular tables with stable IDs before specifying. | Ported in `skills/spec-driven-development/` | Complete |
 | **VIP-09** | **HTTP Revalidation Citation Cache** | `agent-skills-main` | Transparent HTTP caching for doc fetches using `ETag` and `304 Not Modified` conditional revalidation. | Documented in `skills/source-driven-development/` | Complete |
 | **VIP-10** | **Block-Level Simplify Protection** | `agent-skills-main` | `/* simplify-ignore-start */` masking preventing refactoring models from mutating manually unrolled/perf code. | Documented in `skills/code-simplification/` | Complete |
+| **VIP-11** | **Goal-Driven Step Plans (`[Step] -> verify: [check]`)** | `andrej-karpathy-skills-main` | Transforms imperative coding requests into declarative, verifiable loops before implementation. | Ported in `skills/karpathy-guidelines/` & `rules/common/` | Complete |
+| **VIP-12** | **Orthogonal Edit Immunity & Diff Traceability** | `andrej-karpathy-skills-main` | Mandates that 100% of diff lines trace directly to prompt; forbids touching adjacent comments, code, or formatting. | Ported in `skills/karpathy-guidelines/` & `rules/common/` | Complete |
+| **VIP-13** | **Explicit Confusion & Ambiguity Surfacing** | `andrej-karpathy-skills-main` | Prohibits silent guesswork on unverified assumptions; requires exposing trade-offs and pushing back on bloat. | Ported in `skills/karpathy-guidelines/` | Complete |
 
 ---
 

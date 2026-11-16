@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 209 skills, 83 commands, and automated workflows.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 210 skills, 83 commands, and automated workflows.
 
 ## Core Principles
 
@@ -60,6 +60,7 @@ Use agents proactively without user prompt:
 - Greenfield capability mapping & PRD specification → **spec-driven-development** skill
 - System, API, or database migration & sunsetting → **deprecation-and-migration** skill
 - Early-stage concept ideation & stress-testing → **idea-refine** skill
+- Behavioral coding guardrails & defect prevention → **karpathy-guidelines** skill
 - Architectural decision → **architect**
 - Security-sensitive code → **security-reviewer**
 - Brownfield project onboarding → **spec-miner**
@@ -164,7 +165,7 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ```
 agents/          — 45 specialized subagents
-skills/          — 209 workflow skills and domain knowledge
+skills/          — 210 workflow skills and domain knowledge
 commands/        — 83 slash commands
 hooks/           — Trigger-based automations
 rules/           — Always-follow guidelines (common + per-language)

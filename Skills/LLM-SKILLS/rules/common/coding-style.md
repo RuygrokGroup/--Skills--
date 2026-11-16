@@ -32,6 +32,14 @@ Rationale: Immutable data prevents hidden side effects, makes debugging easier, 
 - Avoid speculative generality
 - Start simple, then refactor when the pressure is real
 
+### The Senior Engineer Simplicity Test
+
+Ask: *"Would a senior engineer say this is overcomplicated?"* If yes, simplify.
+- If 200 lines could be 50, rewrite it to 50 lines
+- No abstractions or strategy patterns for single-use logic
+- No speculative configurability or error handling for impossible scenarios
+- Minimize code volume while preserving correctness and readability
+
 ## File Organization
 
 MANY SMALL FILES > FEW LARGE FILES:
@@ -78,6 +86,13 @@ Use named constants for meaningful thresholds, delays, and limits.
 
 Split large functions into focused pieces with clear responsibilities.
 
+### Orthogonal Edit Immunity (Zero Drive-by Edits)
+
+- Every changed line in a diff must trace directly to the explicit request or minimal defect mechanism
+- Do NOT "improve", reformat, or re-comment adjacent or unrelated code
+- Match existing style, quotes, indentation, and conventions exactly
+- Remove only self-created orphaned imports or variables; leave pre-existing dead code untouched unless requested
+
 ## Code Quality Checklist
 
 Before marking work complete:
@@ -85,6 +100,8 @@ Before marking work complete:
 - [ ] Functions are small (<50 lines)
 - [ ] Files are focused (<800 lines)
 - [ ] No deep nesting (>4 levels)
+- [ ] Passed Senior Engineer Simplicity Test (no unrequested abstractions)
+- [ ] Orthogonal edit immunity preserved (100% diff traceability, zero drive-by cleanup)
 - [ ] Proper error handling
 - [ ] No hardcoded values (use constants or config)
 - [ ] No mutation (immutable patterns used)
