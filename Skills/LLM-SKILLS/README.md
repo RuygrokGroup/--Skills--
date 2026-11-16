@@ -66,6 +66,9 @@ The collection is designed for the collective actions required to develop, scale
      - `unslop`: Surgical anti-slop UI remediation and redline review turning vibecoded, AI-looking screens into crafted interfaces with product-grounded character. Enforces the 9-pass sequence (Spacing -> Color -> Icons -> Copy -> Type -> Layout -> Details -> Visuals -> Motion), the "One Bright Element & Quiet Chrome" law, Graphite/Warm/Ink neutral ramps, strict 4px spacing scale, and robust Right-to-Left (RTL) logical property and `<bdi>` isolation. Includes path-traversal secure asset resolution (`story-path.mjs`) and optional morphing story transition scripts.
    - **From taste-skill by Leonxlnx (Candidate #7):**
      - `design-taste-frontend`: Anti-slop frontend engineering and design direction skill building websites and web applications at the craft level of `figma.com` and `x.ai`. Enforces mathematical 1440x900 single-section viewport geometry, equal left and right margins, 6 industry planning archetypes (`software`, `gaming`, `tech`, `product`, `service`, `place`), trade-calibrated effect budgeting (WebGL strictly on tech/gaming; zero shaders on cafes/shops), algorithmic color palette and Google Fonts typography dealing, authentic product UI fragments (rewritten HTML in `app-frame`), zero-dependency headless Chrome verification (`consistency.mjs`), anti-slop copy linting (`copy-lint.mjs`), and a deterministic finish gate (`gate.mjs`) with explicit `.taste-skill/waivers.json` accountability logging.
+   - **From AI Design Skills by elayadesign (Candidate #8):**
+     - `landing-page-design`: Complete system for building high-converting landing pages, marketing sites, and waitlist funnels. Enforces the 1:1:1 intent law (one offer -> one audience -> one primary action), batched intake sequences, strict above-the-fold hierarchy, layout archetype selection (Classic Hero, Long-Form Story, Minimal Conversion, Comparison), benefit-first conversion copywriting formulas, structured objection handling, section-by-section build order, Tailwind type scale, named text styles (Heading 1-6, Title 1-5, Body 1-6, Button, Caption), strict spacing tokens (0-96px), nested corner radius math (`inner = outer - gap`), flat dark mode neutral surfaces, hero text gradients, and scroll-triggered word-by-word tagline reveals.
+     - `figma-designer`: Production-grade design canvas and design system protocol for working inside Figma via the Figma MCP. Establishes a 2-layer token architecture (`Core Colors` raw palettes with 10+ shades -> `Color System` semantic tokens with Light/Dark variable modes), living canvas `Foundations` frames with live bound swatches, auto-layout on all parent frames, `GAP` and `CORNER_RADIUS` scoped variables, and full 25-variant component state matrices (5 types x 5 states for buttons, interactive inputs, and skeleton loading views).
 3. **Continuous Modular Ingestion:** Governed by the 5-phase lifecycle documented in [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md) and tracked in [SKILL_COLLECTIONS_REFERENCE.md](./SKILL_COLLECTIONS_REFERENCE.md).
 
 ---
@@ -179,7 +182,7 @@ The 231 skills and 45 specialized subagents in this repository map directly onto
 
 | Infrastructure Pillar | Technology | Primary Mapped Skills & Agents |
 | :--- | :--- | :--- |
-| **Websites & Webapps Frontend** | React, Next.js, TypeScript | `frontend-patterns`, `react-reviewer`, `modern-web-guidance`, `e2e-testing`, `a11y-debugging` |
+| **Websites & Webapps Frontend** | React, Next.js, TypeScript | `frontend-patterns`, `landing-page-design`, `figma-designer`, `design-taste-frontend`, `unslop`, `react-reviewer`, `modern-web-guidance`, `e2e-testing`, `a11y-debugging` |
 | **Core Transactional Backend** | NestJS, Fastify, Drizzle ORM | `backend-patterns`, `api-design`, `database-reviewer`, `security-review` |
 | **High-Perf Microservices** | Rust | `rust-reviewer`, `rust-build-resolver`, `coding-standards` |
 | **Data & ML Workflows** | Python, FastAPI, BigQuery | `fastapi-reviewer`, `python-reviewer`, `mle-workflow`, `mle-reviewer` |
@@ -238,10 +241,12 @@ LLM-SKILLS/
 │   ├── token-compression/SKILL.md
 │   ├── safe-refactor/SKILL.md
 │   ├── lean-build/SKILL.md
-│   └── ... (232 total active skills)
+│   ├── landing-page-design/SKILL.md
+│   ├── figma-designer/SKILL.md
+│   └── ... (235 total active skills)
 ├── .cursor/
-│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (99 active rules)
-│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (121 native skills)
+│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (101 active rules)
+│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (123 native skills)
 │   └── agents/                        <-- Cursor agent personas
 ├── agents/                            <-- 45 specialized subagent definitions
 └── commands/                          <-- Slash command compatibility shims

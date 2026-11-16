@@ -112,6 +112,24 @@ When building marketing websites, landing pages, or platform storefronts:
 - **Quiet Micro-Interactions:** Linked cards lift 2px, photos zoom 1.02–1.03 inside frames, buttons step on hover and press on click. No 3D card tilt, carousels, or timed tabs.
 - **No Photo Captions:** Never place explanatory captions or apologies under visuals. Credits go into one expandable footer line (`photos.mjs credits`).
 
+## Landing Page Conversion & Copywriting Discipline (`landing-page-design`)
+
+When building or refining marketing landing pages, public websites, or conversion funnels:
+- **1:1:1 Intent Law:** One offer -> one audience -> one primary action. Never place competing CTAs above the fold.
+- **Above the Fold Requirements:** Headline (outcome + audience), subheadline (clarity + specificity), single primary CTA (clear verb + what they get), one proof signal, and hero visual (max-width 680px with meaningful line breaks).
+- **Benefit-First Copywriting:** Features state what it does; benefits state what that means for the customer. Write specific numbers ("Cut weekly reporting from 4 hours to 15 minutes"), never vague hype ("streamline and optimize").
+- **Objection Handling as a Primary Section:** Treat objections as a structured mid-to-bottom section (FAQ 6-12 questions, risk reversal guarantee), not an afterthought footnote.
+- **Nested Corner Radius Math:** When a card or shape sits inside another with a gap under 32px, enforce `inner radius = outer radius - gap` (applied when result > 2).
+- **Typographic Flow:** Use `text-wrap: balance` for headings and `text-wrap: pretty` for body copy. Forbid hyphens inside sentences and single orphaned words on the last line.
+
+## Figma Design System Hygiene (`figma-designer`)
+
+When designing inside Figma files via Figma MCP:
+- **Two-Layer Token Hierarchy:** Raw palette colors live in `Core Colors` (10+ calibrated shades per palette); all screen designs bind strictly to semantic tokens in `Color System` (with `Light` and `Dark` variable modes). Never bind directly to raw hex or Core Colors.
+- **Living Foundations Canvas Frame:** Render all tokens (`Core Colors`, `Color System`, `spacing`, `radius`, text styles) in an organized `Foundations` frame on the `Foundations` page with live variable bindings so canvas samples auto-update on token edits.
+- **Auto-Layout Everywhere:** Every frame containing child layers must enforce auto-layout with padding and gap bound to `spacing/*` variables (`GAP` scope).
+- **Full Component State Sets:** Interactive buttons must provide all 25 variants (5 types: Primary, Secondary, Tertiary, Error, Warning x 5 states: Default, Hover, Pressed, Focus, Disabled). Inputs must provide Error and Filled states.
+
 ## Code Quality Checklist
 
 Before marking work complete:
@@ -123,6 +141,8 @@ Before marking work complete:
 - [ ] Orthogonal edit immunity preserved (100% diff traceability, zero drive-by cleanup)
 - [ ] Anti-slop frontend standards verified (4px scale, quiet chrome, one bright element)
 - [ ] Production website viewport geometry verified (1440x900 screen math, equal edges, trade effect budget)
+- [ ] Landing page conversion structure verified (1:1:1 intent, benefit-first copy, nested radius formula)
+- [ ] Figma design token hygiene verified (2-layer tokens, auto-layout, living Foundations frame)
 - [ ] Proper error handling
 - [ ] No hardcoded values (use constants or config)
 - [ ] No mutation (immutable patterns used)
