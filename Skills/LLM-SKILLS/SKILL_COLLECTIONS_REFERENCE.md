@@ -1,145 +1,89 @@
-# Skill Collections & Implementation Knowledge Base
+# Skill Collections Reference & Intake Hub
 
-> **Master Registry & Integration Playbook**  
-> **Workspace:** `LLM-SKILLS` (ECC Unified Multi-Harness Core)  
+> **Central Knowledge Base & Living Registry**  
+> **Workspace:** `LLM-SKILLS`  
 > **Target Harnesses:** **Cursor**, **Claude Code**, and **Google Antigravity**  
-> **Purpose:** Centralized hub to log, evaluate, curate, and implement high-value skills, patterns, and agent capabilities discovered across external skill collections and repositories.
+> **Governing Framework:** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)  
+> **Operating Strategy:** Selective Cherry-Picking (Lean, High-Signal Core) + 100% Multi-Harness Parity  
 
 ---
 
-## 1. Quick Navigation
+## 1. Quick Links & Architecture
 
-- [2. Intake & Evaluation Rubric (The Filter)](#2-intake--evaluation-rubric-the-filter)
-- [3. Skill Collections Registry (Sources & Repos)](#3-skill-collections-registry-sources--repos)
-- [4. Implementation & Porting Playbook](#4-implementation--porting-playbook)
-- [5. Valuable Points & Insights Backlog](#5-valuable-points--insights-backlog)
-- [6. Architectural Taxonomy & Target Domains](#6-architectural-taxonomy--target-domains)
-- [7. Open Architecture Questions](#7-open-architecture-questions)
+- **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (195 verified skills)
+- **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
+- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (75 active rules)
 
 ---
 
-## 2. Intake & Evaluation Rubric (The Filter)
+## 2. Master Policy & Operating Principles
 
-Before importing or converting any new skill or pattern into `LLM-SKILLS`, score it against this 5-point evaluation checklist to avoid bloat and maintain a lean, high-leverage toolkit:
+All skill harvesting, distillation, and integration follows three foundational rules:
 
-| Criterion | Evaluation Question | Threshold / Standard |
-| :--- | :--- | :--- |
-| **1. Stack Relevance** | Does this directly serve your active stack (TypeScript/Node/Next.js, Rust, Go, Python/FastAPI, Cloud, or Agent Orchestration)? | Reject niche or dormant runtimes unless explicitly needed. |
-| **2. Delta / Novelty** | Does this solve a problem that the existing 195 skills and 45 agents do **not** already cover? | Check existing skills first (e.g., `tdd-workflow`, `security-review`, `api-design`, `verification-loop`). |
-| **3. Token Efficiency** | Does this skill encourage concise, high-signal agent outputs, or does it inject excessive prompt bloat? | Favor token-dense prompts and clear trigger criteria. |
-| **4. Multi-Harness Fit** | Can it run cleanly across Claude Code (`skills/`), Cursor (`.cursor/rules` / `.cursor/skills`), and Antigravity (`SKILL.md`)? | Must adhere to standardized YAML frontmatter + Markdown format. |
-| **5. Actionability** | Does it contain concrete instructions, scripts, or examples rather than vague philosophical advice? | Must provide deterministic instructions, constraints, and verification steps. |
+1. **Selective Cherry-Picking (Zero Bloat):** We do not dump entire external repos into `LLM-SKILLS`. We rigorously inspect incoming collections, discard redundant duplicates or low-value boilerplate, and extract only distinct, high-leverage capabilities.
+2. **Multi-Harness Parity:** Every distilled skill is authored to run identically across **Google Antigravity**, **Claude Code**, and **Cursor IDE** without dialect drift.
+3. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
 
 ---
 
-## 3. Skill Collections Registry (Sources & Repos)
+## 3. Skill Collections Registry
 
-Track both local sibling repositories and external community collections being harvested or monitored.
+### A. Core Active Repositories
 
-### A. Local Active Collections
+| Collection Name | Location / URI | Focus Area | Status |
+| :--- | :--- | :--- | :---: |
+| **LLM-SKILLS (ECC Core)** | [LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
+| **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Staged for Intake** |
 
-| Collection Name | Local Path | Core Focus / Superpowers | Integration Status |
-| :--- | :--- | :--- | :--- |
-| **LLM-SKILLS (ECC)** | [LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS) | Polyglot development, TDD, architectural review, security gates, multi-agent swarms. (195 skills, 45 agents, 83 commands). | **Primary Core** |
-| **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/caveman-main) | Extreme token compression, cost reduction, `cavecrew`, `surgical-patch`, `safe-refactor`, `verify-and-stop`. | **Ready for extraction** |
+### B. External Watchlist & Future Candidates
 
-### B. External & Community Collections Under Watch
-
-| Source / Repository | URL / Reference | Key Concepts to Extract | Priority | Status |
-| :--- | :--- | :--- | :---: | :---: |
-| **Anthropic Official Skills** | [github.com/anthropics](https://github.com/anthropics) | Official tool use patterns, prompt evals, computer-use patterns | High | Watching |
-| **Cursor Directory** | [cursor.directory](https://cursor.directory) | Production `.cursorrules` tailored to bleeding-edge frameworks (e.g., Tailwind v4, React 19) | Medium | Curating |
-| **OpenCode / Cline Prompts** | Community agent workflows | Autonomous execution loops, terminal-first workflows | Medium | Backlog |
-| **Custom Curated Gems** | X / Hacker News / Research | Novel prompting paradigms, test harness optimizations | Continuous | Ongoing |
+| Collection / Source | Focus / Value Proposition | Priority | Intake Status |
+| :--- | :--- | :---: | :---: |
+| **Anthropic Official Prompts & Plugins** | Production tool-use patterns, agent evals, bash safety gates. | High | In Watchlist |
+| **Cursor Community Directory** | Framework-specific prompt engineering (React 19, Tailwind v4, Bun, Next.js). | Medium | In Watchlist |
+| **Agentic Coding Harnesses (OpenCode/Cline)** | Terminal self-correction, git workflow automation, error interception. | Medium | In Watchlist |
+| **Bespoke Hacker News / X Gems** | Cutting-edge LLM prompting techniques and reasoning patterns. | Continuous | Ongoing Intake |
 
 ---
 
-## 4. Implementation & Porting Playbook
+## 4. Collection Intake Audits & Implementation Logs
 
-Follow this standard 5-step lifecycle when adopting an external skill or technique into `LLM-SKILLS`:
+### Collection Intake: `caveman-main` (Candidate #1)
+- **Source Path:** [caveman-main/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/caveman-main)
+- **Evaluation Status:** Ready for Audit (Awaiting User Signal)
+- **Primary Domain:** Token & Cost Compression, High-Efficiency Coding Agent Workflow
+- **Initial Candidate Inventory:**
+  - `skills/caveman-compress`: Token minimization in prompt context.
+  - `skills/surgical-patch`: Zero-drift code editing guidelines.
+  - `skills/verify-and-stop`: Tight stop-and-verify loop prior to turn completion.
+  - `skills/safe-refactor`: Refactoring guardrails with automated blast-radius checks.
+  - `skills/lean-build`: Minimal build output parsing to save token windows.
+  - `skills/cavecrew`: Multi-agent lightweight division of labor.
 
-```
-┌─────────────────┐     ┌──────────────────┐     ┌───────────────────┐
-│ 1. Discover &   │ ──> │ 2. Extract &     │ ──> │ 3. Format as      │
-│    Score Rubric │     │    De-duplicate  │     │    SKILL.md       │
-└─────────────────┘     └──────────────────┘     └───────────────────┘
-                                                           │
-                                                           ▼
-┌─────────────────┐     ┌──────────────────┐     ┌───────────────────┐
-│ 5. Test & Verify│ <── │ 4. Multi-Harness │ <── │ Standardize YAML  │
-│    in Real Task │     │    Distribution  │     │ & Trigger Rules   │
-└─────────────────┘     └──────────────────┘     └───────────────────┘
-```
-
-### Step 1: Capture the Core Pattern
-Identify what actually makes the skill work:
-- Is it a system prompt constraint (e.g., "Never mutate state; return new copies")?
-- Is it a step-by-step workflow (e.g., "Red -> Green -> Refactor -> Verify coverage")?
-- Is it an MCP tool integration or helper script?
-
-### Step 2: Format as Canonical `SKILL.md`
-Every skill in `skills/<skill-name>/SKILL.md` must follow the unified specification:
-
-```markdown
----
-name: your-skill-name
-description: A 1-2 sentence description explaining WHAT it does and WHEN an agent should trigger it.
----
-
-# Your Skill Name
-
-## Overview
-Brief explanation of purpose and value.
-
-## When to Use
-- Scenario 1
-- Scenario 2
-
-## Step-by-Step Instructions
-1. First action...
-2. Second action...
-
-## Verification & Guardrails
-- Verification checklist or tests.
-```
-
-### Step 3: Multi-Harness Sync
-- **Claude Code / Antigravity:** Stored in `skills/<skill-name>/SKILL.md`.
-- **Cursor:** Symlink or add lightweight cursor rule in `.cursor/rules/<skill-name>.mdc` or register in `.cursor/skills/` if using skill discovery.
-- **Commands (if needed):** Create command in `commands/<skill-name>.md` only if a direct slash-command trigger is required.
+*(Detailed 4-Tier Audit will be recorded here when executing intake on `caveman-main`)*
 
 ---
 
-## 5. Valuable Points & Insights Backlog
+## 5. Valuable Implementation Points & Insights Backlog
 
-Use this table to log valuable techniques, prompt snippets, and architectural ideas as you find them:
+Use this table as your scratchpad and backlog for high-value techniques, prompt rules, or tool patterns to integrate:
 
-| ID | Title / Technique | Source | Core Value & Implementation Notes | Status | Target Path |
-| :---: | :--- | :--- | :--- | :---: | :--- |
-| **BP-01** | **Token-Efficient Verb Gating** | `caveman-main` | Reduces verbose chatter by enforcing terse status codes and high-density diffs when solving terminal tasks. | Under Review | `skills/token-compression/` |
-| **BP-02** | **Surgical Patching Protocol** | `caveman-main` | Stricter search-replace verification to prevent hallucinated context drifts in large files. | Under Review | `skills/surgical-patch/` |
-| **BP-03** | **Pre-Implementation Verification Loop** | Community | Enforces running `verify-and-stop` checks before declaring a feature or bug fix completed. | Under Review | `skills/verification-loop/` |
-| **BP-04** | **Schema-First API Contracts** | Industry Best Practice | Automatic generation of Zod/TypeBox schemas directly from OpenAPI specs before endpoint code is touched. | Proposed | `skills/api-design/` |
-| **BP-05** | **Memory Vault Handoffs** | ECC Unified Memory | Cross-agent session persistence using structured JSON memory files. | Active | `skills/unified-memory/` |
-
----
-
-## 6. Architectural Taxonomy & Target Domains
-
-Organize incoming skills into these primary capability buckets:
-
-1. **Context & Token Optimization:** Prompt compression, strategic compaction, conversation caching.
-2. **Quality Engineering & Verification:** TDD, test mutation, property-based testing, Playwright E2E runners.
-3. **Architecture & Review:** Database migration reviewers (Drizzle/Postgres), security hardening, API contract enforcement.
-4. **Agent Orchestration & Autonomy:** Multi-agent swarms, autonomous loop operators, stall detection, subagent delegators.
-5. **Domain Workflows:** Full-stack React/Next.js, FastAPI, Rust systems, cloud deployment pipelines.
+| ID | Technique / Point | Source / Inspiration | Architectural Value | Target Action | Status |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| **VIP-01** | **Verb Gating & Diff Density** | `caveman-main` | Cuts conversational filler; returns direct, actionable diffs and exact terminal commands. | Adapt into `skills/token-optimization/` | Backlog |
+| **VIP-02** | **Surgical Patch Verification** | `caveman-main` | Enforces exact character and whitespace matching with pre-flight check before applying diffs. | Adapt into `skills/surgical-patch/` | Backlog |
+| **VIP-03** | **Stop-and-Verify Safety Gate** | Community Agent Patterns | Blocks agent from concluding a task until test suites and build checks execute successfully. | Adapt into `skills/verification-loop/` | Backlog |
+| **VIP-04** | **Schema-First API Validation** | Industry Practice | Strict Zod/TypeBox schema validation at boundaries with runtime type checking. | Enhance `skills/api-design/` | Backlog |
+| **VIP-05** | **Agent Memory Vault Sync** | ECC Memory Framework | Shared context handoffs across separate agent turns and sessions using structured JSON. | Active in `skills/unified-memory/` | Complete |
 
 ---
 
-## 7. Open Architecture Questions
+## 6. How to Add a New Collection Folder (Quick Guide)
 
-Review these questions to align on how new skills should be integrated:
-
-1. **Intake Granularity:** Do you prefer importing full external skill packages as standalone sub-folders (like plugins), or selectively distilling individual high-value skills into the unified `skills/` directory?
-2. **Sibling Repositories:** Do you want direct automated bridges (e.g. symlinks or sync scripts) between sibling folders like `caveman-main` and `LLM-SKILLS`?
-3. **Cursor vs Claude Code Priority:** Which environment is your primary daily driver, and should new additions always maintain parity across both?
+Whenever you have a new skill collection folder to evaluate:
+1. Reference the folder path or repository in chat.
+2. We run the Phase 1 Reconnaissance scan per [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
+3. We present the 4-Tier Audit Matrix for your approval before writing or porting any code.
+4. Approved Tier 1 & Tier 2 items are standardized into `skills/<skill-name>/SKILL.md` with corresponding Cursor `.cursor/rules/` entries for multi-harness parity.
+5. The entry is permanently tracked in this document under Section 4.
