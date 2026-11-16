@@ -40,6 +40,18 @@ The collection is designed for the collective actions required to develop, scale
      - `idea-refine`: Structured divergent/convergent ideation using SCAMPER, HMW, Inversion, and Pre-mortem frameworks.
    - **From Andrej Karpathy Guidelines (Candidate #3):**
      - `karpathy-guidelines`: Epistemological and behavioral coding guardrails enforcing explicit assumption surfacing, the Senior Engineer Simplicity Test, orthogonal edit immunity (100% diff traceability to prompt), and declarative goal-driven execution loops (`[Step] -> verify: [check]`).
+   - **From Anthropic Official Skills (Candidate #4):**
+     - `docx`: Production Word document processing (.docx, .dotx) with tracked changes, comments, and ISO/IEC 29500 XML schema validation.
+     - `xlsx`: Excel spreadsheet engineering (.xlsx, .csv) with formula recalculation error detection (`recalc.py`) and financial styling.
+     - `pptx`: PowerPoint presentation deck engineering (.pptx, .potx) with visual hierarchy, layout control, and theme styling.
+     - `pdf`: Native PDF field inspection, coordinate mapping, fillable form extraction, and image rasterization.
+     - `mcp-builder`: Model Context Protocol server development for FastMCP (Python) and MCP SDK (TypeScript) with evaluation testing harness.
+     - `skill-creator`: Skill authoring, automated evaluation benchmark runner (`run_eval.py`), trigger description optimizer, and eval-viewer.
+     - `theme-factory`: Visual styling engine with 10 curated color palettes, typography pairings, and multi-artifact theming.
+     - `doc-coauthoring`: 3-stage collaborative document creation with the isolated Subagent Reader Testing protocol.
+     - `internal-comms`: Standardized corporate communications (3P sprint updates, post-mortems, leadership memos, newsletters).
+     - `claude-api`: Lean core reference for Claude API models, adaptive thinking, streaming, tool use, and migration/prompt audits.
+     - `discernment-nudge`: Epistemological reflection closer modeling fact-checking and assumption-probing on consequential recommendations.
 3. **Continuous Modular Ingestion:** Governed by the 5-phase lifecycle documented in [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md) and tracked in [SKILL_COLLECTIONS_REFERENCE.md](./SKILL_COLLECTIONS_REFERENCE.md).
 
 ---

@@ -27,7 +27,65 @@ This Standard Operating Procedure defines the exact, repeatable workflow for ana
 
 ---
 
-## 2. Universal 5-Phase Modular Ingestion Lifecycle
+## 2. Ruygrok Group Platform Infrastructure & Stack Alignment Gate
+
+Every candidate skill evaluated for ingestion into `LLM-SKILLS` must strictly align with the **Ruygrok Group Platform Infrastructure**. Skills targeting obsolete or unapproved stacks (e.g., PHP/Laravel, legacy Java/Spring, .NET, native mobile) are categorized as **Tier 4 (Out-of-Scope)** and excluded. Skills that enhance the following 5 platform infrastructure pillars are prioritized:
+
+### 1. Frontend Stack
+- **Core Stack:** **React with Next.js** + **TypeScript**.
+- **Edge Delivery & Rendering:** Next.js + TypeScript via `@opennextjs/cloudflare` on **Cloudflare Workers**, backed by KV/R2 cache:
+  - **Marketing & Public Websites:** Server-side rendering with Incremental Static Regeneration (ISR), cached at the edge.
+  - **Web Applications:** Client-side Single Page Application (SPA) served from the edge.
+
+### 2. Backend Stack
+- **Core API Service:** **Node.js with NestJS on Fastify** + **TypeScript & Drizzle ORM**.
+  - Hosted on **AWS Lambda** (Lambda Function URL public API endpoint via `@vendia/serverless-express` or Fastify AWS adapters).
+  - Owns all business endpoints (accounts, catalog, orders, checkout, admin).
+  - Verifies WorkOS tokens and generates presigned upload/download URLs for Cloudflare R2.
+  - Stateless: zero caching or session data in function; delegates state to client, KV, or database.
+  - Memory and timeout tuned per endpoint; measure cold starts before launch. Move to Fargate or Lightsail only when traffic or runtime limits justify it.
+- **Dedicated Service Stacks:**
+  - **Low Latency / High-Frequency Services:** **Rust**
+  - **High CPU Computation Services:** **Rust**
+  - **Data & Machine Learning:** **Python with FastAPI**, Apache Spark, and dbt
+  - **Concurrency & Infrastructure Automation:** **Go** (lightweight concurrency, infrastructure pipelines, cloud tooling)
+
+### 3. Authentication & Identity Layer
+- **Provider:** **WorkOS Authentication**
+  - **AuthKit:** Consumer sign-up and login (free for up to 1,000,000 MAU).
+  - **Enterprise SSO:** Business customers with SAML/OIDC (billed per enterprise connection).
+  - Handles sign-up, login, Multi-Factor Authentication (MFA), and JWT issuance.
+  - **Defense-in-Depth Verification:** Tokens are verified at the Cloudflare edge and re-verified in the NestJS core.
+
+### 4. Primary Compute: AWS (Core Infrastructure)
+- **Edge & Delivery (Cloudflare):**
+  - DNS, CDN, and WAF for all public traffic.
+  - Caches static assets and cacheable pages at the edge.
+  - Optional Cloudflare Worker for lightweight edge logic only (no business logic, no database access).
+- **Frontend Hosting & Rendering (Cloudflare Workers):** Next.js + TypeScript via `@opennextjs/cloudflare` on Cloudflare Workers.
+- **Core Backend (AWS Lambda):** NestJS on Fastify + TypeScript on AWS Lambda.
+- **Primary Database:** **Neon Postgres (AWS)**, accessed via **Drizzle ORM**:
+  - Same AWS region as Lambda to keep per-query latency around 1ms to 2ms.
+  - Connect through Neon's pooled connection string to handle concurrent Lambda instances safely.
+  - Row-level tenant ID isolation (`tenant_id`) on every row so data can be split or migrated seamlessly.
+  - Free tier for development; budgeted paid plan for production launch.
+- **File & Object Storage:** **Cloudflare R2**:
+  - Handles all user uploads, media, and public/private downloads.
+  - Direct client-to-R2 transfers via presigned URLs (files never pass through Lambda).
+  - $0 egress fees for downloads served through Cloudflare.
+
+### 5. Secondary Compute: Google Cloud (Dedicated Requirements)
+- **Heavy Compute & Background Jobs:** **Google Cloud Run / Cloud Run Jobs**:
+  - Scales to zero when idle; triggered asynchronously by Cloudflare Workers only for resource-intensive processing (video/image processing, heavy Python/AI tasks, or long-running jobs >128 MB RAM).
+  - Processed outputs are saved straight back to Cloudflare R2 to avoid Google egress charges.
+- **Data Warehouse & Analytics (BigQuery):** **Google BigQuery**:
+  - Serverless SQL data warehouse (10 GB storage & 1 TB queries free/month).
+  - Dedicated for high-volume event logs, audit trails, usage analytics, and platform reporting.
+  - Keeps historical and analytical data out of the transactional database so Neon Postgres remains small and fast.
+
+---
+
+## 3. Universal 5-Phase Modular Ingestion Lifecycle
 
 When adding or bolting on any new skill collection folder (local folder, sibling repo, cloned git repo, or community pack), execute these 5 phases sequentially:
 
@@ -70,7 +128,7 @@ When adding or bolting on any new skill collection folder (local folder, sibling
 
 ---
 
-## 3. Detailed Phase Breakdown
+## 4. Detailed Phase Breakdown
 
 ### Phase 1: Intake & Reconnaissance Scan
 When a new collection folder path is referenced:
@@ -163,7 +221,7 @@ Prior to declaring any port complete:
 
 ---
 
-## 4. Universal Intake Template (Copy & Paste for New Collections)
+## 5. Universal Intake Template (Copy & Paste for New Collections)
 
 When evaluating a new collection folder, use this standard template in `SKILL_COLLECTIONS_REFERENCE.md`:
 
@@ -189,7 +247,7 @@ When evaluating a new collection folder, use this standard template in `SKILL_CO
 
 ---
 
-## 5. Harness Governance & File Placement Map
+## 6. Harness Governance & File Placement Map
 
 ```
 LLM-SKILLS/

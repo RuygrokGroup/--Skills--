@@ -12,25 +12,86 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (210 verified skills)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (222 verified skills)
 - **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
-- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (90 active rules)
-- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (98 native skills)
+- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (90+ active rules)
+- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (110+ native skills)
 
 ---
 
 ## 2. Master Policy & Operating Principles
 
-All skill harvesting, distillation, and integration follows four foundational rules:
+All skill harvesting, distillation, and integration follows five foundational rules:
 
 1. **Selective Cherry-Picking (Zero Bloat):** We do not dump entire external repos into `LLM-SKILLS`. We rigorously inspect incoming collections, discard redundant duplicates or low-value boilerplate, and extract only distinct, high-leverage capabilities.
-2. **Multi-Harness Parity:** Every distilled skill is authored to run identically across **Google Antigravity**, **Claude Code**, and **Cursor IDE** without dialect drift.
-3. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
-4. **Manual Commit Gate:** The assistant prepares, verifies, and stages changes, then formats the commit command for the user to review and execute. No automated git commits.
+2. **Platform Stack Alignment:** Every skill must serve or enhance the Ruygrok Group platform infrastructure (React/Next.js, NestJS on Fastify, Rust, Python, Go, WorkOS, AWS Lambda, Neon Postgres, Cloudflare R2, Google Cloud Run, BigQuery). Unsupported legacy stacks are excluded.
+3. **Multi-Harness Parity:** Every distilled skill is authored to run identically across **Google Antigravity**, **Claude Code**, and **Cursor IDE** without dialect drift.
+4. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
+5. **Manual Commit Gate:** The assistant prepares, verifies, and stages changes, then formats the commit command for the user to review and execute. No automated git commits.
 
 ---
 
-## 3. Skill Collections Registry
+## 3. Platform Infrastructure Architecture & Target Technology Stack
+
+The entire skill collection directly anchors the engineering execution of the **Ruygrok Group Platform**:
+
+```
+[ Public Traffic ]
+       │
+       ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Cloudflare Edge (DNS, CDN, WAF, Edge Workers)                           │
+│ • Static Assets & ISR Caching at Edge                                  │
+│ • Next.js Frontend via @opennextjs/cloudflare on Cloudflare Workers    │
+│ • WorkOS JWT Edge Token Verification                                   │
+└──────────────────┬─────────────────────────────────┬───────────────────┘
+                   │                                 │
+                   │ (Direct Browser Presigned URL)  │ (API Requests)
+                   ▼                                 ▼
+┌───────────────────────────────┐ ┌──────────────────────────────────────┐
+│ Cloudflare R2 Object Storage  │ │ AWS Lambda (Core Backend API)        │
+│ • User uploads & media        │ │ • NestJS on Fastify (TypeScript)     │
+│ • Public/private asset storage│ │ • WorkOS Core Token Verification     │
+│ • $0 egress fees              │ │ • Presigned R2 URL generation        │
+└───────────────▲───────────────┘ └──────────────────┬───────────────────┘
+                │                                    │ (Pooled connection, 1-2ms)
+                │                                    ▼
+                │                 ┌──────────────────────────────────────┐
+                │                 │ Neon Postgres (AWS Region)           │
+                │                 │ • Drizzle ORM Schema & Queries       │
+                │                 │ • Tenant-ID Multi-Tenancy per row    │
+                │                 └──────────────────────────────────────┘
+                │
+                │ (Outputs straight to R2)
+┌───────────────┴────────────────────────────────────────────────────────┐
+│ Google Cloud (Secondary Dedicated Compute)                             │
+│ • Cloud Run / Cloud Run Jobs: Heavy CPU, AI, Image/Video processing    │
+│ • Google BigQuery: Serverless SQL Data Warehouse & Audit Analytics     │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Stack Breakdown & Mapped Execution:
+1. **Frontend Stack:**
+   - **Core:** **React with Next.js** + **TypeScript**.
+   - **Edge Hosting:** `@opennextjs/cloudflare` on Cloudflare Workers, backed by KV/R2 cache (SSR/ISR for website, client-side SPA for webapp).
+2. **Backend Stack:**
+   - **Core Transactional API:** **Node.js with NestJS on Fastify** + **TypeScript & Drizzle ORM** on **AWS Lambda** (Function URL endpoints).
+   - **Low Latency / High-Frequency Services:** **Rust**
+   - **High CPU Computation Services:** **Rust**
+   - **Data & Machine Learning:** **Python with FastAPI**, Apache Spark, and dbt
+   - **Concurrency & Infrastructure Automation:** **Go** (lightweight goroutines, infrastructure orchestration, cloud pipelines)
+3. **Authentication Layer:** **WorkOS Authentication**
+   - AuthKit for consumer sign-up/login; Enterprise SSO for business customers.
+   - Dual-token verification: edge verification at Cloudflare Workers + core verification in NestJS Fastify guards.
+4. **Primary Compute (AWS):**
+   - Cloudflare (Edge/WAF/CDN/R2), AWS Lambda (stateless core API), Neon Postgres (Drizzle ORM, pooled, same region 1-2ms latency, row-level `tenant_id` isolation), Cloudflare R2 ($0 egress downloads via presigned URLs).
+5. **Secondary Compute (Google Cloud):**
+   - Google Cloud Run / Cloud Run Jobs (heavy asynchronous compute, video/image/AI tasks >128 MB RAM, outputting directly to R2).
+   - Google BigQuery (serverless SQL data warehouse for high-volume logs, audit trails, usage analytics, keeping Neon Postgres small and fast).
+
+---
+
+## 4. Skill Collections Registry
 
 ### A. Core Active Repositories
 
@@ -40,19 +101,19 @@ All skill harvesting, distillation, and integration follows four foundational ru
 | **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Completed (6 Tier-1 Skills Ingested)** |
 | **Agent Skills** (Addy Osmani) | [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main) | Full lifecycle engineering from spec to ship: constraints, doubt, SDD, code simplification, source-driven. | **Completed (8 Tier-1 Skills Ingested)** |
 | **Andrej Karpathy Guidelines** | [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main) | Behavioral coding guardrails, defect prevention, simplicity first, surgical changes, goal-driven execution. | **Completed (1 Tier-1 Skill + Ref Distilled)** |
+| **Anthropic Official Skills** | [skills-main/](file:///Users/alexanderruygrok/Desktop/skills-main) | Production Office Document processing (Word, Excel, PowerPoint, PDF), MCP server engineering & evals, skill authoring, visual theming, collaborative spec coauthoring, internal comms, Claude API (Go, TS, Python). | **Completed (11 Tier-1 + 2 Tier-2 Skills Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
 | Collection / Source | Focus / Value Proposition | Priority | Intake Status |
 | :--- | :--- | :---: | :---: |
-| **Anthropic Official Prompts & Plugins** | Production tool-use patterns, agent evals, bash safety gates. | High | In Watchlist |
 | **Cursor Community Directory** | Framework-specific prompt engineering (React 19, Tailwind v4, Bun, Next.js). | Medium | In Watchlist |
 | **Agentic Coding Harnesses (OpenCode/Cline)** | Terminal self-correction, git workflow automation, error interception. | Medium | In Watchlist |
 | **Bespoke Hacker News / X Gems** | Cutting-edge LLM prompting techniques and reasoning patterns. | Continuous | Ongoing Intake |
 
 ---
 
-## 4. Collection Intake Audits & Implementation Logs
+## 5. Collection Intake Audits & Implementation Logs
 
 ### Collection Intake: `caveman-main` (Candidate #1)
 - **Source Path:** [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main)
@@ -133,9 +194,40 @@ All skill harvesting, distillation, and integration follows four foundational ru
 | `.claude-plugin/plugin.json`, `marketplace.json` | Manifests | **Tier 4** | Discarded (Upstream standalone marketplace wrapper; superseded by repo core) | None |
 | `README.zh.md`, `CURSOR.md`, `CLAUDE.md` | Standalone Docs | **Tier 4** | Discarded (Redundant with repository root docs and multi-harness sync layers) | None |
 
+### Collection Intake: `skills-main` (Candidate #4)
+- **Source Path:** [skills-main/](file:///Users/alexanderruygrok/Desktop/skills-main)
+- **Author:** Anthropic (`anthropics/skills`, Keith Lazuka et al.)
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
+- **Primary Domain:** Production Office Document Processing (Word, Excel, PowerPoint, PDF), MCP Server Engineering & Evals, Skill Authoring & Trigger Optimization, Visual Theming, Collaborative Spec Coauthoring, Internal Communications
+- **Total Audited Items:** 19 skills, 1 plugin manifest, 1 template, 1 spec
+
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`docx`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + OOXML schema validation suite | `skills/docx/SKILL.md`<br>`.cursor/rules/docx.mdc`<br>`.cursor/skills/docx/SKILL.md` |
+| **`xlsx`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + formula recalculation suite (`recalc.py`) | `skills/xlsx/SKILL.md`<br>`.cursor/rules/xlsx.mdc`<br>`.cursor/skills/xlsx/SKILL.md` |
+| **`pptx`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + slide manipulation & layout suite | `skills/pptx/SKILL.md`<br>`.cursor/rules/pptx.mdc`<br>`.cursor/skills/pptx/SKILL.md` |
+| **`pdf`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + field coordinate extraction & form filling | `skills/pdf/SKILL.md`<br>`.cursor/rules/pdf.mdc`<br>`.cursor/skills/pdf/SKILL.md` |
+| **`mcp-builder`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + FastMCP & TS SDK patterns + evaluation harness | `skills/mcp-builder/SKILL.md`<br>`.cursor/rules/mcp-builder.mdc`<br>`.cursor/skills/mcp-builder/SKILL.md` |
+| **`skill-creator`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + eval runner (`run_eval.py`) + trigger description optimizer | `skills/skill-creator/SKILL.md`<br>`.cursor/rules/skill-creator.mdc`<br>`.cursor/skills/skill-creator/SKILL.md` |
+| **`theme-factory`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + 10 visual identities & color palettes | `skills/theme-factory/SKILL.md`<br>`.cursor/rules/theme-factory.mdc`<br>`.cursor/skills/theme-factory/SKILL.md` |
+| **`doc-coauthoring`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + Subagent Reader Testing protocol | `skills/doc-coauthoring/SKILL.md`<br>`.cursor/rules/doc-coauthoring.mdc`<br>`.cursor/skills/doc-coauthoring/SKILL.md` |
+| **`internal-comms`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + 3P reports, incident updates & newsletters | `skills/internal-comms/SKILL.md`<br>`.cursor/rules/internal-comms.mdc`<br>`.cursor/skills/internal-comms/SKILL.md` |
+| **`claude-api`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill (Go, TypeScript, Python, cURL, Java, C#, PHP, Ruby, migration & prompt-audit guides) | `skills/claude-api/SKILL.md`<br>`.cursor/rules/claude-api.mdc`<br>`.cursor/skills/claude-api/SKILL.md` |
+| **`frontend-design`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill; anti-AI-slop guidance also synthesized into `frontend-design-direction` | `skills/frontend-design/SKILL.md`<br>`.cursor/rules/frontend-design.mdc`<br>`.cursor/skills/frontend-design/SKILL.md` |
+| **`discernment-nudge`** | Skill | **Tier 2** | Ported as lightweight cognitive skill + Cursor rule & native skill + VIP-17 reflection closer | `skills/discernment-nudge/SKILL.md`<br>`.cursor/rules/discernment-nudge.mdc`<br>`.cursor/skills/discernment-nudge/SKILL.md` |
+| **`webapp-testing`** | Skill | **Tier 2** | Extracted `with_server.py` multi-server process supervisor into `browser-qa`; discarded redundant Playwright basics | `skills/browser-qa/scripts/with_server.py`<br>`skills/browser-qa/SKILL.md` |
+| `canvas-design` | Skill | **Tier 4** | Excluded (5.5MB of 81 TTF font files; asset bloat) | None |
+| `web-artifacts-builder` | Skill | **Tier 4** | Discarded (Claude.ai-specific Parcel bundler with binary tarball; superseded by Vite / Generative UI) | None |
+| `algorithmic-art` | Skill | **Tier 4** | Discarded (p5.js generative art; non-vital to platform development) | None |
+| `slack-gif-creator` | Skill | **Tier 4** | Discarded (Niche Slack GIF animator) | None |
+| `academy-guide` | Skill | **Tier 4** | Discarded (Anthropic Claude Academy promotional guide) | None |
+| `brand-guidelines` | Skill | **Tier 4** | Discarded (Anthropic corporate branding; conflicts with platform design system) | None |
+| `.claude-plugin/marketplace.json` | Manifest | **Tier 4** | Discarded (External marketplace wrapper; canonical surface is `skills/`) | None |
+
 ---
 
-## 5. Valuable Implementation Points & Insights Backlog
+## 6. Valuable Implementation Points & Insights Backlog
 
 Use this table as your scratchpad and backlog for high-value techniques, prompt rules, or tool patterns to integrate:
 
@@ -154,10 +246,14 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 | **VIP-11** | **Goal-Driven Step Plans (`[Step] -> verify: [check]`)** | `andrej-karpathy-skills-main` | Transforms imperative coding requests into declarative, verifiable loops before implementation. | Ported in `skills/karpathy-guidelines/` & `rules/common/` | Complete |
 | **VIP-12** | **Orthogonal Edit Immunity & Diff Traceability** | `andrej-karpathy-skills-main` | Mandates that 100% of diff lines trace directly to prompt; forbids touching adjacent comments, code, or formatting. | Ported in `skills/karpathy-guidelines/` & `rules/common/` | Complete |
 | **VIP-13** | **Explicit Confusion & Ambiguity Surfacing** | `andrej-karpathy-skills-main` | Prohibits silent guesswork on unverified assumptions; requires exposing trade-offs and pushing back on bloat. | Ported in `skills/karpathy-guidelines/` | Complete |
+| **VIP-14** | **Subagent Reader Testing Protocol** | `skills-main` (`doc-coauthoring`) | Tests drafted specs and PRDs with an isolated, context-free subagent to eliminate blind spots and verify comprehension. | Ported in `skills/doc-coauthoring/` | Complete |
+| **VIP-15** | **Automated Trigger Description Optimization** | `skills-main` (`skill-creator`) | Generates multi-iteration train/eval/test prompt datasets to benchmark trigger boundaries and optimize recall. | Ported in `skills/skill-creator/` | Complete |
+| **VIP-16** | **Multi-Server Process Lifecycle Supervisor** | `skills-main` (`webapp-testing`) | Background daemon that polls port bindings, executes test runners, and guarantees clean teardown across multiple services. | Ported in `skills/browser-qa/scripts/with_server.py` | Complete |
+| **VIP-17** | **Cognitive Discernment Reflection Closer** | `skills-main` (`discernment-nudge`) | Appends 2-3 specific reflection prompts after consequential advice or estimates to model fact-checking and assumption-probing. | Ported in `skills/discernment-nudge/` | Complete |
 
 ---
 
-## 6. How to Add a New Collection Folder (Quick Guide)
+## 7. How to Add a New Collection Folder (Quick Guide)
 
 Whenever you have a new skill collection folder to evaluate:
 1. Reference the folder path or repository in chat.

@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 210 skills, 83 commands, and automated workflows.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 222 skills, 83 commands, and automated workflows.
 
 ## Core Principles
 
@@ -61,6 +61,17 @@ Use agents proactively without user prompt:
 - System, API, or database migration & sunsetting → **deprecation-and-migration** skill
 - Early-stage concept ideation & stress-testing → **idea-refine** skill
 - Behavioral coding guardrails & defect prevention → **karpathy-guidelines** skill
+- Frontend visual styling & distinctive aesthetic direction → **frontend-design** / **frontend-design-direction** skill
+- Word document creation, formatting, or redlining → **docx** skill
+- Excel spreadsheet modeling, analysis, or recalculation → **xlsx** skill
+- Presentation slide deck engineering & layouts → **pptx** skill
+- PDF form filling, coordinate mapping, or extraction → **pdf** skill
+- Model Context Protocol server creation & evaluation → **mcp-builder** skill
+- Skill authoring, benchmark evals, & trigger optimization → **skill-creator** skill
+- Collaborative doc/spec creation & reader testing → **doc-coauthoring** skill
+- Internal team updates, 3P reports, & newsletters → **internal-comms** skill
+- Multi-artifact visual theming & palettes → **theme-factory** skill
+- Claude API & Anthropic SDK integration → **claude-api** skill
 - Architectural decision → **architect**
 - Security-sensitive code → **security-reviewer**
 - Brownfield project onboarding → **spec-miner**

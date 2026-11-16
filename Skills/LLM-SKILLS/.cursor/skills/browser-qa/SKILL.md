@@ -95,11 +95,26 @@ credentials/tokens/PII before saving any screenshot.
 # verdict ∈ SHIP / SHIP WITH FIXES / DO NOT SHIP; use INCONCLUSIVE if no visual baseline
 ```
 
-## Integration
+## Integration & Local Server Lifecycle
 
 Works with any browser MCP:
 - `mChild__claude-in-chrome__*` tools (preferred — uses your actual Chrome)
 - Playwright via `mcp__browserbase__*`
 - Direct Puppeteer scripts
+
+### Local Multi-Server Process Supervisor (`with_server.py`)
+
+When running browser tests against local dev environments that require background processes, use `scripts/with_server.py` (ported from Anthropic's webapp testing harness) to supervise server lifecycles, poll ports, and ensure clean shutdown:
+
+```bash
+# Single dev server:
+python scripts/with_server.py --server "npm run dev" --port 5173 -- python test_automation.py
+
+# Multi-server (backend API + frontend UI):
+python scripts/with_server.py \
+  --server "cd backend && python server.py" --port 3000 \
+  --server "cd frontend && npm run dev" --port 5173 \
+  -- python test_automation.py
+```
 
 Pair with `/canary-watch` for post-deploy monitoring.
