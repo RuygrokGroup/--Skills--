@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a **Claude Code plugin** - a collection of production-ready agents, skills, hooks, commands, rules, and MCP configurations. The project provides battle-tested workflows for software development using Claude Code.
+This is the **Ruygrok Group Platform Development & Management Skill Collection** — a unified library of 201 specialized skills, 45 subagents, 83 commands, and automated workflows. Designed for collective actions towards developing and managing platforms, websites, and web applications across Google Antigravity, Claude Code, and Cursor IDE.
 
 ## Prompt Defense Baseline
 

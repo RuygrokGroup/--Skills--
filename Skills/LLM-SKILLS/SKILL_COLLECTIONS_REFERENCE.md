@@ -1,29 +1,32 @@
 # Skill Collections Reference & Intake Hub
 
 > **Central Knowledge Base & Living Registry**  
-> **Workspace:** `LLM-SKILLS`  
-> **Target Harnesses:** **Cursor**, **Claude Code**, and **Google Antigravity**  
+> **Workspace:** `LLM-SKILLS` (Ruygrok Group Platform Development & Management Skill Collection)  
+> **Target Harnesses:** **Google Antigravity**, **Claude Code**, and **Cursor IDE**  
 > **Governing Framework:** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)  
 > **Operating Strategy:** Selective Cherry-Picking (Lean, High-Signal Core) + 100% Multi-Harness Parity  
+> **Git Commit Policy:** Manual User Commits Only (No Auto-Committing)  
 
 ---
 
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (195 verified skills)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (201 verified skills)
 - **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
-- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (75 active rules)
+- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (81 active rules)
+- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (89 native skills)
 
 ---
 
 ## 2. Master Policy & Operating Principles
 
-All skill harvesting, distillation, and integration follows three foundational rules:
+All skill harvesting, distillation, and integration follows four foundational rules:
 
 1. **Selective Cherry-Picking (Zero Bloat):** We do not dump entire external repos into `LLM-SKILLS`. We rigorously inspect incoming collections, discard redundant duplicates or low-value boilerplate, and extract only distinct, high-leverage capabilities.
 2. **Multi-Harness Parity:** Every distilled skill is authored to run identically across **Google Antigravity**, **Claude Code**, and **Cursor IDE** without dialect drift.
 3. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
+4. **Manual Commit Gate:** The assistant prepares, verifies, and stages changes, then formats the commit command for the user to review and execute. No automated git commits.
 
 ---
 
@@ -33,8 +36,8 @@ All skill harvesting, distillation, and integration follows three foundational r
 
 | Collection Name | Location / URI | Focus Area | Status |
 | :--- | :--- | :--- | :---: |
-| **LLM-SKILLS (ECC Core)** | [LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
-| **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Staged for Intake** |
+| **LLM-SKILLS Core** | [LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
+| **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Completed (6 Tier-1 Skills Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -91,5 +94,5 @@ Whenever you have a new skill collection folder to evaluate:
 1. Reference the folder path or repository in chat.
 2. We run the Phase 1 Reconnaissance scan per [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
 3. We present the 4-Tier Audit Matrix for your approval before writing or porting any code.
-4. Approved Tier 1 & Tier 2 items are standardized into `skills/<skill-name>/SKILL.md` with corresponding Cursor `.cursor/rules/` entries for multi-harness parity.
-5. The entry is permanently tracked in this document under Section 4.
+4. Approved Tier 1 & Tier 2 items are standardized into canonical `skills/<skill-name>/SKILL.md` with corresponding Cursor `.cursor/rules/` and `.cursor/skills/` entries for multi-harness parity.
+5. The entry is permanently tracked in this document under Section 4, linters/tests verify the files, and the conventional git commit command is provided for you to run manually (no automatic commits).

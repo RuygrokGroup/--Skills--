@@ -1,8 +1,6 @@
-# Everything Claude Code (ECC) — Agent Instructions
+# Ruygrok Group — Agent Instructions
 
-This is a **production-ready AI coding plugin** providing 45 specialized agents, 195 skills, 83 commands, and automated hook workflows for software development.
-
-**Version:** 2.1.0
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 201 skills, 83 commands, and automated workflows.
 
 ## Core Principles
 
