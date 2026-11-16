@@ -43,6 +43,8 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
       assert.ok(fs.existsSync(cursorSkillPath), `Cursor native skill missing: ${cursorSkillPath}`);
       const cursorSkillContent = fs.readFileSync(cursorSkillPath, 'utf8');
       assert.match(cursorSkillContent, /^---\s*\nname:/, `${cursorSkillPath} must have frontmatter`);
+      const canonicalContent = fs.readFileSync(path.join(ROOT, 'skills', skill, 'SKILL.md'), 'utf8');
+      assert.strictEqual(cursorSkillContent, canonicalContent, `${skill} Cursor native skill must be an exact mirror of canonical skill`);
     }
   });
 

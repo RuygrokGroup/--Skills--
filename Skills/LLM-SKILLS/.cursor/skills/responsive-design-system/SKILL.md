@@ -108,9 +108,30 @@ export default {
 };
 ```
 
+### Tailwind Class Usage:
+```tsx
+// [GOOD] Declarative responsive layout with Tailwind
+<div className="flex flex-col gap-4 p-4 tablet:grid tablet:grid-cols-2 tablet:gap-6 laptop:grid-cols-3 laptop:gap-8 desktop:grid-cols-4 max-w-7xl mx-auto">
+  <Card />
+</div>
+```
+
 ---
 
-## 5. Container Queries (`@container`) for Component Autonomy
+## 5. Distinct Layouts per Breakpoint (No Lazy Scaling)
+
+Do not assume scaling alone makes a design work. Design intentionally for each tier. Intentionally alter:
+
+1. **Navigation Structure:** Collapsed sheet/drawer or bottom tab bar on Mobile -> Horizontal exposed navigation with search on Laptop/Desktop.
+2. **Column Counts:** 1 column on Mobile -> 2 columns on Tablet -> 3-4 columns on Laptop -> 4-6 columns on Desktop.
+3. **Sidebar Placement:** Hidden off-canvas on Mobile/Tablet -> Static docked column on Laptop/Desktop.
+4. **Card Layouts:** Stacked vertical media on Mobile -> Horizontal media-left layout or multi-column grid on Laptop.
+5. **Content Alignment & Spacing:** Centered or full-width on Mobile -> Left-aligned with structured breathing room on Laptop.
+6. **Secondary UI Visibility:** Defer secondary actions, verbose helper text, and secondary stats behind disclosure buttons or modals on Mobile.
+
+---
+
+## 6. Container Queries (`@container`) for Component Autonomy
 
 Viewport `@media` queries govern page-level shells (grids, page headers, body wrappers). Individual UI components (cards, form panels, list widgets) must use **CSS Container Queries** (`@container`) to adapt to their immediate parent container width:
 
@@ -138,10 +159,17 @@ Viewport `@media` queries govern page-level shells (grids, page headers, body wr
 
 ---
 
-## 6. Fluid Scaling & Calibrated Math
+## 7. Fluid Scaling & Calibrated Math
 
-Within each breakpoint, scale fluidly. Avoid rigid fixed pixel dimensions that cause horizontal overflow or cramped layouts:
+Within each breakpoint, scale fluidly. Avoid rigid fixed pixel dimensions that cause horizontal overflow or cramped layouts.
 
+### Approved Scaling Primitives:
+- `clamp(min, preferred, max)`
+- `min()`, `max()`, `minmax()`
+- Dynamic units: `%`, `rem`, `em`, `vw`, `dvh` / `svh` / `lvh`
+- CSS Grid auto-fit / auto-fill
+
+### Calibrated Clamp Scale:
 ```css
 /* Fluid Typography */
 --font-body: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem); /* 15px - 18px */
@@ -160,16 +188,29 @@ grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 
 ---
 
-## 7. Mobile Ergonomics & Safe Area Guardrails
+## 8. Mobile Ergonomics & Safe Area Guardrails
 
-1. **Minimum Touch Target:** Interactive targets must be at least **44x44px** in hit area.
-2. **iOS Safari Zoom Prevention:** Inputs on mobile must have `font-size >= 16px` (`1rem`).
-3. **Safe Area Inset Respect:** Pad floating/sticky elements with `env(safe-area-inset-bottom)`.
+Every mobile UI must respect physical touch ergonomics:
+
+1. **Minimum Touch Target:** Interactive targets (buttons, links, icon toggles, inputs) must be at least **44x44px** in hit area. If visual size is smaller, expand the hit target using `padding` or `::before` pseudo-elements.
+2. **iOS Safari Zoom Prevention:** Inputs on mobile must have `font-size >= 16px` (or `1rem` assuming root `16px`). Any font size below 16px triggers automatic disruptive Safari page zoom.
+3. **Safe Area Inset Respect:** Floating mobile navigation, sticky footers, or bottom sheets must pad for device home indicator bars:
+   ```css
+   padding-bottom: max(1rem, env(safe-area-inset-bottom));
+   padding-top: max(0.5rem, env(safe-area-inset-top));
+   ```
 4. **200% Zoom Immunity:** Layouts must remain readable and functional at 200% text zoom without horizontal page scrolling.
 
 ---
 
-## 8. Anti-Patterns & Quality Checks
+## 9. Harmonization with `design-taste-frontend`
+
+- `design-taste-frontend` establishes the **Desktop 1440x900 viewport geometry** (`--h: 1` single-screen sections, equal edge wrapping, and craft finish gates).
+- `responsive-design-system` establishes the **cross-viewport responsive continuum** (ensuring the 1440px desktop design gracefully reflows to 390px mobile, 820px tablet, and scales up safely beyond 1920px).
+
+---
+
+## 10. Anti-Patterns & Quality Checks
 
 | Anti-Pattern | Severity | Remediation |
 | :--- | :---: | :--- |

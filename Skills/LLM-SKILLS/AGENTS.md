@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 235 skills, 83 commands, and automated workflows.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 238 skills, 83 commands, and automated workflows.
 
 ## Core Principles
 
@@ -192,7 +192,7 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ```
 agents/          — 45 specialized subagents
-skills/          — 235 workflow skills and domain knowledge
+skills/          — 238 workflow skills and domain knowledge
 commands/        — 83 slash commands
 hooks/           — Trigger-based automations
 rules/           — Always-follow guidelines (common + per-language)

@@ -32,12 +32,23 @@ This is a proactive build-time development standard, not an instruction to run a
 
 ---
 
-## 2. Next.js App Router Primitives
+## 2. Operating Principles: Build SEO In, Never Bolt It On
 
-All public websites in the platform run on **Next.js App Router (TypeScript)** deployed via `@opennextjs/cloudflare` on Cloudflare Workers.
+1. **Integrated Build Quality:** Consider indexing, crawlability, and semantic markup while drafting the component or route, not weeks after release.
+2. **User Purpose First:** Pages must be fast, accurate, and genuinely useful to humans. Never compromise usability, accessibility, or security to stuff keywords.
+3. **Respect Existing Architecture:** Reuse project-level metadata helpers, existing routing schemes, and established analytics wrappers. Never duplicate metadata systems.
+4. **Preserve Tracking Infrastructure:** The site owner configures analytics separately. **NEVER reinstall GA4, NEVER inject Google Tag Manager (GTM) when direct `gtag.js` is established, and NEVER recreate Search Console properties.**
+5. **No Invented Claims:** Never fabricate customer reviews, aggregate ratings, staff credentials, publication dates, or fake business locations in schema markup.
+
+---
+
+## 3. Next.js App Router Primitives
+
+All public websites in the platform run on **Next.js App Router (TypeScript)** deployed via `@opennextjs/cloudflare` on Cloudflare Workers. Adhere to these exact framework conventions:
 
 ### A. Static & Dynamic Metadata
 ```typescript
+// app/(marketing)/pricing/page.tsx - Static metadata
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -55,6 +66,21 @@ export const metadata: Metadata = {
     type: 'website',
   },
 };
+```
+
+For dynamic routes (e.g. `app/(marketing)/blog/[slug]/page.tsx`), use `generateMetadata`:
+```typescript
+// app/(marketing)/blog/[slug]/page.tsx - Dynamic metadata
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = await getPostBySlug(params.slug);
+  if (!post) return { title: 'Post Not Found' };
+
+  return {
+    title: `${post.title} | Platform Blog`,
+    description: post.excerpt,
+    alternates: { canonical: `https://example.com/blog/${post.slug}` },
+  };
+}
 ```
 
 ---
@@ -76,12 +102,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 }
 ```
 
+```typescript
+// app/robots.ts
+import type { MetadataRoute } from 'next';
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/api/', '/admin/', '/dashboard/', '/auth/'],
+      },
+    ],
+    sitemap: 'https://example.com/sitemap.xml',
+  };
+}
+```
+
 ---
 
 ### C. Server-Side Schema.org JSON-LD Injection
 Inject structured data directly inside React Server Components without hydration mismatch:
 
 ```tsx
+// components/seo/JsonLd.tsx
 export function JsonLd({ schema }: { schema: Record<string, unknown> }) {
   return (
     <script
@@ -94,32 +139,56 @@ export function JsonLd({ schema }: { schema: Record<string, unknown> }) {
 
 ---
 
-## 3. Search Crawlability & Canonicalization Invariants
+## 4. Search Crawlability & Canonicalization Invariants
 
-- **Real HTML Links:** Navigation must use crawlable HTML `<a href="...">` (or Next.js `<Link href="...">`).
-- **Genuine HTTP Statuses:** Return `200` for valid content, `301`/`308` for permanent moves, `404`/`410` for missing content. Never return soft-404s.
+- **Real HTML Links:** Navigation must use crawlable HTML `<a href="...">` (or Next.js `<Link href="...">`). Never use `div` click handlers with `router.push()` as the sole navigation mechanism.
+- **Genuine HTTP Statuses:**
+  - `200`: Valid indexable content.
+  - `301` / `308`: Permanent route migration to a genuinely relevant destination.
+  - `404` / `410`: Deleted content. **Never return soft-404s** (rendering a visual "not found" page with a `200` HTTP response).
 - **Self-Referencing Canonicals:** Every genuinely indexable page should declare its preferred self-referencing canonical URL.
-- **LCP Image Priority:** The primary above-the-fold/hero image must have `priority` set on Next.js `<Image>`. **NEVER lazy-load the LCP hero image**.
+- **LCP Image Priority:** The primary above-the-fold/hero image must have `priority` set on Next.js `<Image>`. **NEVER lazy-load the LCP hero image**; lazy loading hero images degrades Core Web Vitals.
 
 ---
 
-## 4. Core Web Vitals (CWV) Targets
+## 5. Core Web Vitals (CWV) Targets
 
-- **Largest Contentful Paint (LCP):** `[PASS]` **<= 2.5s**
-- **Interaction to Next Paint (INP):** `[PASS]` **<= 200ms**
-- **Cumulative Layout Shift (CLS):** `[PASS]` **<= 0.1**
+Every public page must be engineered to meet Google 75th-percentile field targets:
 
----
-
-## 5. Tracking Setup Preservation (Strict Protocol)
-
-- Direct `gtag.js` is standard across platform sites.
-- **NEVER inject Google Tag Manager (GTM)** when direct `gtag.js` is established.
-- Preserve existing measurement IDs (`G-XXXXXXXXXX`).
+| CWV Metric | Threshold | Key Engineering Lever |
+| :--- | :---: | :--- |
+| **Largest Contentful Paint (LCP)** | `[PASS]` **<= 2.5s** | Next.js `<Image priority>`, edge ISR caching, preload critical font subsets. |
+| **Interaction to Next Paint (INP)** | `[PASS]` **<= 200ms** | Minimal main-thread blocking, defer non-critical JS, lightweight state trees. |
+| **Cumulative Layout Shift (CLS)** | `[PASS]` **<= 0.1** | Explicit `width`/`height` on images and video embeds, font fallback metric matching. |
 
 ---
 
-## 6. Non-Negotiable Restrictions
+## 6. Tracking Setup Preservation (Strict Protocol)
+
+The site's analytics setup is established at project initialization:
+- **Direct `gtag.js` Standard:** GA4 is implemented via direct Google tag scripts (`gtag.js`).
+- **NO Google Tag Manager:** Do NOT introduce GTM if the project is built with direct `gtag.js`.
+- **Preserve Existing Trackers:** Do not remove, reset, or reinstall existing measurement IDs (`G-XXXXXXXXXX`).
+- **Event Integrity:** Instrument business events using existing project event utilities (e.g. `trackEvent('lead_submit')`). Distinguish actual conversions from arbitrary clicks.
+
+---
+
+## 7. Change-Specific SEO Checks Matrix
+
+Apply the relevant subset for the task at hand:
+
+| When Changing... | Mandatory Build-Time Checks |
+| :--- | :--- |
+| **New Public Page / Route** | Unique `<title>`, `<meta name="description">`, `canonical`, H1, semantic headings, `sitemap.ts` entry. |
+| **Route Rename / Migration** | Permanent redirect (`301`/`308`), update internal links, update `sitemap.ts`, verify no redirect chains. |
+| **Images & Media** | Explicit dimensions (`width`/`height`), descriptive `alt` text (empty `alt=""` for decorative), `priority` on hero/LCP. |
+| **Product / Catalog** | Durable canonical URL, structured `Product` + `Offer` JSON-LD, crawlable pagination links (no infinite-scroll-only traps). |
+| **Articles / Editorial** | Single H1, `Article` JSON-LD, genuine author and publication timestamp, internal contextual links. |
+| **Tracking / Analytics** | Preserve existing measurement ID, verify consent boundary, test event deduplication. |
+
+---
+
+## 8. Non-Negotiable Restrictions
 
 - `[FAIL]` **Never apply this skill to backend or internal app tasks.**
 - `[FAIL]` **Never introduce Google Tag Manager when the project uses direct `gtag.js`.**

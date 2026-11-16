@@ -247,10 +247,13 @@ LLM-SKILLS/
 │   ├── lean-build/SKILL.md
 │   ├── landing-page-design/SKILL.md
 │   ├── figma-designer/SKILL.md
-│   └── ... (235 total active skills)
+│   ├── responsive-design-system/SKILL.md
+│   ├── website-seo-system/SKILL.md
+│   ├── frontend-architecture/SKILL.md
+│   └── ... (238 total active skills)
 ├── .cursor/
-│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (101 active rules)
-│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (123 native skills)
+│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (104 active rules)
+│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (126 native skills)
 │   └── agents/                        <-- Cursor agent personas
 ├── agents/                            <-- 45 specialized subagent definitions
 └── commands/                          <-- Slash command compatibility shims
