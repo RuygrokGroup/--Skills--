@@ -568,6 +568,7 @@ test('updates user', () => {
 8. **Keep Tests Fast** - Unit tests < 50ms each
 9. **Clean Up After Tests** - No side effects
 10. **Review Coverage Reports** - Identify gaps
+11. **Exercise Real Code Over Mocks** - See [references/writing-good-tests.md](references/writing-good-tests.md) for naming the break, avoiding mirror assertions, and test isolation.
 
 ## Success Metrics
 

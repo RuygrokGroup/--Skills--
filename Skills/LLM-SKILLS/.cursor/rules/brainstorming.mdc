@@ -1,0 +1,44 @@
+---
+description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it."
+alwaysApply: false
+---
+
+# Brainstorming
+
+Finding out what the human partner actually wants, and why, before anything gets built. People often have not finished working out what they want; good questions help them think it through.
+
+## Core Mandates
+
+### 1. What Do You Actually Know?
+- **Everything that matters is in the request** ("make the icon cornflower blue"): Quick, clear task. Do it, and report what you did.
+- **Something non-trivial is missing:** Start the conversation before building.
+
+Before starting implementation:
+1. Lay out the approaches in a message of their own, and have the human partner pick one.
+2. Write the design doc, short or full.
+3. Get their approval of that doc.
+4. Hand off to `writing-plans`.
+
+### 2. Look Before You Ask
+In an existing project or when given context, dig in before your first message. Read referenced code and connections until you can explain how things work today and what the change would touch. Never ask what the project or context already answers, or reopen settled decisions.
+
+### 3. Your First Message
+- If they already said what they want: Aim for ~200 words. Echo their request in your own words, state how relevant parts work today, note any constraints or cheaper paths, and ask one open question about the biggest unsettled item.
+- If they asked for brainstorming: End with the question.
+- If they did not: Offer an opt-out: "Or if you'd rather I just dive in, say so."
+
+### 4. The Conversation
+- Ask one question at a time.
+- Use plain language; never use process jargon.
+- Until you know why, ask open questions with no example answers attached. Once you know why, sketch concrete trade-offs and your recommended pick.
+- Cover: what makes it special, why now, success metrics, anti-goals, prior art, current state, and details that matter.
+
+### 5. Visual Companion (Browser Exploration)
+For visual topics (UI mockups, layouts, side-by-side visual comparisons, flowcharts), offer just-in-time:
+> "This might be easier if I show you. Want me to open a browser tab with some mockups?"
+
+Launch the companion server via:
+```bash
+bash skills/brainstorming/scripts/start-server.sh --project-dir . --open
+```
+Push HTML fragments to `screen_dir` and read user selections from `state_dir/events`.

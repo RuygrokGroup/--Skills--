@@ -1,0 +1,35 @@
+---
+description: "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work. Structured closeout for branches and worktrees."
+alwaysApply: false
+---
+
+# Finishing a Development Branch
+
+Core principle: Verify tests -> Detect environment -> Present options -> Execute choice -> Clean up.
+
+## Protocol Steps
+
+### 1. Verify Tests
+Run full test suite (`npm test`, `cargo test`, `pytest`, `go test ./...`). If tests fail, report failures and stop. All tests must be green before offering integration options.
+
+### 2. Detect Environment
+Detect whether working in:
+- Normal repo checkout (`GIT_DIR == GIT_COMMON`)
+- Named-branch worktree (`GIT_DIR != GIT_COMMON`)
+- Detached HEAD (externally managed)
+
+### 3. Determine Base Branch
+Identify the branch this feature forked from (e.g. `main`, `dev`). Confirm before merging.
+
+### 4. Present Options
+Present exactly the integration choices:
+1. Merge back to base branch locally
+2. Push and create a Pull Request
+3. Keep the branch as-is (I'll handle it later)
+
+Wait for the human partner's decision. Never merge or push without explicit approval.
+
+### 5. Execute & Cleanup
+- Execute chosen option cleanly.
+- If in a linked worktree, clean up worktree safely once merged.
+- Present manual git commit/push commands if required.

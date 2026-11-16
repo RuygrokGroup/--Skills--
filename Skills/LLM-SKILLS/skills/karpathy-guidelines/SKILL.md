@@ -206,4 +206,4 @@ export function calculateDiscount(amount: number, percentage: number): number {
 ## Deep Reference Walkthrough
 
 For complete before-and-after case studies across Python, TypeScript, and diff architectures, see the detailed reference document:
-- [Karpathy Guidelines: 9 Real-World Case Studies](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills/karpathy-guidelines/references/examples.md)
+- [Karpathy Guidelines: 9 Real-World Case Studies](references/examples.md)

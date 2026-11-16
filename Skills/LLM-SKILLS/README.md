@@ -52,6 +52,16 @@ The collection is designed for the collective actions required to develop, scale
      - `internal-comms`: Standardized corporate communications (3P sprint updates, post-mortems, leadership memos, newsletters).
      - `claude-api`: Lean core reference for Claude API models, adaptive thinking, streaming, tool use, and migration/prompt audits.
      - `discernment-nudge`: Epistemological reflection closer modeling fact-checking and assumption-probing on consequential recommendations.
+   - **From Superpowers (Candidate #5):**
+     - `brainstorming`: Creative ideation with "Look Before You Ask" grounding and the zero-dependency Visual Companion HTTP/WebSocket server (`server.cjs`) for real-time visual exploration in terminal harnesses.
+     - `writing-plans`: Contract-bound, bite-sized implementation plans with task right-sizing, step granularity (Test -> Verify Red -> Implement -> Verify Green -> Commit), Global Constraints, and 5 Review Focus failure modes.
+     - `subagent-driven-development`: Autonomous plan execution dispatching fresh subagents per task, on-disk progress ledgering (`progress.md`) surviving compaction, task review packages, fix loops, and "Rulings, not stalls".
+     - `executing-plans`: Inline execution counterpart to SDD executing tasks sequentially in the current context with on-disk ledgering and final branch review.
+     - `finishing-a-development-branch`: Structured integration closeout verifying green test suites, detecting repo vs worktree vs detached HEAD, and executing safe PR/merge choices.
+     - `using-git-worktrees`: Workspace isolation across Antigravity, Claude Code, and Cursor with submodule safety guards, stack configuration, and baseline checks.
+     - `dispatching-parallel-agents`: Domain-isolated concurrent subagent partitioning with zero history inheritance and integration verification.
+     - `systematic-debugging`: Root-cause first debugging ("no fixes without root cause first"), condition-based waiting for flaky async/E2E tests, defense-in-depth, and test polluter isolation.
+     - `receiving-code-review`: Anti-sycophantic review reception eliminating performative praise ("You're totally right!"), enforcing technical verification before edits, YAGNI checks, and evidence-based pushback.
 3. **Continuous Modular Ingestion:** Governed by the 5-phase lifecycle documented in [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md) and tracked in [SKILL_COLLECTIONS_REFERENCE.md](./SKILL_COLLECTIONS_REFERENCE.md).
 
 ---
@@ -161,7 +171,7 @@ The Ruygrok Group platform architecture is structured across a decoupled, multi-
 
 ## 4. How LLM-SKILLS Powers This Infrastructure
 
-The 210 skills and 45 specialized subagents in this repository map directly onto Ruygrok Group's platform stack:
+The 231 skills and 45 specialized subagents in this repository map directly onto Ruygrok Group's platform stack:
 
 | Infrastructure Pillar | Technology | Primary Mapped Skills & Agents |
 | :--- | :--- | :--- |
@@ -177,8 +187,13 @@ The 210 skills and 45 specialized subagents in this repository map directly onto
 | **Adversarial Verification** | Architecture & Invariant Review | `doubt-driven-development`, `verification-loop` |
 | **Code Simplification & Refactoring** | Complexity & Nesting Reduction | `code-simplification`, `safe-refactor`, `refactor-cleaner` |
 | **Grounded Implementation** | Official Documentation Authority | `source-driven-development`, `documentation-lookup` |
-| **Requirements & Ideation** | User Intent & Specification | `interview-me`, `spec-driven-development`, `idea-refine`, `product-capability` |
+| **Requirements & Ideation** | User Intent & Specification | `interview-me`, `spec-driven-development`, `idea-refine`, `product-capability`, `brainstorming` |
 | **System Lifecycle & Deprecation** | Zero-Downtime Migration & Sunsetting | `deprecation-and-migration`, `database-migrations` |
+| **Autonomous Plan Execution** | Subagent Coordination & Progress Ledgering | `subagent-driven-development`, `executing-plans`, `writing-plans` |
+| **Workspace & Branch Isolation** | Git Worktrees & Clean Closeout | `using-git-worktrees`, `finishing-a-development-branch` |
+| **Root-Cause Diagnostics** | Multi-Layer Debugging & Flaky Test Fixing | `systematic-debugging`, `investigate-first` |
+| **Review Reception Discipline** | Anti-Sycophancy & Technical Pushback | `receiving-code-review`, `code-reviewer` |
+| **Parallel Agent Dispatching** | Domain-Isolated Subagent Partitioning | `dispatching-parallel-agents`, `team-agent-orchestration` |
 
 ---
 
@@ -194,6 +209,15 @@ LLM-SKILLS/
 ├── AGENTS.md                          <-- Agent orchestration rules and workflow gates
 ├── CLAUDE.md                          <-- Direct harness instructions for Claude Code
 ├── skills/                            <-- Canonical skill home (Antigravity & Claude Code)
+│   ├── brainstorming/SKILL.md
+│   ├── receiving-code-review/SKILL.md
+│   ├── writing-plans/SKILL.md
+│   ├── subagent-driven-development/SKILL.md
+│   ├── executing-plans/SKILL.md
+│   ├── finishing-a-development-branch/SKILL.md
+│   ├── using-git-worktrees/SKILL.md
+│   ├── dispatching-parallel-agents/SKILL.md
+│   ├── systematic-debugging/SKILL.md
 │   ├── karpathy-guidelines/SKILL.md
 │   ├── constraint-driven-development/SKILL.md
 │   ├── doubt-driven-development/SKILL.md
@@ -209,10 +233,10 @@ LLM-SKILLS/
 │   ├── token-compression/SKILL.md
 │   ├── safe-refactor/SKILL.md
 │   ├── lean-build/SKILL.md
-│   └── ... (210 total active skills)
+│   └── ... (231 total active skills)
 ├── .cursor/
-│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (90 active rules)
-│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (98 native skills)
+│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (99 active rules)
+│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (121 native skills)
 │   └── agents/                        <-- Cursor agent personas
 ├── agents/                            <-- 45 specialized subagent definitions
 └── commands/                          <-- Slash command compatibility shims

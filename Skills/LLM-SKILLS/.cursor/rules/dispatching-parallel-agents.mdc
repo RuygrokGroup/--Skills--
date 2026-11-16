@@ -1,0 +1,28 @@
+---
+description: "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies. Decomposes problems into concurrent subagents with isolated context."
+alwaysApply: false
+---
+
+# Dispatching Parallel Agents
+
+Delegate tasks to specialized agents with isolated context. Construct exactly what each worker needs without passing session history. Preserve main coordinator context for integration.
+
+## Core Protocol
+
+### 1. Identify Independent Domains
+Group unrelated failures or tasks by domain (e.g. Test File A: Auth, Test File B: Batching, Test File C: Abort). Fixing one must not affect another.
+
+### 2. Create Focused Prompts
+Each subagent prompt must have:
+- **Specific scope:** One test file or isolated subsystem.
+- **Clear goal:** Exact error messages and expected pass behavior.
+- **Explicit constraints:** "Do NOT change production code outside this module" or "Fix tests only".
+- **Specific output format:** Concise summary of root cause and fixes applied.
+
+### 3. Parallel Dispatch
+Dispatch all subagents simultaneously in the same tool turn.
+
+### 4. Review and Integrate
+- Inspect summaries returned by each subagent.
+- Check for any conflicting edits across files.
+- Run the full test suite to verify integration.

@@ -61,6 +61,26 @@ Proactively ask questions about edge cases, input/output formats, example files,
 
 Check available MCPs - if useful for research (searching docs, finding similar skills, looking up best practices), research in parallel via subagents if available, otherwise inline. Come prepared with context to reduce burden on the user.
 
+### TDD for Skills & Behavioral Loophole Bulletproofing
+
+Writing discipline-enforcing skills (e.g. TDD, security review, strict protocols) is **Test-Driven Development applied to process documentation**:
+
+| TDD Concept | Skill Creation Lifecycle |
+|---|---|
+| **Test case** | Pressure scenario dispatched to an agent or subagent |
+| **Production code** | The skill document (`SKILL.md`) |
+| **Test fails (RED)** | Baseline agent violates or rationalizes around the rule without the skill |
+| **Test passes (GREEN)** | Agent complies strictly when the skill is loaded |
+| **Refactor** | Close behavioral loopholes and add explicit rationalization tables |
+
+#### Bulletproofing Rules
+1. **Close Loopholes Explicitly:** Forbid specific workarounds rather than stating generic advice. (e.g., *"Write code before test? Delete it. Start over. Do not keep as reference, do not adapt, do not look at it."*)
+2. **Spirit vs. Letter Principle:** Explicitly mandate that *violating the letter of the rules is violating the spirit of the rules*. This eliminates *"I followed the spirit"* rationalizations.
+3. **Build Rationalization Tables:** Capture every excuse agents make during baseline pressure testing into an explicit `Excuse vs. Reality` table.
+4. **Deep References:** See [references/bulletproofing.md](references/bulletproofing.md) and [references/persuasion-principles.md](references/persuasion-principles.md) for psychological grounding (authority, commitment, scarcity, social proof).
+
+---
+
 ### Write the SKILL.md
 
 Based on the user interview, fill in these components:

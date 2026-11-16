@@ -65,6 +65,35 @@ Cease calling tools immediately. Deliver the standard verification receipt:
 
 ---
 
+## Common Verification Failures & Strict Proof Evidence
+
+Evidence before claims, always. No completion claims without fresh verification evidence:
+
+| Claim | Requires | Not Sufficient (Rejection Criteria) |
+|---|---|---|
+| **Tests pass** | Test command output showing 0 failures | Previous run, "should pass", extrapolation |
+| **Linter clean** | Linter output showing 0 errors | Partial file check, assumed clean |
+| **Build succeeds** | Build command exit 0 | Linter passing, compiler not run |
+| **Bug fixed** | Original failure scenario reproduced & passes | Implementation touched, assumed resolved |
+| **Regression test works** | Verified Red-Green failure/pass cycle | Test passes once without proving red |
+| **Subagent completed** | VCS diff inspection confirming edits | Subagent reports "success" |
+| **Requirements met** | Line-by-line acceptance criteria mapped | Tests pass but requirement unchecked |
+
+---
+
+## Rationalization Prevention Table
+
+| Excuse | Operational Reality |
+|---|---|
+| *"Should work now"* | RUN the verification command and prove it. |
+| *"I'm confident in this change"* | Confidence is not evidence. |
+| *"Just this once without testing"* | Zero exceptions. |
+| *"Linter passed"* | Linter does not replace compilation or test suite. |
+| *"Subagent said it succeeded"* | Inspect VCS diff independently. |
+| *"Partial test check is enough"* | Partial check proves nothing across boundaries. |
+
+---
+
 ## Guardrails Checklist
 - [ ] Automated proof executed for each acceptance condition
 - [ ] No unsolicited code changes introduced after tests passed

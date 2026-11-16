@@ -11,6 +11,12 @@ metadata:
 
 Write a structured specification before writing any code. The spec is the shared source of truth between you and the human engineer — it defines what we're building, why, and how we'll know it's done. Code without a spec is guessing.
 
+### Look Before You Ask & Play It Back
+In an existing codebase or when given an incoming request, inspect referenced files, existing data schemas, and architecture before drafting the spec.
+- **Never ask what the codebase already answers.**
+- State known technical constraints plainly before eliciting new requirements.
+- When an initial ask is provided, play back its intent and boundaries in a concise ~200-word summary to confirm alignment before diving into Phase 0/Phase 1.
+
 ## When to Use
 
 - Starting a new project or feature

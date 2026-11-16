@@ -39,6 +39,14 @@ This skill needs a live, responsive user. **Do not invoke in non-interactive con
 
 ## The Process
 
+### Step 0: Look Before You Ask (Codebase Grounding)
+
+In an existing repository or when given context (a plan, spec, or files pointed at), dig in **before** asking your first question. Read referenced code and surrounding connections until you can explain how the relevant parts work today and what this change would touch.
+- **Never ask what the codebase already answers.**
+- **Never reopen decisions the repo or spec already settled.**
+- If you find an existing constraint, conflict, or cheaper path, state it plainly before asking questions.
+- **Play It Back (~200 words):** When the user has already provided a spec or detailed request, echo its shape back concisely, confirm how it touches today's code, and include a light opt-out: *"Or if you'd rather I just dive in, say so."*
+
 ### Step 1: Hypothesize, with a confidence number
 
 Before asking anything, write down your current best read of what the user wants in **one sentence**, plus an honest confidence number (0–100%):

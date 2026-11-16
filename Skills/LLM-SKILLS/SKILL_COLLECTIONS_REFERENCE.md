@@ -12,10 +12,10 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (222 verified skills)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (231 verified skills)
 - **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
-- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (90+ active rules)
-- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (110+ native skills)
+- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (99 active rules)
+- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (121 native skills)
 
 ---
 
@@ -102,6 +102,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | **Agent Skills** (Addy Osmani) | [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main) | Full lifecycle engineering from spec to ship: constraints, doubt, SDD, code simplification, source-driven. | **Completed (8 Tier-1 Skills Ingested)** |
 | **Andrej Karpathy Guidelines** | [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main) | Behavioral coding guardrails, defect prevention, simplicity first, surgical changes, goal-driven execution. | **Completed (1 Tier-1 Skill + Ref Distilled)** |
 | **Anthropic Official Skills** | [skills-main/](file:///Users/alexanderruygrok/Desktop/skills-main) | Production Office Document processing (Word, Excel, PowerPoint, PDF), MCP server engineering & evals, skill authoring, visual theming, collaborative spec coauthoring, internal comms, Claude API (Go, TS, Python). | **Completed (11 Tier-1 + 2 Tier-2 Skills Ingested)** |
+| **Superpowers** (Jesse Vincent) | [superpowers-main/](file:///Users/alexanderruygrok/Desktop/superpowers-main) | Autonomous agent execution lifecycle, subagent-driven development, on-disk progress ledgering, git worktrees, systematic debugging, review reception, visual companion. | **Completed (9 Tier-1 + 3 Tier-2 Skills Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -225,6 +226,32 @@ The entire skill collection directly anchors the engineering execution of the **
 | `brand-guidelines` | Skill | **Tier 4** | Discarded (Anthropic corporate branding; conflicts with platform design system) | None |
 | `.claude-plugin/marketplace.json` | Manifest | **Tier 4** | Discarded (External marketplace wrapper; canonical surface is `skills/`) | None |
 
+### Collection Intake: `superpowers-main` (Candidate #5)
+- **Source Path:** [superpowers-main/](file:///Users/alexanderruygrok/Desktop/superpowers-main)
+- **Author:** Jesse Vincent (`obra/superpowers`, v3.x, Prime Radiant)
+- **Evaluation Status:** **Completed & Implemented** (2026-11-16)
+- **Primary Domain:** Autonomous Agent Execution Lifecycle, Subagent-Driven Development, Context Compaction Resilience, Review Reception & Calibration, Git Worktree Workspace Isolation, Plan Right-Sizing, Visual Companion
+- **Total Audited Items:** 15 skills, 3 subagent prompt templates, 6 helper scripts, 16 reference guides, 11 test suites
+
+#### Audit & Action Matrix
+| Candidate Item | Source Type | Classification | Target Action | Implemented Path |
+| :--- | :---: | :---: | :--- | :--- |
+| **`brainstorming`** | Skill + Server | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + Visual Companion HTTP/WebSocket server (`server.cjs`, `start-server.sh`, `helper.js`) for terminal-based visual exploration | `skills/brainstorming/SKILL.md`<br>`.cursor/rules/brainstorming.mdc`<br>`.cursor/skills/brainstorming/SKILL.md`<br>`skills/brainstorming/scripts/*` |
+| **`receiving-code-review`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill. Eliminates performative praise ("You're totally right!"), enforces technical verification before edits, YAGNI check on reviewer comments, and pushback protocols | `skills/receiving-code-review/SKILL.md`<br>`.cursor/rules/receiving-code-review.mdc`<br>`.cursor/skills/receiving-code-review/SKILL.md` |
+| **`writing-plans`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill. Standardizes contract-bound, bite-sized implementation plans with task right-sizing, step granularity (Test -> Verify Red -> Code -> Verify Green -> Commit), Global Constraints, and 5 Review Focus failure modes | `skills/writing-plans/SKILL.md`<br>`.cursor/rules/writing-plans.mdc`<br>`.cursor/skills/writing-plans/SKILL.md` |
+| **`subagent-driven-development`** | Skill + Prompts | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + prompt templates (`implementer-prompt.md`, `task-reviewer-prompt.md`, `re-review-prompt.md`) + references. Features on-disk progress ledgering (`progress.md`), fresh subagents per task, task review packages, fix loops, and "Rulings, not stalls" | `skills/subagent-driven-development/SKILL.md`<br>`.cursor/rules/subagent-driven-development.mdc`<br>`.cursor/skills/subagent-driven-development/SKILL.md`<br>`skills/subagent-driven-development/*` |
+| **`executing-plans`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill. Inline/single-agent execution counterpart to SDD: executes tasks sequentially in current session with on-disk progress tracking, TDD verification per step, and final branch review | `skills/executing-plans/SKILL.md`<br>`.cursor/rules/executing-plans.mdc`<br>`.cursor/skills/executing-plans/SKILL.md` |
+| **`finishing-a-development-branch`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill. Interactive integration gate: verifies green test suite, detects repo vs worktree vs detached HEAD, determines base branch, presents concise options (merge locally, push & PR, keep as-is), and cleans up workspace | `skills/finishing-a-development-branch/SKILL.md`<br>`.cursor/rules/finishing-a-development-branch.mdc`<br>`.cursor/skills/finishing-a-development-branch/SKILL.md` |
+| **`using-git-worktrees`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill. Standardizes workspace isolation across harnesses: submodule detection guard, native tool preference, project-local directory safety, stack setup (Node, Rust, Python, Go), and baseline checks | `skills/using-git-worktrees/SKILL.md`<br>`.cursor/rules/using-git-worktrees.mdc`<br>`.cursor/skills/using-git-worktrees/SKILL.md` |
+| **`dispatching-parallel-agents`** | Skill | **Tier 1** | Ported as canonical skill + Cursor rule & native skill. Decomposes 2+ independent failures or subsystems into concurrent subagent dispatches with isolated context, zero session-history inheritance, and integration conflict verification | `skills/dispatching-parallel-agents/SKILL.md`<br>`.cursor/rules/dispatching-parallel-agents.mdc`<br>`.cursor/skills/dispatching-parallel-agents/SKILL.md` |
+| **`systematic-debugging`** | Skill + Tools | **Tier 1** | Ported as canonical skill + Cursor rule & native skill + supporting assets: `condition-based-waiting.md` & example (flaky async test elimination), `defense-in-depth.md` (multi-boundary remediation), `root-cause-tracing.md`, and `find-polluter.sh` | `skills/systematic-debugging/SKILL.md`<br>`.cursor/rules/systematic-debugging.mdc`<br>`.cursor/skills/systematic-debugging/SKILL.md`<br>`skills/systematic-debugging/*` |
+| **`writing-skills`** | Skill + Refs | **Tier 2** | Ingested "TDD for Process Documentation" (Red: baseline failure, Green: minimal rule, Refactor: close loopholes) and behavioral loophole bulletproofing into Anthropic `skill-creator` | `skills/skill-creator/references/bulletproofing.md`<br>`skills/skill-creator/references/persuasion-principles.md`<br>`skills/skill-creator/SKILL.md` |
+| **`verification-before-completion`** | Skill | **Tier 2** | Ingested the "Common Failures" matrix and "Rationalization Prevention" table into existing `verify-and-stop` | `skills/verify-and-stop/SKILL.md` |
+| **`requesting-code-review`** | Skill + Prompt | **Tier 2** | Ingested "The spec is a vision document" (silence is not permission to break) and "Declined to judge" accountability into `agents/code-reviewer.md` and `rules/common/development-workflow.md` | `agents/code-reviewer.md`<br>`rules/common/development-workflow.md` |
+| `test-driven-development` | Skill + Guide | **Tier 3** | Redundant with `tdd-workflow` & `tdd-guide`. Ingested `writing-good-tests.md` into `skills/tdd-workflow/references/` and dismissed duplicate core | `skills/tdd-workflow/references/writing-good-tests.md` |
+| `using-superpowers` | Skill | **Tier 4** | Excluded. Harness meta-bootstrap wrapper superseded by `AGENTS.md` and native configs | None |
+| `diagnosing-superpowers` | Skill | **Tier 4** | Excluded. Proprietary bug reporting tool for upstream Superpowers repository; superseded by `agent-introspection-debugging` | None |
+
 ---
 
 ## 6. Valuable Implementation Points & Insights Backlog
@@ -250,6 +277,13 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 | **VIP-15** | **Automated Trigger Description Optimization** | `skills-main` (`skill-creator`) | Generates multi-iteration train/eval/test prompt datasets to benchmark trigger boundaries and optimize recall. | Ported in `skills/skill-creator/` | Complete |
 | **VIP-16** | **Multi-Server Process Lifecycle Supervisor** | `skills-main` (`webapp-testing`) | Background daemon that polls port bindings, executes test runners, and guarantees clean teardown across multiple services. | Ported in `skills/browser-qa/scripts/with_server.py` | Complete |
 | **VIP-17** | **Cognitive Discernment Reflection Closer** | `skills-main` (`discernment-nudge`) | Appends 2-3 specific reflection prompts after consequential advice or estimates to model fact-checking and assumption-probing. | Ported in `skills/discernment-nudge/` | Complete |
+| **VIP-18** | **Behavioral Loophole Bulletproofing** | `superpowers-main` (`writing-skills`) | Adapts TDD to process documentation (Red: baseline pressure scenario, Green: minimal skill, Refactor: close loopholes). Incorporates explicit rationalization tables. | Ported in `skills/skill-creator/` | Complete |
+| **VIP-19** | **The Spec is a Vision Document** | `superpowers-main` (`requesting-code-review`) | The spec defines what software must do, not everything it meets. Silence on an input or condition is never permission to fail. Evaluates against reasonable user expectations. | Ported in `agents/code-reviewer.md` & `rules/common/` | Complete |
+| **VIP-20** | **Declined-to-Judge Accountability Ledger** | `superpowers-main` (`requesting-code-review`) | Reviewers explicitly enumerate every behavior considered and set aside as out-of-scope, ensuring nothing is silently dropped. | Ported in `agents/code-reviewer.md` | Complete |
+| **VIP-21** | **On-Disk Progress Ledgering (`progress.md`)** | `superpowers-main` (`subagent-driven-development` / `executing-plans`) | Writes execution state to an on-disk progress ledger at each task boundary so context compactions or session restarts resume deterministically. | Ported in `skills/subagent-driven-development/` & `skills/executing-plans/` | Complete |
+| **VIP-22** | **Rulings, Not Stalls** | `superpowers-main` (`subagent-driven-development`) | Forbids parking autonomous sessions on trivial ambiguities; requires logging a structured ruling (`Ruling: <decision> - <why> - <cost if wrong>`) and proceeding. | Ported in `skills/subagent-driven-development/` | Complete |
+| **VIP-23** | **Anti-Sycophancy Review Reception** | `superpowers-main` (`receiving-code-review`) | Eliminates performative praise ("You're totally right!", "Great point!") and requires technical verification before implementation, YAGNI checks, and evidence-based pushback. | Ported in `skills/receiving-code-review/` | Complete |
+| **VIP-24** | **Terminal-Driven Visual Companion** | `superpowers-main` (`brainstorming`) | Zero-dependency Node.js HTTP/WebSocket server pushing live HTML fragments to a browser tab for real-time visual UI exploration in terminal harnesses (Claude Code & Cursor). | Ported in `skills/brainstorming/scripts/` | Complete |
 
 ---
 

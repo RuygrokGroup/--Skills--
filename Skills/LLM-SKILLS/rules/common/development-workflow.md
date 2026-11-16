@@ -36,8 +36,11 @@ The Feature Implementation Workflow describes the development pipeline: research
    - Refactor cleanly with orthogonal edit immunity (IMPROVE)
    - Verify 80%+ coverage
 
-3. **Code Review**
+3. **Code Review & Reception**
    - Use **code-reviewer** agent immediately after writing code
+   - Enforce **The Spec is a Vision Document**: silence is not permission for broken edge cases; evaluate what a reasonable user expects
+   - Track **Declined to Judge**: explicitly enumerate any considered concerns set aside as out-of-scope
+   - Apply **receiving-code-review** discipline: eliminate performative agreement ("You're totally right!"), verify technically before editing, apply YAGNI checks, and push back with evidence
    - Address CRITICAL and HIGH issues
    - Fix MEDIUM issues when possible
 

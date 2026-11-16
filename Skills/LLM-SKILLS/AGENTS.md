@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 222 skills, 83 commands, and automated workflows.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 231 skills, 83 commands, and automated workflows.
 
 ## Core Principles
 
@@ -61,6 +61,15 @@ Use agents proactively without user prompt:
 - System, API, or database migration & sunsetting → **deprecation-and-migration** skill
 - Early-stage concept ideation & stress-testing → **idea-refine** skill
 - Behavioral coding guardrails & defect prevention → **karpathy-guidelines** skill
+- Early design ideation & terminal visual exploration → **brainstorming** skill
+- Contract-bound implementation planning → **writing-plans** skill
+- Autonomous multi-task execution with on-disk ledgering → **subagent-driven-development** skill
+- Inline plan execution & TDD verification → **executing-plans** skill
+- Branch & worktree completion / PR options → **finishing-a-development-branch** skill
+- Workspace isolation & git worktrees → **using-git-worktrees** skill
+- Multi-failure parallel agent partitioning → **dispatching-parallel-agents** skill
+- Root-cause diagnostics & flaky test isolation → **systematic-debugging** skill
+- Code review feedback processing & technical pushback → **receiving-code-review** skill
 - Frontend visual styling & distinctive aesthetic direction → **frontend-design** / **frontend-design-direction** skill
 - Word document creation, formatting, or redlining → **docx** skill
 - Excel spreadsheet modeling, analysis, or recalculation → **xlsx** skill
@@ -176,7 +185,7 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ```
 agents/          — 45 specialized subagents
-skills/          — 210 workflow skills and domain knowledge
+skills/          — 231 workflow skills and domain knowledge
 commands/        — 83 slash commands
 hooks/           — Trigger-based automations
 rules/           — Always-follow guidelines (common + per-language)
