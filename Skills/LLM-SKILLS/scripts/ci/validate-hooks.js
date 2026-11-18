@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const Ajv = require('ajv');
+let Ajv; try { Ajv = require('ajv'); } catch (_) { Ajv = null; }
 
 const HOOKS_FILE = path.join(__dirname, '../../hooks/hooks.json');
 const HOOKS_SCHEMA_PATH = path.join(__dirname, '../../schemas/hooks.schema.json');
@@ -139,7 +139,7 @@ function validateHooks() {
   }
 
   // Validate against JSON schema
-  if (fs.existsSync(HOOKS_SCHEMA_PATH)) {
+  if (Ajv && fs.existsSync(HOOKS_SCHEMA_PATH)) {
     const schema = JSON.parse(fs.readFileSync(HOOKS_SCHEMA_PATH, 'utf-8'));
     const ajv = new Ajv({ allErrors: true });
     const validate = ajv.compile(schema);

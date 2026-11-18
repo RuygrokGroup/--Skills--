@@ -1,6 +1,6 @@
 # Commands Quick Reference
 
-> 94 slash commands installed globally. Type `/` in any Claude Code session to invoke.
+> 83 slash commands installed globally. Type `/` in any Claude Code session to invoke.
 
 ---
 

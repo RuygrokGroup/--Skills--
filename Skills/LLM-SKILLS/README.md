@@ -250,19 +250,23 @@ LLM-SKILLS/
 │   ├── responsive-design-system/SKILL.md
 │   ├── website-seo-system/SKILL.md
 │   ├── frontend-architecture/SKILL.md
-│   └── ... (238 total active skills)
+│   └── ... (79 curated active skills)
+├── archive/
+│   └── legacy-skills/                 <-- 159 archived legacy & niche skills (isolated from prompt context)
+├── .agents/
+│   └── skills/                        <-- Google Antigravity native skill discovery (79 skills, 100% parity)
 ├── .cursor/
-│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (104 active rules)
-│   ├── skills/                        <-- Cursor native skill discovery (SKILL.md) (126 native skills)
+│   ├── rules/                         <-- Cursor auto-trigger rule files (.mdc) (94 active rules, .md duplicates removed)
+│   ├── skills/                        <-- Cursor native skill discovery (79 skills, 100% parity)
 │   └── agents/                        <-- Cursor agent personas
 ├── agents/                            <-- 45 specialized subagent definitions
 └── commands/                          <-- Slash command compatibility shims
 ```
 
 ### Multi-Harness Resolution:
-* **Google Antigravity:** Discovers skills in `skills/<skill-name>/SKILL.md`.
-* **Claude Code:** Discovers skills in `skills/<skill-name>/SKILL.md` and commands in `commands/`.
-* **Cursor IDE:** Uses `.cursor/rules/<skill-name>.mdc` for context rules and `.cursor/skills/<skill-name>/SKILL.md` for native `@skill` invocations.
+* **Google Antigravity:** Discovers skills in `.agents/skills/<skill-name>/SKILL.md` (79 skills, 100% parity).
+* **Claude Code:** Discovers skills in `skills/<skill-name>/SKILL.md` (79 skills) and commands in `commands/`.
+* **Cursor IDE:** Uses `.cursor/rules/<skill-name>.mdc` for context rules and `.cursor/skills/<skill-name>/SKILL.md` (79 skills, 100% parity) for native `@skill` invocations.
 
 ---
 

@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 238 skills, 83 commands, and automated workflows.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 79 curated elite skills (with 159 archived in `archive/legacy-skills/`), 83 commands, and automated workflows with 100% multi-harness parity across Google Antigravity, Cursor IDE, and Claude Code.
 
 ## Core Principles
 
@@ -191,14 +191,18 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 ## Project Structure
 
 ```
-agents/          — 45 specialized subagents
-skills/          — 238 workflow skills and domain knowledge
-commands/        — 83 slash commands
-hooks/           — Trigger-based automations
-rules/           — Always-follow guidelines (common + per-language)
-scripts/         — Cross-platform Node.js utilities
-mcp-configs/     — 14 MCP server configurations
-tests/           — Test suite
+agents/                — 45 specialized subagents
+skills/                — 79 elite workflow skills (Frontend, Backend, Lifecycle, Tooling)
+archive/legacy-skills/ — 159 archived legacy and niche skills (isolated from prompt context)
+.agents/skills/        — 79 mirrored skills for Google Antigravity (100% parity)
+.cursor/skills/        — 79 mirrored skills for Cursor IDE (100% parity)
+.cursor/rules/         — 94 active .mdc rules (duplicate .md files purged)
+commands/              — 83 slash commands
+hooks/                 — Trigger-based automations
+rules/                 — Always-follow guidelines (common + per-language)
+scripts/               — Cross-platform Node.js utilities
+mcp-configs/           — 14 MCP server configurations
+tests/                 — Test suite
 ```
 
 `commands/` remains in the repo for compatibility, but the long-term direction is skills-first.
