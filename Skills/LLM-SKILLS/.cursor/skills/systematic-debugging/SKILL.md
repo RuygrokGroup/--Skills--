@@ -2,8 +2,8 @@
 name: systematic-debugging
 description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes. Enforces root-cause investigation before implementation.
 metadata:
+  version: "1.0.0"
   origin: superpowers / Jesse Vincent
-version: "1.0.0"
 ---
 
 # Systematic Debugging
@@ -168,7 +168,7 @@ You MUST complete each phase before proceeding to the next.
    - Ask for help
    - Research more
 
-### Phase 4: Implementation
+### Phase 4: Implementation & Surgical Patch Boundaries
 
 **Fix the root cause, not the symptom:**
 
@@ -177,28 +177,35 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the `tdd-workflow` skill for writing proper failing tests
+   - Write proper failing test reproducing the exact defect
 
-2. **Implement Single Fix**
+2. **The 5 Invariants of Surgical Remediation**
+   - **Narrowest Responsible Layer:** Modify the exact statement or function where the invariant broke. Never patch upstream symptoms (e.g. adding a null check in the UI) if the defect originates in data transformation or the API.
+   - **Preserve Surrounding Behavior:** Do not change function signatures, return shapes, or side effects unless the bug fix explicitly demands it.
+   - **Zero "Drive-By" Cleanup:** Strictly forbid renaming variables, reformatting unrelated lines, refactoring surrounding code, or updating dependencies outside the fix.
+   - **Focused Regression Proof:** Add or update *only* the specific unit or integration test that reproduces the bug and proves it cannot regress.
+   - **Exact Match & Minimal Diffs:** Every replacement block must match existing code whitespace and characters exactly without unnecessary churn.
+
+3. **Implement Single Minimal Fix**
    - Address the root cause identified
-   - ONE change at a time
+   - ONE change at a time at the narrowest responsible layer
    - No "while I'm here" improvements
    - No bundled refactoring
 
-3. **Verify Fix**
+4. **Verify Fix & Stop Immediately**
    - Test passes now?
    - No other tests broken?
    - Issue actually resolved?
-   - Use the `verify-and-stop` skill before claiming success
+   - Scope-locked validation: stop immediately upon satisfying acceptance criteria without expanding scope.
 
-4. **If Fix Doesn't Work**
+5. **If Fix Doesn't Work**
    - STOP
    - Count: How many fixes have you tried?
    - If < 3: Return to Phase 1, re-analyze with new information
-   - **If ≥ 3: STOP and question the architecture (step 5 below)**
+   - **If ≥ 3: STOP and question the architecture (step 6 below)**
    - DON'T attempt Fix #4 without architectural discussion
 
-5. **If 3+ Fixes Failed: Question Architecture**
+6. **If 3+ Fixes Failed: Question Architecture**
 
    **Pattern indicating architectural problem:**
    - Each fix reveals new shared state/coupling/problem in different place

@@ -58,7 +58,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const INDEX = path.resolve(HERE, '..', 'assets', 'icons', 'index.json');
+const candidateRoots = [
+  path.resolve(HERE, '..', 'assets'),
+  path.resolve(HERE, '..', '..', '..', 'templates', 'design-taste-system'),
+  path.resolve(HERE, '..', '..', '..', '..', 'templates', 'design-taste-system'),
+];
+const ASSETS_ROOT = candidateRoots.find(p => fs.existsSync(p)) || candidateRoots[0];
+const TEMPLATES_ROOT = ASSETS_ROOT;
+const INDEX = path.resolve(ASSETS_ROOT, 'icons', 'index.json');
 /* Gil Barbara's repository has no tags or releases, so the source is pinned to a commit (26 Oct 2026). jsDelivr serves
    gh/<user>/<repo>@<commit>/<path>; the logos are logos/<name>.svg and logos.json lists them with their site. */
 const LOGOS_SHA = 'd6960edc1b7309d392c76e40d3a320df7f9ff85c';
@@ -563,7 +570,7 @@ async function scanCmd() {
   const files = positional().filter(x => !x.startsWith('--'));
   if (!files.length) { console.error('usage: icons.mjs scan <page.html|spec.json> [more ...] --out assets/icons'); process.exit(1); }
   let presets = {};
-  try { presets = JSON.parse(fs.readFileSync(path.resolve(HERE, '..', 'assets', 'diagrams', 'presets.json'), 'utf8')).presets || {}; } catch {}
+  try { presets = JSON.parse(fs.readFileSync(path.resolve(ASSETS_ROOT, 'diagrams', 'presets.json'), 'utf8')).presets || {}; } catch {}
   const ids = new Set();
   const take = v => {
     v = String(v || '').trim();

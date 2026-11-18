@@ -50,10 +50,17 @@
 */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { color } from '../assets/effects/fx.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const candidateRoots = [
+  path.resolve(here, '..', 'assets'),
+  path.resolve(here, '..', '..', '..', 'templates', 'design-taste-system'),
+  path.resolve(here, '..', '..', '..', '..', 'templates', 'design-taste-system'),
+];
+const ASSETS_ROOT = candidateRoots.find(p => fs.existsSync(p)) || candidateRoots[0];
+const { color } = await import(pathToFileURL(path.join(ASSETS_ROOT, 'effects', 'fx.js')).href);
+
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
 const args = process.argv.slice(2);
 const cmd = args[0];

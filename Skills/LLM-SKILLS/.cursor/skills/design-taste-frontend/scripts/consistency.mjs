@@ -285,6 +285,13 @@ import { join, resolve, dirname, basename, extname, relative, sep, isAbsolute } 
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 
+const candidateRoots = [
+  resolve(dirname(fileURLToPath(import.meta.url)), '..', 'assets'),
+  resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'templates', 'design-taste-system'),
+  resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', 'templates', 'design-taste-system'),
+];
+const ASSETS_ROOT = candidateRoots.find(p => existsSync(p)) || candidateRoots[0];
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf('--' + n); if (i < 0) return d; const v = argv[i + 1]; argv.splice(i, 2); return v; };
@@ -393,7 +400,7 @@ const KIND_RULE = 'effects fit tech, gaming and software pages and a product wit
 // picture-develops (not dealt) is an effect there
 const MOMENT_PAGES = (() => {
   const o = {};
-  try { for (const m of JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'moments', 'index.json'), 'utf8')).moments || []) o[m.id] = { pages: m.retired ? [] : m.pages || [] }; } catch {}
+  try { for (const m of JSON.parse(readFileSync(join(ASSETS_ROOT, 'moments', 'index.json'), 'utf8')).moments || []) o[m.id] = { pages: m.retired ? [] : m.pages || [] }; } catch {}
   return o;
 })();
 const momentFits = (m, kind) => { const x = MOMENT_PAGES[m.id]; return !!x && x.pages.includes(kind) && !(m.id === 'picture-develops' && /print/i.test(m.look || '')); };
@@ -9458,7 +9465,7 @@ function copyChecks(P) {
 // ---------------------------------------------------------------- second pass: faults of the first test pages
 // the effect families from the skill's own library (a pattern ground under a UI card in a card reads as three boxes)
 const FAMILIES = (() => {
-  const o = {}, dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'effects');
+  const o = {}, dir = join(ASSETS_ROOT, 'effects');
   try { for (const d of readdirSync(dir)) { try { const m = JSON.parse(readFileSync(join(dir, d, 'meta.json'), 'utf8')); if (m.id && m.family) o[m.id] = m.family; } catch {} } } catch {}
   return o;
 })();
@@ -10849,7 +10856,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // a dealt statement moment's own section (one large statement in its screen, sections.md) has the air of its design on
     // both sides: its gaps are left out, as empty-area and T-fill read the moment's host as filled
     // (the moments that fit a statement: assets/moments/index.json "fits")
-    const stmtIds = (() => { try { return (JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'moments', 'index.json'), 'utf8')).moments || []).filter((m) => (m.fits || []).includes('statement')).map((m) => m.id); } catch { return []; } })();
+    const stmtIds = (() => { try { return (JSON.parse(readFileSync(join(ASSETS_ROOT, 'moments', 'index.json'), 'utf8')).moments || []).filter((m) => (m.fits || []).includes('statement')).map((m) => m.id); } catch { return []; } })();
     const stmt = new Set((await safe('stmt', () => tab.eval(`window.__cc.stmtSecs(${JSON.stringify(stmtIds)})`))) || []);
     const P = [...pairs.values()].filter((p) => !stmt.has(p.i) && !stmt.has(p.i + 1)).sort((a, b) => a.i - b.i).map((p) => Object.assign(p, { est: !p.on, stop: p.on ? p.stop : null }));
     const gaps = P.filter((p) => p.gap >= 0);

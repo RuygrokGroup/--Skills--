@@ -96,6 +96,12 @@ import { fileURLToPath } from 'node:url';
 const SELF = fileURLToPath(import.meta.url);
 const here = path.dirname(SELF);
 const SKILL = path.join(here, '..');
+const candidateRoots = [
+  path.resolve(here, '..', 'assets'),
+  path.resolve(here, '..', '..', '..', 'templates', 'design-taste-system'),
+  path.resolve(here, '..', '..', '..', '..', 'templates', 'design-taste-system'),
+];
+const ASSETS_ROOT = candidateRoots.find(p => fs.existsSync(p)) || candidateRoots[0];
 const GATE = `node "${SELF}"`;
 const args = process.argv.slice(2);
 const VALUE = new Set(['hook', 'rounds', 'profile', 'root', 'kind', 'page', 'category', 'primary', 'done']);
@@ -311,14 +317,14 @@ function kitIndex() {
   if (KIT) return KIT;
   KIT = new Map();
   const go = d => { let es; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch { return; } for (const e of es) { const p = path.join(d, e.name); if (e.isDirectory()) go(p); else if (/\.(m?js|css)$/i.test(e.name)) { try { KIT.set(hashOf(fs.readFileSync(p, 'utf8')), p); } catch { /* unreadable */ } } } };
-  go(path.join(SKILL, 'assets'));
+  go(ASSETS_ROOT);
   return KIT;
 }
 // a project file's counterpart in the kit: the path after its first assets/ folder
 function kitTwin(file, root) {
   const parts = path.relative(root, file).split(path.sep), i = parts.indexOf('assets');
   if (i < 0) return null;
-  const twin = path.join(SKILL, 'assets', ...parts.slice(i + 1));
+  const twin = path.join(ASSETS_ROOT, ...parts.slice(i + 1));
   return fs.existsSync(twin) && fs.statSync(twin).isFile() ? twin : null;
 }
 
@@ -362,7 +368,7 @@ function staticChecks(page, html, proj, files) {
       if (kit.has(hashOf(text))) continue; // a kit file, unchanged, wherever it sits
       const twin = kitTwin(f, proj);
       if (twin) {
-        F.push({ check: 'kit-edited', where: rel(f), msg: `${rel(f)} is not this version's kit copy (edited, or copied from an older version)`, fix: `copy it back from <skill>/assets/${slash(path.relative(path.join(SKILL, 'assets'), twin))} (from this skill version, also when it came from an older one) and make the change in the page's own CSS or markup`, hard: true });
+        F.push({ check: 'kit-edited', where: rel(f), msg: `${rel(f)} is not this version's kit copy (edited, or copied from an older version)`, fix: `copy it back from <skill>/assets/${slash(path.relative(ASSETS_ROOT, twin))} (from this skill version, also when it came from an older one) and make the change in the page's own CSS or markup`, hard: true });
         continue;
       }
     }
@@ -508,7 +514,7 @@ async function browserChecks(target, proj, opts, gateDir) {
   // check.mjs: every finding fails
   if (left() > 60000) {
     const prof = freshProfile('layout'), t = Date.now();
-    const r = await run(path.join(SKILL, 'assets', 'layout', 'check.mjs'), ['--url', target, '--profile', prof, '--sizes', sizes, '--json', ...root], proj, 300000, [prof]);
+    const r = await run(path.join(ASSETS_ROOT, 'layout', 'check.mjs'), ['--url', target, '--profile', prof, '--sizes', sizes, '--json', ...root], proj, 300000, [prof]);
     rmProfile(prof); res.seconds.layout = Math.round((Date.now() - t) / 1000);
     const rep = parseJson(r.out);
     if (r.timedOut) res.crashed.push('check.mjs timed out');

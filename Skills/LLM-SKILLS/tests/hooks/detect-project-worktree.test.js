@@ -62,13 +62,10 @@ function runBash(command, options = {}) {
 }
 
 const repoRoot = path.resolve(__dirname, '..', '..');
-const detectProjectPath = path.join(
-  repoRoot,
-  'skills',
-  'continuous-learning-v2',
-  'scripts',
-  'detect-project.sh'
-);
+const detectProjectPath = [
+  path.join(repoRoot, 'skills', 'continuous-learning-v2', 'scripts', 'detect-project.sh'),
+  path.join(repoRoot, 'archive', 'legacy-skills', 'continuous-learning-v2', 'scripts', 'detect-project.sh')
+].find(p => fs.existsSync(p));
 
 console.log('\n=== Worktree Project-ID Mismatch Tests ===\n');
 

@@ -62,10 +62,7 @@
       "type": "review",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "ecc-guide",
-        "security-scan"
-      ],
+      "skills": [],
       "path": "commands/ecc-guide.md"
     },
     {
@@ -74,10 +71,7 @@
       "type": "review",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "orch-add-feature",
-        "orch-change-feature"
-      ],
+      "skills": [],
       "path": "commands/epic-claim.md"
     },
     {
@@ -140,9 +134,7 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "continuous-learning-v2"
-      ],
+      "skills": [],
       "path": "commands/evolve.md"
     },
     {
@@ -192,7 +184,7 @@
         "go-build-resolver"
       ],
       "skills": [
-        "golang-patterns"
+        "backend-patterns"
       ],
       "path": "commands/go-build.md"
     },
@@ -207,8 +199,7 @@
         "go-reviewer"
       ],
       "skills": [
-        "golang-patterns",
-        "golang-testing"
+        "backend-patterns"
       ],
       "path": "commands/go-review.md"
     },
@@ -219,8 +210,8 @@
       "primaryAgents": [],
       "allAgents": [],
       "skills": [
-        "golang-testing",
-        "tdd-workflow"
+        "backend-patterns",
+        "systematic-debugging"
       ],
       "path": "commands/go-test.md"
     },
@@ -284,9 +275,7 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "continuous-learning-v2"
-      ],
+      "skills": [],
       "path": "commands/instinct-import.md"
     },
     {
@@ -295,9 +284,7 @@
       "type": "review",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "continuous-learning-v2"
-      ],
+      "skills": [],
       "path": "commands/instinct-status.md"
     },
     {
@@ -306,9 +293,7 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "jira-integration"
-      ],
+      "skills": [],
       "path": "commands/jira.md"
     },
     {
@@ -353,9 +338,7 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "marketing-campaign"
-      ],
+      "skills": [],
       "path": "commands/marketing-campaign.md"
     },
     {
@@ -400,9 +383,7 @@
       "type": "orchestration",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "accessibility"
-      ],
+      "skills": [],
       "path": "commands/multi-plan.md"
     },
     {
@@ -420,9 +401,7 @@
       "type": "orchestration",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "orch-add-feature"
-      ],
+      "skills": [],
       "path": "commands/orch-add-feature.md"
     },
     {
@@ -431,9 +410,7 @@
       "type": "orchestration",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "orch-build-mvp"
-      ],
+      "skills": [],
       "path": "commands/orch-build-mvp.md"
     },
     {
@@ -442,11 +419,7 @@
       "type": "orchestration",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "orch-add-feature",
-        "orch-change-feature",
-        "orch-fix-defect"
-      ],
+      "skills": [],
       "path": "commands/orch-change-feature.md"
     },
     {
@@ -455,11 +428,7 @@
       "type": "orchestration",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "orch-add-feature",
-        "orch-change-feature",
-        "orch-fix-defect"
-      ],
+      "skills": [],
       "path": "commands/orch-fix-defect.md"
     },
     {
@@ -468,11 +437,7 @@
       "type": "orchestration",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "orch-change-feature",
-        "orch-fix-defect",
-        "orch-refine-code"
-      ],
+      "skills": [],
       "path": "commands/orch-refine-code.md"
     },
     {
@@ -490,9 +455,7 @@
       "type": "review",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "plan-canvas"
-      ],
+      "skills": [],
       "path": "commands/plan-canvas.md"
     },
     {
@@ -514,9 +477,7 @@
       "allAgents": [
         "planner"
       ],
-      "skills": [
-        "plan-canvas"
-      ],
+      "skills": [],
       "path": "commands/plan.md"
     },
     {
@@ -543,9 +504,7 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "ecc-guide"
-      ],
+      "skills": [],
       "path": "commands/project-init.md"
     },
     {
@@ -554,9 +513,7 @@
       "type": "general",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "continuous-learning-v2"
-      ],
+      "skills": [],
       "path": "commands/projects.md"
     },
     {
@@ -565,9 +522,7 @@
       "type": "review",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "continuous-learning-v2"
-      ],
+      "skills": [],
       "path": "commands/promote.md"
     },
     {
@@ -621,9 +576,7 @@
       "type": "review",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [
-        "continuous-learning-v2"
-      ],
+      "skills": [],
       "path": "commands/prune.md"
     },
     {
@@ -637,8 +590,7 @@
         "python-reviewer"
       ],
       "skills": [
-        "python-patterns",
-        "python-testing"
+        "python-patterns"
       ],
       "path": "commands/python-review.md"
     },
@@ -662,8 +614,7 @@
         "react-build-resolver"
       ],
       "skills": [
-        "frontend-patterns",
-        "react-patterns"
+        "frontend-architecture"
       ],
       "path": "commands/react-build.md"
     },
@@ -680,9 +631,8 @@
         "typescript-reviewer"
       ],
       "skills": [
-        "accessibility",
-        "react-patterns",
-        "react-testing"
+        "e2e-testing",
+        "frontend-architecture"
       ],
       "path": "commands/react-review.md"
     },
@@ -693,10 +643,9 @@
       "primaryAgents": [],
       "allAgents": [],
       "skills": [
-        "accessibility",
         "e2e-testing",
-        "react-testing",
-        "tdd-workflow"
+        "frontend-architecture",
+        "systematic-debugging"
       ],
       "path": "commands/react-test.md"
     },
@@ -738,7 +687,7 @@
         "rust-build-resolver"
       ],
       "skills": [
-        "rust-patterns"
+        "backend-patterns"
       ],
       "path": "commands/rust-build.md"
     },
@@ -753,8 +702,7 @@
         "rust-reviewer"
       ],
       "skills": [
-        "rust-patterns",
-        "rust-testing"
+        "backend-patterns"
       ],
       "path": "commands/rust-review.md"
     },
@@ -765,8 +713,7 @@
       "primaryAgents": [],
       "allAgents": [],
       "skills": [
-        "rust-patterns",
-        "rust-testing"
+        "backend-patterns"
       ],
       "path": "commands/rust-test.md"
     },
@@ -799,7 +746,7 @@
         "security-reviewer"
       ],
       "skills": [
-        "security-scan"
+        "security-review"
       ],
       "path": "commands/security-scan.md"
     },
@@ -827,7 +774,9 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [],
+      "skills": [
+        "skill-creator"
+      ],
       "path": "commands/skill-create.md"
     },
     {
@@ -921,44 +870,32 @@
     ],
     "topSkills": [
       {
-        "skill": "continuous-learning-v2",
+        "skill": "backend-patterns",
         "count": 6
       },
       {
-        "skill": "orch-add-feature",
-        "count": 4
-      },
-      {
-        "skill": "orch-change-feature",
-        "count": 4
-      },
-      {
-        "skill": "accessibility",
+        "skill": "frontend-architecture",
         "count": 3
       },
       {
-        "skill": "orch-fix-defect",
-        "count": 3
-      },
-      {
-        "skill": "rust-patterns",
-        "count": 3
-      },
-      {
-        "skill": "ecc-guide",
+        "skill": "e2e-testing",
         "count": 2
       },
       {
-        "skill": "golang-patterns",
+        "skill": "systematic-debugging",
         "count": 2
       },
       {
-        "skill": "golang-testing",
-        "count": 2
+        "skill": "python-patterns",
+        "count": 1
       },
       {
-        "skill": "plan-canvas",
-        "count": 2
+        "skill": "security-review",
+        "count": 1
+      },
+      {
+        "skill": "skill-creator",
+        "count": 1
       }
     ]
   }

@@ -12,9 +12,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
 
 const CANONICAL_SKILLS = [
+  'frontend-architecture',
+];
+
+const ARCHIVED_SKILLS = [
   'responsive-design-system',
   'website-seo-system',
-  'frontend-architecture',
 ];
 
 describe('Frontend-Extra-Skills Integrity Suite', () => {
@@ -60,8 +63,9 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
     }
   });
 
-  test('responsive-design-system enforces exact 4-tier breakpoint geometry', () => {
-    const filePath = path.join(ROOT, 'skills', 'responsive-design-system', 'SKILL.md');
+  test('responsive-design-system enforces exact 4-tier breakpoint geometry (in archive)', () => {
+    const filePath = path.join(ROOT, 'archive', 'legacy-skills', 'responsive-design-system', 'SKILL.md');
+    assert.ok(fs.existsSync(filePath), `Archived skill missing: ${filePath}`);
     const content = fs.readFileSync(filePath, 'utf8');
     assert.match(content, /768px/, 'Must specify Mobile <= 768px');
     assert.match(content, /1024px/, 'Must specify Tablet 768px-1024px');
@@ -71,8 +75,9 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
     assert.match(content, /@container/, 'Must include container query guidelines');
   });
 
-  test('website-seo-system enforces Next.js App Router & Core Web Vitals targets', () => {
-    const filePath = path.join(ROOT, 'skills', 'website-seo-system', 'SKILL.md');
+  test('website-seo-system enforces Next.js App Router & Core Web Vitals targets (in archive)', () => {
+    const filePath = path.join(ROOT, 'archive', 'legacy-skills', 'website-seo-system', 'SKILL.md');
+    assert.ok(fs.existsSync(filePath), `Archived skill missing: ${filePath}`);
     const content = fs.readFileSync(filePath, 'utf8');
     assert.match(content, /generateMetadata/, 'Must include Next.js metadata API');
     assert.match(content, /app\/sitemap\.ts/, 'Must include sitemap.ts route handler');

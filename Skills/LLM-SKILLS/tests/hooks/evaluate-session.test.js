@@ -318,7 +318,10 @@ function runTests() {
     // The evaluate-session.js script reads config from:
     //   path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json')
     // where __dirname = scripts/hooks/ → config = repo_root/skills/continuous-learning/config.json
-    const configPath = path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json');
+    const configPath = [
+      path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json'),
+      path.join(__dirname, '..', '..', 'archive', 'legacy-skills', 'continuous-learning', 'config.json')
+    ].find(p => fs.existsSync(p));
     let originalContent = null;
     try {
       originalContent = fs.readFileSync(configPath, 'utf8');
@@ -369,7 +372,10 @@ function runTests() {
     //     learnedSkillsPath = config.learned_skills_path.replace(/^~/, require('os').homedir());
     //   }
     // This branch was never tested — only the parse error (Round 85) and default path.
-    const configPath = path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json');
+    const configPath = [
+      path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json'),
+      path.join(__dirname, '..', '..', 'archive', 'legacy-skills', 'continuous-learning', 'config.json')
+    ].find(p => fs.existsSync(p));
     let originalContent = null;
     try {
       originalContent = fs.readFileSync(configPath, 'utf8');

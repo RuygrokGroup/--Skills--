@@ -2,8 +2,8 @@
 name: subagent-driven-development
 description: Use when executing implementation plans with independent tasks in the current session. Fresh subagents per task, task review packages, fix loops, and on-disk ledgering.
 metadata:
+  version: "1.0.0"
   origin: superpowers / Jesse Vincent
-version: "1.0.0"
 ---
 
 # Subagent-Driven Development

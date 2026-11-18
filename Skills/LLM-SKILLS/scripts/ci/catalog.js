@@ -570,7 +570,9 @@ function createDocumentSpecs(paths = {}) {
     marketplaceJsonPath = MARKETPLACE_JSON_PATH,
   } = paths;
 
-  return [
+  const isTest = Object.keys(paths).length > 0;
+
+  const specs = [
     {
       filePath: readmePath,
       parseExpectations: parseReadmeExpectations,
@@ -581,22 +583,34 @@ function createDocumentSpecs(paths = {}) {
       parseExpectations: parseAgentsDocExpectations,
       syncContent: syncEnglishAgents,
     },
-    {
+  ];
+
+  if (isTest || fs.existsSync(zhRootReadmePath)) {
+    specs.push({
       filePath: zhRootReadmePath,
       parseExpectations: parseZhRootReadmeExpectations,
       syncContent: syncZhRootReadme,
-    },
-    {
+    });
+  }
+
+  if (isTest || fs.existsSync(zhDocsReadmePath)) {
+    specs.push({
       filePath: zhDocsReadmePath,
       parseExpectations: parseZhDocsReadmeExpectations,
       syncContent: syncZhDocsReadme,
-    },
-    {
+    });
+  }
+
+  if (isTest || fs.existsSync(zhDocsAgentsPath)) {
+    specs.push({
       filePath: zhDocsAgentsPath,
       parseExpectations: parseZhAgentsDocExpectations,
       syncContent: syncZhAgents,
-    },
-    {
+    });
+  }
+
+  if (isTest || fs.existsSync(pluginJsonPath)) {
+    specs.push({
       filePath: pluginJsonPath,
       parseExpectations: content => parseCatalogDescriptionExpectations(
         content,
@@ -610,8 +624,11 @@ function createDocumentSpecs(paths = {}) {
         parsed => parsed.description,
         (parsed, description) => { parsed.description = description; }
       ),
-    },
-    {
+    });
+  }
+
+  if (isTest || fs.existsSync(marketplaceJsonPath)) {
+    specs.push({
       filePath: marketplaceJsonPath,
       parseExpectations: content => parseCatalogDescriptionExpectations(
         content,
@@ -625,8 +642,10 @@ function createDocumentSpecs(paths = {}) {
         parsed => parsed.plugins?.[0]?.description,
         (parsed, description) => { parsed.plugins[0].description = description; }
       ),
-    },
-  ];
+    });
+  }
+
+  return specs;
 }
 
 function createDocumentSpecsForRoot(root) {

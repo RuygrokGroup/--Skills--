@@ -59,7 +59,13 @@ import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIR = path.join(ROOT, 'assets', 'moments');
+const candidateRoots = [
+  path.resolve(ROOT, 'assets'),
+  path.resolve(ROOT, '..', '..', 'templates', 'design-taste-system'),
+  path.resolve(ROOT, '..', '..', '..', 'templates', 'design-taste-system'),
+];
+const ASSETS_ROOT = candidateRoots.find(p => fs.existsSync(p)) || candidateRoots[0];
+const DIR = path.join(ASSETS_ROOT, 'moments');
 const INDEX = path.join(DIR, 'index.json');
 const KINDS = ['text', 'scroll', 'hover', 'transition', 'liquid'];
 const FITS = ['hero', 'section', 'statement', 'closing', 'between'];
@@ -181,7 +187,7 @@ export function pageContexts({ scene, effects = [], contexts = 0 } = {}) {
   let avoid = [];
   if (scene) {
     try {
-      const sc = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'scenes', 'index.json'), 'utf8')).scenes.find(x => x.id === scene);
+      const sc = JSON.parse(fs.readFileSync(path.join(ASSETS_ROOT, 'scenes', 'index.json'), 'utf8')).scenes.find(x => x.id === scene);
       if (!sc) notes.push(`pick: scene "${scene}" is not in assets/scenes/index.json; counted as one context`);
       n += sc ? (sc.webgl || 0) : 1;
       avoid = sc && Array.isArray(sc.avoidMoments) ? sc.avoidMoments : [];

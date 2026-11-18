@@ -38,11 +38,18 @@ import os from 'node:os';
 import http from 'node:http';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { pick as dealEffects, filterEffects, SLOTS, KINDS } from '../assets/effects/pick.js';
 import { pageKind } from './moments.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FX = path.join(ROOT, 'assets', 'effects');
+const candidateRoots = [
+  path.resolve(ROOT, 'assets'),
+  path.resolve(ROOT, '..', '..', 'templates', 'design-taste-system'),
+  path.resolve(ROOT, '..', '..', '..', 'templates', 'design-taste-system'),
+];
+const ASSETS_ROOT = candidateRoots.find(p => fs.existsSync(p)) || candidateRoots[0];
+const { pick: dealEffects, filterEffects, SLOTS, KINDS } = await import(pathToFileURL(path.join(ASSETS_ROOT, 'effects', 'pick.js')).href);
+
+const FX = path.join(ASSETS_ROOT, 'effects');
 const INDEX = path.join(FX, 'index.json');
 const TEMPLATE = path.join(ROOT, 'scripts', 'fx-gallery.template.html');
 const LAB_TEMPLATE = path.join(ROOT, 'scripts', 'fx-lab.template.html');

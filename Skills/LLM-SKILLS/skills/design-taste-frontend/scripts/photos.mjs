@@ -80,10 +80,17 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const candidateRoots = [
+  path.resolve(HERE, '..', 'assets'),
+  path.resolve(HERE, '..', '..', '..', 'templates', 'design-taste-system'),
+  path.resolve(HERE, '..', '..', '..', '..', 'templates', 'design-taste-system'),
+];
+const ASSETS_ROOT = candidateRoots.find(p => fs.existsSync(p)) || candidateRoots[0];
+const TEMPLATES_ROOT = ASSETS_ROOT;
 // a path printed in a command: absolute, forward slashes, quoted when it holds a space (the same in Git Bash, PowerShell and cmd)
 const slash = (p) => path.resolve(p).replace(/\\/g, '/');
 const cmdPath = (p) => (/\s/.test(slash(p)) ? '"' + slash(p) + '"' : slash(p));
-const LIB_FILE = path.join(HERE, '..', 'assets', 'photos', 'photos.json');
+const LIB_FILE = path.join(ASSETS_ROOT, 'photos', 'photos.json');
 const UA = 'taste-skill-photos/1.0 (+https://github.com/Leonxlnx/taste-skill)';
 const lib = JSON.parse(fs.readFileSync(LIB_FILE, 'utf8'));
 const byId = new Map(lib.photos.map((p) => [p.id, p]));
@@ -833,7 +840,7 @@ function sizesFor(p, hero) {
   if (p.orientation === 'landscape' && !p.wide) return `(max-width: 639px) ${Math.round(r * 125)}vw, (max-width: 1023px) 100vw, 50vw`;
   return '(max-width: 1023px) 100vw, 50vw';
 }
-const LIB_DIR = path.join(HERE, '..', 'assets', 'photos');
+const LIB_DIR = path.join(ASSETS_ROOT, 'photos');
 // the page's images together (perf.mjs: WARN above 1,200 KiB, FAIL above 2,400 KiB at 1440; references/perf.md). Counted: the file each
 // photograph of the folder loads on a 1440 screen (a hero at 2x the full width: its largest; any other at 2x half the width: 1440 wide, else its largest); the phone crop is not
 const PAGE_KIB = { warn: 1200, fail: 2400 };

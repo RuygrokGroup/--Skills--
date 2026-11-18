@@ -2,8 +2,8 @@
 name: writing-plans
 description: Use when you have a spec or requirements for a multi-step task, before touching code. Produces bite-sized, contract-bound implementation plans.
 metadata:
+  version: "1.0.0"
   origin: superpowers / Jesse Vincent
-version: "1.0.0"
 ---
 
 # Writing Plans

@@ -13,6 +13,9 @@
         "claude-project",
         "cursor",
         "antigravity",
+        "codex",
+        "gemini",
+        "opencode",
         "codebuddy",
         "joycode",
         "qwen",
@@ -41,6 +44,8 @@
         "cursor",
         "antigravity",
         "codex",
+        "gemini",
+        "opencode",
         "codebuddy",
         "joycode",
         "qwen",
@@ -60,14 +65,15 @@
       "description": "Core slash-command library and command docs.",
       "paths": [
         "commands",
-        "scripts/harness-audit.js",
-        "scripts/skills-health.js"
+        "COMMANDS-QUICK-REF.md"
       ],
       "targets": [
         "claude",
         "claude-project",
         "cursor",
         "antigravity",
+        "codex",
+        "gemini",
         "opencode",
         "codebuddy",
         "joycode",
@@ -79,17 +85,16 @@
       ],
       "dependencies": [],
       "defaultInstall": true,
-      "cost": "medium",
+      "cost": "light",
       "stability": "stable"
     },
     {
       "id": "hooks-runtime",
       "kind": "hooks",
-      "description": "Runtime hook configs and hook script helpers.",
+      "description": "Runtime hook scripts and matchers.",
       "paths": [
         "hooks",
-        "scripts/hooks",
-        "scripts/lib"
+        "scripts/hooks"
       ],
       "targets": [
         "claude",
@@ -98,7 +103,9 @@
         "opencode",
         "codebuddy"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "rules-core"
+      ],
       "defaultInstall": true,
       "cost": "medium",
       "stability": "stable"
@@ -106,21 +113,11 @@
     {
       "id": "platform-configs",
       "kind": "platform",
-      "description": "Baseline platform configs, package-manager setup, and MCP catalog.",
+      "description": "Platform and harness configurations.",
       "paths": [
-        ".claude-plugin",
-        ".codex",
         ".cursor",
         ".gemini",
-        ".opencode",
-        ".qwen",
-        ".zed",
-        "mcp-configs",
-        "scripts/auto-update.js",
-        "scripts/setup-package-manager.js",
-        ".hermes",
-        ".openclaw",
-        ".kimi"
+        ".opencode"
       ],
       "targets": [
         "claude",
@@ -148,75 +145,16 @@
       "kind": "skills",
       "description": "Core framework, language, and application-engineering skills.",
       "paths": [
-        "skills/android-clean-architecture",
-        "skills/angular-developer",
         "skills/api-design",
         "skills/backend-patterns",
-        "skills/coding-standards",
-        "skills/compose-multiplatform-patterns",
-        "skills/contract-first",
-        "skills/csharp-testing",
-        "skills/fsharp-testing",
-        "skills/cpp-coding-standards",
-        "skills/cpp-testing",
-        "skills/dart-flutter-patterns",
-        "skills/django-patterns",
-        "skills/django-tdd",
-        "skills/django-verification",
-        "skills/dotnet-patterns",
         "skills/fastapi-patterns",
-        "skills/frontend-design-direction",
-        "skills/frontend-patterns",
-        "skills/frontend-slides",
-        "skills/make-interfaces-feel-better",
-        "skills/motion-ui",
-        "skills/golang-patterns",
-        "skills/golang-testing",
-        "skills/java-coding-standards",
-        "skills/kotlin-coroutines-flows",
-        "skills/kotlin-exposed-patterns",
-        "skills/kotlin-ktor-patterns",
-        "skills/kotlin-patterns",
-        "skills/kotlin-testing",
-        "skills/laravel-plugin-discovery",
-        "skills/laravel-patterns",
-        "skills/laravel-tdd",
-        "skills/laravel-verification",
-        "skills/mcp-server-patterns",
         "skills/nestjs-patterns",
-        "skills/perl-patterns",
-        "skills/perl-testing",
         "skills/python-patterns",
-        "skills/python-testing",
-        "skills/quarkus-patterns",
-        "skills/quarkus-tdd",
-        "skills/quarkus-verification",
-        "skills/react-patterns",
-        "skills/react-performance",
-        "skills/react-testing",
-        "skills/rust-patterns",
-        "skills/rust-testing",
-        "skills/springboot-patterns",
-        "skills/springboot-tdd",
-        "skills/springboot-verification",
-        "skills/ui-to-vue",
-        "skills/vue-patterns",
-        "skills/accessibility",
-        "skills/bun-runtime",
-        "skills/design-system",
-        "skills/django-celery",
-        "skills/flutter-dart-code-review",
-        "skills/frontend-a11y",
-        "skills/generating-python-installer",
-        "skills/hexagonal-architecture",
-        "skills/motion-advanced",
-        "skills/motion-foundations",
-        "skills/motion-patterns",
-        "skills/nextjs-turbopack",
-        "skills/nuxt4-patterns",
-        "skills/react-native-patterns",
-        "skills/tinystruct-patterns",
-        "skills/vite-patterns"
+        "skills/docker-patterns",
+        "skills/frontend-architecture",
+        "skills/landing-page-design",
+        "skills/design-taste-frontend",
+        "skills/unslop"
       ],
       "targets": [
         "claude",
@@ -224,33 +162,29 @@
         "cursor",
         "antigravity",
         "codex",
+        "gemini",
         "opencode",
         "codebuddy",
         "joycode",
         "qwen",
-        "zed"
+        "zed",
+        "hermes",
+        "openclaw",
+        "kimi"
       ],
       "dependencies": [
-        "rules-core",
-        "agents-core",
-        "commands-core",
-        "platform-configs"
+        "rules-core"
       ],
-      "defaultInstall": false,
+      "defaultInstall": true,
       "cost": "medium",
       "stability": "stable"
     },
     {
       "id": "database",
       "kind": "skills",
-      "description": "Database and persistence-focused skills.",
+      "description": "PostgreSQL and Redis database design, query optimization, and caching.",
       "paths": [
-        "skills/clickhouse-io",
-        "skills/database-migrations",
-        "skills/jpa-patterns",
-        "skills/mysql-patterns",
         "skills/postgres-patterns",
-        "skills/prisma-patterns",
         "skills/redis-patterns"
       ],
       "targets": [
@@ -259,32 +193,6 @@
         "cursor",
         "antigravity",
         "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "skill-unified-memory",
-      "kind": "skills",
-      "description": "Single-skill unified-memory guidance; requires the separately installed ecc-universal CLI runtime.",
-      "paths": [
-        "skills/unified-memory"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
         "gemini",
         "opencode",
         "codebuddy",
@@ -296,318 +204,18 @@
         "kimi"
       ],
       "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "light",
-      "stability": "stable"
-    },
-    {
-      "id": "workflow-quality",
-      "kind": "skills",
-      "description": "Evaluation, TDD, verification, compaction, learning, and cross-harness memory skills, including the legacy continuous-learning v1 path. The unified-memory workflow requires the separately installed ecc-universal CLI runtime.",
-      "paths": [
-        "skills/agent-sort",
-        "skills/agent-introspection-debugging",
-        "skills/ai-regression-testing",
-        "skills/configure-ecc",
-        "skills/code-tour",
-        "skills/continuous-learning",
-        "skills/continuous-learning-v2",
-        "skills/council",
-        "skills/e2e-testing",
-        "skills/error-handling",
-        "skills/eval-harness",
-        "skills/hookify-rules",
-        "skills/iterative-retrieval",
-        "skills/plan-canvas",
-        "skills/plankton-code-quality",
-        "skills/production-audit",
-        "skills/skill-scout",
-        "skills/skill-stocktake",
-        "skills/strategic-compact",
-        "skills/tdd-workflow",
-        "skills/verification-loop",
-        "skills/windows-desktop-e2e",
-        "skills/agent-self-evaluation",
-        "skills/architecture-decision-records",
-        "skills/browser-qa",
-        "skills/ck",
-        "skills/click-path-audit",
-        "skills/codebase-onboarding",
-        "skills/codehealth-mcp",
-        "skills/config-gc",
-        "skills/context-budget",
-        "skills/delivery-gate",
-        "skills/ecc-guide",
-        "skills/ecc-recipes",
-        "skills/growth-log",
-        "skills/inherit-legacy-style",
-        "skills/intent-driven-development",
-        "skills/loop-design-check",
-        "skills/product-lens",
-        "skills/repo-scan",
-        "skills/rules-distill",
-        "skills/santa-method",
-        "skills/git-workflow"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed",
-        "hermes",
-        "openclaw",
-        "kimi"
-      ],
-      "dependencies": [
-        "skill-unified-memory"
+        "rules-core"
       ],
       "defaultInstall": true,
       "cost": "medium",
       "stability": "stable"
     },
     {
-      "id": "optimization-workflows",
-      "kind": "skills",
-      "description": "Parallel execution, benchmarking, data-throughput, latency, and recursive decision-ledger skills for faster evidence-backed work.",
-      "paths": [
-        "skills/benchmark-optimization-loop",
-        "skills/data-throughput-accelerator",
-        "skills/latency-critical-systems",
-        "skills/parallel-execution-optimizer",
-        "skills/recursive-decision-ledger",
-        "skills/agent-eval",
-        "skills/benchmark",
-        "skills/benchmark-methodology"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "workflow-quality",
-        "operator-workflows"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "beta"
-    },
-    {
       "id": "security",
       "kind": "skills",
-      "description": "Security review and security-focused framework guidance.",
+      "description": "Security review, vulnerability detection, and secure coding practices.",
       "paths": [
-        "skills/defi-amm-security",
-        "skills/django-security",
-        "skills/healthcare-phi-compliance",
-        "skills/hipaa-compliance",
-        "skills/laravel-security",
-        "skills/llm-trading-agent-security",
-        "skills/nodejs-keccak256",
-        "skills/perl-security",
-        "skills/quarkus-security",
-        "skills/security-review",
-        "skills/security-scan",
-        "skills/security-bounty-hunter",
-        "skills/springboot-security",
-        "skills/evm-token-decimals",
-        "the-security-guide.md",
-        "skills/gateguard",
-        "skills/healthcare-cdss-patterns",
-        "skills/healthcare-emr-patterns",
-        "skills/healthcare-eval-harness",
-        "skills/safety-guard"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "workflow-quality"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "research-apis",
-      "kind": "skills",
-      "description": "Research and API integration skills for deep investigations and model integrations.",
-      "paths": [
-        "skills/deep-research",
-        "skills/exa-search",
-        "skills/research-ops",
-        "skills/scientific-db-pubmed-database",
-        "skills/scientific-db-uspto-database",
-        "skills/scientific-pkg-gget",
-        "skills/scientific-thinking-literature-review",
-        "skills/scientific-thinking-scholar-evaluation",
-        "skills/documentation-lookup"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "business-content",
-      "kind": "skills",
-      "description": "Business, writing, market, and investor communication skills.",
-      "paths": [
-        "skills/article-writing",
-        "skills/brand-voice",
-        "skills/content-engine",
-        "skills/investor-materials",
-        "skills/investor-outreach",
-        "skills/lead-intelligence",
-        "skills/product-capability",
-        "skills/social-graph-ranker",
-        "skills/seo",
-        "skills/market-research",
-        "skills/brand-discovery",
-        "skills/competitive-platform-analysis",
-        "skills/competitive-report-structure",
-        "skills/marketing-campaign"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "operator-workflows",
-      "kind": "skills",
-      "description": "Connected-app operator workflows for setup audits, billing operations, program tracking, Google Workspace, and network optimization.",
-      "paths": [
-        "skills/automation-audit-ops",
-        "skills/api-connector-builder",
-        "skills/connections-optimizer",
-        "skills/cost-tracking",
-        "skills/customer-billing-ops",
-        "skills/dashboard-builder",
-        "skills/ecc-tools-cost-audit",
-        "skills/email-ops",
-        "skills/finance-billing-ops",
-        "skills/github-ops",
-        "skills/google-workspace-ops",
-        "skills/jira-integration",
-        "skills/knowledge-ops",
-        "skills/messages-ops",
-        "skills/project-flow-ops",
-        "skills/terminal-ops",
-        "skills/unified-notifications-ops",
-        "skills/workspace-surface-audit",
-        "skills/mailtrap-email-integration"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "beta"
-    },
-    {
-      "id": "prediction-market-skills",
-      "kind": "skills",
-      "description": "Public, non-advisory prediction-market and Ito basket research workflows with gated Ito API access.",
-      "paths": [
-        "skills/ito-basket-compare",
-        "skills/ito-data-atlas-agent",
-        "skills/ito-market-intelligence",
-        "skills/ito-trade-planner",
-        "skills/prediction-market-oracle-research",
-        "skills/prediction-market-risk-review"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "research-apis",
-        "business-content",
-        "security"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "beta"
-    },
-    {
-      "id": "ito-compute",
-      "kind": "skills",
-      "description": "Authenticated Itô GPU inventory, RFQ, status, and explicitly gated node-qualification workflows through the separately installed canonical CLI.",
-      "paths": [
-        "skills/ito-compute"
+        "skills/security-review"
       ],
       "targets": [
         "claude",
@@ -626,20 +234,31 @@
         "kimi"
       ],
       "dependencies": [
-        "platform-configs"
+        "rules-core"
       ],
-      "defaultInstall": false,
+      "defaultInstall": true,
       "cost": "light",
-      "stability": "beta"
+      "stability": "stable"
     },
     {
-      "id": "social-distribution",
+      "id": "workflow-quality",
       "kind": "skills",
-      "description": "Social publishing and distribution skills.",
+      "description": "Evaluation, TDD, verification, compaction, learning, and cross-harness memory workflow support. The unified-memory workflow requires the separately installed ecc-universal CLI runtime.",
       "paths": [
-        "skills/crosspost",
-        "skills/x-api",
-        "skills/social-publisher"
+        "skills/investigate-first",
+        "skills/systematic-debugging",
+        "skills/e2e-testing",
+        "skills/safe-refactor",
+        "skills/brainstorming",
+        "skills/writing-plans",
+        "skills/subagent-driven-development",
+        "skills/finishing-a-development-branch",
+        "skills/receiving-code-review",
+        "skills/karpathy-guidelines",
+        "skills/interview-me",
+        "skills/spec-driven-development",
+        "skills/source-driven-development",
+        "skills/constraint-driven-development"
       ],
       "targets": [
         "claude",
@@ -647,50 +266,58 @@
         "cursor",
         "antigravity",
         "codex",
+        "gemini",
         "opencode",
         "codebuddy",
         "joycode",
         "qwen",
-        "zed"
+        "zed",
+        "hermes",
+        "openclaw",
+        "kimi"
       ],
       "dependencies": [
-        "business-content"
+        "rules-core"
       ],
-      "defaultInstall": false,
+      "defaultInstall": true,
       "cost": "medium",
       "stability": "stable"
     },
     {
-      "id": "media-generation",
+      "id": "document-processing",
       "kind": "skills",
-      "description": "Media generation, technical explainers, and AI-assisted editing skills.",
+      "description": "Anthropic document processing (Word, Excel, PowerPoint, PDF) and MCP server tooling.",
       "paths": [
-        "skills/blender-motion-state-inspection",
-        "skills/fal-ai-media",
-        "skills/manim-video",
-        "skills/remotion-video-creation",
-        "skills/ui-demo",
-        "skills/video-editing",
-        "skills/videodb",
-        "skills/taste"
+        "skills/docx",
+        "skills/xlsx",
+        "skills/pptx",
+        "skills/pdf",
+        "skills/mcp-builder",
+        "skills/skill-creator",
+        "skills/theme-factory"
       ],
       "targets": [
         "claude",
         "claude-project",
         "cursor",
+        "antigravity",
         "codex",
+        "gemini",
         "opencode",
         "codebuddy",
         "joycode",
         "qwen",
-        "zed"
+        "zed",
+        "hermes",
+        "openclaw",
+        "kimi"
       ],
       "dependencies": [
-        "platform-configs"
+        "rules-core"
       ],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "beta"
+      "defaultInstall": true,
+      "cost": "medium",
+      "stability": "stable"
     },
     {
       "id": "orchestration",
@@ -701,8 +328,7 @@
         "scripts/lib/tmux-worktree-orchestrator.js",
         "scripts/orchestrate-codex-worker.sh",
         "scripts/orchestrate-worktrees.js",
-        "scripts/orchestration-status.js",
-        "skills/dmux-workflows"
+        "scripts/orchestration-status.js"
       ],
       "targets": [
         "claude",
@@ -717,377 +343,6 @@
       "defaultInstall": false,
       "cost": "medium",
       "stability": "beta"
-    },
-    {
-      "id": "swift-apple",
-      "kind": "skills",
-      "description": "Swift, SwiftUI, and Apple platform skills including concurrency, persistence, and design patterns.",
-      "paths": [
-        "skills/foundation-models-on-device",
-        "skills/liquid-glass-design",
-        "skills/swift-actor-persistence",
-        "skills/swift-concurrency-6-2",
-        "skills/swift-protocol-di-testing",
-        "skills/swiftui-patterns",
-        "skills/ios-icon-gen"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "agentic-patterns",
-      "kind": "skills",
-      "description": "Agentic engineering, autonomous loops, agent harness construction, and LLM pipeline optimization skills.",
-      "paths": [
-        "scripts/claw.js",
-        "skills/agent-architecture-audit",
-        "skills/agent-harness-construction",
-        "skills/agentic-engineering",
-        "skills/agentic-os",
-        "skills/ai-first-engineering",
-        "skills/autonomous-loops",
-        "skills/blueprint",
-        "skills/claude-devfleet",
-        "skills/content-hash-cache-pattern",
-        "skills/continuous-agent-loop",
-        "skills/cost-aware-llm-pipeline",
-        "skills/data-scraper-agent",
-        "skills/dynamic-workflow-mode",
-        "skills/enterprise-agent-ops",
-        "skills/nanoclaw-repl",
-        "skills/prompt-optimizer",
-        "skills/ralphinho-rfc-pipeline",
-        "skills/regex-vs-llm-structured-text",
-        "skills/search-first",
-        "skills/team-agent-orchestration",
-        "skills/token-budget-advisor",
-        "skills/team-builder",
-        "skills/agent-payment-x402",
-        "skills/autonomous-agent-harness",
-        "skills/gan-style-harness",
-        "skills/hermes-imports",
-        "skills/openclaw-persona-forge",
-        "skills/opensource-pipeline",
-        "skills/orch-add-feature",
-        "skills/orch-build-mvp",
-        "skills/orch-change-feature",
-        "skills/orch-fix-defect",
-        "skills/orch-pipeline",
-        "skills/orch-refine-code",
-        "skills/plan-orchestrate"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "devops-infra",
-      "kind": "skills",
-      "description": "Deployment workflows, Docker patterns, and infrastructure skills.",
-      "paths": [
-        "skills/cisco-ios-patterns",
-        "skills/deployment-patterns",
-        "skills/docker-patterns",
-        "skills/homelab-network-readiness",
-        "skills/homelab-network-setup",
-        "skills/netmiko-ssh-automation",
-        "skills/network-bgp-diagnostics",
-        "skills/network-config-validation",
-        "skills/network-interface-health",
-        "skills/canary-watch",
-        "skills/flox-environments",
-        "skills/homelab-pihole-dns",
-        "skills/homelab-vlan-segmentation",
-        "skills/homelab-wireguard-vpn",
-        "skills/kubernetes-patterns",
-        "skills/uncloud"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "machine-learning",
-      "kind": "skills",
-      "description": "Production machine-learning engineering workflows for data contracts, reproducible training, evaluation, deployment, monitoring, and rollback.",
-      "paths": [
-        "skills/mle-workflow",
-        "skills/ml-adoption-playbook",
-        "skills/pytorch-patterns",
-        "skills/recsys-pipeline-architect"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "framework-language",
-        "workflow-quality",
-        "database",
-        "devops-infra",
-        "security"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "beta"
-    },
-    {
-      "id": "supply-chain-domain",
-      "kind": "skills",
-      "description": "Supply chain, logistics, procurement, and manufacturing domain skills.",
-      "paths": [
-        "skills/carrier-relationship-management",
-        "skills/customs-trade-compliance",
-        "skills/energy-procurement",
-        "skills/inventory-demand-planning",
-        "skills/logistics-exception-management",
-        "skills/production-scheduling",
-        "skills/quality-nonconformance",
-        "skills/returns-reverse-logistics"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "document-processing",
-      "kind": "skills",
-      "description": "Document processing, conversion, and translation skills.",
-      "paths": [
-        "skills/nutrient-document-processing",
-        "skills/visa-doc-translate"
-      ],
-      "targets": [
-        "claude",
-        "claude-project",
-        "cursor",
-        "antigravity",
-        "codex",
-        "opencode",
-        "codebuddy",
-        "joycode",
-        "qwen",
-        "zed"
-      ],
-      "dependencies": [
-        "platform-configs"
-      ],
-      "defaultInstall": false,
-      "cost": "medium",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-ja-jp",
-      "kind": "docs",
-      "description": "Japanese (ja-JP) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/ja-JP"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-zh-cn",
-      "kind": "docs",
-      "description": "Simplified Chinese (zh-CN) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/zh-CN"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-ko-kr",
-      "kind": "docs",
-      "description": "Korean (ko-KR) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/ko-KR"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-pt-br",
-      "kind": "docs",
-      "description": "Brazilian Portuguese (pt-BR) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/pt-BR"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-ru",
-      "kind": "docs",
-      "description": "Russian (ru) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/ru"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-tr",
-      "kind": "docs",
-      "description": "Turkish (tr) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/tr"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-vi-vn",
-      "kind": "docs",
-      "description": "Vietnamese (vi-VN) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/vi-VN"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-zh-tw",
-      "kind": "docs",
-      "description": "Traditional Chinese (zh-TW) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/zh-TW"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-de-de",
-      "kind": "docs",
-      "description": "German (de-DE) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/de-DE"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
     }
   ]
 }
