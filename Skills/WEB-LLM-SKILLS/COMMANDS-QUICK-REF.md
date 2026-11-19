@@ -233,7 +233,7 @@ These lifecycle commands are also available through the `ecc` CLI.
 
 ## Retired Commands
 
-These slash commands were retired in favor of skills. The command files still exist under `legacy-command-shims/commands/` for backward compatibility (not part of the default installed surface), but the maintained workflow now lives in the listed skill — invoke the skill directly instead:
+These slash commands were retired in favor of skills. The maintained workflow now lives in the listed skill — invoke the skill directly instead:
 
 | Retired command | Use this skill instead |
 |---|---|

@@ -22,6 +22,7 @@ describe('CI Multi-Harness Parity Suite (Option 1)', () => {
     assert.strictEqual(fs.existsSync(path.join(ROOT, '.cursor', 'skills')), false, '.cursor/skills must not exist');
     assert.strictEqual(fs.existsSync(path.join(ROOT, '.agents')), false, '.agents/ must not exist');
     assert.strictEqual(fs.existsSync(path.join(ROOT, 'archive')), false, 'archive/ must not exist');
+    assert.strictEqual(fs.existsSync(path.join(ROOT, 'legacy-command-shims')), false, 'legacy-command-shims/ must not exist');
     assert.strictEqual(fs.existsSync(path.join(NATIVE_ROOT, '.cursor', 'skills')), false, 'native .cursor/skills must not exist');
     assert.strictEqual(fs.existsSync(path.join(NATIVE_ROOT, '.agents')), false, 'native .agents/ must not exist');
   });

@@ -26,8 +26,7 @@ find . -type d -name '_legacy-documents-*' -print
 
 Expected result: no output.
 
-The only tracked legacy directory currently found by filename scan is
-`legacy-command-shims/`.
+No tracked legacy directories exist in the current checkout.
 
 The umbrella ECC workspace also contains sibling legacy git repositories outside
 this tracked checkout. These are intentionally inventoried separately because
@@ -52,7 +51,7 @@ Expected result:
 | Artifact | State | Evidence | Action |
 | --- | --- | --- | --- |
 | `_legacy-documents-*` directories | Archive/no-action | No matching directories exist in the tracked checkout as of 2026-05-12. | Re-run the scan before release. If any appear, add each directory to this table before publishing. |
-| `legacy-command-shims/` | Archive/no-action | `legacy-command-shims/README.md` states these retired short-name shims are opt-in and no longer loaded by the default plugin command surface. | Keep as an explicit compatibility archive. Do not move these back into the default plugin surface without a migration decision. |
+| `legacy-command-shims/` | Removed | Retired slash-entry shims have been removed in favor of canonical skills. | Deprecated and removed. |
 | Closed-stale PR salvage ledger | Landed | `docs/stale-pr-salvage-ledger.md` records useful stale work recovered through maintainer PRs. | Continue using the ledger pattern for future stale closures. |
 | #1687 zh-CN localization tail | Translator/manual review | Large safe subsets landed in #1746-#1752; remaining pieces are attached to Linear ITO-55 for language-owner review. | Do not blindly cherry-pick. Split by docs, commands, agents, and skills if a translator review lane opens; no automatic import remains release-blocking. |
 | #1609 Persian README translation | Translator/manual review | Recorded in the stale salvage ledger and attached to Linear ITO-55 for language-owner review. | Do not import stale README/version/count text without a Persian reviewer and a current catalog refresh. |
@@ -82,9 +81,9 @@ When mining workspace-level legacy repos:
 4. Attribute the source legacy repo, branch, commit, or stale PR in the new PR.
 5. Validate the result with the same tests and release checks as native work.
 
-## Legacy Command Shim Contents
+## Retired Legacy Commands
 
-The compatibility archive currently contains 12 retired command shims:
+The 12 retired slash commands and their canonical skill equivalents:
 
 | Shim | Preferred current direction |
 | --- | --- |

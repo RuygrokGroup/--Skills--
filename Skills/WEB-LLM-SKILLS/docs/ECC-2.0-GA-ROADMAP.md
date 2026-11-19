@@ -718,8 +718,7 @@ As of 2026-05-20:
 - `docs/legacy-artifact-inventory.md` records that no `_legacy-documents-*`
   directories exist in the current checkout, inventories the two sibling
   workspace-level `_legacy-documents-*` repos as sanitized extraction sources,
-  and classifies `legacy-command-shims/` as an opt-in archive/no-action
-  surface.
+  and documents retired command mappings with `legacy-command-shims/` removed.
 - `docs/stale-pr-salvage-ledger.md` records stale PR salvage outcomes,
   skipped PRs, superseded work, and the remaining #1687, #1609, #1563, #1564,
   and #1565 translator/manual review tail now attached to Linear ITO-55.
