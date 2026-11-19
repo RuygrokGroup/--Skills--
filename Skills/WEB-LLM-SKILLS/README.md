@@ -2,7 +2,7 @@
 
 > **Organization:** **Ruygrok Group**  
 > **Core Purpose:** The central skill collection designed for the collective actions towards developing and managing a platform, primarily geared towards websites and webapps.  
-> **Repository:** `LLM-SKILLS`  
+> **Repository:** `WEB-LLM-SKILLS`  
 > **Target Harnesses:** **Google Antigravity**, **Cursor IDE**, and **Claude Code**  
 > **Governance:** [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md) & [SKILL_COLLECTIONS_REFERENCE.md](./SKILL_COLLECTIONS_REFERENCE.md)  
 > **Git Commit Policy:** Manual Developer Commits (No Automated AI Commits)  
@@ -191,7 +191,7 @@ The Ruygrok Group platform architecture is structured across a decoupled, multi-
 
 ---
 
-## 4. How LLM-SKILLS Powers This Infrastructure
+## 4. How WEB-LLM-SKILLS Powers This Infrastructure
 
 The 231 skills and 45 specialized subagents in this repository map directly onto Ruygrok Group's platform stack:
 
@@ -224,7 +224,7 @@ The 231 skills and 45 specialized subagents in this repository map directly onto
 Every skill is maintained with 100% parity across our three daily-driver AI environments:
 
 ```
-LLM-SKILLS/
+WEB-LLM-SKILLS/
 ├── README.md                          <-- Ruygrok Group architecture & skill ecosystem map
 ├── SKILL_INTAKE_SOP.md                <-- Operational framework for bolting on skills
 ├── SKILL_COLLECTIONS_REFERENCE.md      <-- Living registry, intake logs, ideas backlog

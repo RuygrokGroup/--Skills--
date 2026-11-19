@@ -1,9 +1,9 @@
 # Skill Collections Reference & Intake Hub
 
 > **Central Knowledge Base & Living Registry**  
-> **Workspace:** `LLM-SKILLS` (Ruygrok Group Platform Development & Management Skill Collection)  
+> **Workspace:** `WEB-LLM-SKILLS` (Ruygrok Group Platform Development & Management Skill Collection)  
 > **Target Harnesses:** **Google Antigravity**, **Claude Code**, and **Cursor IDE**  
-> **Governing Framework:** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)  
+> **Governing Framework:** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md)  
 > **Operating Strategy:** Selective Cherry-Picking (Lean, High-Signal Core) + 100% Multi-Harness Parity  
 > **Git Commit Policy:** Manual User Commits Only (No Auto-Committing)  
 
@@ -11,13 +11,13 @@
 
 ## 1. Quick Links & Architecture
 
-- **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/skills) (79 curated elite skills)
-- **Archived Skills Directory:** [archive/legacy-skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/archive/legacy-skills) (159 preserved legacy skills)
-- **Google Antigravity Skills Directory:** [.agents/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.agents/skills) (79 skills, 100% parity)
-- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/skills) (79 skills, 100% parity)
-- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/.cursor/rules) (94 active .mdc rules, duplicate .md files purged)
-- **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/agents) (45 specialized agents)
+- **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md)
+- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/skills) (34 curated elite skills)
+- **Archived Skills Directory:** [archive/legacy-skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/archive/legacy-skills) (157 preserved legacy skills)
+- **Google Antigravity Skills Directory:** [.agents/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/.agents/skills) (34 skills, 100% parity)
+- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/.cursor/skills) (34 skills, 100% parity)
+- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/.cursor/rules) (86 active .mdc rules, zero mobile collisions)
+- **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/agents) (45 specialized agents)
 
 ---
 
@@ -25,10 +25,10 @@
 
 All skill harvesting, distillation, and integration follows five foundational rules:
 
-1. **Selective Cherry-Picking (Zero Bloat):** We do not dump entire external repos into `LLM-SKILLS`. We rigorously inspect incoming collections, discard redundant duplicates or low-value boilerplate, and extract only distinct, high-leverage capabilities.
-2. **Platform Stack Alignment:** Every skill must serve or enhance the Ruygrok Group platform infrastructure (React/Next.js, NestJS on Fastify, Rust, Python, Go, WorkOS, AWS Lambda, Neon Postgres, Cloudflare R2, Google Cloud Run, BigQuery). Unsupported legacy stacks are excluded.
+1. **Selective Cherry-Picking (Zero Bloat):** We do not dump entire external repos into `WEB-LLM-SKILLS`. We rigorously inspect incoming collections, discard redundant duplicates or low-value boilerplate, and extract only distinct, high-leverage capabilities.
+2. **Platform Stack Alignment:** Every skill must serve or enhance the Ruygrok Group platform infrastructure (React/Next.js, NestJS on Fastify, Rust, Python, Go, WorkOS, AWS Lambda, Neon Postgres, Cloudflare R2, Google Cloud Run, BigQuery). Unsupported legacy stacks are excluded, and native mobile/device skills are routed to `NATIVE-LLM-SKILLS`.
 3. **Multi-Harness Parity:** Every distilled skill is authored to run identically across **Google Antigravity**, **Claude Code**, and **Cursor IDE** without dialect drift.
-4. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
+4. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md).
 5. **Manual Commit Gate:** The assistant prepares, verifies, and stages changes, then formats the commit command for the user to review and execute. No automated git commits.
 
 ---
@@ -99,7 +99,7 @@ The entire skill collection directly anchors the engineering execution of the **
 
 | Collection Name | Location / URI | Focus Area | Status |
 | :--- | :--- | :--- | :---: |
-| **LLM-SKILLS Core** | [LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
+| **WEB-LLM-SKILLS Core** | [WEB-LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
 | **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Completed (6 Tier-1 Skills Ingested)** |
 | **Agent Skills** (Addy Osmani) | [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main) | Full lifecycle engineering from spec to ship: constraints, doubt, SDD, code simplification, source-driven. | **Completed (8 Tier-1 Skills Ingested)** |
 | **Andrej Karpathy Guidelines** | [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main) | Behavioral coding guardrails, defect prevention, simplicity first, surgical changes, goal-driven execution. | **Completed (1 Tier-1 Skill + Ref Distilled)** |
@@ -405,7 +405,7 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 
 Whenever you have a new skill collection folder to evaluate:
 1. Reference the folder path or repository in chat.
-2. We run the Phase 1 Reconnaissance scan per [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/LLM-SKILLS/SKILL_INTAKE_SOP.md).
+2. We run the Phase 1 Reconnaissance scan per [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md).
 3. We present the 4-Tier Audit Matrix for your approval before writing or porting any code.
 4. Approved Tier 1 & Tier 2 items are standardized into canonical `skills/<skill-name>/SKILL.md` with corresponding Cursor `.cursor/rules/` and `.cursor/skills/` entries for multi-harness parity.
 5. The entry is permanently tracked in this document under Section 4, linters/tests verify the files, and the conventional git commit command is provided for you to run manually (no automatic commits).

@@ -16,18 +16,14 @@ rules/
 │   ├── agents.md
 │   └── security.md
 ├── typescript/      # TypeScript/JavaScript specific
-├── angular/         # Angular specific
-├── vue/             # Vue 3 specific
-├── nuxt/            # Nuxt 4 specific
+├── react/           # React (Web) specific
+├── web/             # Web and frontend specific
 ├── python/          # Python specific
 ├── golang/          # Go specific
-├── web/             # Web and frontend specific
-├── react-native/    # React Native / Expo specific
-├── swift/           # Swift specific
-├── php/             # PHP specific
-├── ruby/            # Ruby / Rails specific
-└── arkts/           # HarmonyOS / ArkTS specific
+└── rust/            # Rust specific
 ```
+
+> **Note on Native Mobile:** Native device and mobile application rules (React Native, iOS, Android) have been migrated to the dedicated `NATIVE-LLM-SKILLS` repository to ensure zero rule collision with web applications.
 
 - **common/** contains universal principles — no language-specific code examples.
 - **Language directories** extend the common rules with framework-specific patterns, tools, and code examples. Each file references its common counterpart.
@@ -37,22 +33,16 @@ rules/
 ### Option 1: Install Script (Recommended)
 
 ```bash
-# Install common + one or more language-specific rule sets
+# Install common + one or more platform-specific rule sets
 ./install.sh typescript
-./install.sh angular
-./install.sh vue
-./install.sh nuxt
+./install.sh react
+./install.sh web
 ./install.sh python
 ./install.sh golang
-./install.sh web
-./install.sh react-native
-./install.sh swift
-./install.sh php
-./install.sh ruby
-./install.sh arkts
+./install.sh rust
 
 # Install multiple languages at once
-./install.sh typescript python
+./install.sh typescript python web
 ```
 
 ### Option 2: Manual Installation
@@ -74,19 +64,13 @@ mkdir -p ~/.claude/rules/ecc
 # Install common rules (required for all projects)
 cp -r rules/common ~/.claude/rules/ecc/
 
-# Install language-specific rules based on your project's tech stack
+# Install platform-specific rules based on your project's tech stack
 cp -r rules/typescript ~/.claude/rules/ecc/
-cp -r rules/angular ~/.claude/rules/ecc/
-cp -r rules/vue ~/.claude/rules/ecc/
-cp -r rules/nuxt ~/.claude/rules/ecc/
+cp -r rules/react ~/.claude/rules/ecc/
+cp -r rules/web ~/.claude/rules/ecc/
 cp -r rules/python ~/.claude/rules/ecc/
 cp -r rules/golang ~/.claude/rules/ecc/
-cp -r rules/web ~/.claude/rules/ecc/
-cp -r rules/react-native ~/.claude/rules/ecc/
-cp -r rules/swift ~/.claude/rules/ecc/
-cp -r rules/php ~/.claude/rules/ecc/
-cp -r rules/ruby ~/.claude/rules/ecc/
-cp -r rules/arkts ~/.claude/rules/ecc/
+cp -r rules/rust ~/.claude/rules/ecc/
 
 # Attention ! ! ! Configure according to your actual project requirements; the configuration here is for reference only.
 ```

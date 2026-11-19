@@ -2,7 +2,7 @@
 
 > **Document Type:** Operational Framework & Governance SOP  
 > **Status:** Active Standard  
-> **Repository:** `LLM-SKILLS` (Ruygrok Group Platform Development & Management Skill Collection)  
+> **Repository:** `WEB-LLM-SKILLS` (Ruygrok Group Platform Development & Management Skill Collection)  
 > **Target Harnesses:** **Google Antigravity**, **Claude Code**, and **Cursor IDE**  
 > **Operating Strategy:** Selective Cherry-Picking, Modular Bolt-On Integration, 100% Multi-Harness Parity  
 > **Git Commit Policy:** **STRICTLY MANUAL USER COMMITS (NO AUTO-COMMITTING)**  
@@ -29,7 +29,7 @@ This Standard Operating Procedure defines the exact, repeatable workflow for ana
 
 ## 2. Ruygrok Group Platform Infrastructure & Stack Alignment Gate
 
-Every candidate skill evaluated for ingestion into `LLM-SKILLS` must strictly align with the **Ruygrok Group Platform Infrastructure**. Skills targeting obsolete or unapproved stacks (e.g., PHP/Laravel, legacy Java/Spring, .NET, native mobile) are categorized as **Tier 4 (Out-of-Scope)** and excluded. Skills that enhance the following 5 platform infrastructure pillars are prioritized:
+Every candidate skill evaluated for ingestion into `WEB-LLM-SKILLS` must strictly align with the **Ruygrok Group Platform Infrastructure**. Skills targeting obsolete or unapproved stacks (e.g., PHP/Laravel, legacy Java/Spring, .NET) are categorized as **Tier 4 (Out-of-Scope)** and excluded. Skills targeting native mobile or device operating systems (iOS/Swift, Android/Kotlin, React Native) are routed to the separate, standalone `NATIVE-LLM-SKILLS` repository. Skills that enhance the following 5 platform infrastructure pillars are prioritized:
 
 ### 1. Frontend Stack
 - **Core Stack:** **React with Next.js** + **TypeScript**.
@@ -141,7 +141,7 @@ Each candidate skill or technique must be assigned to one of four tiers:
 
 | Tier | Classification | Definition | Action Required |
 | :---: | :--- | :--- | :--- |
-| **Tier 1** | **Novel Capability** | Solves a critical problem not covered by any existing skill or agent in `LLM-SKILLS`. | **Extract & Port** into `skills/<skill-name>/` with full multi-harness parity. |
+| **Tier 1** | **Novel Capability** | Solves a critical problem not covered by any existing skill or agent in `WEB-LLM-SKILLS`. | **Extract & Port** into `skills/<skill-name>/` with full multi-harness parity. |
 | **Tier 2** | **Upgrade / Refinement** | Improves an existing skill with superior prompts, tighter constraints, or better edge-case handling. | **Merge Delta** into existing `skills/<skill-name>/SKILL.md` without duplicating. |
 | **Tier 3** | **Redundant Duplicate** | Equivalent functionality already exists in our active skills or agents. | **Log & Dismiss**; note why it was omitted in the intake review. |
 | **Tier 4** | **Out-of-Scope / Overhead** | Tied to unsupported tech stacks, bloated marketing prompts, or proprietary SaaS tools. | **Exclude** from extraction. |
@@ -250,7 +250,7 @@ When evaluating a new collection folder, use this standard template in `SKILL_CO
 ## 6. Harness Governance & File Placement Map
 
 ```
-LLM-SKILLS/
+WEB-LLM-SKILLS/
 ├── SKILL_INTAKE_SOP.md                <-- Ingestion SOP & governance rules
 ├── SKILL_COLLECTIONS_REFERENCE.md      <-- Living registry, intake logs, ideas backlog
 ├── README.md                          <-- Ruygrok Group Platform Architecture & Skill Map

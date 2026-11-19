@@ -1,5 +1,5 @@
 /**
- * Integrity test suite for Frontend-Extra-Skills ingestion into LLM-SKILLS.
+ * Integrity test suite for Frontend-Extra-Skills ingestion into WEB-LLM-SKILLS.
  * Verifies multi-harness parity, frontmatter validity, negative triggers,
  * breakpoint geometry, Core Web Vitals, Data Contract states, and Unicode safety.
  */
