@@ -106,6 +106,7 @@ function runTests() {
 
   if (test('resolveAgentDataHome uses projectDir + .cursor/ecc-agent-data.json', () => {
     const projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ecc-agent-data-home-project-'));
+    const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ecc-agent-data-home-user-'));
     const cursorDir = path.join(projectDir, '.cursor');
     fs.mkdirSync(cursorDir, { recursive: true });
     fs.writeFileSync(
@@ -120,16 +121,19 @@ function runTests() {
           ECC_AGENT_DATA_HOME: undefined,
           CURSOR_VERSION: undefined,
           CURSOR_PROJECT_DIR: undefined,
+          HOME: homeDir,
+          USERPROFILE: undefined,
         }, () => {
           const agentDataHome = require('../../scripts/lib/agent-data-home');
           assert.strictEqual(
             agentDataHome.resolveAgentDataHome({ projectDir }),
-            path.join(os.homedir(), '.cursor', 'ecc')
+            path.join(fs.realpathSync(homeDir), '.cursor', 'ecc')
           );
         });
       });
     } finally {
       fs.rmSync(projectDir, { recursive: true, force: true });
+      fs.rmSync(homeDir, { recursive: true, force: true });
     }
   })) passed++; else failed++;
 

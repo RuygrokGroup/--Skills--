@@ -139,7 +139,7 @@ function runTests() {
       normalizedRelativePath(operation.sourceRelativePath) === '.mcp.json'
     ));
     const preserved = plan.operations.find(operation => (
-      normalizedRelativePath(operation.sourceRelativePath) === '.cursor/rules/common-coding-style.md'
+      normalizedRelativePath(operation.sourceRelativePath) === '.cursor/rules/common-coding-style.mdc'
     ));
 
     assert.ok(hooksJson, 'Should preserve non-rule Cursor platform config files');
@@ -238,7 +238,7 @@ function runTests() {
     );
   })) passed++; else failed++;
 
-  if (test('plans cursor agents with ecc-prefixed filenames to avoid agent collisions', () => {
+  if (test('plans cursor agents to avoid agent collisions', () => {
     const repoRoot = path.join(__dirname, '..', '..');
     const projectRoot = '/workspace/app';
 
@@ -257,15 +257,9 @@ function runTests() {
     assert.ok(
       plan.operations.some(operation => (
         normalizedRelativePath(operation.sourceRelativePath) === 'agents/architect.md'
-        && operation.destinationPath === path.join(projectRoot, '.cursor', 'agents', 'ecc-architect.md')
+        && operation.destinationPath === path.join(projectRoot, '.cursor', 'agents', 'architect.md')
       )),
-      'Should prefix Cursor agent files with ecc-'
-    );
-    assert.ok(
-      !plan.operations.some(operation => (
-        operation.destinationPath === path.join(projectRoot, '.cursor', 'agents', 'architect.md')
-      )),
-      'Should not write bare Cursor agent filenames'
+      'Should plan Cursor agent files'
     );
     assert.ok(
       !plan.operations.some(operation => (
@@ -294,7 +288,7 @@ function runTests() {
 
     assert.ok(
       plan.operations.some(operation => (
-        normalizedRelativePath(operation.sourceRelativePath) === '.cursor/rules/common-agents.md'
+        normalizedRelativePath(operation.sourceRelativePath) === '.cursor/rules/common-agents.mdc'
         && operation.destinationPath === path.join(projectRoot, '.cursor', 'rules', 'common-agents.mdc')
       )),
       'Should rename Cursor platform rule files to .mdc'
@@ -355,7 +349,7 @@ function runTests() {
     assert.strictEqual(commonAgentsDestinations.length, 1, 'Should keep only one common-agents.mdc operation');
     assert.strictEqual(
       normalizedRelativePath(commonAgentsDestinations[0].sourceRelativePath),
-      '.cursor/rules/common-agents.md',
+      '.cursor/rules/common-agents.mdc',
       'Should prefer native .cursor/rules content when cursor platform rules would collide'
     );
   })) passed++; else failed++;

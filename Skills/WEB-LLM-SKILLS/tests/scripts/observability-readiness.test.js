@@ -237,13 +237,13 @@ function runTests() {
 
     try {
       seedMinimalRepo(projectRoot, {
-        'ecc2/src/observability/mod.rs': 'ToolCallEvent only'
+        'scripts/hooks/session-activity-tracker.js': null
       });
       const report = buildReport(projectRoot);
 
       assert.strictEqual(report.ready, false);
-      assert.ok(report.top_actions.some(action => action.id === 'ecc2-tool-risk-ledger'));
-      assert.ok(report.checks.some(check => check.id === 'ecc2-tool-risk-ledger' && !check.pass));
+      assert.ok(report.top_actions.some(action => action.id === 'tool-activity-tracking'));
+      assert.ok(report.checks.some(check => check.id === 'tool-activity-tracking' && !check.pass));
     } finally {
       cleanup(projectRoot);
     }

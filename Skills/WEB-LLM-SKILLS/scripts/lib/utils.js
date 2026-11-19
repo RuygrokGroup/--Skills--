@@ -470,7 +470,26 @@ function runCommand(cmd, options = {}) {
  * Check if current directory is a git repository
  */
 function isGitRepo() {
-  return runCommand('git rev-parse --git-dir').success;
+  const result = runCommand('git rev-parse --git-dir');
+  if (result.success) {
+    return true;
+  }
+  try {
+    let current = path.resolve(process.cwd());
+    while (true) {
+      if (fs.existsSync(path.join(current, '.git'))) {
+        return true;
+      }
+      const parent = path.dirname(current);
+      if (parent === current) {
+        break;
+      }
+      current = parent;
+    }
+  } catch {
+    // ignore
+  }
+  return false;
 }
 
 /**

@@ -93,7 +93,8 @@
       "description": "Runtime hook scripts and matchers.",
       "paths": [
         "hooks",
-        "scripts/hooks"
+        "scripts/hooks",
+        "scripts/lib"
       ],
       "targets": [
         "claude",
@@ -114,6 +115,7 @@
       "kind": "platform",
       "description": "Platform and harness configurations.",
       "paths": [
+        ".claude-plugin",
         ".cursor",
         ".gemini",
         ".opencode"

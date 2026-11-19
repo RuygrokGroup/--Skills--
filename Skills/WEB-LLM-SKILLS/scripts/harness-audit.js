@@ -216,7 +216,7 @@ function hasFileWithExtension(rootDir, relativeDir, extensions) {
 
 function detectTargetMode(rootDir) {
   const packageJson = safeParseJson(safeRead(rootDir, 'package.json'));
-  if (packageJson?.name === 'everything-claude-code') {
+  if (packageJson?.name === 'everything-claude-code' || packageJson?.name === 'ruygrok-group') {
     return 'repo';
   }
 

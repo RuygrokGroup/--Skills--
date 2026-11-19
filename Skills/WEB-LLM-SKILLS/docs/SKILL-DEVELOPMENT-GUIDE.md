@@ -908,9 +908,9 @@ npm run test:e2e
 
 ## Additional Resources
 
-- [CONTRIBUTING.md](../CONTRIBUTING.md) - General contribution guidelines
+- [AGENTS.md](../AGENTS.md) - Operating guidelines and agent definitions
 - [project-guidelines-template](./examples/project-guidelines-template.md) - Project-specific skill template
-- [coding-standards](../skills/coding-standards/SKILL.md) - Example of standards skill
+- [karpathy-guidelines](../skills/karpathy-guidelines/SKILL.md) - Example of standards skill
 - [tdd-workflow](../skills/tdd-workflow/SKILL.md) - Example of workflow skill
 - [security-review](../skills/security-review/SKILL.md) - Example of domain knowledge skill
 

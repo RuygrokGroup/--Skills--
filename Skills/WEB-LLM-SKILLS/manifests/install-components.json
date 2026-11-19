@@ -258,7 +258,7 @@
     {
       "id": "capability:machine-learning",
       "family": "capability",
-      "description": "Machine learning engineering guidance and review.",
+      "description": "Machine learning engineering and PyTorch guidance.",
       "modules": [
         "framework-language"
       ]

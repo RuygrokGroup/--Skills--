@@ -255,5 +255,5 @@ Hook logic is implemented in Node.js scripts for cross-platform behavior on Wind
 ## Related
 
 - [rules/common/hooks.md](../rules/common/hooks.md) — Hook architecture guidelines
-- [skills/strategic-compact/](../skills/strategic-compact/) — Strategic compaction skill
+- [rules/common/coding-style.md](../rules/common/coding-style.md) — Coding style and compaction guidance
 - [scripts/hooks/](../scripts/hooks/) — Hook script implementations

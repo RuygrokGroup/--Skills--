@@ -5,6 +5,8 @@
  */
 
 const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
@@ -261,14 +263,24 @@ function runTests() {
 
   if (test('--dry-run works with implicit install routing', () => {
     const eccJs = path.resolve(__dirname, '..', '..', 'scripts', 'ecc.js');
-    const result = spawnSync(process.execPath, [eccJs, '--dry-run', '--json', 'typescript'], {
-      encoding: 'utf8',
-      env: { ...process.env },
-    });
-    assert.strictEqual(result.status, 0, `Expected exit 0, got ${result.status}: ${result.stderr}`);
-    const payload = JSON.parse(result.stdout);
-    assert.strictEqual(payload.dryRun, true, 'Expected dryRun=true in JSON output');
-    assert.deepStrictEqual(payload.plan.legacyLanguages, ['typescript']);
+    const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'dry-run-home-'));
+    try {
+      const result = spawnSync(process.execPath, [eccJs, '--dry-run', '--json', 'typescript'], {
+        encoding: 'utf8',
+        maxBuffer: 10 * 1024 * 1024,
+        env: {
+          ...process.env,
+          HOME: tmpHome,
+          USERPROFILE: tmpHome,
+        },
+      });
+      assert.strictEqual(result.status, 0, `Expected exit 0, got ${result.status}: ${result.error ? result.error.stack : ''} ${result.stderr} ${result.signal}`);
+      const payload = JSON.parse(result.stdout);
+      assert.strictEqual(payload.dryRun, true, 'Expected dryRun=true in JSON output');
+      assert.deepStrictEqual(payload.plan.legacyLanguages, ['typescript']);
+    } finally {
+      fs.rmSync(tmpHome, { recursive: true, force: true });
+    }
   })) passed++; else failed++;
 
   console.log(`\nResults: ${passed} passed, ${failed} failed`);

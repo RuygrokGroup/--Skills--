@@ -1,0 +1,25 @@
+{
+  "name": "ruygrok-group",
+  "version": "2.1.0",
+  "description": "Ruygrok Group multi-agent and skill collection with 100% multi-harness parity across Google Antigravity, Cursor IDE, and Claude Code (45 agents, 42 skills, 83 legacy command shims).",
+  "author": {
+    "name": "Alexander Ruygrok"
+  },
+  "homepage": "https://github.com/ruygrok-group/skills",
+  "repository": "https://github.com/ruygrok-group/skills.git",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "agents",
+    "skills",
+    "hooks",
+    "rules",
+    "tdd",
+    "code-review",
+    "security",
+    "workflow",
+    "automation"
+  ],
+  "skills": "./skills/",
+  "commands": "./commands/"
+}

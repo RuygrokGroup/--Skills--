@@ -81,6 +81,9 @@ for (const testFile of testFiles) {
   for (const key of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', 'GIT_PREFIX']) {
     delete childEnv[key];
   }
+  if (fs.existsSync('/Library/Developer/CommandLineTools/usr/bin')) {
+    childEnv.PATH = `/Library/Developer/CommandLineTools/usr/bin:${childEnv.PATH || ''}`;
+  }
 
   const result = spawnSync('node', [testPath], {
     encoding: 'utf8',

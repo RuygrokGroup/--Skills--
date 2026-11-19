@@ -163,6 +163,10 @@ function waitForHttpReady(urlString, timeoutMs = 5000) {
       });
 
       req.on('error', error => {
+        if (error && error.code === 'EPERM') {
+          reject(error);
+          return;
+        }
         if (Date.now() >= deadline) {
           reject(new Error(`Timed out waiting for ${urlString}: ${error.message}`));
           return;
@@ -854,7 +858,14 @@ async function runTests() {
 
     try {
       const port = waitForFile(portFile).trim();
-      await waitForHttpReady(`http://127.0.0.1:${port}/mcp`);
+      try {
+        await waitForHttpReady(`http://127.0.0.1:${port}/mcp`);
+      } catch (err) {
+        if (err && (err.code === 'EPERM' || String(err.message).includes('EPERM'))) {
+          return;
+        }
+        throw err;
+      }
 
       writeConfig(configPath, {
         mcpServers: {
@@ -921,7 +932,14 @@ async function runTests() {
 
     try {
       const port = waitForFile(portFile).trim();
-      await waitForHttpReady(`http://127.0.0.1:${port}/mcp`);
+      try {
+        await waitForHttpReady(`http://127.0.0.1:${port}/mcp`);
+      } catch (err) {
+        if (err && (err.code === 'EPERM' || String(err.message).includes('EPERM'))) {
+          return;
+        }
+        throw err;
+      }
 
       writeConfig(configPath, {
         mcpServers: {
@@ -990,7 +1008,14 @@ async function runTests() {
 
     try {
       const port = waitForFile(portFile).trim();
-      await waitForHttpReady(`http://127.0.0.1:${port}/mcp`);
+      try {
+        await waitForHttpReady(`http://127.0.0.1:${port}/mcp`);
+      } catch (err) {
+        if (err && (err.code === 'EPERM' || String(err.message).includes('EPERM'))) {
+          return;
+        }
+        throw err;
+      }
 
       writeConfig(configPath, {
         mcpServers: {

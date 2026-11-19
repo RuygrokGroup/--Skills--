@@ -77,11 +77,7 @@ async function main() {
   }
 
   // Ensure learned skills directory exists
-  try {
-    ensureDir(learnedSkillsPath);
-  } catch (err) {
-    // Graceful fallback if permission denied in sandboxed/restricted environment
-  }
+  ensureDir(learnedSkillsPath);
 
   if (!transcriptPath || !fs.existsSync(transcriptPath)) {
     process.exit(0);

@@ -11,7 +11,10 @@ const { spawnSync } = require('child_process');
 const SCRIPT = path.join(__dirname, '..', '..', 'scripts', 'ecc.js');
 
 function runCli(args, options = {}) {
+  const defaultHome = fs.mkdtempSync(path.join(os.tmpdir(), 'ecc-cli-home-'));
   const envOverrides = {
+    HOME: defaultHome,
+    USERPROFILE: defaultHome,
     ...(options.env || {}),
   };
 
