@@ -112,11 +112,7 @@ Confirm the save location before writing files.
 ## Agent Delegation
 
 This command invokes:
-- `marketing-agent` — campaign planning and copy production
-- `brand-voice` — voice capture when tone needs locking across multiple outputs
-- `content-engine` — platform-native social content production
-- `crosspost` — multi-platform distribution
-- `market-research` — deep audience or competitive intelligence
+- `marketing-agent` — campaign planning, copy production, and platform distribution
 
 ## Related Commands
 

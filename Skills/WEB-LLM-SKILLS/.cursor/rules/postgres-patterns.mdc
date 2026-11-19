@@ -1,0 +1,9 @@
+---
+description: "PostgreSQL database patterns for query optimization, schema design, indexing, and security. Based on Supabase best practices."
+alwaysApply: false
+---
+
+# postgres-patterns Skill Trigger
+
+Activates the canonical postgres-patterns workflow standard.
+Points to canonical skill: skills/postgres-patterns/SKILL.md

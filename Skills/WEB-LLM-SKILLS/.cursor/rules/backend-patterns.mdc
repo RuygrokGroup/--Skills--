@@ -1,0 +1,9 @@
+---
+description: "Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes."
+alwaysApply: false
+---
+
+# backend-patterns Skill Trigger
+
+Activates the canonical backend-patterns workflow standard.
+Points to canonical skill: skills/backend-patterns/SKILL.md

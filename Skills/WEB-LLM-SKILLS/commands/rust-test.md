@@ -305,4 +305,4 @@ cargo test --no-fail-fast
 ## Related
 
 - Skill: `skills/backend-patterns/`
-- Skill: `skills/backend-patterns/`
+- Skill: `skills/verification-loop/`

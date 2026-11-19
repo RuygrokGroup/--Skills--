@@ -1,0 +1,9 @@
+---
+description: "A comprehensive verification system for Claude Code sessions."
+alwaysApply: false
+---
+
+# verification-loop Skill Trigger
+
+Activates the canonical verification-loop workflow standard.
+Points to canonical skill: skills/verification-loop/SKILL.md

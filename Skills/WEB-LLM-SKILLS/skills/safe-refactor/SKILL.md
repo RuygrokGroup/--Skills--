@@ -20,9 +20,9 @@ Trigger this skill whenever:
 
 ## Negative Triggers (When NOT to Use)
 
-- Adding new user-facing functionality or changing business logic (use `lean-build` or `tdd-workflow`)
+- Adding new user-facing functionality or changing business logic (use `tdd-workflow`)
 - Fixing incorrect runtime behavior or defects (use `surgical-patch`)
-- Cleaning dead code without restructuring (use `refactor-cleaner`)
+- Cleaning dead code without restructuring (use `safe-refactor`)
 
 ---
 

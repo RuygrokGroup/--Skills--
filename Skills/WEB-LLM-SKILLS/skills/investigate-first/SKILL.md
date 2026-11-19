@@ -21,7 +21,7 @@ Trigger this skill whenever:
 ## Negative Triggers (When NOT to Use)
 
 - The root cause is already proven and known (use `surgical-patch`)
-- Routine feature implementation from clear specifications (use `lean-build` or `tdd-workflow`)
+- Routine feature implementation from clear specifications (use `tdd-workflow`)
 - Syntactic or typo fixes where the issue is self-evident
 
 ---

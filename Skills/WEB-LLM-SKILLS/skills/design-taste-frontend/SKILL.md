@@ -33,9 +33,9 @@ The skill operates from the `skills/design-taste-frontend/` directory. It requir
 
 ### Negative Triggers (When NOT to Use)
 - **Backend Architecture & APIs:** Do NOT trigger for NestJS controllers, Fastify plugins, AWS Lambda serverless handlers, or REST/GraphQL endpoint logic (use `backend-patterns` or `api-design`).
-- **Database Engineering:** Do NOT trigger for Neon Postgres schemas, Drizzle ORM queries, migrations, or SQL optimization (use `database-reviewer` or `database-migrations`).
-- **DevOps, Cloud & CI/CD:** Do NOT trigger for Cloudflare Worker routing, Docker configs, GitHub Actions, or deployment pipelines.
-- **Video Editing & Music Videos:** Do NOT trigger for music video direction, video pacing, or angelcore edits (use `taste` or `remotion-video-creation`).
+- **Database Engineering:** Do NOT trigger for Neon Postgres schemas, Drizzle ORM queries, migrations, or SQL optimization (use `postgres-patterns`).
+- **DevOps, Cloud & CI/CD:** Do NOT trigger for Cloudflare Worker routing, Docker configs, GitHub Actions, or deployment pipelines (use `docker-patterns`).
+- **Video Editing & Music Videos:** Do NOT trigger for music video direction, video pacing, or angelcore edits (use dedicated media workflows).
 - **Micro-Redline Detail Fixes:** For quick 9-pass surgical styling remediation without a full site build, consider `unslop`.
 
 ---
@@ -48,7 +48,12 @@ These nine rules take precedence over everything else in this skill:
 2. **Every Visual Draws:** Every visual must render fully at `1440`, `1024`, `768`, and `390` viewport widths—never an empty canvas or blank placeholder.
 3. **One Section Per Screen:** At desktop (`1440x900`), the hero stands alone on the first screen. Every subsequent section is exactly one or two screens tall (`--h: 1` or `2`). No secondary section heading may peek over the fold. (The sole exception is a live `photo-chapters` section spanning 3–4 screens).
 4. **Equal Left and Right Content Edges:** All content blocks anchor strictly to container `.wrap` boundary lines or the grid columns. Sideways horizontal scrolling or asymmetrical margins are strict failures.
-5. **Quiet Micro-Interactions:** Linked cards lift 2px, photos zoom 1.02–1.03 within their frames, buttons step on hover and press on click, underlines draw smoothly, card loops cycle in 2.5–4s (restarting on hover). No gratuitous 3D tilting, carousel wheels, or auto-cycling timed tabs. Every hero enters once on load (`data-enter`), and every page features 1–2 dealt creative moments.
+5. **Quiet Micro-Interactions & Motion Discipline:**
+   - Linked cards lift 2px, photos zoom 1.02–1.03 within their frames, buttons step on hover and press on click (`transform: scale(0.97)` on `:active`), underlines draw smoothly, card loops cycle in 2.5–4s (restarting on hover).
+   - **The Raycast Principle:** Never animate keyboard shortcuts or command palettes (`animation: none`).
+   - **Physical Origin:** Tooltips, popovers, and floating menus scale from their trigger origin (`var(--transform-origin)`), entering from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
+   - **Stagger Restraint:** Stagger delays are 30–80ms non-uniform cascading; stagger is decorative and must never block interaction.
+   - No gratuitous 3D tilting, carousel wheels, or auto-cycling timed tabs. Every hero enters once on load (`data-enter`), and every page features 1–2 dealt creative moments.
 6. **Real Photographs Over Stock:** Genuine photographs where they fit; licensed stand-in photographs when the client has none (clearly logged in the build report). Never use generic stock models passed off as real employees.
 7. **Authentic Product UI & Real Brand Icons:** Software and tech pages feature live, rewritten HTML UI fragments (`assets/ui/`) and pulsing node diagrams (`assets/diagrams/`). Brand icons use authentic, full-color SVGs resolved by `scripts/icons.mjs`—never hand-drawn lookalikes.
 8. **Trade-Calibrated Effect Budgeting:** Shader grounds (`assets/effects/`) and scroll scenes (`assets/scenes/`) are strictly confined to **Software, Gaming, and Tech** pages, capped at a maximum of 4 live WebGL contexts with static mobile/reduced-motion fallbacks. Places, cafes, bakeries, hotels, shops, and professional services receive photographs and typography with **zero WebGL**.

@@ -1,0 +1,9 @@
+---
+description: "Use this skill when writing new features, fixing bugs, or refactoring code. Enforces test-driven development with 80%+ coverage including unit, integration, and E2E tests."
+alwaysApply: false
+---
+
+# tdd-workflow Skill Trigger
+
+Activates the canonical tdd-workflow workflow standard.
+Points to canonical skill: skills/tdd-workflow/SKILL.md

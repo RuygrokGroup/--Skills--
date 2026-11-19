@@ -1,0 +1,9 @@
+---
+description: "Docker and Docker Compose patterns for local development, container security, networking, volume strategies, and multi-service orchestration."
+alwaysApply: false
+---
+
+# docker-patterns Skill Trigger
+
+Activates the canonical docker-patterns workflow standard.
+Points to canonical skill: skills/docker-patterns/SKILL.md

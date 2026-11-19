@@ -12,11 +12,8 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](./skills) (34 curated elite skills)
-- **Archived Skills Directory:** [archive/legacy-skills/](./archive/legacy-skills) (201 preserved legacy skills)
-- **Google Antigravity Skills Directory:** [.agents/skills/](./.agents/skills) (34 skills, 100% parity)
-- **Cursor Skills Directory:** [.cursor/skills/](./.cursor/skills) (34 skills, 100% parity)
-- **Cursor Rules Directory:** [.cursor/rules/](./.cursor/rules) (86 active .mdc rules, zero mobile collisions)
+- **Active Canonical Skills Directory:** [skills/](./skills) (42 curated high-density skills — single source of truth across all harnesses)
+- **Cursor Rules Directory:** [.cursor/rules/](./.cursor/rules) (Zero baseline token tax, scoped .mdc triggers)
 - **Active Subagents Directory:** [agents/](./agents) (45 specialized agents)
 
 ---

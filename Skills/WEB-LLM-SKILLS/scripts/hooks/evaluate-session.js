@@ -55,9 +55,6 @@ async function main() {
   // Get script directory to find config
   const scriptDir = __dirname;
   let configFile = path.join(scriptDir, '..', '..', 'skills', 'continuous-learning', 'config.json');
-  if (!fs.existsSync(configFile)) {
-    configFile = path.join(scriptDir, '..', '..', 'archive', 'legacy-skills', 'continuous-learning', 'config.json');
-  }
 
   // Default configuration
   let minSessionLength = 10;

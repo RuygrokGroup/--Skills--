@@ -1,0 +1,9 @@
+---
+description: "NestJS architecture patterns for modules, controllers, providers, DTO validation, guards, interceptors, config, and production-grade TypeScript backends."
+alwaysApply: false
+---
+
+# nestjs-patterns Skill Trigger
+
+Activates the canonical nestjs-patterns workflow standard.
+Points to canonical skill: skills/nestjs-patterns/SKILL.md

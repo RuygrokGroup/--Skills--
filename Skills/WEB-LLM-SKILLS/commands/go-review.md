@@ -145,4 +145,4 @@ Recommendation: FAIL: Block merge until CRITICAL issue is fixed
 ## Related
 
 - Agent: `agents/go-reviewer.md`
-- Skills: `skills/backend-patterns/`, `skills/backend-patterns/`
+- Skills: `skills/backend-patterns/`

@@ -157,6 +157,22 @@ export function ZeroValueNumberInput({
 
 ---
 
+### D. Micro-Interactions & Motion Discipline (Emil Kowalski Standards)
+- **The Raycast Principle (High-Frequency Speed):** Never animate keyboard-initiated actions (command palettes, shortcut toggles, search modals) or high-frequency triggers repeated 100+ times/day. For power tools, immediate visual appearance (`animation: none`) beats any transition.
+- **Physical Origin:** Popovers, dropdown menus, and tooltips must scale from their trigger element origin using `transform-origin: var(--transform-origin)` or Base UI anchor coordinates—never from center. (Modals and full-screen dialogs stay centered).
+- **No Apparition (`scale(0.95)` Entry):** Real physical elements never appear from a single microscopic dot. Floating elements enter from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
+- **Asymmetric Enter/Exit Timing:** Press is slow and deliberate when deciding (hold-to-delete: 2s linear), but release is snappy (200ms ease-out). In general transitions, exits must be faster than entrances (e.g., enter 250ms, exit 180-200ms).
+- **Tactile Feedback Floor:** Interactive buttons and clickable control surfaces must provide immediate feedback on `:active`:
+  ```css
+  button:active, [role="button"]:active {
+    transform: scale(0.97);
+    transition: transform 50ms var(--ease-out);
+  }
+  ```
+- **Gesture Interruptibility:** Drag, swipe, and sheet interactions must track the pointer 1:1 during touch without easing. Release finishes with a velocity-seeded spring. **Never use CSS `@keyframes` on draggable surfaces**—keyframes cannot be caught mid-flight and cause jumps.
+
+---
+
 ## 5. The Four Pillars of Frontend Architecture
 
 ### Pillar 1: Content (Material)
@@ -210,7 +226,49 @@ export type DataContractState<T> =
 
 ---
 
-## 6. Anti-Patterns & Quality Checks
+## 6. Mobile-Native Web Ergonomics & Touch Floor
+
+Every mobile-facing web application or responsive view must ship with the mobile ergonomics baseline before the first component renders. These zero-dependency rules eliminate the "browser tells" that make webapps feel sluggish on phones:
+
+### Baseline Mobile Standards
+- **Viewport Meta Baseline:** Mandate `viewport-fit=cover` and `interactive-widget=resizes-content` to enable full-bleed notch design and software keyboard shrinking:
+  ```html
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+  ```
+- **Sticky Hover Elimination:** Never leave un-gated `:hover` styles on mobile. Touch devices have no hover state and faking it leaves buttons permanently highlighted. Wrap all hover rules in:
+  ```css
+  @media (hover: hover) and (pointer: fine) {
+    /* all interactive hover styles live here */
+  }
+  ```
+- **Tap Highlight & Latency Elimination:** Remove the 300ms tap delay and mobile tap flashes:
+  ```css
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+  ```
+- **Input Auto-Zoom Elimination:** Inputs with font size below 16px cause iOS Safari and mobile Chrome to forcefully zoom the viewport. Maintain a strict 16px floor:
+  ```css
+  input, textarea, select {
+    font-size: 16px;
+  }
+  ```
+  *(Never use `user-scalable=no` or `maximum-scale=1`—that breaks accessibility).*
+- **Dynamic Viewport Height Standards:**
+  - Application Shells / Bottom Navigation: Use `100dvh` (adapts dynamically as URL bar shrinks).
+  - Marketing Heroes: Use `100svh` (prevents jarring layout shifts while the user scrolls).
+- **Overscroll Hijack Prevention:** For full-screen app shells and sheet components, apply `overscroll-behavior: none` to prevent pull-to-refresh from hijacking gesture scrolling.
+- **Hardware Test Mandate:** Desktop device emulation cannot reproduce sticky hover, tap delay, safe-area notches, or software keyboards. All touch interactions must be verified on physical hardware.
+
+---
+
+## 7. Anti-Patterns & Quality Checks
 
 | Anti-Pattern | Severity | Remediation |
 | :--- | :---: | :--- |
@@ -219,3 +277,7 @@ export type DataContractState<T> =
 | `[BAD]` Unhandled empty or error states | `[HIGH]` | Implement full 5-state `DataContractState<T>` matrix. |
 | `[BAD]` Discarding user form context on error | `[HIGH]` | Use modal error popup with inline retry loop preserving context. |
 | `[BAD]` Missing `0` clear on number input focus | `[MEDIUM]` | Apply `ZeroValueNumberInput` focus/blur cycle. |
+| `[BAD]` Ungated `:hover` on mobile touch targets | `[HIGH]` | Wrap in `@media (hover: hover) and (pointer: fine)`. |
+| `[BAD]` Input font-size < 16px causing mobile zoom | `[HIGH]` | Set minimum 16px on inputs, textareas, and selects. |
+| `[BAD]` 100vh on mobile app shell or bottom-pinned UI | `[HIGH]` | Use 100dvh for app shells; 100svh for marketing heroes. |
+| `[BAD]` Animating keyboard-initiated actions | `[MEDIUM]` | Raycast Principle: use instant transitions (animation: none). |

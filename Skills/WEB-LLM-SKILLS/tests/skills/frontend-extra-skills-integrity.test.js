@@ -18,19 +18,7 @@ const CANONICAL_SKILLS = [
 ];
 
 function resolveSkillFile(skill, subpath = 'SKILL.md') {
-  const activePath = path.join(ROOT, 'skills', skill, subpath);
-  if (fs.existsSync(activePath)) return activePath;
-  const legacyPath = path.join(ROOT, 'archive', 'legacy-skills', skill, subpath);
-  if (fs.existsSync(legacyPath)) return legacyPath;
-  return activePath;
-}
-
-function resolveCursorSkillFile(skill, subpath = 'SKILL.md') {
-  const activePath = path.join(ROOT, '.cursor', 'skills', skill, subpath);
-  if (fs.existsSync(activePath)) return activePath;
-  const legacyPath = path.join(ROOT, 'archive', 'legacy-skills', skill, subpath);
-  if (fs.existsSync(legacyPath)) return legacyPath;
-  return activePath;
+  return path.join(ROOT, 'skills', skill, subpath);
 }
 
 describe('Frontend-Extra-Skills Integrity Suite', () => {
@@ -47,20 +35,13 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
     }
   });
 
-  test('multi-harness parity: .cursor/rules and .cursor/skills mirrors exist', () => {
+  test('multi-harness parity: .cursor/rules triggers exist with zero token tax', () => {
     for (const skill of CANONICAL_SKILLS) {
       const rulePath = path.join(ROOT, '.cursor', 'rules', `${skill}.mdc`);
       assert.ok(fs.existsSync(rulePath), `Cursor rule missing: ${rulePath}`);
       const ruleContent = fs.readFileSync(rulePath, 'utf8');
       assert.match(ruleContent, /^---\s*\ndescription:/, `${rulePath} must have Cursor frontmatter`);
       assert.match(ruleContent, /alwaysApply:\s*false/, `${rulePath} must have alwaysApply: false`);
-
-      const cursorSkillPath = resolveCursorSkillFile(skill);
-      assert.ok(fs.existsSync(cursorSkillPath), `Cursor native skill missing: ${cursorSkillPath}`);
-      const cursorSkillContent = fs.readFileSync(cursorSkillPath, 'utf8');
-      assert.match(cursorSkillContent, /^---\s*\nname:/, `${cursorSkillPath} must have frontmatter`);
-      const canonicalContent = fs.readFileSync(resolveSkillFile(skill), 'utf8');
-      assert.strictEqual(cursorSkillContent, canonicalContent, `${skill} Cursor native skill must be an exact mirror of canonical skill`);
     }
   });
 
@@ -120,7 +101,6 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
       const files = [
         resolveSkillFile(skill),
         path.join(ROOT, '.cursor', 'rules', `${skill}.mdc`),
-        resolveCursorSkillFile(skill),
       ];
       for (const file of files) {
         const content = fs.readFileSync(file, 'utf8');

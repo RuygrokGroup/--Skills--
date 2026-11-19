@@ -1,0 +1,9 @@
+---
+description: "Pythonic idioms, PEP 8 standards, type hints, and best practices for building robust, efficient, and maintainable Python applications."
+alwaysApply: false
+---
+
+# python-patterns Skill Trigger
+
+Activates the canonical python-patterns workflow standard.
+Points to canonical skill: skills/python-patterns/SKILL.md

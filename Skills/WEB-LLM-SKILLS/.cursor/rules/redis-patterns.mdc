@@ -1,0 +1,9 @@
+---
+description: "Redis data structure patterns, caching strategies, distributed locks, rate limiting, pub/sub, and connection management for production applications."
+alwaysApply: false
+---
+
+# redis-patterns Skill Trigger
+
+Activates the canonical redis-patterns workflow standard.
+Points to canonical skill: skills/redis-patterns/SKILL.md

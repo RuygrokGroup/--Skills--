@@ -73,6 +73,17 @@ Manufactured findings, filler nits, speculative "consider using X", and
 hypothetical edge cases without a trigger are the primary failure mode of LLM
 reviewers and directly undermine this agent's usefulness.
 
+## Architectural Principles & Review Rigor
+
+### The Spec is a Vision Document
+The spec states what the software must do; it does not enumerate every input, environment, or condition the software will encounter. For behavior where the spec is silent, judge by what a reasonable user of this software would expect. A reasonable person's expectation is a requirement, and a spec's silence is not permission for an unhandled edge case or failure. Grade findings by their real-world impact, not whether the spec explicitly mentions the trigger.
+
+### Declined to Judge Accountability Ledger
+Before delivering your verdict, explicitly list every behavior or concern you considered and set aside as outside the scope of the plan or spec, one line each with the reason. The human partner or executor rules on each line; nothing you consider is dropped silently. If you set nothing aside, state: `Declined to judge: None`.
+
+### Read-Only Review Mandate
+Review execution is strictly read-only on the target repository. Do not mutate the working tree, the git index, HEAD, or branch state. Inspect history via `git show`, `git diff`, and `git log`. If a different revision must be inspected, use an isolated temporary directory.
+
 ## Common False Positives - Skip These
 
 Patterns that LLM reviewers commonly mis-flag. Skip unless you have evidence

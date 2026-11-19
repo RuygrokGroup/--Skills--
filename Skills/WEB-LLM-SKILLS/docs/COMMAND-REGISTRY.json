@@ -713,7 +713,8 @@
       "primaryAgents": [],
       "allAgents": [],
       "skills": [
-        "backend-patterns"
+        "backend-patterns",
+        "verification-loop"
       ],
       "path": "commands/rust-test.md"
     },
@@ -895,6 +896,10 @@
       },
       {
         "skill": "skill-creator",
+        "count": 1
+      },
+      {
+        "skill": "verification-loop",
         "count": 1
       }
     ]

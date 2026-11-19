@@ -1,0 +1,9 @@
+---
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+---
+# React Native Patterns Skill Trigger
+
+Triggered for React Native and Expo architecture, navigation, offline synchronization, and state management.
+Points to canonical skill: skills/react-native-patterns/SKILL.md

@@ -1,0 +1,9 @@
+---
+description: "Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies."
+alwaysApply: false
+---
+
+# e2e-testing Skill Trigger
+
+Activates the canonical e2e-testing workflow standard.
+Points to canonical skill: skills/e2e-testing/SKILL.md

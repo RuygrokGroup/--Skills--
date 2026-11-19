@@ -139,4 +139,4 @@ Recommendation: Block merge until CRITICAL issue is fixed
 ## Related
 
 - Agent: `agents/rust-reviewer.md`
-- Skills: `skills/backend-patterns/`, `skills/backend-patterns/`
+- Skills: `skills/backend-patterns/`

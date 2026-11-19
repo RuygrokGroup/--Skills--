@@ -97,28 +97,40 @@ function validateCommands() {
     }
   }
 
-  for (const file of files) {
-    const filePath = path.join(COMMANDS_DIR, file);
-    let content;
-    try {
-      content = fs.readFileSync(filePath, 'utf-8');
-    } catch (err) {
-      console.error(`ERROR: ${file} - ${err.message}`);
-      hasErrors = true;
-      continue;
-    }
+  const dirsToValidate = [
+    { dir: COMMANDS_DIR, label: 'commands' },
+  ];
+  const cursorCommandsDir = path.join(ROOT_DIR, '.cursor', 'commands');
+  if (fs.existsSync(cursorCommandsDir)) {
+    dirsToValidate.push({ dir: cursorCommandsDir, label: '.cursor/commands' });
+  }
 
-    // Validate the file is non-empty readable markdown
-    if (content.trim().length === 0) {
-      console.error(`ERROR: ${file} - Empty command file`);
-      hasErrors = true;
-      continue;
-    }
+  let totalValidated = 0;
+  for (const { dir, label } of dirsToValidate) {
+    const dirFiles = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
+    for (const file of dirFiles) {
+      totalValidated++;
+      const filePath = path.join(dir, file);
+      let content;
+      try {
+        content = fs.readFileSync(filePath, 'utf-8');
+      } catch (err) {
+        console.error(`ERROR: [${label}] ${file} - ${err.message}`);
+        hasErrors = true;
+        continue;
+      }
 
-    for (const error of validateFrontmatter(file, content)) {
-      console.error(`ERROR: ${error}`);
-      hasErrors = true;
-    }
+      // Validate the file is non-empty readable markdown
+      if (content.trim().length === 0) {
+        console.error(`ERROR: [${label}] ${file} - Empty command file`);
+        hasErrors = true;
+        continue;
+      }
+
+      for (const error of validateFrontmatter(file, content)) {
+        console.error(`ERROR: [${label}] ${error}`);
+        hasErrors = true;
+      }
 
     // Strip fenced code blocks before checking cross-references.
     // Examples/templates inside ``` blocks are not real references.
@@ -167,10 +179,11 @@ function validateCommands() {
       const agents = match[1].split(/\s*->\s*/);
       for (const agent of agents) {
         if (!validAgents.has(agent)) {
-          console.error(`ERROR: ${file} - workflow references non-existent agent "${agent}"`);
+          console.error(`ERROR: [${label}] ${file} - workflow references non-existent agent "${agent}"`);
           hasErrors = true;
         }
       }
+    }
     }
   }
 
@@ -178,7 +191,7 @@ function validateCommands() {
     process.exit(1);
   }
 
-  let msg = `Validated ${files.length} command files`;
+  let msg = `Validated ${totalValidated} command files across commands/ and .cursor/commands/`;
   if (warnCount > 0) {
     msg += ` (${warnCount} warnings)`;
   }

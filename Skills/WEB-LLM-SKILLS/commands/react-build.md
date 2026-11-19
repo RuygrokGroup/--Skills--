@@ -183,5 +183,5 @@ The agent will stop and report if:
 ## Related
 
 - Agent: `agents/react-build-resolver.md`
-- Skills: `skills/frontend-architecture/`, `skills/frontend-architecture/`
+- Skills: `skills/frontend-architecture/`
 - Rules: `rules/react/coding-style.md`, `rules/react/patterns.md`
