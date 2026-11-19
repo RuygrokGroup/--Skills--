@@ -17,7 +17,6 @@ const {
   normalizeInstallRequest,
   parseInstallArgs,
 } = require('./lib/install/request');
-const { getComputeSponsorCopy } = require('./lib/compute-sponsor');
 
 function getHelpText() {
   const languages = listLegacyCompatibilityLanguages();
@@ -32,8 +31,8 @@ Usage: install.sh [--target <${LEGACY_INSTALL_TARGETS.join('|')}>] [--dry-run] [
        install.sh [--dry-run] [--json] --config <path>
 
 Targets:
-  claude       (default) - Install ECC into ~/.claude/ with managed rules under rules/ecc and flat skills under skills/
-  claude-project - Install ECC into ./.claude/ (per-project) with managed rules under rules/ecc and flat skills under skills/
+  claude       (default) - Install Ruygrok Group platform skills into ~/.claude/ with managed rules under rules/ruygrok and flat skills under skills/
+  claude-project - Install Ruygrok Group platform skills into ./.claude/ (per-project) with managed rules under rules/ruygrok and flat skills under skills/
   cursor       - Install rules, hooks, and bundled Cursor configs to ./.cursor/
   antigravity  - Install rules, workflows, skills, and agents to ./.agent/
   codex        - Install shared agents/config into ~/.codex/
@@ -60,9 +59,6 @@ Options:
   --dry-run    Show the install plan without copying files
   --json       Emit machine-readable plan/result JSON
   --help       Show this help text
-
-Compute:
-  ${getComputeSponsorCopy()}
 
 Available languages:
 ${languages.map(language => `  - ${language}`).join('\n')}
@@ -129,8 +125,6 @@ function printHumanPlan(plan, dryRun) {
   if (!dryRun) {
     console.log(`\nDone. Install-state written to ${plan.installStatePath}`);
   }
-
-  console.log('\nCompute: ' + getComputeSponsorCopy());
 }
 
 function main() {

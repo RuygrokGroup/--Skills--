@@ -117,8 +117,7 @@
       "paths": [
         ".claude-plugin",
         ".cursor",
-        ".gemini",
-        ".opencode"
+        ".gemini"
       ],
       "targets": [
         "claude",

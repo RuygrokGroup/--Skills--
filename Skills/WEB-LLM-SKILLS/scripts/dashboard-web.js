@@ -27,7 +27,7 @@ function resolveDashboardHost(env = process.env) {
   if (!configured) return DEFAULT_HOST;
   if (!LOOPBACK_HOSTNAMES.has(configured)) {
     throw new Error(
-      '[ECC] ECC_DASHBOARD_HOST must be loopback-only ' +
+      '[RUYGROK GROUP] ECC_DASHBOARD_HOST must be loopback-only ' +
       '(127.0.0.1, localhost, or ::1).'
     );
   }
@@ -36,7 +36,7 @@ function resolveDashboardHost(env = process.env) {
 
 function parsePort(v) {
   const n = parseInt(String(v), 10);
-  if (isNaN(n) || n < 1 || n > 65535) { console.error('[ECC] Invalid port: ' + v + ' — using 3456'); return 3456; }
+  if (isNaN(n) || n < 1 || n > 65535) { console.error('[RUYGROK GROUP] Invalid port: ' + v + ' — using 3456'); return 3456; }
   return n;
 }
 const PORT = parsePort(process.argv[2] || process.env.ECC_DASHBOARD_PORT || '3456');
@@ -101,9 +101,9 @@ function loadMcps(_root) {
   const root = _root || ROOT;
   const r = [];
   const m = path.join(root, '.mcp.json');
-  if (fs.existsSync(m)) { try { const d = JSON.parse(fs.readFileSync(m, 'utf8')); r.push({ f: '.mcp.json', s: Object.entries(d.mcpServers || {}).map(([k, v]) => ({ n: k, cmd: typeof v === 'object' ? (v.command || v.url || '') : String(v), args: v.args || [], env: v.env ? Object.keys(v.env).reduce((a,k)=>{a[k]='••••••'; return a;}, {}) : {}, type: v.type || 'stdio' })) }); } catch (e) { console.error('[ECC] Failed to parse .mcp.json:', e.message); } }
+  if (fs.existsSync(m)) { try { const d = JSON.parse(fs.readFileSync(m, 'utf8')); r.push({ f: '.mcp.json', s: Object.entries(d.mcpServers || {}).map(([k, v]) => ({ n: k, cmd: typeof v === 'object' ? (v.command || v.url || '') : String(v), args: v.args || [], env: v.env ? Object.keys(v.env).reduce((a,k)=>{a[k]='••••••'; return a;}, {}) : {}, type: v.type || 'stdio' })) }); } catch (e) { console.error('[RUYGROK GROUP] Failed to parse .mcp.json:', e.message); } }
   const dir = path.join(root, 'mcp-configs');
-  if (fs.existsSync(dir)) { for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) { try { const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); r.push({ f, s: Object.entries(d.mcpServers || {}).map(([k, v]) => ({ n: k, cmd: typeof v === 'object' ? (v.command || v.url || '') : String(v), args: v.args || [], env: v.env ? Object.keys(v.env).reduce((a,k)=>{a[k]='••••••'; return a;}, {}) : {}, type: v.type || 'stdio' })) }); } catch (e) { console.error('[ECC] Failed to parse mcp-configs/' + f + ':', e.message); } } }
+  if (fs.existsSync(dir)) { for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) { try { const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); r.push({ f, s: Object.entries(d.mcpServers || {}).map(([k, v]) => ({ n: k, cmd: typeof v === 'object' ? (v.command || v.url || '') : String(v), args: v.args || [], env: v.env ? Object.keys(v.env).reduce((a,k)=>{a[k]='••••••'; return a;}, {}) : {}, type: v.type || 'stdio' })) }); } catch (e) { console.error('[RUYGROK GROUP] Failed to parse mcp-configs/' + f + ':', e.message); } } }
   return r;
 }
 function loadPostToolUseChildren(root) {
@@ -120,7 +120,7 @@ function loadPostToolUseChildren(root) {
       d: `Managed by the consolidated PostToolUse ${hook.mode} dispatcher`,
     }));
   } catch (error) {
-    console.error('[ECC] Failed to load PostToolUse dispatcher registry:', error.message);
+    console.error('[RUYGROK GROUP] Failed to load PostToolUse dispatcher registry:', error.message);
     return [];
   }
 }
@@ -138,7 +138,7 @@ function loadHooks(_root) {
     }
     return [...hooks, ...loadPostToolUseChildren(root)];
   } catch (error) {
-    console.error('[ECC] Failed to parse hooks/hooks.json:', error.message);
+    console.error('[RUYGROK GROUP] Failed to parse hooks/hooks.json:', error.message);
     return [];
   }
 }
@@ -883,7 +883,7 @@ function createDashboardServer({
       } catch (error) {
         reportDashboardFailure(
           reportError,
-          '[ECC] Failed to load dashboard data:',
+          '[RUYGROK GROUP] Failed to load dashboard data:',
           error
         );
         return sendJson(res, 500, { error: 'Internal server error' });
@@ -897,7 +897,7 @@ function createDashboardServer({
     } catch (error) {
       reportDashboardFailure(
         reportError,
-        '[ECC] Failed to render dashboard:',
+        '[RUYGROK GROUP] Failed to render dashboard:',
         error
       );
       return sendHtml(

@@ -3,13 +3,11 @@
 const { spawnSync } = require('child_process');
 const path = require('path');
 const { listAvailableLanguages } = require('./lib/install-executor');
-const { getComputeSponsorCopy } = require('./lib/compute-sponsor');
-const { createSafeItoInvocationEnvironment, getInvocationCommand } = require('./lib/ito-environment');
 
 const COMMANDS = {
   install: {
     script: 'install-apply.js',
-    description: 'Install ECC content into a supported target',
+    description: 'Install Ruygrok Group platform skills into a supported target',
   },
   plan: {
     script: 'install-plan.js',
@@ -21,19 +19,15 @@ const COMMANDS = {
   },
   consult: {
     script: 'consult.js',
-    description: 'Recommend ECC components and profiles from a natural language query',
+    description: 'Recommend platform components and profiles from a natural language query',
   },
   'control-pane': {
     script: 'control-pane.js',
-    description: 'Run the local ECC2 operator control pane',
-  },
-  ito: {
-    script: 'ito.js',
-    description: 'Invoke the separately installed canonical Itô compute CLI',
+    description: 'Run the local operator control pane',
   },
   memory: {
     script: 'memory.js',
-    description: 'Share durable context across Claude, Codex, Hermes, and other harnesses',
+    description: 'Share durable context across Cursor, Antigravity, and Claude harnesses',
   },
   'install-plan': {
     script: 'install-plan.js',
@@ -45,7 +39,7 @@ const COMMANDS = {
   },
   doctor: {
     script: 'doctor.js',
-    description: 'Diagnose missing or drifted ECC-managed files',
+    description: 'Diagnose missing or drifted managed files',
   },
   feedback: {
     script: 'feedback.js',
@@ -53,15 +47,15 @@ const COMMANDS = {
   },
   repair: {
     script: 'repair.js',
-    description: 'Restore drifted or missing ECC-managed files',
+    description: 'Restore drifted or missing managed files',
   },
   'auto-update': {
     script: 'auto-update.js',
-    description: 'Pull latest ECC changes and reinstall the current managed targets',
+    description: 'Pull latest changes and reinstall the current managed targets',
   },
   status: {
     script: 'status.js',
-    description: 'Query the ECC SQLite state store status summary',
+    description: 'Query the SQLite state store status summary',
   },
   'platform-audit': {
     script: 'platform-audit.js',
@@ -73,7 +67,7 @@ const COMMANDS = {
   },
   sessions: {
     script: 'sessions-cli.js',
-    description: 'List or inspect ECC sessions from the SQLite state store',
+    description: 'List or inspect sessions from the SQLite state store',
   },
   'work-items': {
     script: 'work-items.js',
@@ -81,7 +75,7 @@ const COMMANDS = {
   },
   'session-inspect': {
     script: 'session-inspect.js',
-    description: 'Emit canonical ECC session snapshots from dmux or Claude history targets',
+    description: 'Emit canonical session snapshots from dmux or Claude history targets',
   },
   'loop-status': {
     script: 'loop-status.js',
@@ -89,7 +83,7 @@ const COMMANDS = {
   },
   uninstall: {
     script: 'uninstall.js',
-    description: 'Remove ECC-managed files recorded in install-state',
+    description: 'Remove managed files recorded in install-state',
   },
 };
 
@@ -118,32 +112,29 @@ const PRIMARY_COMMANDS = [
 
 function showHelp(exitCode = 0) {
   process.stdout.write(`
-ECC selective-install CLI
+Ruygrok Group platform CLI
 
 Usage:
-  ecc <command> [args...]
-  ecc [install args...]
-  ecc --dry-run <command> [args...]
+  ruygrokgroup <command> [args...]
+  ruygrokgroup [install args...]
+  ruygrokgroup --dry-run <command> [args...]
 
 Commands:
 ${PRIMARY_COMMANDS.map(command => `  ${command.padEnd(15)} ${COMMANDS[command].description}`).join('\n')}
 
 Compatibility:
-  ecc-install        Legacy install entrypoint retained for existing flows
-  ecc [args...]      Without a command, args are routed to "install"
-  ecc help <command> Show help for a specific command
+  ruygrokgroup-install Entrypoint for platform installation
+  ruygrokgroup [args...] Without a command, args are routed to "install"
+  ruygrokgroup help <command> Show help for a specific command
 
 Global Flags:
-  --dry-run          Preview actions without executing (sets ECC_DRY_RUN=1)
-
-Compute:
-  ${getComputeSponsorCopy()}
+  --dry-run          Preview actions without executing
 
 Examples:
-  ecc typescript
-  ecc install --profile developer --target claude
-  ecc plan --profile core --target cursor
-  ecc catalog profiles
+  ruygrokgroup typescript
+  ruygrokgroup install --profile developer --target claude
+  ruygrokgroup plan --profile core --target cursor
+  ruygrokgroup catalog profiles
   ecc catalog components --family language
   ecc catalog show framework:nextjs
   ecc consult "security reviews"

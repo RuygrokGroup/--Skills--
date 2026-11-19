@@ -287,3 +287,9 @@ WEB-LLM-SKILLS/
 2. **Immutability First:** Never mutate objects in place; always return updated copies.
 3. **Defense-in-Depth Security:** Parameterized Drizzle queries, strict Zod boundary validation, dual JWT token verification (Edge + Core), and zero hardcoded secrets.
 4. **Git Commit Discipline:** All git commits are reviewed and manually executed by the platform engineer.
+
+---
+
+## 7. Lineage & Upstream Attribution
+
+`WEB-LLM-SKILLS` builds upon and adapts the multi-harness architecture and selective installation protocols pioneered by **Everything Claude Code (ECC)** by Affaan Mustafa (`affaan-m/ECC`). All platform patterns, skills, rules, and subagents have been curated, refactored, and domain-isolated specifically for **Ruygrok Group** software engineering.
