@@ -2,8 +2,8 @@
 name: systematic-debugging
 description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes. Enforces root-cause investigation before implementation.
 metadata:
-  version: "1.0.0"
   origin: superpowers / Jesse Vincent
+version: "1.0.0"
 ---
 
 # Systematic Debugging

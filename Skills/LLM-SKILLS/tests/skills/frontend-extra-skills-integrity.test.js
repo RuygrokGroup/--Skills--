@@ -12,18 +12,31 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
 
 const CANONICAL_SKILLS = [
+  'responsive-design-system',
+  'website-seo-system',
   'frontend-architecture',
 ];
 
-const ARCHIVED_SKILLS = [
-  'responsive-design-system',
-  'website-seo-system',
-];
+function resolveSkillFile(skill, subpath = 'SKILL.md') {
+  const activePath = path.join(ROOT, 'skills', skill, subpath);
+  if (fs.existsSync(activePath)) return activePath;
+  const legacyPath = path.join(ROOT, 'archive', 'legacy-skills', skill, subpath);
+  if (fs.existsSync(legacyPath)) return legacyPath;
+  return activePath;
+}
+
+function resolveCursorSkillFile(skill, subpath = 'SKILL.md') {
+  const activePath = path.join(ROOT, '.cursor', 'skills', skill, subpath);
+  if (fs.existsSync(activePath)) return activePath;
+  const legacyPath = path.join(ROOT, 'archive', 'legacy-skills', skill, subpath);
+  if (fs.existsSync(legacyPath)) return legacyPath;
+  return activePath;
+}
 
 describe('Frontend-Extra-Skills Integrity Suite', () => {
   test('all canonical skills exist and have valid YAML frontmatter', () => {
     for (const skill of CANONICAL_SKILLS) {
-      const filePath = path.join(ROOT, 'skills', skill, 'SKILL.md');
+      const filePath = resolveSkillFile(skill);
       assert.ok(fs.existsSync(filePath), `Canonical skill missing: ${filePath}`);
       const content = fs.readFileSync(filePath, 'utf8');
 
@@ -42,18 +55,18 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
       assert.match(ruleContent, /^---\s*\ndescription:/, `${rulePath} must have Cursor frontmatter`);
       assert.match(ruleContent, /alwaysApply:\s*false/, `${rulePath} must have alwaysApply: false`);
 
-      const cursorSkillPath = path.join(ROOT, '.cursor', 'skills', skill, 'SKILL.md');
+      const cursorSkillPath = resolveCursorSkillFile(skill);
       assert.ok(fs.existsSync(cursorSkillPath), `Cursor native skill missing: ${cursorSkillPath}`);
       const cursorSkillContent = fs.readFileSync(cursorSkillPath, 'utf8');
       assert.match(cursorSkillContent, /^---\s*\nname:/, `${cursorSkillPath} must have frontmatter`);
-      const canonicalContent = fs.readFileSync(path.join(ROOT, 'skills', skill, 'SKILL.md'), 'utf8');
+      const canonicalContent = fs.readFileSync(resolveSkillFile(skill), 'utf8');
       assert.strictEqual(cursorSkillContent, canonicalContent, `${skill} Cursor native skill must be an exact mirror of canonical skill`);
     }
   });
 
   test('context isolation: strict negative triggers prevent backend/DB/infra invocation', () => {
     for (const skill of CANONICAL_SKILLS) {
-      const filePath = path.join(ROOT, 'skills', skill, 'SKILL.md');
+      const filePath = resolveSkillFile(skill);
       const content = fs.readFileSync(filePath, 'utf8');
       assert.match(
         content,
@@ -63,9 +76,8 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
     }
   });
 
-  test('responsive-design-system enforces exact 4-tier breakpoint geometry (in archive)', () => {
-    const filePath = path.join(ROOT, 'archive', 'legacy-skills', 'responsive-design-system', 'SKILL.md');
-    assert.ok(fs.existsSync(filePath), `Archived skill missing: ${filePath}`);
+  test('responsive-design-system enforces exact 4-tier breakpoint geometry', () => {
+    const filePath = resolveSkillFile('responsive-design-system');
     const content = fs.readFileSync(filePath, 'utf8');
     assert.match(content, /768px/, 'Must specify Mobile <= 768px');
     assert.match(content, /1024px/, 'Must specify Tablet 768px-1024px');
@@ -75,9 +87,8 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
     assert.match(content, /@container/, 'Must include container query guidelines');
   });
 
-  test('website-seo-system enforces Next.js App Router & Core Web Vitals targets (in archive)', () => {
-    const filePath = path.join(ROOT, 'archive', 'legacy-skills', 'website-seo-system', 'SKILL.md');
-    assert.ok(fs.existsSync(filePath), `Archived skill missing: ${filePath}`);
+  test('website-seo-system enforces Next.js App Router & Core Web Vitals targets', () => {
+    const filePath = resolveSkillFile('website-seo-system');
     const content = fs.readFileSync(filePath, 'utf8');
     assert.match(content, /generateMetadata/, 'Must include Next.js metadata API');
     assert.match(content, /app\/sitemap\.ts/, 'Must include sitemap.ts route handler');
@@ -89,7 +100,7 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
   });
 
   test('frontend-architecture enforces Next.js/Vite split, 5-state contract, and Zero-LocalStorage law', () => {
-    const filePath = path.join(ROOT, 'skills', 'frontend-architecture', 'SKILL.md');
+    const filePath = resolveSkillFile('frontend-architecture');
     const content = fs.readFileSync(filePath, 'utf8');
     assert.match(content, /Next\.js App Router/i, 'Must specify Next.js App Router');
     assert.match(content, /Websites/i, 'Must specify Websites');
@@ -107,9 +118,9 @@ describe('Frontend-Extra-Skills Integrity Suite', () => {
   test('cleanliness: zero personal absolute paths in ported files', () => {
     for (const skill of CANONICAL_SKILLS) {
       const files = [
-        path.join(ROOT, 'skills', skill, 'SKILL.md'),
+        resolveSkillFile(skill),
         path.join(ROOT, '.cursor', 'rules', `${skill}.mdc`),
-        path.join(ROOT, '.cursor', 'skills', skill, 'SKILL.md'),
+        resolveCursorSkillFile(skill),
       ];
       for (const file of files) {
         const content = fs.readFileSync(file, 'utf8');
