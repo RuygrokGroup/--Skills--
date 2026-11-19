@@ -114,7 +114,7 @@ For non-language domains like `web/`, follow the same layered pattern when there
 When language-specific rules and common rules conflict, **language-specific rules take precedence** (specific overrides general). This follows the standard layered configuration pattern (similar to CSS specificity or `.gitignore` precedence).
 
 - `rules/common/` defines universal defaults applicable to all projects.
-- `rules/golang/`, `rules/python/`, `rules/swift/`, `rules/php/`, `rules/typescript/`, `rules/react-native/`, etc. override those defaults where language idioms differ.
+- `rules/typescript/`, `rules/react/`, `rules/web/`, `rules/python/`, `rules/golang/`, `rules/rust/`, etc. override those defaults where platform idioms differ.
 
 ### Example
 

@@ -16,6 +16,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '../..');
 const TARGETS = [
   'README.md',
+  'SKILL_COLLECTIONS_REFERENCE.md',
+  'SKILL_INTAKE_SOP.md',
   'skills',
   'commands',
   'agents',

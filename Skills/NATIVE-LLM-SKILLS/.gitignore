@@ -1,0 +1,28 @@
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Xcode / Apple
+*.xcuserstate
+project.xcworkspace/
+xcuserdata/
+DerivedData/
+*.hmap
+
+# Android / Gradle
+.gradle/
+build/
+*.apk
+*.aab
+
+# Node / React Native
+node_modules/
+.expo/
+*.log
+.npm/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key

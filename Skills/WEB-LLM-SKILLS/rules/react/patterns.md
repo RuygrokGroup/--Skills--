@@ -183,12 +183,8 @@ Older codebases on React 18 still need `forwardRef`.
 - Treated as a separate framework concern — when adding deep Next-specific patterns, propose a dedicated `rules/nextjs/` track
 - For now follow Next.js official docs for App Router specifics
 
-### React Native
-
-- Platform-specific imports (`Platform.OS`, `.ios.tsx` / `.android.tsx`), `StyleSheet`, navigation libraries (React Navigation, Expo Router)
-- Treated as a separate track — `rules/react-native/` is not yet present
-- React core hooks/patterns from this file still apply
-
 ## Skill Reference
 
-For React-specific deep dives see `skills/react-patterns/SKILL.md`. For cross-framework frontend concerns see `skills/frontend-patterns/SKILL.md`. For accessibility see `skills/accessibility/SKILL.md`.
+For frontend architecture, state management, and view boundaries, see `skills/frontend-architecture/SKILL.md`. For high-converting landing pages and design taste, see `skills/design-taste-frontend/SKILL.md` and `skills/unslop/SKILL.md`.
+
+> **Note on React Native:** React Native & Expo conventions reside in the separate `NATIVE-LLM-SKILLS` repository.

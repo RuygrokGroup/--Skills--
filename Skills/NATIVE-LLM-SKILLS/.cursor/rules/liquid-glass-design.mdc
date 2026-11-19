@@ -1,0 +1,16 @@
+---
+description: Apply Apple iOS 26 Liquid Glass Design system (UIGlassEffect, SwiftUI glass modifiers)
+globs: "**/*.swift"
+---
+
+# Liquid Glass Design (iOS 26)
+
+Governs the implementation of Apple's Liquid Glass Design language across SwiftUI and UIKit.
+
+## Critical Invariants
+1. **Adaptive Translucency**: Use `.glassBackgroundEffect()` in SwiftUI or `UIGlassEffect` in UIKit.
+2. **Specular Highlights**: Ensure light refraction follows system dynamic lighting and device tilt sensors.
+3. **Contrast Compliance**: Verify WCAG 2.2 text contrast remains >= 4.5:1 against varying backgrounds behind glass surfaces.
+4. **Performance**: Limit nested glass blur surfaces to 2 layers to prevent GPU overdraw and frame drops.
+
+For complete specifications, see [skills/liquid-glass-design/SKILL.md](../../skills/liquid-glass-design/SKILL.md).

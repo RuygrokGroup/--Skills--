@@ -2,6 +2,7 @@
 
 > **Repository:** `NATIVE-LLM-SKILLS`  
 > **Domain:** Native Device, Mobile, and Desktop Applications  
+> **Target Harnesses:** **Google Antigravity**, **Cursor IDE**, and **Claude Code**  
 > **Status:** Active Staging & Skill Home
 
 ---
@@ -16,30 +17,36 @@ It is completely decoupled from `WEB-LLM-SKILLS`, ensuring that device-specific 
 
 ## 2. Supported Platforms & Tech Stacks
 
-- **Apple Ecosystem:** iOS, iPadOS, macOS, watchOS (Swift, SwiftUI, UIKit, FoundationModels on-device LLM)
+- **Apple Ecosystem:** iOS, iPadOS, macOS, watchOS (Swift, SwiftUI, UIKit, FoundationModels on-device LLM, Liquid Glass design)
 - **Android Ecosystem:** Kotlin, Jetpack Compose, Android SDK, Gradle
 - **Cross-Platform Mobile:** React Native, Expo, Flutter
 - **Desktop:** macOS native, Electron, Tauri
 
 ---
 
-## 3. Directory Structure
+## 3. Directory Structure & Multi-Harness Layout
 
 ```
 NATIVE-LLM-SKILLS/
-├── README.md                          <-- This guide
+├── README.md                          <-- This architecture guide
+├── .gitignore                         <-- Git ignore rules for mobile/device files
+├── .agents/
+│   └── skills/                        <-- Google Antigravity skill discovery mirror
 ├── .cursor/
-│   └── rules/                         <-- Cursor IDE rule triggers (.mdc)
-│       ├── react-native-accessibility.mdc
-│       ├── react-native-coding-style.mdc
-│       ├── react-native-hooks.mdc
-│       ├── react-native-patterns.mdc
-│       ├── react-native-performance.mdc
-│       ├── react-native-production-readiness.mdc
-│       ├── react-native-security.mdc
-│       └── react-native-testing.mdc
+│   ├── rules/                         <-- Cursor IDE rule triggers (.mdc)
+│   │   ├── foundation-models-on-device.mdc
+│   │   ├── liquid-glass-design.mdc
+│   │   ├── react-native-accessibility.mdc
+│   │   ├── react-native-coding-style.mdc
+│   │   ├── react-native-hooks.mdc
+│   │   ├── react-native-patterns.mdc
+│   │   ├── react-native-performance.mdc
+│   │   ├── react-native-production-readiness.mdc
+│   │   ├── react-native-security.mdc
+│   │   └── react-native-testing.mdc
+│   └── skills/                        <-- Cursor native @skill invocation mirror
 ├── rules/
-│   ├── common/                        <-- Universal baseline rules (git, security, testing)
+│   ├── common/                        <-- Standalone baseline rules (git, security, testing)
 │   └── react-native/                  <-- React Native & Expo conventions
 │       ├── accessibility.md
 │       ├── coding-style.md
@@ -49,9 +56,10 @@ NATIVE-LLM-SKILLS/
 │       ├── production-readiness.md
 │       ├── security.md
 │       └── testing.md
-└── skills/
-    ├── react-native-patterns/         <-- Architecture, navigation, state, and offline patterns
-    └── foundation-models-on-device/   <-- Apple FoundationModels framework (iOS 26+ on-device LLM)
+└── skills/                            <-- Canonical skill home (Claude Code & Antigravity)
+    ├── foundation-models-on-device/   <-- Apple FoundationModels framework (iOS 26+ on-device LLM)
+    ├── liquid-glass-design/           <-- Apple Liquid Glass Design system (iOS 26 SwiftUI/UIKit)
+    └── react-native-patterns/         <-- React Native architecture, navigation, state, and offline
 ```
 
 ---

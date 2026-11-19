@@ -1,0 +1,16 @@
+---
+description: Apply Apple FoundationModels framework patterns for iOS 26+ on-device LLMs
+globs: "**/*.swift"
+---
+
+# FoundationModels: On-Device LLM (iOS 26)
+
+Integrates Apple's on-device language models using the `FoundationModels` framework for privacy-preserving, local AI features.
+
+## Critical Invariants
+1. **Always Check Availability First**: Guard session creation with `SystemLanguageModel.default.availability`.
+2. **Structured Generation**: Use `@Generable` structs for structured output instead of regex parsing.
+3. **Tool Calling**: Implement custom tools with explicit schemas conforming to the tool calling interface.
+4. **Streaming**: Stream UI snapshots with `session.stream()` for responsive, low-latency UI updates.
+
+For full implementation patterns, see [skills/foundation-models-on-device/SKILL.md](../../skills/foundation-models-on-device/SKILL.md).

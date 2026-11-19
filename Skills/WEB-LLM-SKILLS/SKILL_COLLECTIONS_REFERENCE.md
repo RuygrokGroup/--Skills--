@@ -3,7 +3,7 @@
 > **Central Knowledge Base & Living Registry**  
 > **Workspace:** `WEB-LLM-SKILLS` (Ruygrok Group Platform Development & Management Skill Collection)  
 > **Target Harnesses:** **Google Antigravity**, **Claude Code**, and **Cursor IDE**  
-> **Governing Framework:** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md)  
+> **Governing Framework:** [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md)  
 > **Operating Strategy:** Selective Cherry-Picking (Lean, High-Signal Core) + 100% Multi-Harness Parity  
 > **Git Commit Policy:** Manual User Commits Only (No Auto-Committing)  
 
@@ -11,13 +11,13 @@
 
 ## 1. Quick Links & Architecture
 
-- **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md)
-- **Active Skills Directory:** [skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/skills) (34 curated elite skills)
-- **Archived Skills Directory:** [archive/legacy-skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/archive/legacy-skills) (157 preserved legacy skills)
-- **Google Antigravity Skills Directory:** [.agents/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/.agents/skills) (34 skills, 100% parity)
-- **Cursor Skills Directory:** [.cursor/skills/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/.cursor/skills) (34 skills, 100% parity)
-- **Cursor Rules Directory:** [.cursor/rules/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/.cursor/rules) (86 active .mdc rules, zero mobile collisions)
-- **Active Subagents Directory:** [agents/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/agents) (45 specialized agents)
+- **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md)
+- **Active Skills Directory:** [skills/](./skills) (34 curated elite skills)
+- **Archived Skills Directory:** [archive/legacy-skills/](./archive/legacy-skills) (201 preserved legacy skills)
+- **Google Antigravity Skills Directory:** [.agents/skills/](./.agents/skills) (34 skills, 100% parity)
+- **Cursor Skills Directory:** [.cursor/skills/](./.cursor/skills) (34 skills, 100% parity)
+- **Cursor Rules Directory:** [.cursor/rules/](./.cursor/rules) (86 active .mdc rules, zero mobile collisions)
+- **Active Subagents Directory:** [agents/](./agents) (45 specialized agents)
 
 ---
 
@@ -28,7 +28,7 @@ All skill harvesting, distillation, and integration follows five foundational ru
 1. **Selective Cherry-Picking (Zero Bloat):** We do not dump entire external repos into `WEB-LLM-SKILLS`. We rigorously inspect incoming collections, discard redundant duplicates or low-value boilerplate, and extract only distinct, high-leverage capabilities.
 2. **Platform Stack Alignment:** Every skill must serve or enhance the Ruygrok Group platform infrastructure (React/Next.js, NestJS on Fastify, Rust, Python, Go, WorkOS, AWS Lambda, Neon Postgres, Cloudflare R2, Google Cloud Run, BigQuery). Unsupported legacy stacks are excluded, and native mobile/device skills are routed to `NATIVE-LLM-SKILLS`.
 3. **Multi-Harness Parity:** Every distilled skill is authored to run identically across **Google Antigravity**, **Claude Code**, and **Cursor IDE** without dialect drift.
-4. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md).
+4. **SOP First:** Every new collection folder provided goes through the 5-phase intake process outlined in [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md).
 5. **Manual Commit Gate:** The assistant prepares, verifies, and stages changes, then formats the commit command for the user to review and execute. No automated git commits.
 
 ---
@@ -99,16 +99,16 @@ The entire skill collection directly anchors the engineering execution of the **
 
 | Collection Name | Location / URI | Focus Area | Status |
 | :--- | :--- | :--- | :---: |
-| **WEB-LLM-SKILLS Core** | [WEB-LLM-SKILLS/](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
-| **Caveman Code** | [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main) | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Completed (6 Tier-1 Skills Ingested)** |
-| **Agent Skills** (Addy Osmani) | [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main) | Full lifecycle engineering from spec to ship: constraints, doubt, SDD, code simplification, source-driven. | **Completed (8 Tier-1 Skills Ingested)** |
-| **Andrej Karpathy Guidelines** | [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main) | Behavioral coding guardrails, defect prevention, simplicity first, surgical changes, goal-driven execution. | **Completed (1 Tier-1 Skill + Ref Distilled)** |
-| **Anthropic Official Skills** | [skills-main/](file:///Users/alexanderruygrok/Desktop/skills-main) | Production Office Document processing (Word, Excel, PowerPoint, PDF), MCP server engineering & evals, skill authoring, visual theming, collaborative spec coauthoring, internal comms, Claude API (Go, TS, Python). | **Completed (11 Tier-1 + 2 Tier-2 Skills Ingested)** |
-| **Superpowers** (Jesse Vincent) | [superpowers-main/](file:///Users/alexanderruygrok/Desktop/superpowers-main) | Autonomous agent execution lifecycle, subagent-driven development, on-disk progress ledgering, git worktrees, systematic debugging, review reception, visual companion. | **Completed (9 Tier-1 + 3 Tier-2 Skills Ingested)** |
-| **unslop** (Damir Sokolovsky) | [unslop-main/](file:///Users/alexanderruygrok/Desktop/unslop-main) | Surgical anti-slop UI remediation, 9-pass redline protocol, 4px spacing scale, neutral ramps, RTL isolation, and path traversal security. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
-| **taste-skill** (Leonxlnx) | [taste-skill-main/](file:///Users/alexanderruygrok/Desktop/taste-skill-main) | High-end frontend website engineering, 1440x900 viewport math, trade palettes, copy-lint, headless Chrome gate. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
-| **AI Design Skills** (elayadesign) | [ai-design-skills-main/](file:///Users/alexanderruygrok/Desktop/ai-design-skills-main) | High-converting landing page architecture, conversion copywriting, token snapping, Figma MCP canvas design. | **Completed (2 Tier-1 Skills Ingested)** |
-| **Frontend Extra Skills** | [Frontend-Extra-Skills/](file:///Users/alexanderruygrok/Desktop/Frontend-Extra-Skills) | 4-tier responsive breakpoints, proactive build-time website SEO & Next.js metadata, frontend architecture & 5 Data Contract states. | **Completed (3 Tier-1 Skills Ingested)** |
+| **WEB-LLM-SKILLS Core** | [./](./) | Polyglot engineering, TDD, security review, multi-agent swarms, DB migration. | **Active Core** |
+| **Caveman Code** | `~/Desktop/caveman-main` | Extreme token compression, prompt efficiency, surgical patching, lean build. | **Completed (6 Tier-1 Skills Ingested)** |
+| **Agent Skills** (Addy Osmani) | `~/Desktop/agent-skills-main` | Full lifecycle engineering from spec to ship: constraints, doubt, SDD, code simplification, source-driven. | **Completed (8 Tier-1 Skills Ingested)** |
+| **Andrej Karpathy Guidelines** | `~/Desktop/andrej-karpathy-skills-main` | Behavioral coding guardrails, defect prevention, simplicity first, surgical changes, goal-driven execution. | **Completed (1 Tier-1 Skill + Ref Distilled)** |
+| **Anthropic Official Skills** | `~/Desktop/skills-main` | Production Office Document processing (Word, Excel, PowerPoint, PDF), MCP server engineering & evals, skill authoring, visual theming, collaborative spec coauthoring, internal comms, Claude API (Go, TS, Python). | **Completed (11 Tier-1 + 2 Tier-2 Skills Ingested)** |
+| **Superpowers** (Jesse Vincent) | `~/Desktop/superpowers-main` | Autonomous agent execution lifecycle, subagent-driven development, on-disk progress ledgering, git worktrees, systematic debugging, review reception, visual companion. | **Completed (9 Tier-1 + 3 Tier-2 Skills Ingested)** |
+| **unslop** (Damir Sokolovsky) | `~/Desktop/unslop-main` | Surgical anti-slop UI remediation, 9-pass redline protocol, 4px spacing scale, neutral ramps, RTL isolation, and path traversal security. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
+| **taste-skill** (Leonxlnx) | `~/Desktop/taste-skill-main` | High-end frontend website engineering, 1440x900 viewport math, trade palettes, copy-lint, headless Chrome gate. | **Completed (1 Tier-1 Skill + Suite Ingested)** |
+| **AI Design Skills** (elayadesign) | `~/Desktop/ai-design-skills-main` | High-converting landing page architecture, conversion copywriting, token snapping, Figma MCP canvas design. | **Completed (2 Tier-1 Skills Ingested)** |
+| **Frontend Extra Skills** | `~/Desktop/Frontend-Extra-Skills` | 4-tier responsive breakpoints, proactive build-time website SEO & Next.js metadata, frontend architecture & 5 Data Contract states. | **Completed (3 Tier-1 Skills Ingested)** |
 
 ### B. External Watchlist & Future Candidates
 
@@ -123,7 +123,7 @@ The entire skill collection directly anchors the engineering execution of the **
 ## 5. Collection Intake Audits & Implementation Logs
 
 ### Collection Intake: `caveman-main` (Candidate #1)
-- **Source Path:** [caveman-main/](file:///Users/alexanderruygrok/Desktop/caveman-main)
+- **Source Path:** `~/Desktop/caveman-main`
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Token & Cost Compression, High-Efficiency Coding Agent Workflow
 - **Total Audited Items:** 22 skills, 3 subagents, 10 commands
@@ -143,7 +143,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `ultracave` & `megacave` | Skills | **Tier 4** | Folded into `token-compression` documentation | Documented in `skills/token-compression/SKILL.md` |
 
 ### Collection Intake: `agent-skills-main` (Candidate #2)
-- **Source Path:** [agent-skills-main/](file:///Users/alexanderruygrok/Desktop/agent-skills-main)
+- **Source Path:** `~/Desktop/agent-skills-main`
 - **Author:** Addy Osmani (`addyosmani/agent-skills`, v0.6.16)
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Production-Grade Engineering Lifecycle (Spec to Ship, Quality Contracts, Adversarial Verification)
@@ -183,7 +183,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `sdd-cache-pre.sh`, `sdd-cache-post.sh` | Hooks | **Tier 2** | Integrated as documented HTTP revalidation pattern in `skills/source-driven-development/` | Documented in `skills/source-driven-development/SKILL.md` |
 
 ### Collection Intake: `andrej-karpathy-skills-main` (Candidate #3)
-- **Source Path:** [andrej-karpathy-skills-main/](file:///Users/alexanderruygrok/Desktop/andrej-karpathy-skills-main)
+- **Source Path:** `~/Desktop/andrej-karpathy-skills-main`
 - **Author:** Forrest Chang (`forrestchang/andrej-karpathy-skills`, v1.0.0, derived from Andrej Karpathy's observations)
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Behavioral Coding Guidelines, Defect Prevention, Epistemological Guardrails, Simplicity First
@@ -202,7 +202,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `README.zh.md`, `CURSOR.md`, `CLAUDE.md` | Standalone Docs | **Tier 4** | Discarded (Redundant with repository root docs and multi-harness sync layers) | None |
 
 ### Collection Intake: `skills-main` (Candidate #4)
-- **Source Path:** [skills-main/](file:///Users/alexanderruygrok/Desktop/skills-main)
+- **Source Path:** `~/Desktop/skills-main`
 - **Author:** Anthropic (`anthropics/skills`, Keith Lazuka et al.)
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Production Office Document Processing (Word, Excel, PowerPoint, PDF), MCP Server Engineering & Evals, Skill Authoring & Trigger Optimization, Visual Theming, Collaborative Spec Coauthoring, Internal Communications
@@ -233,7 +233,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `.claude-plugin/marketplace.json` | Manifest | **Tier 4** | Discarded (External marketplace wrapper; canonical surface is `skills/`) | None |
 
 ### Collection Intake: `superpowers-main` (Candidate #5)
-- **Source Path:** [superpowers-main/](file:///Users/alexanderruygrok/Desktop/superpowers-main)
+- **Source Path:** `~/Desktop/superpowers-main`
 - **Author:** Jesse Vincent (`obra/superpowers`, v3.x, Prime Radiant)
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Autonomous Agent Execution Lifecycle, Subagent-Driven Development, Context Compaction Resilience, Review Reception & Calibration, Git Worktree Workspace Isolation, Plan Right-Sizing, Visual Companion
@@ -259,7 +259,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `diagnosing-superpowers` | Skill | **Tier 4** | Excluded. Proprietary bug reporting tool for upstream Superpowers repository; superseded by `agent-introspection-debugging` | None |
 
 ### Collection Intake: `unslop-main` (Candidate #6)
-- **Source Path:** [unslop-main/](file:///Users/alexanderruygrok/Desktop/unslop-main)
+- **Source Path:** `~/Desktop/unslop-main`
 - **Author:** Damir Sokolovsky (`@heydamir`, CC BY 4.0, [heydamir.design/unslop](https://heydamir.design/unslop))
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Surgical Anti-Slop UI Remediation, 9-Pass Redline Sequence, Spacing Scales, Neutral Ramps, RTL BDI Isolation, Path Traversal Security
@@ -283,7 +283,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `CITATION.cff`, `LICENSE` | Repo Meta | **Tier 4** | Discarded file; CC BY 4.0 attribution preserved in `SKILL.md` frontmatter and docs | `skills/unslop/SKILL.md` |
 
 ### Collection Intake: `taste-skill-main` (Candidate #7)
-- **Source Path:** [taste-skill-main/](file:///Users/alexanderruygrok/Desktop/taste-skill-main)
+- **Source Path:** `~/Desktop/taste-skill-main`
 - **Author:** Leonxlnx (`Leonxlnx/taste-skill`, v2.5.1)
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** High-End Frontend Web Architecture, 1440x900 Viewport Geometry, Trade Planning Archetypes, Headless Chrome CDP Verification Loop, Anti-Slop Copy Linting, Build Finish Gate
@@ -311,7 +311,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `tests/frontmatter.mjs` & `tests/kit-clean.mjs` | External CI Tests | **Tier 4** | Discarded (uninstalled npm dependencies & 20-min CI run; covered by repo CI) | None |
 
 ### Collection Intake: `ai-design-skills-main` (Candidate #8)
-- **Source Path:** [ai-design-skills-main/](file:///Users/alexanderruygrok/Desktop/ai-design-skills-main)
+- **Source Path:** `~/Desktop/ai-design-skills-main`
 - **Author:** elayadesign ([github.com/elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills), MIT License)
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** High-Converting Marketing Landing Page Architecture, Conversion Copywriting, Token Snapping, Figma MCP Canvas & Design System Protocol
@@ -333,7 +333,7 @@ The entire skill collection directly anchors the engineering execution of the **
 | `README.md`, `LICENSE` | Repo Meta | **Tier 4** | Discarded file; MIT attribution preserved in `SKILL.md` frontmatter and docs | `skills/landing-page-design/SKILL.md` |
 
 ### Collection Intake: `Frontend-Extra-Skills` (Candidate #9)
-- **Source Path:** [Frontend-Extra-Skills/](file:///Users/alexanderruygrok/Desktop/Frontend-Extra-Skills)
+- **Source Path:** `~/Desktop/Frontend-Extra-Skills`
 - **Evaluation Status:** **Completed & Implemented** (2026-11-16)
 - **Primary Domain:** Responsive Breakpoint Geometry, Proactive Build-Time Website SEO & Next.js Metadata, Core Frontend Architecture & UI/UX Presentation Standards
 - **Total Audited Items:** 3 skills, 4-tier breakpoint geometry, Next.js App Router metadata patterns, 5 Data Contract states, zero-localStorage private auth caching
@@ -405,7 +405,7 @@ Use this table as your scratchpad and backlog for high-value techniques, prompt 
 
 Whenever you have a new skill collection folder to evaluate:
 1. Reference the folder path or repository in chat.
-2. We run the Phase 1 Reconnaissance scan per [SKILL_INTAKE_SOP.md](file:///Users/alexanderruygrok/Developer/--Docs--/Skills/WEB-LLM-SKILLS/SKILL_INTAKE_SOP.md).
+2. We run the Phase 1 Reconnaissance scan per [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md).
 3. We present the 4-Tier Audit Matrix for your approval before writing or porting any code.
 4. Approved Tier 1 & Tier 2 items are standardized into canonical `skills/<skill-name>/SKILL.md` with corresponding Cursor `.cursor/rules/` and `.cursor/skills/` entries for multi-harness parity.
 5. The entry is permanently tracked in this document under Section 4, linters/tests verify the files, and the conventional git commit command is provided for you to run manually (no automatic commits).

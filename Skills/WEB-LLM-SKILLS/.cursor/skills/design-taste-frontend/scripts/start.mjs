@@ -86,7 +86,7 @@ function writeHistory(file, h) {
 }
 // fresh ones first in a random order, then the recent ones, the oldest first: n of them
 function drawFresh(list, n, recent) {
-  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
   const fresh = shuffle(list.filter(x => !recent.includes(x.id)));
   const stale = list.filter(x => recent.includes(x.id)).sort((a, b) => recent.lastIndexOf(a.id) - recent.lastIndexOf(b.id));
   return [...fresh, ...stale].slice(0, n);
@@ -129,13 +129,17 @@ const TRADE_WORDS = [
   [/product|brand|maker|bike|bicycle|chair|lamp|furniture|bottle|bag|shoe|skincare|cosmetic|apparel|kettle|tableware/i, 'consumer-product'],
 ];
 // the kind a trade is when --page is left out (a yoga or pottery studio people visit is a place: pass --page place)
-const TRADE_PAGE = { cafe: 'place', bakery: 'place', restaurant: 'place', hotel: 'place', wellness: 'place', studio: 'service',
+const TRADE_PAGE = {
+  cafe: 'place', bakery: 'place', restaurant: 'place', hotel: 'place', wellness: 'place', studio: 'service',
   workshop: 'place', wedding: 'service', retail: 'place', law: 'service', clinic: 'service', agency: 'service', saas: 'software',
-  devtool: 'software', fintech: 'software', ai: 'software', game: 'gaming', hardware: 'tech', 'consumer-product': 'product' };
-const TRADE_NAME = { cafe: 'a cafe', bakery: 'a bakery', restaurant: 'a restaurant', hotel: 'a hotel or guesthouse', wellness: 'a wellness or yoga studio',
+  devtool: 'software', fintech: 'software', ai: 'software', game: 'gaming', hardware: 'tech', 'consumer-product': 'product'
+};
+const TRADE_NAME = {
+  cafe: 'a cafe', bakery: 'a bakery', restaurant: 'a restaurant', hotel: 'a hotel or guesthouse', wellness: 'a wellness or yoga studio',
   studio: 'a studio', workshop: 'a workshop', wedding: 'a wedding business', retail: 'a shop', law: 'a law firm', clinic: 'a clinic', agency: 'an agency',
   saas: 'a software product', devtool: 'a developer tool', fintech: 'a fintech product', ai: 'an AI product', game: 'a game', hardware: 'hardware',
-  'consumer-product': 'a consumer product' };
+  'consumer-product': 'a consumer product'
+};
 const tradeArg = opt('trade');
 let trade = '';
 if (typeof tradeArg === 'string') {
@@ -195,9 +199,11 @@ function tokens(p) {
 
 // ---------------------------------------------------------------- type
 const PAGES = ['tech', 'software', 'gaming', 'product', 'service', 'place'];
-const ALIAS = { other: 'service', 'technical-product': 'tech', technical: 'tech', hardware: 'tech', device: 'tech',
+const ALIAS = {
+  other: 'service', 'technical-product': 'tech', technical: 'tech', hardware: 'tech', device: 'tech',
   app: 'software', ai: 'software', dev: 'software', developer: 'software', fintech: 'software', saas: 'software',
-  game: 'gaming', games: 'gaming', brand: 'product', shop: 'product', studio: 'service', firm: 'service' };
+  game: 'gaming', games: 'gaming', brand: 'product', shop: 'product', studio: 'service', firm: 'service'
+};
 const TECH = new Set(['tech', 'software', 'gaming']);
 const pageArg = opt('page', opt('kind', undefined));
 let page = typeof pageArg === 'string' ? pageArg.toLowerCase() : '';
@@ -221,8 +227,10 @@ if (cmd === 'deal') {
     const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch { return null; } };
     // an open build here, or one or two folders up (gate.mjs --start run in the session's folder, the site in site/ or
     // site/web/ of it): the nearest one is kept, so the folder never holds a second build that its PASS would not close
-    const open = d => { const b = read(path.join(d, '.taste-skill', 'build.json')), g = read(path.join(d, '.taste-skill', 'gate.json'));
-      return (b && typeof b === 'object' && typeof b.start === 'string') || (g && typeof g.start === 'string' && /^(active|fail|error)$/.test(g.status || '')); };
+    const open = d => {
+      const b = read(path.join(d, '.taste-skill', 'build.json')), g = read(path.join(d, '.taste-skill', 'gate.json'));
+      return (b && typeof b === 'object' && typeof b.start === 'string') || (g && typeof g.start === 'string' && /^(active|fail|error)$/.test(g.status || ''));
+    };
     const here = path.resolve('.'), up = [here, path.dirname(here), path.dirname(path.dirname(here))].filter((d, i, a) => a.indexOf(d) === i);
     const home = up.find(open) || here;
     const dot = path.join(home, '.taste-skill'), marker = path.join(dot, 'build.json');
@@ -243,8 +251,10 @@ if (cmd === 'deal') {
   } catch { /* the gate is optional: never stop a deal over it */ }
 }
 const GROUPS = { serif: 'a serif', plain: 'a plain sans', soft: 'a soft sans' };
-const PLACE_GROUP = { bakery: 'serif', hotel: 'serif', restaurant: 'serif', wedding: 'serif', retail: 'plain', workshop: 'plain',
-  studio: 'plain', clinic: 'plain', law: 'plain', agency: 'plain', wellness: 'soft', cafe: 'soft' };
+const PLACE_GROUP = {
+  bakery: 'serif', hotel: 'serif', restaurant: 'serif', wedding: 'serif', retail: 'plain', workshop: 'plain',
+  studio: 'plain', clinic: 'plain', law: 'plain', agency: 'plain', wellness: 'soft', cafe: 'soft'
+};
 
 const allTypes = lib('type.json');
 function suits(t, p) {
