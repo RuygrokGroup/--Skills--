@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 const { readStdin, hookEnabled } = require('./adapter');
-const { splitShellSegments } = require('../../scripts/lib/shell-split');
+
+let splitShellSegments;
+try {
+  splitShellSegments = require('../scripts/lib/shell-split').splitShellSegments;
+} catch {
+  splitShellSegments = require('../../scripts/lib/shell-split').splitShellSegments;
+}
 
 readStdin()
   .then(raw => {

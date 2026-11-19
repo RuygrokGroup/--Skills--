@@ -6,6 +6,7 @@
  */
 
 const { execFileSync } = require('child_process');
+const fs = require('fs');
 const path = require('path');
 
 const MAX_STDIN = 1024 * 1024;
@@ -22,6 +23,10 @@ function readStdin() {
 }
 
 function getPluginRoot() {
+  const localScripts = path.resolve(__dirname, '..', 'scripts');
+  if (fs.existsSync(localScripts)) {
+    return path.resolve(__dirname, '..');
+  }
   return path.resolve(__dirname, '..', '..');
 }
 

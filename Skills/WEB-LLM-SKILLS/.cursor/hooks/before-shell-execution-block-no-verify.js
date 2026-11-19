@@ -21,7 +21,13 @@
 'use strict';
 
 const { readStdin, hookEnabled } = require('./adapter');
-const { run } = require('../../scripts/hooks/block-no-verify');
+
+let run;
+try {
+  run = require('../scripts/hooks/block-no-verify').run;
+} catch {
+  run = require('../../scripts/hooks/block-no-verify').run;
+}
 
 readStdin()
   .then(raw => {
