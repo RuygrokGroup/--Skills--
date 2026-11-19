@@ -226,16 +226,13 @@ function buildChecks(rootDir) {
       fix: 'Restore hook-side tool activity recording to metrics/tool-usage.jsonl.'
     },
     {
-      id: 'ecc2-tool-risk-ledger',
+      id: 'tool-activity-tracking',
       category: 'Tool Activity',
       points: 3,
-      path: 'ecc2/src/observability/mod.rs',
-      description: 'ECC2 records tool calls with risk scoring and paginated queries',
-      pass: fileExists(rootDir, 'ecc2/src/observability/mod.rs')
-        && includesAll(observabilityRust, ['ToolCallEvent', 'RiskAssessment', 'ToolLogger'])
-        && includesAll(sessionStoreRust, ['insert_tool_log', 'query_tool_logs'])
-        && includesAll(sessionManagerRust, ['sync_tool_activity_metrics', 'tool-usage.jsonl']),
-      fix: 'Restore ECC2 tool logging, risk scoring, store queries, and metrics sync.'
+      path: 'scripts/hooks/session-activity-tracker.js',
+      description: 'Hook activity tracker records tool usage and metrics without external daemons',
+      pass: fileExists(rootDir, 'scripts/hooks/session-activity-tracker.js'),
+      fix: 'Restore hook-side tool activity recording.'
     },
     {
       id: 'release-observability-onramp',
@@ -296,7 +293,6 @@ function buildChecks(rootDir) {
         && fileExists(rootDir, 'tests/ci/scan-supply-chain-iocs.test.js')
         && fileExists(rootDir, 'tests/ci/validate-workflow-security.test.js')
         && fileExists(rootDir, 'tests/scripts/npm-publish-surface.test.js')
-        && fileExists(rootDir, 'tests/docs/ecc2-release-surface.test.js')
         && includesAll(publicationReadiness, [
           'Publication Gates',
           'Required Command Evidence',

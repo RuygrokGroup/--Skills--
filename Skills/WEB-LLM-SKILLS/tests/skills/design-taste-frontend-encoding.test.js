@@ -77,8 +77,7 @@ async function runTests() {
   });
 
   test('core runtime systems starter.html, system.css, system.js exist', () => {
-    const templatesDir = path.join(__dirname, '../../templates/design-taste-system');
-    const assetDir = fs.existsSync(templatesDir) ? templatesDir : path.join(SKILL_DIR, 'assets');
+    const assetDir = path.join(SKILL_DIR, 'assets');
     const starterPath = path.join(assetDir, 'starter.html');
     const systemCssPath = path.join(assetDir, 'system.css');
     const systemJsPath = path.join(assetDir, 'system.js');

@@ -79,6 +79,7 @@ describe('CI Multi-Harness Parity Suite (Option 1)', () => {
 
     const expectedBaselines = [
       'common-agents.mdc',
+      'common-anti-sycophancy-integrity.mdc',
       'common-code-review.mdc',
       'common-coding-style.mdc',
       'common-development-workflow.mdc',

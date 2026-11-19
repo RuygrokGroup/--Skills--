@@ -318,15 +318,18 @@ function runTests() {
     // The evaluate-session.js script reads config from:
     //   path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json')
     // where __dirname = scripts/hooks/ → config = repo_root/skills/continuous-learning/config.json
-    const configPath = [
-      path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json'),
-      path.join(__dirname, '..', '..', 'archive', 'legacy-skills', 'continuous-learning', 'config.json')
-    ].find(p => fs.existsSync(p));
+    const configDir = path.join(__dirname, '..', '..', 'skills', 'continuous-learning');
+    const configPath = path.join(configDir, 'config.json');
+    const dirExistedBefore = fs.existsSync(configDir);
     let originalContent = null;
-    try {
-      originalContent = fs.readFileSync(configPath, 'utf8');
-    } catch {
-      // Config file may not exist — that's fine
+    if (fs.existsSync(configPath)) {
+      try {
+        originalContent = fs.readFileSync(configPath, 'utf8');
+      } catch {
+        // Config file may not exist — that's fine
+      }
+    } else if (!dirExistedBefore) {
+      fs.mkdirSync(configDir, { recursive: true });
     }
 
     try {
@@ -359,6 +362,9 @@ function runTests() {
       } else {
         // Config didn't exist before — remove the corrupt one we created
         try { fs.unlinkSync(configPath); } catch { /* best-effort */ }
+        if (!dirExistedBefore) {
+          try { fs.rmdirSync(configDir); } catch { /* best-effort */ }
+        }
       }
     }
   })) passed++; else failed++;
@@ -372,15 +378,18 @@ function runTests() {
     //     learnedSkillsPath = config.learned_skills_path.replace(/^~/, require('os').homedir());
     //   }
     // This branch was never tested — only the parse error (Round 85) and default path.
-    const configPath = [
-      path.join(__dirname, '..', '..', 'skills', 'continuous-learning', 'config.json'),
-      path.join(__dirname, '..', '..', 'archive', 'legacy-skills', 'continuous-learning', 'config.json')
-    ].find(p => fs.existsSync(p));
+    const configDir = path.join(__dirname, '..', '..', 'skills', 'continuous-learning');
+    const configPath = path.join(configDir, 'config.json');
+    const dirExistedBefore = fs.existsSync(configDir);
     let originalContent = null;
-    try {
-      originalContent = fs.readFileSync(configPath, 'utf8');
-    } catch {
-      // Config file may not exist
+    if (fs.existsSync(configPath)) {
+      try {
+        originalContent = fs.readFileSync(configPath, 'utf8');
+      } catch {
+        // Config file may not exist
+      }
+    } else if (!dirExistedBefore) {
+      fs.mkdirSync(configDir, { recursive: true });
     }
 
     try {
@@ -413,6 +422,9 @@ function runTests() {
         fs.writeFileSync(configPath, originalContent, 'utf8');
       } else {
         try { fs.unlinkSync(configPath); } catch { /* best-effort */ }
+        if (!dirExistedBefore) {
+          try { fs.rmdirSync(configDir); } catch { /* best-effort */ }
+        }
       }
     }
   })) passed++; else failed++;

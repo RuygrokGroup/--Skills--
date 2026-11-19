@@ -97,8 +97,8 @@ Before drafting code or markup, classify the project into one of 6 archetypes:
 ## 5. Deterministic 6-Step Execution Protocol
 
 ### Step 0: Stack & Project Setup
-- **Static Site:** Copy templates from `templates/design-taste-system/` into `./assets` and begin from `assets/starter.html`.
-- **Next.js / React Project:** Copy assets from `templates/design-taste-system/` into `public/assets/`, import `:root` variables into `app/globals.css`, and map tokens into Tailwind configuration.
+- **Static Site:** Copy templates from `skills/design-taste-frontend/assets/` into `./assets` and begin from `assets/starter.html`.
+- **Next.js / React Project:** Copy assets from `skills/design-taste-frontend/assets/` into `public/assets/`, import `:root` variables into `app/globals.css`, and map tokens into Tailwind configuration.
 
 ### Step 1: Arm the Finish Gate
 Before authoring markup, register the build with the finish gate:

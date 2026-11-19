@@ -60,7 +60,6 @@
     "schemas/",
     "scripts/",
     "skills/",
-    "templates/",
     "!**/__pycache__/**",
     "!**/*.pyc",
     "!**/*.pyo",
