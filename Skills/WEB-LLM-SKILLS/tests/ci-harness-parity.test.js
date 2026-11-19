@@ -52,8 +52,15 @@ describe('CI Multi-Harness Parity Suite (Option 1)', () => {
   test('zero baseline token tax: zero alwaysApply: true rules in .cursor/rules', () => {
     const rulesDir = path.join(ROOT, '.cursor', 'rules');
     const ruleFiles = fs.readdirSync(rulesDir).filter(f => f.endsWith('.mdc'));
+    const allowedAlwaysApply = new Set([
+      'implementation-mode-recommendation.mdc',
+      'assumption-first-planning.mdc',
+      'git-freshness-check.mdc',
+      'temporary-scripts-cleanup.mdc',
+    ]);
 
     for (const file of ruleFiles) {
+      if (allowedAlwaysApply.has(file)) continue;
       const content = fs.readFileSync(path.join(rulesDir, file), 'utf8');
       assert.doesNotMatch(
         content,

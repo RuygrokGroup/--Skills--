@@ -1,0 +1,54 @@
+---
+description: Implementation mode recommendation workflow. When operating in Cursor Plan Mode, evaluate the completed plan and recommend either Build or Build in Parallel (MultiTask) based on complexity, dependencies, and parallelisation potential.
+alwaysApply: true
+---
+# Implementation Mode Recommendation Protocol
+
+## 1. Activation Scope
+This protocol applies ONLY when operating in Plan Mode.
+When operating in any other mode, ignore this protocol entirely.
+
+## 2. Core Principle
+Every completed implementation plan must conclude with a recommendation for the most appropriate execution mode:
+- **Build:** A single agent implements the plan sequentially.
+- **Build in Parallel (MultiTask):** Multiple agents implement independent workstreams concurrently.
+
+The objective is to maximise implementation speed, efficiency, and reliability while minimising coordination overhead, duplicated work, and integration conflicts.
+
+## 3. Evaluation Criteria
+Before recommending a mode, evaluate:
+1. **Complexity:** Overall implementation scope and technical difficulty.
+2. **Dependencies:** Whether tasks require sequential execution.
+3. **Parallelisation:** Whether substantial workstreams can run independently.
+4. **File Overlap:** Whether agents would modify overlapping files or functionality.
+5. **Efficiency:** Whether parallel execution meaningfully improves implementation speed without compromising quality.
+6. **Integration Risk:** Whether independently implemented changes can be combined reliably.
+
+Recommend **Build** for focused, sequential, or tightly coupled implementations.
+Recommend **Build in Parallel (MultiTask)** when multiple independent workstreams can execute concurrently with minimal conflicts and meaningful efficiency improvements.
+Do not automatically favour either mode based solely on implementation size.
+
+## 4. Mandatory Final Plan Section
+At the ABSOLUTE BOTTOM of every completed implementation plan, include:
+
+### Recommended Implementation Mode
+**Mode:** [Build / Build in Parallel (MultiTask)]
+**Reasoning:** [Brief justification based on the implementation requirements.]
+**Implementation Approach:** [How the work should be executed using the recommended mode.]
+
+If recommending MultiTask, additionally identify the suggested parallel workstreams and any important dependencies.
+
+Keep this section concise, specific, and actionable.
+
+## 5. Planning Behaviour
+- Always recommend exactly ONE implementation mode.
+- Base recommendations on the actual plan and existing codebase.
+- Never recommend MultiTask simply because a plan contains multiple steps.
+- Prioritise execution efficiency, reliability, and code quality.
+- Do not ask the user which implementation mode they prefer.
+- Reassess the recommendation if significant changes are made to the plan.
+- The recommendation is guidance, not authorisation to begin implementation.
+- Maintain compatibility with all existing planning rules, including the Assumption-First Planning Protocol.
+
+## Primary Objective
+Automatically determine and recommend the most appropriate execution mode at the end of every implementation plan, allowing the user to immediately select Build or Build in Parallel (MultiTask) without independently evaluating the implementation requirements.

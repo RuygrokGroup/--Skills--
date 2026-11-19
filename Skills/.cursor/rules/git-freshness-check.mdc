@@ -1,0 +1,11 @@
+---
+description: Verify local git is up to date before making changes.
+alwaysApply: true
+---
+# Git freshness check
+
+Before editing files or starting non-trivial work:
+1. Run `git fetch` (or `git remote update`)
+2. Check whether the current branch is behind its upstream (`git status -sb` / `git rev-list --count HEAD..@{u}`)
+3. If the branch is behind remote: **stop**, tell the user the working tree is stale, and ask them to pull (or rebase) before continuing
+4. Do not apply edits on a stale branch unless the user explicitly says to proceed anyway
