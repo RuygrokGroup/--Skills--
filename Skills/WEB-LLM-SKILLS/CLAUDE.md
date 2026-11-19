@@ -62,22 +62,22 @@ The project is organized into several core components:
 
 ## Contributing
 
-Follow the formats in CONTRIBUTING.md:
-- Agents: Markdown with frontmatter (name, description, tools, model)
-- Skills: Clear sections (When to Use, How It Works, Examples)
-- Commands: Markdown with description frontmatter
-- Hooks: JSON with matcher and hooks array
+Follow repository conventions for contributions:
+- Agents: Markdown with frontmatter (name, description, tools, model) in `agents/`
+- Skills: Canonical directories in `skills/<name>/SKILL.md` with clear sections (When to Use, How It Works, Examples)
+- Commands: Markdown with description frontmatter in `commands/`
+- Hooks: JSON in `hooks/hooks.json` with matcher and hooks array
 
-File naming: lowercase with hyphens (e.g., `python-reviewer.md`, `tdd-workflow.md`)
+File naming: lowercase with hyphens (e.g., `python-reviewer.md`, `tdd-workflow`)
 
-## Skills
+## Skills & Rules
 
-Use the following skills when working on related files:
+Use the following skills and rules when working on related files:
 
-| File(s) | Skill |
+| File(s) | Skill / Rule |
 |---------|-------|
 | `README.md` | `/readme` |
 | `.github/workflows/*.yml` | `/ci-workflow` |
-| `*.tsx`, `*.jsx`, `components/**` | `react-patterns`, `react-testing` — for React-specific work invoke `/react-review`, `/react-build`, `/react-test` |
+| `*.tsx`, `*.jsx`, `components/**` | `rules/react/patterns.md`, `rules/react/testing.md` — for React-specific work invoke `/react-review`, `/react-build`, `/react-test` |
 
 When spawning subagents, always pass conventions from the respective skill into the agent's prompt.

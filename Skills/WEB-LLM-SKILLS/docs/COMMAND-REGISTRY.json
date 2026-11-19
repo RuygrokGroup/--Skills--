@@ -134,7 +134,9 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [],
+      "skills": [
+        "writing-plans"
+      ],
       "path": "commands/evolve.md"
     },
     {
@@ -275,7 +277,9 @@
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [],
+      "skills": [
+        "writing-plans"
+      ],
       "path": "commands/instinct-import.md"
     },
     {
@@ -455,7 +459,9 @@
       "type": "review",
       "primaryAgents": [],
       "allAgents": [],
-      "skills": [],
+      "skills": [
+        "writing-plans"
+      ],
       "path": "commands/plan-canvas.md"
     },
     {
@@ -876,6 +882,10 @@
       },
       {
         "skill": "frontend-architecture",
+        "count": 3
+      },
+      {
+        "skill": "writing-plans",
         "count": 3
       },
       {

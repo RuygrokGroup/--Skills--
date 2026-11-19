@@ -5,8 +5,8 @@
  * Plan Canvas CLI — open plan artifacts in a browser review canvas and block
  * on human feedback.
  *
- *   node scripts/plan-canvas.js open .claude/plans/feature.plan.md
- *   node scripts/plan-canvas.js await .claude/plans/feature.plan.md
+ *   node scripts/plan-canvas.js open docs/plans/2026-11-20-feature.md
+ *   node scripts/plan-canvas.js await docs/plans/2026-11-20-feature.md
  *   node scripts/plan-canvas.js await <file> --reply "Updated section 3."
  *   node scripts/plan-canvas.js end <file>
  *   node scripts/plan-canvas.js stop
@@ -219,6 +219,16 @@ async function cmdStatus({ stateDir, port }) {
 }
 
 async function cmdOpen(file, args, { stateDir, port }) {
+  if (!file) {
+    const findRecent = dir => {
+      if (!fs.existsSync(dir)) return null;
+      const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).map(f => path.join(dir, f));
+      if (!files.length) return null;
+      files.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+      return files[0];
+    };
+    file = findRecent(path.resolve('docs/plans')) || findRecent(path.resolve('.claude/plans'));
+  }
   if (!file) throw new Error('open requires a file path');
   if (!fs.existsSync(path.resolve(file))) throw new Error(`artifact not found: ${file}`);
   await ensureServer({ stateDir, port });

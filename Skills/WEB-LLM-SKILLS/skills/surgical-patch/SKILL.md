@@ -19,7 +19,7 @@ Trigger this skill whenever:
 
 ## Negative Triggers (When NOT to Use)
 
-- Adding a new product feature (use `lean-build` or `tdd-workflow`)
+- Adding a new product feature (use `tdd-workflow` or `executing-plans`)
 - Restructuring clean code without changing behavior (use `safe-refactor`)
 - Broad dead code elimination (use `refactor-cleaner`)
 - The root cause is still unknown or ambiguous (use `investigate-first` first)

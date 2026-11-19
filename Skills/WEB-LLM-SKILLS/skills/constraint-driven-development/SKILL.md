@@ -9,7 +9,7 @@ metadata:
 
 ## Overview
 
-Other skills in this pack describe what good looks like. `code-review-and-quality` gives you five axes. `test-driven-development` gives you a cycle. `security-and-hardening` gives you a threat list. All of that lives in prose the agent reads and may or may not follow, and none of it survives the end of the session.
+Other skills in this pack describe what good looks like. `receiving-code-review` gives you review discipline. `tdd-workflow` gives you a cycle. `security-review` gives you a threat list. All of that lives in prose the agent reads and may or may not follow, and none of it survives the end of the session.
 
 This skill produces something different: a written record of **this project's** bar, with numbers, that outlives the conversation and can be checked mechanically.
 
@@ -32,7 +32,7 @@ Apply this skill when:
 
 - The project already has a `CONSTRAINTS.md` and the user isn't changing it — read it and follow it instead
 - One-off scripts, spikes, throwaway prototypes
-- The user wants a code review right now (`code-review-and-quality`) or a CI pipeline built (`ci-cd-and-automation`)
+- The user wants a code review right now (`receiving-code-review` / `code-reviewer` agent) or a CI pipeline built (`rules/common/git-workflow.md`)
 - Pre-product-market-fit code with a two-week expected lifetime — the floor below is still worth it, the rest isn't
 
 ## Loading Constraints
@@ -314,8 +314,8 @@ The skill was applied correctly when:
 ## See Also
 
 - `interview-me` — the one-question-at-a-time discipline this skill's intake borrows
-- `code-review-and-quality` — how to review; this skill decides what the review enforces
-- `ci-cd-and-automation` — building the pipeline these constraints run in
-- `test-driven-development` — the suite that coverage and mutation constraints measure
-- `security-and-hardening` — what the security dimension should contain
-- `performance-optimization` — where the performance numbers come from
+- `receiving-code-review` — how to process review feedback; this skill decides what constraints enforce
+- `rules/common/git-workflow.md` — guidelines for the CI/CD pipeline these constraints run in
+- `tdd-workflow` — the suite that coverage and mutation constraints measure
+- `security-review` — what the security dimension should contain
+- `performance-optimizer` agent — where the performance targets come from

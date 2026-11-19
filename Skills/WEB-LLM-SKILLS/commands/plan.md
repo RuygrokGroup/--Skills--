@@ -41,12 +41,12 @@ The assistant will:
 
 | Input | Mode | Behavior |
 |---|---|---|
-| `path/to/name.prd.md` | PRD artifact mode | Read the PRD, pick the next pending delivery milestone or implementation phase, and write `.claude/plans/{name}.plan.md` |
+| `path/to/name.prd.md` | PRD artifact mode | Read the PRD, pick the next pending delivery milestone or implementation phase, and write `docs/plans/YYYY-MM-DD-{name}.md` (fallback: `.claude/plans/{name}.plan.md`) |
 | Any other markdown path | Reference mode | Read the file as context and produce an inline plan |
 | Free-form text | Conversational mode | Produce an inline plan |
 | Empty input | Clarification mode | Ask what should be planned |
 
-In PRD artifact mode, create `.claude/plans/` if needed. If the PRD contains a `Delivery Milestones` table, update only the selected row from `pending` to `in-progress` and set its `Plan` cell to the generated plan path. If the PRD uses the legacy `.claude/PRPs/prds/` format with `Implementation Phases`, read it without migrating paths.
+In PRD artifact mode, create `docs/plans/` if needed. If the PRD contains a `Delivery Milestones` table, update only the selected row from `pending` to `in-progress` and set its `Plan` cell to the generated plan path. If the PRD uses the legacy `.claude/PRPs/prds/` format with `Implementation Phases` or reads from `.claude/plans/`, read it with backward compatibility.
 
 ## Pattern Grounding
 
@@ -64,7 +64,7 @@ If no similar code exists, state that explicitly. Do not invent a pattern.
 
 ## PRD Artifact Output
 
-When called with a `.prd.md` file, write the plan to `.claude/plans/{kebab-case-name}.plan.md` using this structure:
+When called with a `.prd.md` file, write the plan to `docs/plans/YYYY-MM-DD-{kebab-case-name}.md` (fallback: `.claude/plans/{kebab-case-name}.plan.md`) using this structure:
 
 ````markdown
 # Plan: {Feature Name}

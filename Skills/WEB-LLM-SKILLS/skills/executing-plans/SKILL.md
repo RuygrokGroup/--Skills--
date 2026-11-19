@@ -50,7 +50,7 @@ those, stop and ask.
 - You have a plan from writing-plans and your human partner
   chose inline execution at the handoff.
 - Your harness has no subagent tool (see the per-platform references in
-  `../using-superpowers/references/`). Never fabricate a dispatch; run
+  `references/`). Never fabricate a dispatch; run
   the plan here.
 - Tasks are mostly independent — the same precondition as
   subagent-driven-development.
@@ -221,7 +221,7 @@ in this session — not inferred from the diff looking right:
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 
-**REQUIRED SUB-SKILL:** `verify-and-stop` governs
+**REQUIRED SUB-SKILL:** `skills/verification-loop/` governs
 the claim. If any item is missing, the task is not complete: finish it.
 
 ### 4. Complete the task

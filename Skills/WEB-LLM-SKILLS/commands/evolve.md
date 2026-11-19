@@ -8,16 +8,18 @@ command: true
 
 ## Implementation
 
-Run the instinct CLI using the plugin root path:
+Preflight check for the continuous-learning CLI with graceful fallback:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
-```
+INSTINCT_CLI="${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py"
+[ ! -f "$INSTINCT_CLI" ] && INSTINCT_CLI="$HOME/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py"
 
-Or if `CLAUDE_PLUGIN_ROOT` is not set (manual installation):
-
-```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
+if [ -f "$INSTINCT_CLI" ]; then
+  python3 "$INSTINCT_CLI" evolve "$@"
+else
+  echo "[Notice] The continuous-learning-v2 subsystem was pruned during intake to keep the skill collection lean and zero-overhead."
+  echo "Instinct evolution is disabled in this environment. Use canonical skills (/skill-create or skills/writing-plans) instead."
+fi
 ```
 
 Analyzes instincts and clusters related ones into higher-level structures:

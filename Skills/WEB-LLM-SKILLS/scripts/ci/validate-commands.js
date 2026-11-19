@@ -191,7 +191,7 @@ function validateCommands() {
     process.exit(1);
   }
 
-  let msg = `Validated ${totalValidated} command files across commands/ and .cursor/commands/`;
+  let msg = `Validated ${totalValidated} command files${dirsToValidate.length > 1 ? ' across commands/ and .cursor/commands/' : ' in commands/'}`;
   if (warnCount > 0) {
     msg += ` (${warnCount} warnings)`;
   }

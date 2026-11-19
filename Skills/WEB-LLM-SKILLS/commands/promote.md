@@ -10,16 +10,18 @@ Promote instincts from project scope to global scope in continuous-learning-v2.
 
 ## Implementation
 
-Run the instinct CLI using the plugin root path:
+Preflight check for the continuous-learning CLI with graceful fallback:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" promote [instinct-id] [--force] [--dry-run]
-```
+INSTINCT_CLI="${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py"
+[ ! -f "$INSTINCT_CLI" ] && INSTINCT_CLI="$HOME/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py"
 
-Or if `CLAUDE_PLUGIN_ROOT` is not set (manual installation):
-
-```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py promote [instinct-id] [--force] [--dry-run]
+if [ -f "$INSTINCT_CLI" ]; then
+  python3 "$INSTINCT_CLI" promote "$@"
+else
+  echo "[Notice] The continuous-learning-v2 subsystem was pruned during intake to keep the skill collection lean and zero-overhead."
+  echo "Instinct promotion is disabled in this environment."
+fi
 ```
 
 ## Usage

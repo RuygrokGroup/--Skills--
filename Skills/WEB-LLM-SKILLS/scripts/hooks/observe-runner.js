@@ -112,7 +112,6 @@ function run(raw, options = {}) {
 
   if (!fs.existsSync(observePath)) {
     return {
-      stderr: `[Hook] observe script not found: ${observePath}`,
       exitCode: 0
     };
   }

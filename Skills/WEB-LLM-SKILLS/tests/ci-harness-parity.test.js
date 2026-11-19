@@ -43,36 +43,10 @@ describe('CI Multi-Harness Parity Suite (Option 1)', () => {
     }
   });
 
-  test('agent parity: .cursor/agents/ is an exact mirror of agents/', () => {
-    const rootAgentsDir = path.join(ROOT, 'agents');
-    const cursorAgentsDir = path.join(ROOT, '.cursor', 'agents');
-
-    const rootFiles = fs.readdirSync(rootAgentsDir).filter(f => f.endsWith('.md')).sort();
-    const cursorFiles = fs.readdirSync(cursorAgentsDir).filter(f => f.endsWith('.md')).sort();
-
-    assert.deepStrictEqual(cursorFiles, rootFiles, 'Agents list in .cursor/agents must match agents/');
-
-    for (const file of rootFiles) {
-      const rootContent = fs.readFileSync(path.join(rootAgentsDir, file), 'utf8');
-      const cursorContent = fs.readFileSync(path.join(cursorAgentsDir, file), 'utf8');
-      assert.strictEqual(cursorContent, rootContent, `${file} in .cursor/agents must match agents/ exactly`);
-    }
-  });
-
-  test('command parity: .cursor/commands/ is an exact mirror of commands/', () => {
-    const rootCmdsDir = path.join(ROOT, 'commands');
-    const cursorCmdsDir = path.join(ROOT, '.cursor', 'commands');
-
-    const rootFiles = fs.readdirSync(rootCmdsDir).filter(f => f.endsWith('.md')).sort();
-    const cursorFiles = fs.readdirSync(cursorCmdsDir).filter(f => f.endsWith('.md')).sort();
-
-    assert.deepStrictEqual(cursorFiles, rootFiles, 'Commands list in .cursor/commands must match commands/');
-
-    for (const file of rootFiles) {
-      const rootContent = fs.readFileSync(path.join(rootCmdsDir, file), 'utf8');
-      const cursorContent = fs.readFileSync(path.join(cursorCmdsDir, file), 'utf8');
-      assert.strictEqual(cursorContent, rootContent, `${file} in .cursor/commands must match commands/ exactly`);
-    }
+  test('single-source invariant: duplicate mirrors (.cursor/agents, .cursor/commands, .cursor/scripts) are absent', () => {
+    assert.strictEqual(fs.existsSync(path.join(ROOT, '.cursor', 'agents')), false, '.cursor/agents must not exist');
+    assert.strictEqual(fs.existsSync(path.join(ROOT, '.cursor', 'commands')), false, '.cursor/commands must not exist');
+    assert.strictEqual(fs.existsSync(path.join(ROOT, '.cursor', 'scripts')), false, '.cursor/scripts must not exist');
   });
 
   test('zero baseline token tax: zero alwaysApply: true rules in .cursor/rules', () => {

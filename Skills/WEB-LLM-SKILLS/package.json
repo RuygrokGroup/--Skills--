@@ -32,14 +32,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/affaan-m/ECC.git"
+    "url": "git+https://github.com/ruygrok-group/skills.git"
   },
-  "homepage": "https://github.com/affaan-m/ECC#readme",
+  "homepage": "https://github.com/ruygrok-group/skills#readme",
   "bugs": {
-    "url": "https://github.com/affaan-m/ECC/issues"
+    "url": "https://github.com/ruygrok-group/skills/issues"
   },
   "files": [
-    ".agents/",
     ".cursor/",
     ".gemini/",
     ".opencode/",

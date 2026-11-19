@@ -68,4 +68,8 @@ const styles = StyleSheet.create({ card: { padding: 16, backgroundColor: '#fff' 
 
 ## TypeScript
 
-All TypeScript rules from `rules/typescript/` apply (explicit types on public APIs, avoid `any`, Zod for validation, immutable updates). This file only adds RN-specific guidance on top.
+Core TypeScript requirements apply:
+- **Explicit types on public APIs**: Exported functions, custom hooks, and component props must define explicit types.
+- **Strict typing**: Avoid `any` — use `unknown` with type guards or assertions when type is dynamic.
+- **Runtime validation**: Use Zod schemas to validate external network payloads, deep links, and device storage before consuming.
+- **Immutability**: Treat React Native state, props, and params as immutable; use functional updates or spread operations for state transitions.

@@ -22,7 +22,7 @@ Trigger this skill whenever:
 
 - Adding new user-facing functionality or changing business logic (use `tdd-workflow`)
 - Fixing incorrect runtime behavior or defects (use `surgical-patch`)
-- Cleaning dead code without restructuring (use `safe-refactor`)
+- Cleaning dead code without restructuring (use `refactor-cleaner` agent)
 
 ---
 
