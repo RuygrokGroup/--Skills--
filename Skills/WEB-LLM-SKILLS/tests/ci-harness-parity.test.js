@@ -43,6 +43,22 @@ describe('CI Multi-Harness Parity Suite (Option 1)', () => {
     }
   });
 
+  test('agent parity: .cursor/agents/ is an exact mirror of agents/', () => {
+    const rootAgentsDir = path.join(ROOT, 'agents');
+    const cursorAgentsDir = path.join(ROOT, '.cursor', 'agents');
+
+    const rootFiles = fs.readdirSync(rootAgentsDir).filter(f => f.endsWith('.md')).sort();
+    const cursorFiles = fs.readdirSync(cursorAgentsDir).filter(f => f.endsWith('.md')).sort();
+
+    assert.deepStrictEqual(cursorFiles, rootFiles, 'Agents list in .cursor/agents must match agents/');
+
+    for (const file of rootFiles) {
+      const rootContent = fs.readFileSync(path.join(rootAgentsDir, file), 'utf8');
+      const cursorContent = fs.readFileSync(path.join(cursorAgentsDir, file), 'utf8');
+      assert.strictEqual(cursorContent, rootContent, `${file} in .cursor/agents must match agents/ exactly`);
+    }
+  });
+
   test('command parity: .cursor/commands/ is an exact mirror of commands/', () => {
     const rootCmdsDir = path.join(ROOT, 'commands');
     const cursorCmdsDir = path.join(ROOT, '.cursor', 'commands');

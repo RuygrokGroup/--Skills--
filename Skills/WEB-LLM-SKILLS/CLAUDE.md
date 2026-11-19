@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the **Ruygrok Group Platform Development & Management Skill Collection** — a unified library of 210 specialized skills, 45 subagents, 83 commands, and automated workflows. Designed for collective actions towards developing and managing platforms, websites, and web applications across Google Antigravity, Claude Code, and Cursor IDE.
+This is the **Ruygrok Group Platform Development & Management Skill Collection** — a unified library of 42 specialized skills, 45 subagents, 83 commands, and automated workflows. Designed for collective actions towards developing and managing platforms, websites, and web applications across Google Antigravity, Claude Code, and Cursor IDE.
 
 ## Prompt Defense Baseline
 
@@ -40,15 +40,16 @@ The project is organized into several core components:
 - **scripts/** - Cross-platform Node.js utilities for hooks and setup
 - **tests/** - Test suite for scripts and utilities
 
-## Key Commands
+## Key Commands & Workflows
 
-- `/tdd` - Test-driven development workflow
-- `/plan` - Implementation planning
-- `/e2e` - Generate and run E2E tests
-- `/code-review` - Quality review
-- `/build-fix` - Fix build errors
-- `/learn` - Extract patterns from sessions
-- `/skill-create` - Generate skills from git history
+- `/plan` - Implementation planning (backed by `skills/writing-plans`)
+- `/code-review` - Automated code quality & security review
+- `/build-fix` - Resolve build and type errors
+- `/test-coverage` - Run tests and report coverage
+- `skills/tdd-workflow` - Test-driven development workflow (Red-Green-Refactor)
+- `skills/e2e-testing` - Generate and run Playwright E2E tests
+- `/learn` - Extract reusable patterns from sessions
+- `/skill-create` - Author and evaluate new skills
 
 ## Development Notes
 

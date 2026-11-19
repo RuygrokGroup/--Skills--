@@ -15,12 +15,12 @@ It is completely decoupled from `WEB-LLM-SKILLS`, ensuring that device-specific 
 
 ---
 
-## 2. Supported Platforms & Tech Stacks
+## 2. Active Scope & Tech Stacks
 
-- **Apple Ecosystem:** iOS, iPadOS, macOS, watchOS (Swift, SwiftUI, UIKit, FoundationModels on-device LLM, Liquid Glass design)
-- **Android Ecosystem:** Kotlin, Jetpack Compose, Android SDK, Gradle
-- **Cross-Platform Mobile:** React Native, Expo, Flutter
-- **Desktop:** macOS native, Electron, Tauri
+- **Cross-Platform Mobile:** React Native, Expo, React Navigation, Offline SQLite, Device Hardware APIs
+- **On-Device AI & Native Craft:** Apple FoundationModels framework, Apple Liquid Glass Design system
+- **Baseline Rigor:** Common engineering rules (strict TDD, verification loop, anti-sycophancy protocol, git workflow)
+- **Staging Roadmap:** Dedicated expansion for pure native Swift/SwiftUI and Android Kotlin/Jetpack Compose suites
 
 ---
 
@@ -30,23 +30,15 @@ It is completely decoupled from `WEB-LLM-SKILLS`, ensuring that device-specific 
 NATIVE-LLM-SKILLS/
 ├── README.md                          <-- This architecture guide
 ├── .gitignore                         <-- Git ignore rules for mobile/device files
-├── .agents/
-│   └── skills/                        <-- Google Antigravity skill discovery mirror
 ├── .cursor/
-│   ├── rules/                         <-- Cursor IDE rule triggers (.mdc)
-│   │   ├── foundation-models-on-device.mdc
-│   │   ├── liquid-glass-design.mdc
-│   │   ├── react-native-accessibility.mdc
-│   │   ├── react-native-coding-style.mdc
-│   │   ├── react-native-hooks.mdc
-│   │   ├── react-native-patterns.mdc
-│   │   ├── react-native-performance.mdc
-│   │   ├── react-native-production-readiness.mdc
-│   │   ├── react-native-security.mdc
-│   │   └── react-native-testing.mdc
-│   └── skills/                        <-- Cursor native @skill invocation mirror
+│   └── rules/                         <-- Cursor IDE rule triggers (.mdc)
+│       ├── common-*.mdc               <-- 11 shared baseline rules (anti-sycophancy, TDD, review, git)
+│       ├── react-native-*.mdc         <-- React Native accessibility, style, hooks, perf, security
+│       ├── foundation-models-on-device.mdc
+│       ├── liquid-glass-design.mdc
+│       └── react-native-patterns-skill.mdc
 ├── rules/
-│   ├── common/                        <-- Standalone baseline rules (git, security, testing)
+│   ├── common/                        <-- Standalone baseline rules (anti-sycophancy, testing, git)
 │   └── react-native/                  <-- React Native & Expo conventions
 │       ├── accessibility.md
 │       ├── coding-style.md

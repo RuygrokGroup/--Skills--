@@ -110,6 +110,10 @@ class BaseSchemaValidator:
         self.verbose = verbose
 
         self.schemas_dir = Path(__file__).parent.parent / "schemas"
+        if not self.schemas_dir.exists() or not (self.schemas_dir / "ISO-IEC29500-4_2016").exists():
+            fallback = Path(__file__).resolve().parents[4] / "docx" / "scripts" / "office" / "schemas"
+            if fallback.exists():
+                self.schemas_dir = fallback
 
         patterns = ["*.xml", "*.rels"]
         self.xml_files = [

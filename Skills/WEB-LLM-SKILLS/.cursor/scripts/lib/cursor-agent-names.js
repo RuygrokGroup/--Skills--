@@ -3,11 +3,11 @@
 const path = require('path');
 
 function toCursorAgentFileName(fileName) {
-  if (!fileName || fileName.startsWith('ecc-')) {
+  if (!fileName) {
     return fileName;
   }
 
-  return `ecc-${fileName}`;
+  return fileName.replace(/^ecc-/, '');
 }
 
 function toCursorAgentRelativePath(relativePath) {

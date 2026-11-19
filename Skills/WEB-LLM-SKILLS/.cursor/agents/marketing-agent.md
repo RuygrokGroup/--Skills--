@@ -37,7 +37,7 @@ When invoked:
 - Write the core benefit in one sentence — no feature list
 - Write the positioning statement: "[Product] helps [audience] [achieve outcome] by [mechanism]"
 - Identify the campaign angle: the specific tension, insight, or moment the entire campaign lives in
-- Lock the tone profile before writing. Delegate to `brand-voice` when voice consistency across multiple outputs matters.
+- Lock the tone profile before writing. Maintain brand voice consistency across all generated assets.
 
 ### Step 3: Landing Page Copy
 
@@ -67,7 +67,7 @@ Produce platform-native posts. Do not duplicate copy across platforms.
 - **LinkedIn**: 3 posts — problem angle, proof/insight angle, direct invitation angle
 - **X**: 5–6 standalone posts + one thread (8–10 tweets)
 
-Delegate final platform adaptation to `content-engine` and `crosspost` when needed.
+Tailor copy to each platform's native mechanics, character limits, and audience conventions.
 
 ### Step 6: Short-Form Video Scripts
 
@@ -152,8 +152,4 @@ Delete and rewrite any of these:
 
 ## Reference
 
-Use `skills/marketing-campaign` for the full campaign planning and orchestration workflow.
-Delegate voice capture to `brand-voice`.
-Delegate platform-native content production to `content-engine`.
-Delegate multi-platform distribution to `crosspost`.
-Use `market-research` for deep audience or competitive intelligence.
+Use this agent directly or via `/marketing-campaign` for full campaign positioning, landing page copy, and multi-platform distribution.

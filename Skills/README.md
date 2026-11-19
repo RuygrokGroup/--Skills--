@@ -28,7 +28,7 @@ Skills/
 | **Frontend Technologies** | Next.js 15+ App Router, React 19, Tailwind CSS, TypeScript | Swift, SwiftUI, Kotlin, Jetpack Compose, React Native, Expo, Flutter |
 | **Backend & Cloud** | NestJS on Fastify (AWS Lambda), Neon Postgres, Drizzle, Rust, Python, Go, Cloudflare Workers & R2 | Local SQLite, Cloudflare R2 Presigned URLs, On-Device AI models |
 | **Design Standards** | 1440x900 viewport math, trade palettes, 4px scale, Core Web Vitals (LCP, INP, CLS) | Platform Human Interface Guidelines (HIG), Material 3, native gestures |
-| **Status** | **Curated & Tested Production Core** (45 agents, 83 commands, 34 skills, 44 rules) | **Device Staging & Skill Home** (React Native rules, on-device AI skills, Liquid Glass design) |
+| **Status** | **Curated & Tested Production Core** (45 agents, 83 commands, 42 skills, 45 rules) | **Device Staging & Skill Home** (React Native rules, on-device AI skills, Liquid Glass design) |
 
 ---
 

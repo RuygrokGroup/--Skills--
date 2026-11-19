@@ -106,4 +106,8 @@ ecc2/target/
 /bun.lockb
 assets/images/security/badrudi-exploit.mp4
 
+# Install state artifacts
+*ecc-install-state.json
+*-install-state.json
+
 .aider*
