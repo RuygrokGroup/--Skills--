@@ -25,6 +25,7 @@ describe('CI Multi-Harness Parity Suite (Option 1)', () => {
     assert.strictEqual(fs.existsSync(path.join(ROOT, 'legacy-command-shims')), false, 'legacy-command-shims/ must not exist');
     assert.strictEqual(fs.existsSync(path.join(NATIVE_ROOT, '.cursor', 'skills')), false, 'native .cursor/skills must not exist');
     assert.strictEqual(fs.existsSync(path.join(NATIVE_ROOT, '.agents')), false, 'native .agents/ must not exist');
+    assert.strictEqual(fs.existsSync(path.resolve(ROOT, '..', '.cursor')), false, 'Rogue root .cursor/ must never exist in parent Skills/ directory');
   });
 
   test('all canonical skills exist and have valid YAML frontmatter', () => {
@@ -87,6 +88,7 @@ describe('CI Multi-Harness Parity Suite (Option 1)', () => {
       'common-performance.mdc',
       'common-security.mdc',
       'common-testing.mdc',
+      'common-universal-engineering-invariants.mdc',
       'react-native-patterns-skill.mdc'
     ];
 

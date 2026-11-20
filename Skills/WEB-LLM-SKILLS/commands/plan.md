@@ -31,11 +31,11 @@ The assistant will:
 
 1. **Analyze the request** and restate requirements in clear terms
 2. **Ground the plan** in relevant codebase patterns when the repo is available
-3. **Break down into phases** with specific, actionable steps
-4. **Identify dependencies** between components
-5. **Assess risks** and potential blockers
-6. **Estimate complexity** (High/Medium/Low)
-7. **Present the plan** and WAIT for your explicit confirmation
+3. **Assumption-First Planning Protocol:** Do not interrupt the user with interactive clarification questionnaires. Predict sensible working answers based on existing architecture and document them under a mandatory `Clarifications & Presumed Decisions` section.
+4. **Break down into phases** with specific, actionable steps
+5. **Identify dependencies** between components and assess risks
+6. **Recommend Implementation Mode:** Conclude with explicit Build (single agent sequential) vs. Build in Parallel (MultiTask) guidance
+7. **Present the complete plan** and WAIT for your explicit confirmation (the user only needs to override decisions they disagree with)
 
 ## Input Modes
 

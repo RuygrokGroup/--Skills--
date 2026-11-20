@@ -23,6 +23,18 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
 
+## Assumption-First Planning Protocol
+
+**Primary Directive: Replace question-driven planning with assumption-driven planning.**
+
+During planning across ANY harness, IDE, or tool, do NOT interrupt the user with clarification questionnaires.
+Instead:
+1. **Investigate Codebase First:** Examine existing codebase conventions, schemas, routes, and tests to resolve ambiguities independently. Avoid introducing assumptions when reliable answers already exist in the codebase.
+2. **Formulate Presumed Decisions:** For each unresolved design or technical uncertainty, formulate the most reasonable presumed answer grounded in available context, architecture, and user objectives.
+3. **Mandatory Plan Section:** Every plan must include a dedicated section titled `Clarifications & Presumed Decisions` (see Plan Document Header below).
+4. **Implicit Acceptance:** All presumed answers are treated as provisionally accepted unless the user explicitly overrides them. The user reviews the complete plan and only needs to correct decisions they disagree with.
+5. **Safety Guard:** If missing information materially affects security, financial transactions, legal compliance, or irreversible/destructive operations, explicitly flag the decision as requiring verification before the affected action is executed. Do not treat assumed answers as authorization for destructive operations.
+
 ## File Structure
 
 Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
@@ -69,6 +81,15 @@ independently testable deliverable.
 
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
+
+## Clarifications & Presumed Decisions
+
+[Document all identified clarification questions and presumed answers here instead of stopping to ask. If zero ambiguities exist after codebase investigation, explicitly state 'None — all requirements verified against codebase.']
+
+### Q1. [Clarification Question]
+- **Presumed Answer:** [Predicted response/working decision]
+- **Reasoning:** [Brief justification based on codebase patterns or conventions]
+- **Planning Decision:** [How this influences the implementation tasks]
 
 ## Global Constraints
 
@@ -178,6 +199,17 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 **5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
+
+## Mandatory Final Plan Section: Recommended Implementation Mode
+
+At the very bottom of every completed implementation plan, evaluate the dependency graph and recommend the optimal execution approach:
+
+```markdown
+## Recommended Implementation Mode
+- **Mode:** [Build (Single Agent Sequential) / Build in Parallel (MultiTask / Independent Subagents)]
+- **Reasoning:** [Brief justification: sequential dependencies vs. decoupled independent workstreams without file collisions]
+- **Implementation Approach:** [How the work should be structured and executed]
+```
 
 ## Execution Handoff
 
