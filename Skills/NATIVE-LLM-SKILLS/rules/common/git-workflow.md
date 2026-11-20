@@ -1,5 +1,12 @@
 # Git Workflow
 
+## Repository Freshness Check (Session Initialization)
+
+At the **start of a new conversation session** before performing repository file inspections or modifications:
+1. Run `git fetch` (or `git remote update`) and check `git status -sb` (or `git rev-list --count HEAD..@{u}`).
+2. If the current branch is behind remote: stop, notify the user that the working tree is stale, and ask whether to pull/rebase before continuing.
+3. **Turn Suppression:** Do NOT repeat this check on subsequent chat messages within an ongoing conversation session once verified. Do NOT run for purely conceptual, architectural Q&A, or read-only discussions.
+
 ## Commit Message Format
 ```
 <type>: <description>

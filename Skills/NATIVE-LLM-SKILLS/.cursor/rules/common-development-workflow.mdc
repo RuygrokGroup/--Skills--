@@ -21,9 +21,10 @@ The Feature Implementation Workflow describes the development pipeline: research
    - **Search for adaptable implementations:** Look for open-source projects that solve 80%+ of the problem and can be forked, ported, or wrapped.
    - Prefer adopting or porting a proven approach over writing net-new code when it meets the requirement.
 
-1. **Plan First & Goal-Driven Execution**
+1. **Plan First & Goal-Driven Execution (Assumption-First Protocol)**
    - Use **planner** agent to create implementation plan
-   - State explicit assumptions; halt and clarify whenever ambiguity exists
+   - **Assumption-First Directive:** Do not interrupt the user with interactive clarification questionnaires. Independently research the codebase, predict sensible working answers based on established conventions, and document them in the plan under `Clarifications & Presumed Decisions`.
+   - The user reviews the complete plan and only needs to override decisions they disagree with.
    - Convert tasks into declarative, verifiable goals rather than open-ended tasks
    - For multi-step tasks, state explicit step gates:
      ```text
@@ -31,6 +32,7 @@ The Feature Implementation Workflow describes the development pipeline: research
      2. [Step] -> verify: [check]
      3. [Step] -> verify: [check]
      ```
+   - Conclude every plan with an explicit `Recommended Implementation Mode` (Build vs Build in Parallel / MultiTask)
    - Generate planning docs before coding: PRD, architecture, system_design, tech_doc, task_list
    - Identify dependencies and risks
    - Break down into phases
