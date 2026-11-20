@@ -1495,6 +1495,7 @@ async function runTests() {
   else failed++;
 
   // evaluate-session.js tests
+  if (fs.existsSync(path.join(scriptsDir, 'evaluate-session.js'))) {
   console.log('\nevaluate-session.js:');
 
   if (
@@ -1569,6 +1570,7 @@ async function runTests() {
   )
     passed++;
   else failed++;
+  }
 
   // session-end.js: content array with null elements regression test
   if (
@@ -2686,6 +2688,7 @@ async function runTests() {
   else failed++;
 
   // ─── evaluate-session.js tests ───
+  if (fs.existsSync(path.join(scriptsDir, 'evaluate-session.js'))) {
   console.log('\nevaluate-session.js:');
 
   if (
@@ -2754,6 +2757,7 @@ async function runTests() {
   )
     passed++;
   else failed++;
+  }
 
   // ─── suggest-compact.js tests ───
   console.log('\nsuggest-compact.js:');
@@ -3163,6 +3167,7 @@ async function runTests() {
   }
 
   console.log('\nRound 23: evaluate-session.js (config & nullish coalescing):');
+  if (fs.existsSync(path.join(scriptsDir, 'evaluate-session.js'))) {
 
   if (
     await asyncTest('respects min_session_length=0 from config (nullish coalescing)', async () => {
@@ -3296,6 +3301,7 @@ async function runTests() {
   )
     passed++;
   else failed++;
+  }
 
   console.log('\nRound 23: session-end.js (update existing file path):');
 
@@ -4261,6 +4267,7 @@ async function runTests() {
 
   // ── Round 38: evaluate-session.js tilde expansion & missing config ──
   console.log('\nRound 38: evaluate-session.js (tilde expansion & missing config):');
+  if (fs.existsSync(path.join(scriptsDir, 'evaluate-session.js'))) {
 
   if (
     await asyncTest('expands ~ in learned_skills_path to home directory', async () => {
@@ -4362,6 +4369,7 @@ async function runTests() {
   )
     passed++;
   else failed++;
+  }
 
   // Round 41: pre-compact.js (multiple sessions for the current worktree)
   console.log('\nRound 41: pre-compact.js (multiple session files):');
@@ -5385,6 +5393,7 @@ async function runTests() {
   else failed++;
 
   // ── Round 76: evaluate-session.js main().catch handler ──
+  if (fs.existsSync(path.join(scriptsDir, 'evaluate-session.js'))) {
   console.log('\nRound 76: evaluate-session.js (main catch — unrecoverable error):');
 
   if (
@@ -5405,6 +5414,7 @@ async function runTests() {
   )
     passed++;
   else failed++;
+  }
 
   // ── Round 76: suggest-compact.js main().catch handler ──
   console.log('\nRound 76: suggest-compact.js (main catch — double-failure):');

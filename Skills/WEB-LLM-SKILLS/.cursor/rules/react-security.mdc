@@ -5,6 +5,7 @@ paths:
   - "**/components/**/*.ts"
   - "**/app/**/*.ts"
   - "**/pages/**/*.ts"
+alwaysApply: false
 ---
 # React Security
 

@@ -15,7 +15,7 @@ This repository houses the personal, unified agent skill collection and software
 
 The collection is designed for the collective actions required to develop, scale, and manage a modern platform, with primary engineering gearing toward production **websites and webapps**. Rather than relying on generic, bloated public plugins, this repository provides a curated, polyglot foundation tuned specifically for Ruygrok Group's architecture. It equips autonomous AI coding agents across **Google Antigravity**, **Cursor**, and **Claude Code** with exact architectural patterns, strict quality guardrails, and deterministic execution protocols.
 
-Providing access to 45 agents, 42 skills, and 83 legacy command shims across all supported harnesses.
+Providing access to 45 agents, 43 skills, and 72 legacy command shims across all supported harnesses.
 
 ### Repository Architecture & Quick Status
 |-- agents/           # 45 specialized subagents for delegation
@@ -23,8 +23,8 @@ Providing access to 45 agents, 42 skills, and 83 legacy command shims across all
 | Feature | Count |
 | --- | --- |
 | Agents | 45 agents |
-| Commands | 83 commands |
-| Skills | 42 skills |
+| Commands | 72 commands |
+| Skills | 43 skills |
 
 ---
 

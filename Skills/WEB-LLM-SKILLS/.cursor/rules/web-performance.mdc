@@ -9,6 +9,7 @@ paths:
   - "**/*.jsx"
   - "**/*.vue"
   - "**/*.svelte"
+alwaysApply: false
 ---
 > This file extends [common/performance.md](../../rules/common/performance.md) with web-specific performance content.
 

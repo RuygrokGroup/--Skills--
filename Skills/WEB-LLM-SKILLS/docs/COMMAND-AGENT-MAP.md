@@ -30,12 +30,7 @@ This document lists each slash command and the primary agent(s) or skills it inv
 | `/multi-workflow` | architect | General multi-service |
 | `/learn` | — | continuous-learning skill, instincts |
 | `/learn-eval` | — | continuous-learning-v2, evaluate then save |
-| `/instinct-status` | — | continuous-learning-v2 |
-| `/instinct-import` | — | continuous-learning-v2 |
 | `/instinct-export` | — | continuous-learning-v2 |
-| `/evolve` | — | continuous-learning-v2, cluster instincts |
-| `/promote` | — | continuous-learning-v2 |
-| `/projects` | — | continuous-learning-v2 |
 | `/skill-create` | — | skill-create-output script, git history |
 | `/checkpoint` | — | verification-loop skill |
 | `/verify` | — | verification-loop skill |
@@ -67,7 +62,7 @@ This document lists each slash command and the primary agent(s) or skills it inv
 
 ## Skills referenced by commands
 
-- **continuous-learning**, **continuous-learning-v2**: `/learn`, `/learn-eval`, `/instinct-*`, `/evolve`, `/promote`, `/projects`
+- **continuous-learning-v2**: `/learn-eval`, `/instinct-export`
 - **verification-loop**: `/checkpoint`, `/verify`
 - **eval-harness**: `/eval`
 - **security-scan**: `/security-scan` (runs AgentShield)

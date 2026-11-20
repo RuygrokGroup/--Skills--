@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 42 skills, 83 commands, and automated workflows with 100% multi-harness parity across Google Antigravity, Cursor IDE, and Claude Code.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 43 skills, 72 commands, and automated workflows with 100% multi-harness parity across Google Antigravity, Cursor IDE, and Claude Code.
 
 ## Core Principles
 
@@ -215,9 +215,9 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ```
 agents/                — 45 specialized subagents
-skills/                — 42 workflow skills and domain knowledge
+skills/                — 43 workflow skills and domain knowledge
 .cursor/rules/         — Scoped .mdc rules (0 baseline token tax)
-commands/              — 83 slash commands
+commands/              — 72 slash commands
 hooks/                 — Trigger-based automations
 rules/                 — Always-follow guidelines (common + per-language)
 scripts/               — Cross-platform Node.js utilities

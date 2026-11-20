@@ -18,9 +18,3 @@ What this does:
 2. Marks the epic as claimed in GitHub issue state.
 3. Updates labels and the local SQLite cache.
 4. Appends an audit comment for the claim.
-
-Compatibility aliases:
-
-- `/orch-add-feature`
-- `/orch-change-feature`
-- `/prp-implement`

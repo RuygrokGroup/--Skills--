@@ -31,10 +31,13 @@ The assistant will:
 
 1. **Analyze the request** and restate requirements in clear terms
 2. **Ground the plan** in relevant codebase patterns when the repo is available
-3. **Assumption-First Planning Protocol:** Do not interrupt the user with interactive clarification questionnaires. Predict sensible working answers based on existing architecture and document them under a mandatory `Clarifications & Presumed Decisions` section.
+3. **Unified 70% Confidence Planning Protocol:** Run internal `interview-me` sequence across architecture, trade-offs, and constraints. Evaluate confidence (0-100%):
+   - **>= 70% Confidence:** Auto-determine and document under `Clarifications & Presumed Decisions (Confidence >= 70%)` with question, answer, confidence score, reasoning, and planning decision.
+   - **< 70% Confidence:** Gate and ask the user these specific questions upfront before drafting the plan.
+   - **Feedback Propagation Loop:** Re-evaluate all predictions against user answers until 100% of questions are >= 70% or user-resolved.
 4. **Break down into phases** with specific, actionable steps
 5. **Identify dependencies** between components and assess risks
-6. **Recommend Implementation Mode:** Conclude with explicit Build (single agent sequential) vs. Build in Parallel (MultiTask) guidance
+6. **Recommend Implementation Mode:** Conclude with explicit Build (single agent sequential) vs. Build in Parallel (MultiTask) guidance based on complexity, dependencies, file overlap, and parallelisation potential.
 7. **Present the complete plan** and WAIT for your explicit confirmation (the user only needs to override decisions they disagree with)
 
 ## Input Modes
@@ -76,6 +79,12 @@ When called with a `.prd.md` file, write the plan to `docs/plans/YYYY-MM-DD-{keb
 ## Summary
 {2-3 sentences}
 
+## Clarifications & Presumed Decisions (Confidence >= 70%)
+- **[Question]** (Confidence: XX%) — Presumed: {answer}. Reasoning: {reasoning}. Decision: {decision}.
+
+## Open Questions (< 70% Confidence / Gated)
+- [ ] {question requiring explicit user decision}
+
 ## Patterns to Mirror
 | Category | Source | Pattern |
 |---|---|---|
@@ -102,6 +111,10 @@ When called with a `.prd.md` file, write the plan to `docs/plans/YYYY-MM-DD-{keb
 ## Risks
 | Risk | Likelihood | Mitigation |
 |---|---|---|
+
+## Recommended Implementation Mode
+- **Mode:** [Build (Single Agent Sequential) / Build in Parallel (MultiTask)]
+- **Reasoning:** [Brief justification based on complexity, dependencies, file overlap, and parallelisation potential]
 
 ## Acceptance
 - [ ] All tasks complete

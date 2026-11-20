@@ -6,6 +6,7 @@ paths:
   - "**/*.spec.jsx"
   - "**/__tests__/**/*.ts"
   - "**/__tests__/**/*.tsx"
+alwaysApply: false
 ---
 # React Testing
 

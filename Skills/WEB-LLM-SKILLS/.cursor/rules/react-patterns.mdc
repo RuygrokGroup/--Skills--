@@ -6,6 +6,7 @@ paths:
   - "**/components/**/*.js"
   - "**/app/**/*.tsx"
   - "**/pages/**/*.tsx"
+alwaysApply: false
 ---
 # React Patterns
 

@@ -23,14 +23,15 @@ ECC remaps its component structure to match Antigravity's expected layout:
 | `rules/` | `.agent/rules/` | Language rules and coding standards (flattened) |
 | `commands/` | `.agent/workflows/` | Slash commands become Antigravity workflows |
 | `agents/` | `.agent/skills/` | Agent definitions become Antigravity skills |
+| `skills/` | `.agent/skills/` | Canonical skills with native `SKILL.md` frontmatter |
 
-> **Note on `.agents/` vs `.agent/` vs `agents/`**: The installer only handles three source paths explicitly: `rules` → `.agent/rules/`, `commands` → `.agent/workflows/`, and `agents` (no dot prefix) → `.agent/skills/`. The dot-prefixed `.agents/` directory in the ECC repo is a **static layout** for Codex/Antigravity skill definitions and `openai.yaml` configs — it is not directly mapped by the installer. Any `.agents/` path falls through to the default scaffold operation. If you want `.agents/skills/` content available in the Antigravity runtime, you must manually copy it to `.agent/skills/`.
+> **Single-Source Invariant**: All skills use the modern `SKILL.md` frontmatter contract with zero duplicate mirrors or static `.agents/` shims. Antigravity discovers skills directly from their canonical `SKILL.md` definitions.
 
 ### Key Differences from Claude Code
 
 - **Rules are flattened**: Claude Code nests rules under subdirectories (`rules/common/`, `rules/typescript/`). Antigravity expects a flat `rules/` directory — the installer handles this automatically.
 - **Commands become workflows**: ECC's `/command` files land in `.agent/workflows/`, which is Antigravity's equivalent of slash commands.
-- **Agents become skills**: ECC agent definitions map to `.agent/skills/`, where Antigravity looks for skill configurations.
+- **Agents and skills map cleanly**: Agent definitions and canonical skills map to `.agent/skills/`, where Antigravity indexes them natively via `SKILL.md` frontmatter.
 
 ## Directory Structure After Install
 
@@ -48,34 +49,31 @@ your-project/
 │   │   ├── tdd.md
 │   │   └── ...
 │   ├── skills/
-│   │   ├── planner.md
-│   │   ├── code-reviewer.md
-│   │   ├── tdd-guide.md
+│   │   ├── planner/SKILL.md
+│   │   ├── code-reviewer/SKILL.md
+│   │   ├── tdd-workflow/SKILL.md
 │   │   └── ...
 │   └── ecc-install-state.json     # tracks what ECC installed
 ```
 
-## The `openai.yaml` Agent Config
+## Native `SKILL.md` Frontmatter Registration
 
-Each skill directory under `.agents/skills/` contains an `agents/openai.yaml` file at the path `.agents/skills/<skill-name>/agents/openai.yaml` that configures the skill for Antigravity:
+Antigravity natively reads YAML frontmatter from `SKILL.md` at the root of each skill directory:
 
 ```yaml
-interface:
-  display_name: "API Design"
-  short_description: "REST API design patterns and best practices"
-  brand_color: "#F97316"
-  default_prompt: "Design REST API: resources, status codes, pagination"
-policy:
-  allow_implicit_invocation: true
+---
+name: api-design
+description: REST API design patterns, OpenAPI schemas, status codes, and idempotency guarantees.
+metadata:
+  version: "1.0.0"
+---
 ```
 
 | Field | Purpose |
 |-------|---------|
-| `display_name` | Human-readable name shown in Antigravity's UI |
-| `short_description` | Brief description of what the skill does |
-| `brand_color` | Hex color for the skill's visual badge |
-| `default_prompt` | Suggested prompt when the skill is invoked manually |
-| `allow_implicit_invocation` | When `true`, Antigravity can activate the skill automatically based on context |
+| `name` | Canonical skill identifier (kebab-case) used for tool routing |
+| `description` | Comprehensive description of when the model should invoke or apply the skill |
+| `metadata` | Optional versioning and source attribution |
 
 ## Managing Your Installation
 
@@ -109,13 +107,12 @@ The installer writes `.agent/ecc-install-state.json` to track which files ECC ow
 
 If you're contributing a new skill and want it available on Antigravity:
 
-1. Create the skill under `skills/your-skill-name/SKILL.md` as usual
-2. Add an agent definition at `agents/your-skill-name.md` — this is the path the installer maps to `.agent/skills/` at runtime, making your skill available in the Antigravity harness
-3. Add the Antigravity agent config at `.agents/skills/your-skill-name/agents/openai.yaml` — this is a static repo layout consumed by Codex for implicit invocation metadata
-4. Mirror the `SKILL.md` content to `.agents/skills/your-skill-name/SKILL.md` — this static copy is used by Codex and serves as a reference for Antigravity
-5. Mention in your PR that you added Antigravity support
+1. Create the skill under `skills/your-skill-name/SKILL.md` with valid YAML frontmatter (`name`, `description`).
+2. If this skill also acts as a specialized agent role, add an agent definition at `agents/your-skill-name.md` — the installer maps this to `.agent/skills/` at runtime.
+3. Test your skill definition using `node scripts/ci/validate-skills.js`.
+4. Mention in your PR that you added Antigravity skill support.
 
-> **Key distinction**: The installer deploys `agents/` (no dot) → `.agent/skills/` — this is what makes skills available at runtime. The `.agents/` (dot-prefixed) directory is a separate static layout for Codex `openai.yaml` configs and is not auto-deployed by the installer.
+> **Single-Source Invariant**: Do not create static `.agents/` or `openai.yaml` legacy shims. Antigravity discovers and registers skills directly from canonical `SKILL.md` definitions.
 
 See [AGENTS.md](../AGENTS.md) for the full agent and contribution guide.
 

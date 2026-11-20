@@ -24,6 +24,13 @@ MANDATORY workflow:
 3. Verify mocks are correct
 4. Fix implementation, not tests (unless tests are wrong)
 
+## Anti-Bar-Lowering Floor Guard (CRITICAL)
+
+Never lower the engineering bar to make a build, test suite, or CI check pass:
+- **Strictly Prohibited:** Deleting failing tests, modifying assertions to accept incorrect behavior, commenting out tests, or skipping test cases (`.skip()`, `@pytest.mark.skip`, `t.Skip()`) to simulate passing suites.
+- **Strictly Prohibited:** Disabling or relaxing linters, typecheckers, or formatters (e.g. adding `eslint-disable`, `@ts-ignore`, `// nolint`, `# type: ignore`, or modifying configuration thresholds) to silence warnings or errors.
+- **Remedy:** Fix the underlying production code to satisfy the contract. A failing test is a signal about broken or regressed code, not an inconvenience to be silenced.
+
 ## Agent Support
 
 - **tdd-guide** - Use PROACTIVELY for new features, enforces write-tests-first

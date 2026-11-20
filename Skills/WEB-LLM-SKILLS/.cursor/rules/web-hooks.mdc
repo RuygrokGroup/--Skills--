@@ -9,6 +9,7 @@ paths:
   - "**/*.jsx"
   - "**/*.vue"
   - "**/*.svelte"
+alwaysApply: false
 ---
 > This file extends [common/hooks.md](../../rules/common/hooks.md) with web-specific hook recommendations.
 

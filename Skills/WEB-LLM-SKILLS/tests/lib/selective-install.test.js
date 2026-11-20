@@ -27,7 +27,7 @@ const {
   resolveInstallPlan,
 } = require('../../scripts/lib/install-manifests');
 
-function normalizePlanPath(value) {
+function _normalizePlanPath(value) {
   return String(value || '').replace(/\\/g, '/');
 }
 
@@ -268,7 +268,7 @@ function runTests() {
   if (test('component catalog includes skill: family entries', () => {
     const components = listInstallComponents({ family: 'skill' });
     assert.ok(components.length > 0, 'Should have at least one skill component');
-    assert.ok(components.some(c => c.id === 'skill:continuous-learning'), 'Should have skill:continuous-learning');
+    assert.ok(components.some(c => c.id === 'skill:unified-memory'), 'Should have skill:unified-memory');
   })) passed++; else failed++;
 
   // ─── Install Plan Resolution with --with ───
@@ -444,11 +444,11 @@ function runTests() {
 
   if (test('--with skill: component includes the parent skill module', () => {
     const plan = resolveInstallPlan({
-      includeComponentIds: ['skill:continuous-learning'],
+      includeComponentIds: ['skill:unified-memory'],
       target: 'claude',
     });
     assert.ok(plan.selectedModuleIds.includes('workflow-quality'),
-      'Should include workflow-quality module from skill:continuous-learning');
+      'Should include workflow-quality module from skill:unified-memory');
   })) passed++; else failed++;
 
 

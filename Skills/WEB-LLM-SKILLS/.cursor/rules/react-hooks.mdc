@@ -6,6 +6,7 @@ paths:
   - "**/hooks/**/*.js"
   - "**/use-*.ts"
   - "**/use-*.tsx"
+alwaysApply: false
 ---
 # React Hooks
 

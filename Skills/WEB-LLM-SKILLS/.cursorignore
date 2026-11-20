@@ -1,0 +1,16 @@
+# Surgical Search & Indexing Exclusions for design-taste-frontend
+# Exclude ONLY raw demo HTML, CSS, and lab experiments that pollute codebase grep
+skills/design-taste-frontend/assets/**/*.html
+skills/design-taste-frontend/assets/**/*.css
+skills/design-taste-frontend/assets/**/*.js
+skills/design-taste-frontend/assets/**/*.mjs
+skills/design-taste-frontend/assets/ui/_lab/**
+skills/design-taste-frontend/scripts/*.template.html
+
+# EXPLICITLY KEEP FULLY INDEXED & SEARCHABLE (Catalogs, Reference Docs & Tokens):
+!skills/design-taste-frontend/SKILL.md
+!skills/design-taste-frontend/references/**
+!skills/design-taste-frontend/library/**
+!skills/design-taste-frontend/assets/**/index.json
+!skills/design-taste-frontend/assets/photos/photos.json
+!skills/design-taste-frontend/assets/system.css

@@ -23,17 +23,19 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
 
-## Assumption-First Planning Protocol
+## Unified 70% Confidence Planning Protocol
 
-**Primary Directive: Replace question-driven planning with assumption-driven planning.**
+**Primary Directive: Replace unstructured question-dumping with a gated 70% confidence predictive planning engine.**
 
-During planning across ANY harness, IDE, or tool, do NOT interrupt the user with clarification questionnaires.
-Instead:
-1. **Investigate Codebase First:** Examine existing codebase conventions, schemas, routes, and tests to resolve ambiguities independently. Avoid introducing assumptions when reliable answers already exist in the codebase.
-2. **Formulate Presumed Decisions:** For each unresolved design or technical uncertainty, formulate the most reasonable presumed answer grounded in available context, architecture, and user objectives.
-3. **Mandatory Plan Section:** Every plan must include a dedicated section titled `Clarifications & Presumed Decisions` (see Plan Document Header below).
-4. **Implicit Acceptance:** All presumed answers are treated as provisionally accepted unless the user explicitly overrides them. The user reviews the complete plan and only needs to correct decisions they disagree with.
-5. **Safety Guard:** If missing information materially affects security, financial transactions, legal compliance, or irreversible/destructive operations, explicitly flag the decision as requiring verification before the affected action is executed. Do not treat assumed answers as authorization for destructive operations.
+During planning across ANY harness, IDE, or tool:
+1. **Step 1 (Deep Internal Interview-Me Sequence):** The agent runs a full internal `interview-me` sequence across architecture, technical trade-offs, UX, data models, edge cases, and constraints. Identify every clarification question that could influence the plan.
+2. **Step 2 (Predictive Answering & Confidence Scoring):** For every question, examine existing codebase conventions, schemas, routes, and tests to predict the most likely answer, assigning a confidence score (0–100%).
+3. **Step 3 (The 70% Confidence Gate):**
+   - **$\ge$ 70% Confidence:** The agent auto-determines the answer and logs it under a dedicated plan section: `Clarifications & Presumed Decisions (Confidence >= 70%)`. Include question, presumed answer, confidence percentage, reasoning, and planning decision.
+   - **< 70% Confidence:** The question is intrinsic. The agent **MUST pause and ask the user these specific questions upfront before drafting the plan**.
+4. **Step 4 (Feedback Propagation Loop):** When the user answers, the agent re-evaluates all previously predicted answers to ensure consistency with the new user feedback. If any predicted answer drops below 70% confidence, the agent prompts for clarification. This loop continues until 100% of questions have an explicit user answer or a predicted answer with $\ge$ 70% confidence.
+5. **Implicit Acceptance:** All presumed answers ($\ge$ 70% confidence) are treated as provisionally accepted unless the user explicitly overrides them during plan review. The user reviews the complete plan and only needs to correct decisions they disagree with.
+6. **Safety Guard:** If missing information materially affects security, financial transactions, legal compliance, or irreversible/destructive operations, explicitly flag the decision as requiring verification before the affected action is executed. Do not treat assumed answers as authorization for destructive operations.
 
 ## File Structure
 
@@ -82,11 +84,12 @@ independently testable deliverable.
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
 
-## Clarifications & Presumed Decisions
+## Clarifications & Presumed Decisions (Confidence >= 70%)
 
-[Document all identified clarification questions and presumed answers here instead of stopping to ask. If zero ambiguities exist after codebase investigation, explicitly state 'None — all requirements verified against codebase.']
+[Document all identified clarification questions and presumed answers here when confidence >= 70%. Any intrinsic question with < 70% confidence must be asked to the user upfront before drafting this plan. If zero ambiguities exist after codebase investigation, explicitly state 'None — all requirements verified against codebase.']
 
 ### Q1. [Clarification Question]
+- **Confidence:** [>= 70%, e.g., 85%]
 - **Presumed Answer:** [Predicted response/working decision]
 - **Reasoning:** [Brief justification based on codebase patterns or conventions]
 - **Planning Decision:** [How this influences the implementation tasks]

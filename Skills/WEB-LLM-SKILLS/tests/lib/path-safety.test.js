@@ -87,7 +87,7 @@ try {
         )
       );
     } finally {
-      fs.rmSync(linkedParent, { force: true });
+      fs.rmSync(linkedParent, { recursive: true, force: true });
       fs.rmSync(realParent, { recursive: true, force: true });
     }
   });

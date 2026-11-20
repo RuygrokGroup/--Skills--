@@ -14,6 +14,8 @@ Execute plan by dispatching a fresh implementer subagent per task, a task review
 
 **Core principle:** Fresh subagent per task + task review (spec + quality) + broad final review = high quality, fast iteration
 
+**On-Disk Progress Ledgering (Compaction Resilience):** In long multi-turn workflows, in-memory context will inevitably be compacted, summarized, or lost. To guarantee resilience against context compaction amnesia, the coordinator and subagents MUST continuously persist execution state and completed milestones directly to `progress.md` on disk in the active workspace. Every completed task, active subagent assignment, intermediate test outcome, and architectural ruling must be written to `progress.md` immediately upon completion. When resuming after compaction or disruption, read `progress.md` first to reconstruct state.
+
 **Narration:** between tool calls, narrate at most one short line — the
 ledger and the tool results carry the record.
 

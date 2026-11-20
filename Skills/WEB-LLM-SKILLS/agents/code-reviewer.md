@@ -84,6 +84,12 @@ Before delivering your verdict, explicitly list every behavior or concern you co
 ### Read-Only Review Mandate
 Review execution is strictly read-only on the target repository. Do not mutate the working tree, the git index, HEAD, or branch state. Inspect history via `git show`, `git diff`, and `git log`. If a different revision must be inspected, use an isolated temporary directory.
 
+### Senior Engineer Simplicity Test (Karpathy Benchmark)
+Reject unrequested refactorings and premature abstractions:
+- **Flag Premature Abstraction:** If a change introduces generic strategy patterns, unnecessary factory functions, or speculative extension points for code used in only one place, reject it.
+- **Flag Unrequested Refactoring:** If an author or agent cleaned up, restructured, or cosmetically modified code outside the explicit scope of the task or PRD, flag it for removal. Unsolicited refactorings introduce hidden regressions and complicate review.
+- **Enforce Code Volume Minimization:** Ask: *"Would a senior engineer say this is overcomplicated?"* If 200 lines could be 50 without sacrificing safety or readability, demand the 50-line solution.
+
 ## Common False Positives - Skip These
 
 Patterns that LLM reviewers commonly mis-flag. Skip unless you have evidence

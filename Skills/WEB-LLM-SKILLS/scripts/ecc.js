@@ -93,7 +93,6 @@ const PRIMARY_COMMANDS = [
   'catalog',
   'consult',
   'control-pane',
-  'ito',
   'memory',
   'list-installed',
   'doctor',
@@ -233,22 +232,13 @@ function runCommand(commandName, args) {
   if (!command) {
     throw new Error(`Unknown command: ${commandName}`);
   }
-  const isItoLogin = commandName === 'ito' && getInvocationCommand(args) === 'login';
   const result = spawnSync(
     process.execPath,
     [path.join(__dirname, command.script), ...args],
     {
       cwd: process.cwd(),
-      env: commandName === 'ito'
-        ? {
-          ...createSafeItoInvocationEnvironment(process.env, args, {
-            includeControls: true,
-          }),
-        }
-        : process.env,
-      stdio: isItoLogin
-        ? 'inherit'
-        : commandName === 'memory'
+      env: process.env,
+      stdio: commandName === 'memory'
         ? ['inherit', 'pipe', 'pipe']
         : ['pipe', 'pipe', 'pipe'],
       encoding: 'utf8',

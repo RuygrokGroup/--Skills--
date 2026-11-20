@@ -55,15 +55,10 @@
 
 ---
 
-## Orchestrated Feature Workflows
+## Orchestrated Review Workflow
 
 | Command | What it does |
 |---------|-------------|
-| `/orch-add-feature` | Build a brand-new feature end to end — research, plan, TDD, review, gated commit |
-| `/orch-build-mvp` | Bootstrap a working MVP from a design/spec doc — ingest, slice, scaffold, TDD, review, gated commit |
-| `/orch-change-feature` | Alter an existing feature to new desired behavior — update tests to the new spec, change impl, review, gated commit |
-| `/orch-fix-defect` | Fix a bug — reproduce it as a failing regression test, fix to green, review, gated commit |
-| `/orch-refine-code` | Behavior-preserving refactor — confirm tests green, restructure, keep green, review, gated commit |
 | `/orch-review` | Run the orch-review native Workflow over a diff (local changes or a GitHub PR) and report blocking vs advisory findings |
 
 ---
@@ -161,12 +156,7 @@ These lifecycle commands are also available through the `ecc` CLI.
 |---------|-------------|
 | `/learn` | Extract reusable patterns from the current session |
 | `/learn-eval` | Extract patterns + self-evaluate quality before saving |
-| `/evolve` | Analyse learned instincts, suggest evolved skill structures |
-| `/promote` | Promote project-scoped instincts to global scope |
-| `/prune` | Delete pending instincts older than 30 days that were never promoted |
-| `/instinct-status` | Show all learned instincts (project + global) with confidence scores |
 | `/instinct-export` | Export instincts to a file |
-| `/instinct-import` | Import instincts from a file or URL |
 | `/skill-create` | Analyse local git history → generate a reusable skill |
 | `/skill-health` | Skill portfolio health dashboard with analytics |
 
@@ -205,7 +195,6 @@ These lifecycle commands are also available through the `ecc` CLI.
 
 | Command | What it does |
 |---------|-------------|
-| `/projects` | List known projects and their instinct statistics |
 | `/project-init` | Detect a project's stack and produce a dry-run ECC onboarding plan |
 | `/harness-audit` | Audit the agent harness configuration for reliability and cost |
 | `/model-route` | Route a task to the right model (Haiku / Sonnet / Opus) |
@@ -262,6 +251,6 @@ Need live docs?                 → the documentation-lookup skill
 Session about to end?           → /save-session or /learn-eval
 Resuming next day?              → /resume-session
 Context getting heavy?          → the context-budget skill
-Want to extract what you learned? → /learn-eval then /evolve
+Want to extract what you learned? → /learn-eval
 Running repeated tasks?         → /loop-start
 ```

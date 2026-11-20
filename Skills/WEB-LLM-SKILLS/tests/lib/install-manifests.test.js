@@ -143,11 +143,10 @@ function runTests() {
     );
   })) passed++; else failed++;
 
-  if (test('labels continuous-learning as a legacy v1 install surface', () => {
+  if (test('ensures legacy continuous-learning v1 install surface is pruned', () => {
     const components = listInstallComponents({ family: 'skill' });
     const component = components.find(entry => entry.id === 'skill:continuous-learning');
-    assert.ok(component, 'Should include skill:continuous-learning');
-    assert.match(component.description, /legacy/i, 'Should label continuous-learning as legacy');
+    assert.strictEqual(component, undefined, 'skill:continuous-learning must be pruned');
   })) passed++; else failed++;
 
   if (test('marks unified-memory install surfaces as requiring the separate ECC runtime', () => {

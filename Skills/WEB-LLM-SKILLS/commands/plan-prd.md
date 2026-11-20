@@ -53,16 +53,19 @@ Ask for evidence. This is the shortest phase and the most load-bearing:
 
 If the user has none, record the PRD's Evidence section as `Assumption — needs validation via {user research | analytics | prototype}`. This keeps the PRD honest.
 
-### Phase 3 — DECIDE
+### Phase 3 — DECIDE & 70% CONFIDENCE GATE
 
 Scope and hypothesis in a single set:
 
 > 1. **Hypothesis** — Complete: *We believe **{capability}** will **{solve problem}** for **{users}**. We'll know we're right when **{measurable outcome}**.*
 > 2. **MVP** — The minimum needed to test the hypothesis?
 > 3. **Out of scope** — What are you explicitly **not** building (even if users ask)?
-> 4. **Open questions** — Uncertainties that could change the approach?
+> 4. **70% Confidence Predictive Evaluation** — Run the internal `interview-me` sequence across technical trade-offs, architecture, and constraints. Predict answers with confidence scores:
+>    - **>= 70% Confidence:** Auto-determine and document under `Clarifications & Presumed Decisions (Confidence >= 70%)`.
+>    - **< 70% Confidence:** Intrinsic questions that MUST be asked to the user upfront before finalizing the PRD.
+>    - **Feedback Propagation Loop:** Re-evaluate all predictions against user answers until 100% of questions are >= 70% or user-resolved.
 
-Wait for responses.
+Wait for responses to any gated < 70% confidence questions.
 
 ### Phase 4 — GENERATE & HAND OFF
 
@@ -114,12 +117,19 @@ We'll know we're right when **{measurable outcome}**.
 | 1 | {name} | {user-visible change} | pending | — |
 | 2 | {name} | {user-visible change} | pending | — |
 
-## Open Questions
-- [ ] {question that could change scope or approach}
+## Clarifications & Presumed Decisions (Confidence >= 70%)
+- **[Clarification Question]** (Confidence: XX%) — Presumed: {answer}. Reasoning: {reasoning}.
+
+## Open Questions (< 70% Confidence / Gated)
+- [ ] {question requiring explicit user decision}
 
 ## Risks
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
+
+## Recommended Implementation Mode
+- **Mode:** [Build (Single Agent Sequential) / Build in Parallel (MultiTask)]
+- **Reasoning:** [Complexity, Dependencies, File Overlap, Parallelisation potential]
 
 ---
 *Status: DRAFT — requirements only. Implementation planning pending via /plan.*
@@ -139,7 +149,9 @@ Validation status:
   Users    {concrete | generic — refine}
   Metrics  {defined | TBD}
 
-Open questions: {count}
+Clarifications & Presumptions (>= 70%): {count}
+Open questions (< 70%): {count}
+Recommended Mode: {Build | Build in Parallel (MultiTask)}
 
 Next step: /plan .claude/prds/{name}.prd.md
   → /plan will pick the next pending milestone and produce an implementation plan.

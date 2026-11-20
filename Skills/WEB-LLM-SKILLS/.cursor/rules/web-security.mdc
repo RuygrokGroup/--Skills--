@@ -9,6 +9,7 @@ paths:
   - "**/*.jsx"
   - "**/*.vue"
   - "**/*.svelte"
+alwaysApply: false
 ---
 > This file extends [common/security.md](../../rules/common/security.md) with web-specific security content.
 

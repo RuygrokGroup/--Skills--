@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCommands": 83,
+  "totalCommands": 72,
   "commands": [
     {
       "command": "aside",
@@ -127,17 +127,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/epic-validate.md"
-    },
-    {
-      "command": "evolve",
-      "description": "Analyze instincts and suggest or generate evolved structures",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "writing-plans"
-      ],
-      "path": "commands/evolve.md"
     },
     {
       "command": "fastapi-review",
@@ -272,26 +261,6 @@
       "path": "commands/instinct-export.md"
     },
     {
-      "command": "instinct-import",
-      "description": "Import instincts from file or URL into project/global scope",
-      "type": "testing",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [
-        "writing-plans"
-      ],
-      "path": "commands/instinct-import.md"
-    },
-    {
-      "command": "instinct-status",
-      "description": "Show learned instincts (project + global) with confidence",
-      "type": "review",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/instinct-status.md"
-    },
-    {
       "command": "jira",
       "description": "Retrieve a Jira ticket, analyze requirements, update status, or add comments. Uses the jira-integration skill and MCP or REST API.",
       "type": "testing",
@@ -400,51 +369,6 @@
       "path": "commands/multi-workflow.md"
     },
     {
-      "command": "orch-add-feature",
-      "description": "Orchestrate building a brand-new feature end to end — research, plan, TDD, review, gated commit. Wrapper that kicks off the orch-add-feature skill.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/orch-add-feature.md"
-    },
-    {
-      "command": "orch-build-mvp",
-      "description": "Orchestrate bootstrapping a working MVP from a design/spec doc — ingest, slice, scaffold, TDD, review, gated commit (reuses the GAN harness). Wrapper for the orch-build-mvp skill.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/orch-build-mvp.md"
-    },
-    {
-      "command": "orch-change-feature",
-      "description": "Orchestrate altering an existing, working feature to new desired behavior — update tests to the new spec, change impl, review, gated commit. Wrapper for the orch-change-feature skill.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/orch-change-feature.md"
-    },
-    {
-      "command": "orch-fix-defect",
-      "description": "Orchestrate fixing a bug — reproduce it as a failing regression test, fix to green, review, gated commit. Wrapper for the orch-fix-defect skill.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/orch-fix-defect.md"
-    },
-    {
-      "command": "orch-refine-code",
-      "description": "Orchestrate a behavior-preserving refactor — confirm tests green, restructure without changing behavior, keep green, review, gated commit. Wrapper for the orch-refine-code skill.",
-      "type": "orchestration",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/orch-refine-code.md"
-    },
-    {
       "command": "orch-review",
       "description": "Run the orch-review native Workflow over a diff (local changes or a GitHub PR) and report blocking vs advisory findings. Surface for the orch-review workflow.",
       "type": "review",
@@ -514,24 +438,6 @@
       "path": "commands/project-init.md"
     },
     {
-      "command": "projects",
-      "description": "List known projects and their instinct statistics",
-      "type": "general",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/projects.md"
-    },
-    {
-      "command": "promote",
-      "description": "Promote project-scoped instincts to global scope",
-      "type": "review",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/promote.md"
-    },
-    {
       "command": "prp-commit",
       "description": "Quick commit with natural language file targeting — describe what to commit in plain English",
       "type": "testing",
@@ -575,15 +481,6 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/prp-prd.md"
-    },
-    {
-      "command": "prune",
-      "description": "Delete pending instincts older than 30 days that were never promoted",
-      "type": "review",
-      "primaryAgents": [],
-      "allAgents": [],
-      "skills": [],
-      "path": "commands/prune.md"
     },
     {
       "command": "python-review",
@@ -826,12 +723,12 @@
   "statistics": {
     "byType": {
       "build": 1,
-      "general": 10,
-      "orchestration": 11,
+      "general": 9,
+      "orchestration": 6,
       "planning": 2,
       "refactoring": 1,
-      "review": 15,
-      "testing": 43
+      "review": 12,
+      "testing": 41
     },
     "topAgents": [
       {
@@ -885,10 +782,6 @@
         "count": 3
       },
       {
-        "skill": "writing-plans",
-        "count": 3
-      },
-      {
         "skill": "e2e-testing",
         "count": 2
       },
@@ -910,6 +803,10 @@
       },
       {
         "skill": "verification-loop",
+        "count": 1
+      },
+      {
+        "skill": "writing-plans",
         "count": 1
       }
     ]

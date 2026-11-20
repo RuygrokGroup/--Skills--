@@ -10,9 +10,6 @@ readStdin().then(raw => {
   if (hookEnabled('stop:session-end', ['minimal', 'standard', 'strict'])) {
     runExistingHook('session-end.js', claudeInput);
   }
-  if (hookEnabled('stop:evaluate-session', ['minimal', 'standard', 'strict'])) {
-    runExistingHook('evaluate-session.js', claudeInput);
-  }
   if (hookEnabled('stop:cost-tracker', ['minimal', 'standard', 'strict'])) {
     runExistingHook('cost-tracker.js', claudeInput);
   }

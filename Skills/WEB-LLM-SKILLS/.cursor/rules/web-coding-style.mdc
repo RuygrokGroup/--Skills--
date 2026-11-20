@@ -9,6 +9,7 @@ paths:
   - "**/*.jsx"
   - "**/*.vue"
   - "**/*.svelte"
+alwaysApply: false
 ---
 > This file extends [common/coding-style.md](../../rules/common/coding-style.md) with web-specific frontend content.
 

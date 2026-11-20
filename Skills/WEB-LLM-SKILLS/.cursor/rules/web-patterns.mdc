@@ -9,6 +9,7 @@ paths:
   - "**/*.jsx"
   - "**/*.vue"
   - "**/*.svelte"
+alwaysApply: false
 ---
 > This file extends [common/patterns.md](../../rules/common/patterns.md) with web-specific patterns.
 

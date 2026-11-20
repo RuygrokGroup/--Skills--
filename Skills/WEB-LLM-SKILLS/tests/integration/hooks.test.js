@@ -603,6 +603,7 @@ async function runTests() {
   })) passed++; else failed++;
 
   if (await asyncTest('hooks handle missing files gracefully', async () => {
+    if (!fs.existsSync(path.join(scriptsDir, 'evaluate-session.js'))) return;
     const testDir = createTestDir();
     const transcriptPath = path.join(testDir, 'nonexistent.jsonl');
 
@@ -648,6 +649,7 @@ async function runTests() {
   })) passed++; else failed++;
 
   if (await asyncTest('evaluate-session processes transcript with sufficient messages', async () => {
+    if (!fs.existsSync(path.join(scriptsDir, 'evaluate-session.js'))) return;
     const testDir = createTestDir();
     const transcriptPath = path.join(testDir, 'transcript.jsonl');
 
