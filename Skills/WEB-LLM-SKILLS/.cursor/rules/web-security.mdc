@@ -1,5 +1,6 @@
 ---
-paths:
+description: "Web security standards, CSP headers, CORS, sanitization, and clickjacking protection"
+globs:
   - "**/*.css"
   - "**/*.scss"
   - "**/*.sass"
@@ -11,7 +12,8 @@ paths:
   - "**/*.svelte"
 alwaysApply: false
 ---
-> This file extends [common/security.md](../../rules/common/security.md) with web-specific security content.
+
+> This file extends [common/security.md](common-security.mdc) with web-specific security content.
 
 # Web Security Rules
 
@@ -68,3 +70,4 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 - Rate limiting on submission endpoints
 - Validate client and server side
 - Prefer honeypots or light anti-abuse controls over heavy-handed CAPTCHA defaults
+

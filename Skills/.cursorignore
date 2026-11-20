@@ -1,0 +1,8 @@
+# Cursor Codebase Indexing Exclusions
+# Prevents bulky installer telemetry and internal runtime scripts from bloating vector embeddings
+
+.cursor/ecc-install-state.json
+.cursor/scripts/
+.cursor/hooks/
+.cursor/mcp-configs/
+.cursor/skills/

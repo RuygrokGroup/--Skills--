@@ -1,10 +1,12 @@
 ---
-paths:
+description: "FastAPI REST API design, Pydantic schemas, dependency injection, and router organization"
+globs:
   - "**/app/**/*.py"
   - "**/fastapi/**/*.py"
   - "**/*_api.py"
 alwaysApply: false
 ---
+
 # FastAPI Rules
 
 Use these rules for FastAPI projects alongside the general Python rules.
@@ -57,3 +59,4 @@ Do not create `SessionLocal()` or long-lived clients inside route handlers.
 - Prefer async test clients for async applications.
 
 See skill: `fastapi-patterns`.
+

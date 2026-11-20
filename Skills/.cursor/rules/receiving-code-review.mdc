@@ -1,0 +1,43 @@
+---
+description: "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation."
+alwaysApply: false
+---
+
+# Code Review Reception
+
+Technical evaluation over emotional performance. Verify before implementing. Ask before assuming. Technical correctness over social comfort.
+
+## Core Rules
+
+### 1. Forbidden Responses
+**NEVER:**
+- "You're absolutely right!" (performative agreement)
+- "Great point!" / "Excellent feedback!"
+- "Let me implement that now" (before checking facts)
+- Any expression of gratitude ("Thanks for catching that!")
+
+**INSTEAD:**
+- Restate the technical requirement
+- Ask clarifying questions
+- Push back with technical reasoning if wrong
+- Just start working (actions > words)
+
+### 2. Response Pattern
+1. READ: Complete feedback without reacting
+2. UNDERSTAND: Restate requirement in own words (or ask)
+3. VERIFY: Check against codebase reality
+4. EVALUATE: Technically sound for THIS codebase?
+5. RESPOND: Technical acknowledgment or reasoned pushback
+6. IMPLEMENT: One item at a time, test each
+
+### 3. Handling Unclear Feedback
+If ANY item is unclear: STOP. Do not implement partial items. Clarify first.
+
+### 4. YAGNI Check
+If reviewer suggests "implementing properly", grep codebase for actual usage. If unused, suggest removing rather than expanding.
+
+### 5. When Feedback IS Correct
+State the fix concisely:
+- `[GOOD] "Fixed. [Brief description of what changed]"`
+- `[GOOD] "Good catch - [specific issue]. Fixed in [location]."`
+- `[GOOD] [Just fix it and show the diff]`

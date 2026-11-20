@@ -6,7 +6,7 @@ alwaysApply: false
 
 ## Available Agents
 
-Located in `~/.claude/agents/`:
+Available agent prompt templates in `.cursor/agents/` (reference via `@.cursor/agents/<agent>.md`):
 
 | Agent | Purpose | When to Use |
 |-------|---------|-------------|
@@ -30,7 +30,7 @@ No user prompt needed:
 
 ## Parallel Task Execution
 
-ALWAYS use parallel Task execution for independent operations:
+Run independent review checks or parallel workflows when possible:
 
 ```markdown
 # GOOD: Parallel execution

@@ -1,5 +1,6 @@
 ---
-paths:
+description: "React component naming, TypeScript typing, file extensions, and component structure standards"
+globs:
   - "**/*.tsx"
   - "**/*.jsx"
   - "**/components/**/*.ts"
@@ -8,9 +9,10 @@ paths:
   - "**/hooks/**/*.js"
 alwaysApply: false
 ---
+
 # React Coding Style
 
-> This file extends [typescript/coding-style.md](../../rules/typescript/coding-style.md) and [common/coding-style.md](../../rules/common/coding-style.md) with React specific content.
+> This file extends [typescript/coding-style.md](typescript-coding-style.mdc) and [common/coding-style.md](common-coding-style.mdc) with React specific content.
 
 ## File Extensions
 
@@ -80,7 +82,7 @@ return <h1>{user.isAdmin ? "Welcome, admin" : `Hello ${user.name}`}</h1>;
 
 ## Hooks Discipline
 
-See [hooks.md](../../rules/react/hooks.md) for the full ruleset. Style highlights:
+See [hooks.md](react-hooks.mdc) for the full ruleset. Style highlights:
 
 - Custom hooks must start with `use` — enforced by `eslint-plugin-react-hooks`
 - Group all hook calls at the top of the component, before any conditional logic
@@ -108,3 +110,4 @@ components/UserCard/
 ```
 
 Inline single-file components are fine for trivial presentational pieces.
+

@@ -1,5 +1,6 @@
 ---
-paths:
+description: "React hooks rules, dependencies, custom hook design, and memoization guidelines"
+globs:
   - "**/*.tsx"
   - "**/*.jsx"
   - "**/hooks/**/*.ts"
@@ -8,11 +9,12 @@ paths:
   - "**/use-*.tsx"
 alwaysApply: false
 ---
+
 # React Hooks
 
 > This file covers **React hooks** (`useState`, `useEffect`, `useMemo`, `useCallback`, custom hooks) — NOT the Claude Code `hooks/` runtime system. Naming matches the per-language convention `rules/<lang>/hooks.md` used across this repo.
 >
-> Extends [typescript/patterns.md](../../rules/typescript/patterns.md) and [common/patterns.md](../../rules/common/patterns.md).
+> Extends [typescript/patterns.md](typescript-patterns.mdc) and [common/patterns.md](common-patterns.mdc).
 
 ## Rules of Hooks
 
@@ -186,3 +188,4 @@ Required rules:
 ```
 
 Treat `exhaustive-deps` warnings as errors in CI for new code.
+

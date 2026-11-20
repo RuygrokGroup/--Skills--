@@ -1,0 +1,15 @@
+---
+description: "Interview-me: extract what the user actually wants through one-question-at-a-time interview with attached hypotheses until reaching 95% confidence"
+alwaysApply: false
+---
+
+# Interview-Me Protocol
+
+Elicit true user intent before drafting specs, plans, or code when requirements are underspecified.
+
+## Core Mandates
+1. **Trigger on Ambiguity:** Activate when requests lack target user, business justification, success metrics, or binding constraints, or when asked to "grill me" / "interview me".
+2. **One Question at a Time:** Never dump a batch of questions. Ask one focused question per turn to maximize cognitive depth.
+3. **Attach Hypotheses & Guesses:** Always provide your best hypothesis/guess alongside the question (`Q:` + `GUESS:`) to give the user something concrete to react to.
+4. **Quantify Confidence:** Track explicit confidence percentage (0-100%). Continue the interview loop until reaching ~95% confidence on underlying intent.
+5. **Surface Want vs. Should Want:** Disentangle conventional asks (e.g., "build a dashboard") from real root problems (e.g., "track team velocity blockers").

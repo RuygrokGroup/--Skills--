@@ -1,11 +1,13 @@
 ---
-paths:
+description: "Rust safety invariants, unsafe block auditing, integer overflow, and memory hygiene"
+globs:
   - "**/*.rs"
 alwaysApply: false
 ---
+
 # Rust Security
 
-> This file extends [common/security.md](../../rules/common/security.md) with Rust-specific content.
+> This file extends [common/security.md](common-security.mdc) with Rust-specific content.
 
 ## Secrets Management
 
@@ -140,3 +142,4 @@ match order_service.find_by_id(id) {
 
 See skill: `rust-patterns` for unsafe code guidelines and ownership patterns.
 See skill: `security-review` for general security checklists.
+

@@ -1,0 +1,44 @@
+---
+description: "Core frontend architecture: Next.js (Websites) vs Vite React (Webapps) split, Critical First Paint, Zero-Value number input cycles, optimistic UI modal retry loops, the Four Pillars of Frontend Architecture, 5 Data Contract states, and the Zero-LocalStorage private data caching law."
+alwaysApply: false
+---
+
+# Frontend Architecture & UI/UX Standards
+
+Core frontend architecture and UI/UX presentation standard for Ruygrok Group platform websites and web applications.
+
+## When to Trigger
+- Architecting or structuring frontend applications (Websites vs Webapps).
+- Implementing data contracts, asynchronous state machines (`Loading`, `Empty`, `Error`, `Ready`, `Partial`), or loading skeletons.
+- Implementing UI/UX interaction rules (Zero-Value number input behavior, input constraints, optimistic UI with modal error recovery).
+- Designing private data caching layers (memory / `sessionStorage` vs forbidden `localStorage`).
+- Setting Server Component vs Client Component boundaries in Next.js App Router.
+- DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), Rust/Go services, Python ML, or CLI tools.
+
+## 1. Stack Architecture Split
+- **Websites (Public & SEO):** Next.js App Router + TypeScript + Tailwind CSS with ISR edge-cached via Cloudflare Workers.
+- **Webapps (Private & Tool-Heavy):** Vite React + TypeScript + Tailwind CSS SPA with CSR served from Cloudflare edge.
+
+## 2. Zero-Value Number Input Interaction Cycle
+When an input field has a numeric default value of `0`:
+- **On Focus:** If value is `0`, empty the input field so the user can type immediately.
+- **On Blur:** If input field is left empty, automatically revert the value back to `0`.
+
+## 3. Optimistic UI & Error Recovery Modal
+- Assume success immediately for user actions.
+- On mutation error, trigger a non-disruptive popup modal explaining the failure.
+- **Lock the user in their current page context**—never navigate away or wipe form data.
+- Provide a "Retry" button inside the modal that re-runs the operation without losing state.
+
+## 4. The 5-State Data Contract Matrix
+Every asynchronous UI component must explicitly account for all 5 contract states:
+1. `loading`: Skeleton placeholder sized identically to final content.
+2. `empty`: Contextual empty message with call to action.
+3. `error`: Recoverable user-facing error message with retry option.
+4. `ready`: Primary fully-populated UI.
+5. `partial`: Valid partial data with clearly marked missing properties.
+
+## 5. The Zero-LocalStorage Law
+- Private authenticated user data and WorkOS session tokens must be stored strictly in memory or `sessionStorage`.
+- **NEVER store private auth tokens in persistent `localStorage`**.
+- Closing the browser destroys the cache, ensuring fresh server-side auth validation upon reopening.

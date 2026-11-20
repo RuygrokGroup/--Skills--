@@ -1,5 +1,6 @@
 ---
-paths:
+description: "Web frontend build and verification hooks for styles and markup"
+globs:
   - "**/*.css"
   - "**/*.scss"
   - "**/*.sass"
@@ -11,7 +12,8 @@ paths:
   - "**/*.svelte"
 alwaysApply: false
 ---
-> This file extends [common/hooks.md](../../rules/common/hooks.md) with web-specific hook recommendations.
+
+> This file extends [common/hooks.md](common-hooks.mdc) with web-specific hook recommendations.
 
 # Web Hooks
 
@@ -140,3 +142,4 @@ Recommended order:
 2. lint
 3. type check
 4. build verification
+

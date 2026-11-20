@@ -1,3 +1,11 @@
+# Cursor Codebase Indexing Exclusions
+# Prevents bulky installer telemetry and internal runtime scripts from bloating vector embeddings
+.cursor/ecc-install-state.json
+.cursor/scripts/
+.cursor/hooks/
+.cursor/mcp-configs/
+.cursor/skills/
+
 # Surgical Search & Indexing Exclusions for design-taste-frontend
 # Exclude ONLY raw demo HTML, CSS, and lab experiments that pollute codebase grep
 skills/design-taste-frontend/assets/**/*.html

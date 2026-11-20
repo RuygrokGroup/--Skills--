@@ -1,5 +1,6 @@
 ---
-paths:
+description: "Web performance optimization, Core Web Vitals (LCP, INP, CLS), and asset loading"
+globs:
   - "**/*.css"
   - "**/*.scss"
   - "**/*.sass"
@@ -11,7 +12,8 @@ paths:
   - "**/*.svelte"
 alwaysApply: false
 ---
-> This file extends [common/performance.md](../../rules/common/performance.md) with web-specific performance content.
+
+> This file extends [common/performance.md](common-performance.mdc) with web-specific performance content.
 
 # Web Performance Rules
 
@@ -75,3 +77,4 @@ const { ScrollTrigger } = await import('gsap/ScrollTrigger');
 - [ ] No layout shifts from dynamic content
 - [ ] Motion stays on compositor-friendly properties
 - [ ] Third-party scripts load async/defer and only when needed
+

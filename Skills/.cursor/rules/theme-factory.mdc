@@ -1,0 +1,14 @@
+---
+description: "Visual theming engine: 10 curated color palettes, typography pairings, and styling specs for slide decks, docs, and UI"
+alwaysApply: false
+---
+
+# Theme Factory Styling Engine
+
+Apply consistent, professional color palettes and typography pairings across presentations, documents, reports, and UI.
+
+## Core Mandates
+1. **Curated Identity:** Select from 10 verified themes (Ocean Depths, Sunset Boulevard, Modern Minimalist, Tech Innovation, Arctic Frost, etc.).
+2. **Contrast & Accessibility:** Ensure all color pairs meet WCAG AA contrast standards (minimum 4.5:1 for body text).
+3. **Cohesive Pairing:** Bind display headers and body typography deliberately; avoid generic system defaults.
+4. **Multi-Artifact Styling:** Apply chosen themes consistently across `.pptx` decks, `.docx` reports, and HTML artifacts.

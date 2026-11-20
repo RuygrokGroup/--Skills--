@@ -1,0 +1,14 @@
+---
+description: "Native PDF processing: inspect field coordinates, fill fillable forms, extract text/tables, and convert pages to images"
+alwaysApply: false
+---
+
+# Native PDF Processing & Form Filling
+
+Inspect, manipulate, extract, and fill PDF documents without proprietary third-party dependencies.
+
+## Core Mandates
+1. **Field Inspection:** Use `scripts/extract_form_field_info.py` to extract bounding boxes and form field keys before modifying forms.
+2. **Coordinate Precision:** Fill forms programmatically with `scripts/fill_fillable_fields.py` adhering to extracted form structures.
+3. **Visual Verification:** Convert modified pages to images using `scripts/convert_pdf_to_images.py` to verify alignment and overflow.
+4. **Vendor-Free:** Rely on open-source libraries (`pypdf`, `pdfplumber`, `pdfminer`) for local execution.

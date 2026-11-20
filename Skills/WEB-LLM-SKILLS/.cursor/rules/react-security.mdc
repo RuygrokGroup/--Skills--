@@ -1,5 +1,6 @@
 ---
-paths:
+description: "React security practices, XSS prevention, dangerouslySetInnerHTML safeguards, and client auth"
+globs:
   - "**/*.tsx"
   - "**/*.jsx"
   - "**/components/**/*.ts"
@@ -7,9 +8,10 @@ paths:
   - "**/pages/**/*.ts"
 alwaysApply: false
 ---
+
 # React Security
 
-> This file extends [typescript/security.md](../../rules/typescript/security.md) and [common/security.md](../../rules/common/security.md) with React specific content.
+> This file extends [typescript/security.md](typescript-security.mdc) and [common/security.md](common-security.mdc) with React specific content.
 
 ## XSS via `dangerouslySetInnerHTML`
 
@@ -179,3 +181,4 @@ Production builds should ship without source maps, or with sourcemaps uploaded t
 
 - Use `security-reviewer` agent for comprehensive security audits across the codebase
 - Use `react-reviewer` agent for React-specific patterns and the above rules in active code review
+

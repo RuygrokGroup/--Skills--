@@ -1,0 +1,14 @@
+---
+description: "Word document engineering (.docx, .dotx): create, edit, style, and redline Word documents with ISO-IEC 29500 XML schema validation"
+alwaysApply: false
+---
+
+# Word Document Processing (.docx, .dotx)
+
+Create, manipulate, format, and redline Microsoft Word documents.
+
+## Core Mandates
+1. **Schema Validation:** Always validate XML modifications with `scripts/office/validate.py` to prevent Word corruption.
+2. **Tracked Changes & Redlining:** When editing existing legal or corporate documents, use `<w:ins>` and `<w:del>` via `scripts/accept_changes.py` and `scripts/comment.py`.
+3. **Typography & Styling:** Apply structured styles (Heading 1-4, Body, Blockquote, Table) with explicit font hierarchies, spacing, and page numbering.
+4. **Clean Packaging:** Avoid raw folder entries in ZIP archives; ensure `xml:space="preserve"` on whitespace text nodes.

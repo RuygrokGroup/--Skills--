@@ -1,5 +1,6 @@
 ---
-paths:
+description: "React architectural patterns, state management, compound components, and Server Components"
+globs:
   - "**/*.tsx"
   - "**/*.jsx"
   - "**/components/**/*.ts"
@@ -8,9 +9,10 @@ paths:
   - "**/pages/**/*.tsx"
 alwaysApply: false
 ---
+
 # React Patterns
 
-> This file extends [typescript/patterns.md](../../rules/typescript/patterns.md) and [common/patterns.md](../../rules/common/patterns.md) with React specific content. For hook-specific rules see [hooks.md](../../rules/react/hooks.md).
+> This file extends [typescript/patterns.md](typescript-patterns.mdc) and [common/patterns.md](common-patterns.mdc) with React specific content. For hook-specific rules see [hooks.md](react-hooks.mdc).
 
 ## Container / Presentational Split
 
@@ -193,3 +195,4 @@ Older codebases on React 18 still need `forwardRef`.
 ## Skill Reference
 
 For React-specific deep dives see `skills/react-patterns/SKILL.md`. For cross-framework frontend concerns see `skills/frontend-patterns/SKILL.md`. For accessibility see `skills/accessibility/SKILL.md`.
+

@@ -1,5 +1,6 @@
 ---
-paths:
+description: "Web frontend HTML, CSS, SCSS, and template styling standards"
+globs:
   - "**/*.css"
   - "**/*.scss"
   - "**/*.sass"
@@ -11,7 +12,8 @@ paths:
   - "**/*.svelte"
 alwaysApply: false
 ---
-> This file extends [common/coding-style.md](../../rules/common/coding-style.md) with web-specific frontend content.
+
+> This file extends [common/coding-style.md](common-coding-style.mdc) with web-specific frontend content.
 
 # Web Coding Style
 
@@ -107,3 +109,4 @@ Do not reach for generic wrapper `div` stacks when a semantic element exists.
 - Hooks: `use` prefix (`useReducedMotion`)
 - CSS classes: kebab-case or utility classes
 - Animation timelines: camelCase with intent (`heroRevealTl`)
+

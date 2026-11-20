@@ -1,5 +1,6 @@
 ---
-paths:
+description: "Web UI and accessibility testing, Playwright/Cypress patterns, and cross-browser validation"
+globs:
   - "**/*.css"
   - "**/*.scss"
   - "**/*.sass"
@@ -11,7 +12,8 @@ paths:
   - "**/*.svelte"
 alwaysApply: false
 ---
-> This file extends [common/testing.md](../../rules/common/testing.md) with web-specific testing content.
+
+> This file extends [common/testing.md](common-testing.mdc) with web-specific testing content.
 
 # Web Testing Rules
 
@@ -34,7 +36,7 @@ alwaysApply: false
 ### 3. Performance
 
 - Run Lighthouse or equivalent against meaningful pages
-- Keep CWV targets from [performance.md](../../rules/web/performance.md)
+- Keep CWV targets from [performance.md](web-performance.mdc)
 
 ### 4. Cross-Browser
 
@@ -66,3 +68,4 @@ test('landing hero loads', async ({ page }) => {
 - Test utilities, data transforms, and custom hooks
 - For highly visual components, visual regression often carries more signal than brittle markup assertions
 - Visual regression supplements coverage targets; it does not replace them
+

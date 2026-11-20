@@ -1,5 +1,6 @@
 ---
-paths:
+description: "Modern web architecture, responsive layout, CSS variables, and component styling"
+globs:
   - "**/*.css"
   - "**/*.scss"
   - "**/*.sass"
@@ -11,7 +12,8 @@ paths:
   - "**/*.svelte"
 alwaysApply: false
 ---
-> This file extends [common/patterns.md](../../rules/common/patterns.md) with web-specific patterns.
+
+> This file extends [common/patterns.md](common-patterns.mdc) with web-specific patterns.
 
 # Web Patterns
 
@@ -90,3 +92,4 @@ Persist shareable state in the URL:
 - Fetch independent data in parallel
 - Avoid parent-child request waterfalls
 - Prefetch likely next routes or states when justified
+

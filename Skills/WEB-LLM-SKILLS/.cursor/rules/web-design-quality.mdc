@@ -1,5 +1,6 @@
 ---
-paths:
+description: "Web UI design quality, visual polish, layout consistency, and typography"
+globs:
   - "**/*.css"
   - "**/*.scss"
   - "**/*.sass"
@@ -11,7 +12,8 @@ paths:
   - "**/*.svelte"
 alwaysApply: false
 ---
-> This file extends [common/patterns.md](../../rules/common/patterns.md) with web-specific design-quality guidance.
+
+> This file extends [common/patterns.md](common-patterns.mdc) with web-specific design-quality guidance.
 
 # Web Design Quality Standards
 
@@ -74,3 +76,4 @@ Do not default to dark mode automatically. Choose the visual direction the produ
 - [ ] Does it use hierarchy rather than uniform emphasis?
 - [ ] Would this look believable in a real product screenshot?
 - [ ] If it supports both themes, do both light and dark feel intentional?
+

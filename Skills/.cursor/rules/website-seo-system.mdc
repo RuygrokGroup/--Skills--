@@ -1,0 +1,36 @@
+---
+description: "Proactive build-time SEO and crawlability: Next.js App Router metadata, sitemap.ts, robots.ts, structured data JSON-LD, Core Web Vitals (LCP <=2.5s, INP <=200ms, CLS <=0.1), and tracking preservation with direct gtag.js."
+alwaysApply: false
+---
+
+# Website SEO System
+
+Proactive build-time SEO and crawlability standard for public websites and search-relevant web applications.
+
+## When to Trigger
+- Building, editing, or routing public-facing marketing websites, ecommerce pages, blogs, and public landing pages.
+- Implementing Next.js App Router metadata (`metadata`, `generateMetadata`), `app/sitemap.ts`, or `app/robots.ts`.
+- Creating Schema.org JSON-LD structured data in React Server Components.
+- Optimizing media for Core Web Vitals (LCP priority loading, dimensions/aspect ratios for CLS).
+- Connecting or maintaining direct `gtag.js` Google Analytics event instrumentation.
+- DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), private dashboards, or internal admin applications.
+
+## 1. Next.js App Router Standards
+- **Metadata:** Use `export const metadata: Metadata = { ... }` or `generateMetadata()`.
+- **Sitemap & Robots:** Build automated `app/sitemap.ts` and `app/robots.ts`.
+- **Server JSON-LD:** Inject Schema.org markup via `<script type="application/ld+json">` in server components.
+- **Images:** Set `priority` on above-the-fold hero/LCP images. Never lazy-load LCP images.
+
+## 2. Core Crawlability Invariants
+- Use crawlable `<a href="...">` links (or Next.js `<Link>`). No click-handler navigation.
+- Return genuine HTTP status codes: `200`, `301`/`308`, `404`/`410`. Never return soft-404s.
+- Provide self-referencing canonical URLs for indexable routes.
+
+## 3. Core Web Vitals Targets
+- **LCP:** `<= 2.5s` (Next.js Image priority, edge ISR caching).
+- **INP:** `<= 200ms` (defer non-critical JS, minimal main thread block).
+- **CLS:** `<= 0.1` (explicit image dimensions, font metric overrides).
+
+## 4. Tracking Setup Preservation
+- Direct `gtag.js` is standard. **NEVER inject Google Tag Manager (GTM)**.
+- Preserve existing measurement IDs. Never reset or reinstall analytics.

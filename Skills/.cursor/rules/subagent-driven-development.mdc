@@ -1,0 +1,33 @@
+---
+description: "Use when executing implementation plans with independent tasks in the current session. Fresh subagents per task, task review packages, fix loops, and on-disk ledgering."
+alwaysApply: false
+---
+
+# Subagent-Driven Development (SDD)
+
+Execute implementation plans by dispatching a fresh implementer subagent per task, followed by an independent task reviewer (spec compliance + code quality), with an on-disk progress ledger that survives context compaction.
+
+## Core Mandates
+
+### 1. Isolated Context Per Task
+- Fresh implementer subagent per task: Never pass session conversation history to workers. Construct precisely what they need (task brief, interface signatures, exact tests).
+- Fresh task reviewer per task: Evaluates against spec compliance and code quality before moving to the next task.
+- Broad final reviewer at the end for whole-branch integration review.
+
+### 2. On-Disk Progress Ledgering (`progress.md`)
+- Memory does not survive context compaction. Track all progress in `<workspace>/progress.md`.
+- Trust the ledger and `git log` over subjective conversation recollection.
+
+### 3. Continuous Execution ("Rulings, Not Stalls")
+- Do not stop to ask "Should I continue?" between tasks.
+- If an ambiguity or non-destructive conflict arises, make a reasoned ruling:
+  `Ruling: <what you decided> - <why> - <what it costs if wrong>`
+- Only four things warrant stopping:
+  1. Irreversible or destructive operations
+  2. Security-sensitive actions
+  3. External side effects outside the workspace (push, publish)
+  4. A completely broken plan where all paths forward are guesses
+
+### 4. Bounded Fix Loop
+- If the reviewer rejects a task: Implementer fixes findings, reviewer re-reviews.
+- If not resolved after capped attempts: Stop and surface the specific blocker to the human partner.

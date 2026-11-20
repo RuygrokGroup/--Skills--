@@ -1,11 +1,13 @@
 ---
-paths:
+description: "Rust architecture patterns, newtype patterns, RAII, ownership, and concurrency"
+globs:
   - "**/*.rs"
 alwaysApply: false
 ---
+
 # Rust Patterns
 
-> This file extends [common/patterns.md](../../rules/common/patterns.md) with Rust-specific content.
+> This file extends [common/patterns.md](common-patterns.mdc) with Rust-specific content.
 
 ## Repository Pattern with Traits
 
@@ -167,3 +169,4 @@ pub enum ApiResponse<T: serde::Serialize> {
 ## References
 
 See skill: `rust-patterns` for comprehensive patterns including ownership, traits, generics, concurrency, and async.
+

@@ -1,11 +1,13 @@
 ---
-paths:
+description: "Rust testing practices, unit tests, integration tests, proptest, and cargo test suites"
+globs:
   - "**/*.rs"
 alwaysApply: false
 ---
+
 # Rust Testing
 
-> This file extends [common/testing.md](../../rules/common/testing.md) with Rust-specific content.
+> This file extends [common/testing.md](common-testing.mdc) with Rust-specific content.
 
 ## Test Framework
 
@@ -153,3 +155,4 @@ cargo test --doc                 # Doc tests only
 ## References
 
 See skill: `rust-testing` for comprehensive testing patterns including property-based testing, fixtures, and benchmarking with Criterion.
+

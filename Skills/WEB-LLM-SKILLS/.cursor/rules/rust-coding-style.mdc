@@ -1,11 +1,13 @@
 ---
-paths:
+description: "Rust idioms, formatting, naming conventions, and error handling with Result/Option"
+globs:
   - "**/*.rs"
 alwaysApply: false
 ---
+
 # Rust Coding Style
 
-> This file extends [common/coding-style.md](../../rules/common/coding-style.md) with Rust-specific content.
+> This file extends [common/coding-style.md](common-coding-style.mdc) with Rust-specific content.
 
 ## Formatting
 
@@ -150,3 +152,4 @@ src/
 ## References
 
 See skill: `rust-patterns` for comprehensive Rust idioms and patterns.
+

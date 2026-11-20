@@ -1,0 +1,34 @@
+---
+description: "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes. Enforces root-cause investigation before implementation."
+alwaysApply: false
+---
+
+# Systematic Debugging
+
+The Iron Law: **NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST.**
+Symptom fixes are failure. Violating the letter of this process is violating the spirit of debugging.
+
+## The Four Phases
+
+### Phase 1: Root Cause Investigation
+1. **Read Error Messages Carefully:** Read full stack traces, line numbers, and error codes.
+2. **Reproduce Consistently:** Confirm reliable reproduction steps before touching code.
+3. **Check Recent Changes:** Inspect git diff, recent commits, dependency upgrades.
+4. **Multi-Component Instrumentation:** In multi-layer systems (API -> Service -> DB), log boundaries to identify the exact failing component.
+
+### Phase 2: Pattern Analysis
+- Compare working cases vs failing cases.
+- Identify what is different in the failing scenario.
+
+### Phase 3: Hypothesis and Testing
+- Form a single testable hypothesis.
+- Design an experiment to prove or disprove it.
+- Modify minimal variables at once.
+
+### Phase 4: Implementation & Defense-in-Depth
+- Fix the root cause at the source layer, not just the symptom.
+- Add regression test that fails without the fix and passes with it.
+- Apply defense-in-depth: validation layer + business logic layer + storage layer.
+
+## Flaky Test Remediation
+Never use arbitrary `sleep` timeouts. Use condition-based waiting (poll predicate until true or timeout). Use `find-polluter.sh` to isolate test state contamination.
