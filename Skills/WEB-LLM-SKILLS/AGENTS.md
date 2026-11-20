@@ -1,6 +1,6 @@
 # Ruygrok Group — Agent Instructions
 
-This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 45 specialized agents, 43 skills, 72 commands, and automated workflows with 100% multi-harness parity across Google Antigravity, Cursor IDE, and Claude Code.
+This is the agent instruction set and operating guidelines for **Ruygrok Group**, geared towards the collective development and management of platforms, websites, and webapps. Providing 23 specialized agents, 43 skills, 34 commands, and automated workflows with 100% multi-harness parity across Google Antigravity, Cursor IDE, and Claude Code.
 
 ## Core Principles
 
@@ -17,55 +17,33 @@ This is the agent instruction set and operating guidelines for **Ruygrok Group**
 |-------|---------|-------------|
 | a11y-architect | Accessibility auditing | WCAG 2.1/2.2 AA/AAA compliance, ARIA semantics |
 | agent-evaluator | Multi-agent evaluation | Benchmark scoring, execution quality analysis |
-| architect | System design and scalability | Architectural decisions |
-| build-error-resolver | Fix build/type errors | When build fails |
+| architect | System design, topology & type invariants | Architectural decisions, boundaries, domain types |
+| build-error-resolver | Polyglot build/type error fixer | Fix compile, type, and build errors in TS, Go, Rust, Python |
 | chief-of-staff | Autonomous work coordination | Project memory, triage, cross-agent handoffs |
-| code-architect | System topology | Boundary design, architectural invariants |
 | code-explorer | Codebase mapping | Dependency analysis, call graph tracing |
-| code-reviewer | Code quality and maintainability | After writing/modifying code |
+| code-reviewer | Polyglot code quality & security | High-confidence code review across all languages |
 | code-simplifier | Post-implementation refinement | Complexity reduction, dead code removal |
-| comment-analyzer | Code documentation review | Docstring accuracy, comment hygiene |
-| conversation-analyzer | Context compaction diagnostics | Prompt efficiency analysis, transcript debugging |
 | database-reviewer | PostgreSQL/Supabase/Drizzle specialist | Schema design, query optimization, connection pooling |
-| doc-updater | Documentation and codemaps | Updating docs |
+| doc-updater | Documentation and codemaps | Updating living documentation and symbol maps |
 | docs-lookup | Documentation lookup via Context7 | API/docs questions |
-| e2e-runner | End-to-end Playwright testing | Critical user flows |
-| fastapi-reviewer | FastAPI & async API review | FastAPI services, endpoints, schemas |
-| gan-evaluator | Adversarial discriminator | Multi-agent review loops |
-| gan-generator | Adversarial generator | Multi-agent implementation loops |
-| gan-planner | Adversarial implementation planning | Feature planning with counter-proposals |
-| go-build-resolver | Go build errors | Go build failures |
-| go-reviewer | Go code review | Go projects |
-| harness-optimizer | Harness config tuning | Reliability, cost, throughput |
+| e2e-runner | End-to-end Playwright testing | Critical user flows, visual regressions |
+| harness-optimizer | Harness config tuning | Reliability, cost, token budgeting, throughput |
 | loop-operator | Autonomous loop execution | Run loops safely, monitor stalls, intervene |
 | marketing-agent | Landing page copy and campaigns | Conversion optimization, developer marketing |
-| mle-reviewer | Production ML pipeline review | ML pipelines, evals, serving, monitoring, rollback |
-| opensource-forker | Open source library ingestion | Dependency vendoring, fork management |
-| opensource-packager | Distribution packaging | npm/cargo bundle optimization |
-| opensource-sanitizer | License and credential audit | Upstream sanitization, release preparation |
+| opensource-manager | Open-source release pipeline | Staging, secret sanitization, packaging, licenses |
 | performance-optimizer | Runtime profiling | Memory leak detection, bundle optimization |
-| planner | Implementation planning | Complex features, refactoring |
-| pr-test-analyzer | PR test coverage analysis | Edge case gap detection |
-| python-reviewer | Python code review | Python projects |
-| pytorch-build-resolver | PyTorch runtime/CUDA/training errors | PyTorch build/training failures |
-| react-build-resolver | React/Next.js build errors | Build/bundling failures, Next.js hydration |
-| react-reviewer | React & Next.js code review | Web components, hooks, performance |
-| refactor-cleaner | Dead code cleanup | Code maintenance |
-| rust-build-resolver | Rust build errors | Rust build failures |
-| rust-reviewer | Rust code review | Rust projects |
-| security-reviewer | Vulnerability detection | Before commits, sensitive code |
+| planner | Implementation planning | Complex features, refactoring, task decomposition |
+| security-reviewer | Vulnerability detection | Before commits, sensitive code, secret leaks |
 | seo-specialist | Technical SEO | Structured data, OpenGraph, Core Web Vitals |
-| silent-failure-hunter | Unhandled error detection | Empty catch blocks, promise leaks |
+| silent-failure-hunter | Unhandled error detection | Empty catch blocks, promise leaks, swallowed errors |
 | spec-miner | Brownfield spec extraction | Onboarding brownfield projects to spec-driven development |
-| tdd-guide | Test-driven development | New features, bug fixes |
-| type-design-analyzer | Type system design | Strict TypeScript contracts, Zod schemas |
-| typescript-reviewer | TypeScript/JavaScript code review | TypeScript/JavaScript projects |
+| tdd-guide | Test-driven development | New features, bug fixes, 80%+ test coverage |
 
 ## Agent Orchestration
 
 Use agents and skills proactively without user prompt:
 - Complex feature requests → **planner** agent
-- System design and architectural decisions → **architect** agent / **code-architect** agent
+- System design and architectural decisions → **architect** agent
 - Code just written/modified → **code-reviewer** agent
 - Bug fix or new feature → **tdd-guide** agent / **tdd-workflow** skill
 - Ambiguous bugs or regressions → **investigate-first** skill
@@ -214,10 +192,10 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 ## Project Structure
 
 ```
-agents/                — 45 specialized subagents
+agents/                — 23 specialized subagents
 skills/                — 43 workflow skills and domain knowledge
 .cursor/rules/         — Scoped .mdc rules (0 baseline token tax)
-commands/              — 72 slash commands
+commands/              — 34 slash commands
 hooks/                 — Trigger-based automations
 rules/                 — Always-follow guidelines (common + per-language)
 scripts/               — Cross-platform Node.js utilities

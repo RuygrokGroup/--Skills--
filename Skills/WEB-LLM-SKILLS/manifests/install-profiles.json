@@ -69,7 +69,7 @@
       ]
     },
     "full": {
-      "description": "Complete installation including all 34 skills and capabilities.",
+      "description": "Complete installation including all 43 skills and capabilities.",
       "modules": [
         "rules-core",
         "agents-core",

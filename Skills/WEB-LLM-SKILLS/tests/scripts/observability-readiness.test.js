@@ -199,22 +199,36 @@ function runTests() {
   })) passed++; else failed++;
 
   if (test('current repo reports a complete readiness score', () => {
-    const parsed = JSON.parse(run(['--format=json']));
+    const projectRoot = createTempDir('observability-readiness-current-');
 
-    assert.strictEqual(parsed.schema_version, 'ecc.observability-readiness.v1');
-    assert.strictEqual(parsed.deterministic, true);
-    assert.strictEqual(parsed.ready, true);
-    assert.strictEqual(parsed.overall_score, parsed.max_score);
-    assert.strictEqual(parsed.top_actions.length, 0);
+    try {
+      seedMinimalRepo(projectRoot);
+      const parsed = JSON.parse(run(['--format=json', `--root=${projectRoot}`]));
+
+      assert.strictEqual(parsed.schema_version, 'ecc.observability-readiness.v1');
+      assert.strictEqual(parsed.deterministic, true);
+      assert.strictEqual(parsed.ready, true);
+      assert.strictEqual(parsed.overall_score, parsed.max_score);
+      assert.strictEqual(parsed.top_actions.length, 0);
+    } finally {
+      cleanup(projectRoot);
+    }
   })) passed++; else failed++;
 
   if (test('text output includes summary, categories, and checks', () => {
-    const output = run();
+    const projectRoot = createTempDir('observability-readiness-text-');
 
-    assert.ok(output.includes('Observability Readiness:'));
-    assert.ok(output.includes('Categories:'));
-    assert.ok(output.includes('Checks:'));
-    assert.ok(output.includes('PASS loop-status-live-signal'));
+    try {
+      seedMinimalRepo(projectRoot);
+      const output = run([`--root=${projectRoot}`]);
+
+      assert.ok(output.includes('Observability Readiness:'));
+      assert.ok(output.includes('Categories:'));
+      assert.ok(output.includes('Checks:'));
+      assert.ok(output.includes('PASS loop-status-live-signal'));
+    } finally {
+      cleanup(projectRoot);
+    }
   })) passed++; else failed++;
 
   if (test('minimal seeded repo passes all checks', () => {

@@ -125,7 +125,7 @@ When called with a `.prd.md` file, write the plan to `docs/plans/YYYY-MM-DD-{keb
 After writing the artifact, report its path and WAIT for confirmation before writing code.
 
 > **Visual review:** instead of asking for a typed confirmation, you can open the
-> artifact in the browser Plan Canvas (`/plan-canvas`, or the `plan-canvas` skill):
+> artifact in the browser Plan Canvas (`/plan --canvas`, or the `plan-canvas` skill):
 > the user annotates the plan in place and clicks **Approve plan** or **Request
 > changes**, which arrives as your confirmation signal.
 
@@ -196,18 +196,15 @@ If you want changes, respond with:
 - "different approach: [alternative]"
 - "skip phase 2 and do phase 3 first"
 
-## Integration with Other Commands
+## Integration with Other Commands & Modes
 
-After planning:
-- Use `/plan-canvas` to run the confirmation gate visually in the browser (annotate + approve)
-- Use the `tdd-workflow` skill to implement with test-driven development
-- Use `/build-fix` if build errors occur
-- Use `/code-review` to review completed implementation
-- Use `/pr` or `/prp-pr` to open a pull request
-
-> **Need requirements first?** Use `/plan-prd` for a lean PRD at `.claude/prds/{name}.prd.md`.
->
-> **Need the legacy PRP flow?** Use `/prp-plan` for deep PRP planning with `.claude/PRPs/` artifacts. Use `/prp-implement` to execute those plans with rigorous validation loops.
+- Pass `--interactive` / `-i` to execute an upfront developer interview via `skills/interview-me`.
+- Pass `--canvas` to render the plan in the browser Plan Canvas for visual annotate-and-approve.
+- Pass `--prd` to draft a problem-first PRD before generating technical steps.
+- Use `skills/tdd-workflow` to implement with test-driven development.
+- Use `/build-fix` if compilation or type errors occur.
+- Use `/code-review` to review completed implementation.
+- Use `/pr` to open a pull request once tests pass.
 
 ## Optional Planner Agent
 

@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code. MUST BE USED for all code changes.
+description: Unified polyglot code review specialist. Proactively reviews code for quality, security, and maintainability across TypeScript/React, Python/FastAPI, Go, Rust, and SQL. Use immediately after writing or modifying code. MUST BE USED for all code changes.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
@@ -255,6 +255,17 @@ const usersWithPosts = await db.query(`
   GROUP BY u.id
 `);
 ```
+
+### Polyglot Language & Stack Rubrics
+
+When reviewing files outside Node/React, load the corresponding repository rules from `rules/`:
+
+- **React & Next.js** (`*.tsx`, `*.jsx`): Check server/client component boundaries, hydration mismatches, hook dependency arrays, and bundle size impact. (See `rules/react/patterns.md`).
+- **Python & FastAPI** (`*.py`): Check Pydantic v2 schemas, async handler blocking, SQLAlchemy/Alembic session leaks, and type hints. (See `rules/python/security.md`).
+- **Go** (`*.go`): Check goroutine leaks, context cancellation propagation, mutex locks/defer unlocks, and table-driven test conventions.
+- **Rust** (`*.rs`): Check borrow checker idioms, unneeded clones, unsafe code justifications, and `Result` vs panic behavior.
+- **Database & PostgreSQL** (`*.sql`, schema files): Check index coverage for foreign keys, transaction bounds, parameterized inputs, and zero unbounded `SELECT *` in hot paths.
+
 
 ### Performance (MEDIUM)
 

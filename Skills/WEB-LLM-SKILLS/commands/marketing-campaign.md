@@ -117,7 +117,7 @@ This command invokes:
 ## Related Commands
 
 - `/plan` — Strategic planning before a campaign
-- `/plan-prd` — Product requirements document before briefing a campaign
+- `/plan` — Technical requirements and implementation plan before briefing a campaign
 - `/code-review` — Review code behind a landing page implementation
 
 ---

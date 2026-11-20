@@ -12,9 +12,9 @@
 ## 1. Quick Links & Architecture
 
 - **Standard Operating Procedure (SOP):** [SKILL_INTAKE_SOP.md](./SKILL_INTAKE_SOP.md)
-- **Active Canonical Skills Directory:** [skills/](./skills) (42 curated high-density skills — single source of truth across all harnesses)
+- **Active Canonical Skills Directory:** [skills/](./skills) (43 curated high-density skills — single source of truth across all harnesses)
 - **Cursor Rules Directory:** [.cursor/rules/](./.cursor/rules) (Zero baseline token tax, scoped .mdc triggers)
-- **Active Subagents Directory:** [agents/](./agents) (45 specialized agents)
+- **Active Subagents Directory:** [agents/](./agents) (23 specialized agents)
 
 ---
 

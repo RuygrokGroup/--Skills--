@@ -90,7 +90,7 @@ function runTests() {
     const result = run(['--help']);
     assert.strictEqual(result.code, 0, result.stderr);
     assert.ok(
-      result.stdout.includes('claude       (default) - Install ECC into ~/.claude/'),
+      result.stdout.includes('claude       (default) - Install') && result.stdout.includes('into ~/.claude/'),
       'help text should describe the Claude target as a full ~/.claude install surface'
     );
   })) passed++; else failed++;

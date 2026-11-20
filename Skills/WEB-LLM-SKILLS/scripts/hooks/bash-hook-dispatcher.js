@@ -12,6 +12,7 @@ const { run: runAutoTmuxDev } = require('./auto-tmux-dev');
 const { run: runTmuxReminder } = require('./pre-bash-tmux-reminder');
 const { run: runGitPushReminder } = require('./pre-bash-git-push-reminder');
 const { run: runCommitQuality } = require('./pre-bash-commit-quality');
+const { run: runDiffFloorGuard } = require('./diff-scoped-floor-guard');
 const { run: runGateGuard } = require('./gateguard-fact-force');
 const { run: runCommandLog } = require('./post-bash-command-log');
 const { run: runPrCreated } = require('./post-bash-pr-created');
@@ -43,6 +44,11 @@ const PRE_BASH_HOOKS = [
     id: 'pre:bash:commit-quality',
     profiles: 'strict',
     run: rawInput => runCommitQuality(rawInput),
+  },
+  {
+    id: 'pre:bash:diff-scoped-floor-guard',
+    profiles: 'minimal,standard,strict',
+    run: rawInput => runDiffFloorGuard(rawInput),
   },
   {
     id: 'pre:bash:gateguard-fact-force',

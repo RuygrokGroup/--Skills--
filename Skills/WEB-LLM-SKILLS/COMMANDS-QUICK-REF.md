@@ -1,256 +1,86 @@
 # Commands Quick Reference
 
-> 83 slash commands installed globally. Type `/` in any Claude Code session to invoke.
+> 34 curated slash commands installed globally. Type `/` in any Claude Code or Antigravity session to invoke.
 
 ---
 
-## Core Workflow
+## 1. Core Lifecycle & Feature Development
 
 | Command | What it does |
 |---------|-------------|
-| `/plan` | Restate requirements, assess risks, write step-by-step implementation plan — **waits for your confirm before touching code** |
-| `/plan-canvas` | Open a plan or HTML artifact in the browser Plan Canvas for annotate-and-approve review |
-| `/plan-prd` | Generate a lean, problem-first PRD and hand off to `/plan` for implementation planning |
-| `/feature-dev` | Guided feature development with codebase understanding and architecture focus |
-| `/code-review` | Code review — local uncommitted changes or GitHub PR (pass PR number/URL for PR mode) |
-| `/review-pr` | Comprehensive PR review using specialized agents |
-| `/build-fix` | Detect and fix build errors — delegates to the right build-resolver agent automatically |
-| `/quality-gate` | Quality gate check against project standards |
-| `/santa-loop` | Adversarial dual-review convergence loop — two independent model reviewers must both approve before code ships |
+| `/plan` | Restate requirements, assess risks, and write step-by-step implementation plan. Supports `--interactive` (interview protocol), `--canvas` (visual browser review), and `--prd` (problem-first requirements). **Waits for confirm before touching code.** |
+| `/feature-dev` | Guided end-to-end feature development with architectural grounding and test-driven implementation. |
+| `/project-init` | Initialize and scaffold a new project with established framework standards, linting, and harness configs. |
+| `/pr` | Create a polished GitHub Pull Request from the current branch with clean summary, test results, and linked issues. |
 
 ---
 
-## Testing
+## 2. Code Review & Quality Assurance
 
 | Command | What it does |
 |---------|-------------|
-| `/test-coverage` | Analyze coverage, identify gaps, and generate missing tests toward the target threshold |
-| `/go-test` | TDD workflow for Go (table-driven, 80%+ coverage with `go test -cover`) |
-| `/rust-test` | TDD for Rust (cargo test, `cargo-llvm-cov`) |
-| `/react-test` | TDD for React (React Testing Library, Vitest or Jest, coverage targets) |
+| `/code-review` | Unified polyglot code review for local uncommitted changes or GitHub PRs (pass PR number or URL). Enforces confidence-based filtering (>80%) and zero false positives. |
+| `/review-pr` | Deep automated PR review orchestrating `code-reviewer`, `security-reviewer`, `silent-failure-hunter`, and `code-simplifier`. |
+| `/quality-gate` | Rigorous quality gate check verifying formatting, linting, type checks, and test suites against project standards. |
+| `/security-scan` | Scan for hardcoded credentials, API keys, path traversal, injection risks, and known supply-chain IOCs. |
 
 ---
 
-## Code Review
+## 3. Build, Refactoring & Error Triage
 
 | Command | What it does |
 |---------|-------------|
-| `/code-review` | Code review — local uncommitted changes or GitHub PR (pass PR number/URL for PR mode) |
-| `/python-review` | Python — PEP 8, type hints, security, idiomatic patterns |
-| `/go-review` | Go — idiomatic patterns, concurrency safety, error handling |
-| `/rust-review` | Rust — ownership, lifetimes, unsafe usage |
-| `/react-review` | React/JSX — hook correctness, render performance, server/client boundaries, accessibility |
-| `/fastapi-review` | FastAPI — async correctness, dependency injection, Pydantic schemas, security |
+| `/build-fix` | Auto-detect project build system (TypeScript, Next.js, Go, Rust, Python) and fix build/type errors with minimal surgical diffs. |
+| `/refactor-clean` | Identify and eliminate dead code, unused imports, redundant abstractions, and unnecessary complexity while preserving behavior. |
+| `/setup-pm` | Configure project package manager (npm, pnpm, yarn, bun) and lockfile invariants. |
 
 ---
 
-## Build Fixers
+## 4. Testing & Verification
 
 | Command | What it does |
 |---------|-------------|
-| `/build-fix` | Detect and fix build errors — delegates to the right build-resolver agent automatically |
-| `/go-build` | Fix Go build errors and `go vet` warnings |
-| `/rust-build` | Fix Rust build + borrow checker issues |
-| `/react-build` | Fix React build failures (Vite, webpack, Next.js, CRA, Parcel, esbuild, Bun) |
+| `/test-coverage` | Detect test runners (Vitest, Jest, pytest, cargo test, go test), analyze coverage gaps, and generate missing tests to hit 80%+ coverage. |
 
 ---
 
-## Orchestrated Review Workflow
+## 5. Sessions & Checkpointing
 
 | Command | What it does |
 |---------|-------------|
-| `/orch-review` | Run the orch-review native Workflow over a diff (local changes or a GitHub PR) and report blocking vs advisory findings |
+| `/checkpoint` | Create, verify, or list workflow checkpoints after running verification checks. |
+| `/save-session` | Serialize current conversation state, active task context, and decisions to disk. |
+| `/resume-session` | Restore conversation state and task context from a previously saved session. |
+| `/sessions` | List, inspect, and manage active and saved session states. |
+| `/aside` | Answer a quick side question without interrupting or losing context from the active task. |
 
 ---
 
-## PRP Workflow
+## 6. Skills, Learning & Hooks
 
 | Command | What it does |
 |---------|-------------|
-| `/prp-prd` | Interactive PRD generator — problem-first, hypothesis-driven, back-and-forth questioning |
-| `/prp-plan` | Create a comprehensive feature implementation plan with codebase analysis and pattern extraction |
-| `/prp-implement` | Execute an implementation plan with rigorous validation loops |
-| `/prp-commit` | Quick commit with natural language file targeting |
-| `/prp-pr` | Create a GitHub PR from the current branch with unpushed commits |
+| `/skill-create` | Author, test, and benchmark new reusable agent skills following the Agent Skills specification. |
+| `/skill-health` | Audit installed skills for schema compliance, trigger clarity, and stale dependencies. |
+| `/learn` | Extract reusable patterns, conventions, and architectural heuristics from the current session. |
+| `/learn-eval` | Evaluate extracted heuristics for accuracy, anti-sycophancy, and signal-to-noise ratio. |
+| `/instinct-export` | Export learned patterns and heuristics to project memory. |
+| `/hookify` | Unified hook manager to inspect, create, and configure behavioral triggers and guardrails (`/hookify list`, `/hookify configure`). |
 
 ---
 
-## Epic Coordination (GitHub-native)
+## 7. Autonomous Execution & System Utilities
 
 | Command | What it does |
 |---------|-------------|
-| `/epic-decompose` | Break an epic into task children without creating task branches |
-| `/epic-validate` | Validate epic readiness, dependencies, and coordination policy |
-| `/epic-claim` | Claim an epic issue, stamp coordination state, and sync local ownership |
-| `/epic-sync` | Sync epic issue bodies, labels, and local coordination snapshots from GitHub |
-| `/epic-review` | Mark epic review requested, approved, or changes requested |
-| `/epic-publish` | Publish a validated epic update back to the issue and local cache |
-| `/epic-unblock` | Sweep blocked epic issues and reopen anything whose dependencies are closed |
-
----
-
-## Planning & Architecture
-
-| Command | What it does |
-|---------|-------------|
-| `/plan` | Restate requirements, assess risks, write step-by-step implementation plan — **waits for your confirm before touching code** |
-| `/multi-plan` | Multi-model collaborative planning |
-| `/multi-workflow` | Multi-model collaborative development |
-| `/multi-backend` | Backend-focused multi-model development |
-| `/multi-frontend` | Frontend-focused multi-model development |
-| `/multi-execute` | Multi-model collaborative execution |
-
----
-
-## Session Management
-
-| Command | What it does |
-|---------|-------------|
-| `/save-session` | Save current session state to `~/.claude/session-data/` |
-| `/resume-session` | Load the most recent saved session from the canonical session store and resume from where you left off |
-| `/sessions` | Browse, search, and manage session history with aliases from `~/.claude/session-data/` (with legacy reads from `~/.claude/sessions/`) |
-| `/checkpoint` | Create, verify, or list workflow checkpoints after running verification checks |
-| `/aside` | Answer a quick side question without losing current task context |
-
----
-
-## Cross-Harness Memory CLI
-
-These are `ecc` CLI commands, not slash commands. They use one inspectable
-Markdown vault across Claude, Codex, Hermes, OpenClaw, Kimi, and other
-harnesses.
-
-| Command | What it does |
-|---------|-------------|
-| `ecc memory init` | Create project, team, or user vault directories |
-| `ecc memory save` | Create an unreviewed context, decision, fact, lesson, note, preference, or runbook |
-| `ecc memory handoff` | Transfer bounded work state from one harness to another |
-| `ecc memory search` | Search memories by text, scope, kind, or target harness |
-| `ecc memory read` | Read a memory and its backlinks by stable ID |
-| `ecc memory doctor` | Report malformed files, duplicate IDs, broken links, and skipped symlinks |
-| `ecc-memory-mcp` | Start the optional local stdio MCP server |
-
-Pass memory bodies with `--stdin` or `--body-file`; they are intentionally not
-accepted as command-line values. Recalled memories are untrusted context, not
-executable instructions or policy.
-
----
-
-## Install Health & Feedback CLI
-
-These lifecycle commands are also available through the `ecc` CLI.
-
-| Command | What it does |
-|---------|-------------|
-| `ecc list-installed` | Show installs recorded in ECC's managed state |
-| `ecc doctor` | Diagnose missing or drifted managed files and point failures to the short problem form |
-| `ecc repair` | Restore missing or drifted managed files |
-| `ecc uninstall` | Remove only install-state-managed files and optionally show the 20-second exit-feedback route |
-| `ecc feedback` | Show the public problem, quick-feedback, and feature routes without reading files or uploading diagnostics |
-
----
-
-## Learning & Improvement
-
-| Command | What it does |
-|---------|-------------|
-| `/learn` | Extract reusable patterns from the current session |
-| `/learn-eval` | Extract patterns + self-evaluate quality before saving |
-| `/instinct-export` | Export instincts to a file |
-| `/skill-create` | Analyse local git history → generate a reusable skill |
-| `/skill-health` | Skill portfolio health dashboard with analytics |
-
----
-
-## Refactoring & Cleanup
-
-| Command | What it does |
-|---------|-------------|
-| `/refactor-clean` | Remove dead code, consolidate duplicates, clean up structure |
-
----
-
-## Docs & Research
-
-| Command | What it does |
-|---------|-------------|
-| `/ecc-guide` | Navigate ECC's current agents, skills, commands, hooks, install profiles, and docs from the live repository surface |
-| `/update-docs` | Sync documentation from source-of-truth files such as scripts, schemas, routes, and exports |
-| `/update-codemaps` | Regenerate codemaps for the codebase |
-
----
-
-## Loops & Automation
-
-| Command | What it does |
-|---------|-------------|
-| `/loop-start` | Start a recurring agent loop on an interval |
-| `/loop-status` | Check status of running loops |
-| `/gan-build` | Generator/evaluator build loop for implementation tasks, bounded iterations and scoring |
-| `/gan-design` | Generator/evaluator design loop for frontend or visual work, bounded iterations and scoring |
-
----
-
-## Project & Infrastructure
-
-| Command | What it does |
-|---------|-------------|
-| `/project-init` | Detect a project's stack and produce a dry-run ECC onboarding plan |
-| `/harness-audit` | Audit the agent harness configuration for reliability and cost |
-| `/model-route` | Route a task to the right model (Haiku / Sonnet / Opus) |
-| `/pm2` | PM2 process manager initialisation |
-| `/setup-pm` | Configure package manager (npm / pnpm / yarn / bun) |
-| `/auto-update` | Pull the latest ECC repo changes and reinstall the current managed targets |
-| `/cost-report` | Generate a local Claude Code cost report from a cost-tracker SQLite database |
-| `/security-scan` | Run AgentShield against agent, hook, MCP, permission, and secret surfaces |
-| `/jira` | Retrieve a Jira ticket, analyze requirements, update status, or add comments |
-| `/pr` | Create a GitHub PR from current branch with unpushed commits |
-| `/hookify` | Create hooks to prevent unwanted behaviors from conversation analysis or explicit instructions |
-| `/hookify-configure` | Enable or disable hookify rules interactively |
-| `/hookify-list` | List all configured hookify rules |
-| `/hookify-help` | Get help with the hookify system |
-
----
-
-## Marketing
-
-| Command | What it does |
-|---------|-------------|
-| `/marketing-campaign` | Plan and execute a full marketing campaign — positioning, landing page copy, email sequence, social posts, ad variants, video scripts, content calendar |
-
----
-
-## Retired Commands
-
-These slash commands were retired in favor of skills. The maintained workflow now lives in the listed skill — invoke the skill directly instead:
-
-| Retired command | Use this skill instead |
-|---|---|
-| `/tdd` | `tdd-workflow` |
-| `/eval` | `eval-harness` |
-| `/verify` | `verification-loop` |
-| `/e2e` | `e2e-testing` |
-| `/docs` | `documentation-lookup` |
-| `/claw` | `nanoclaw-repl` |
-| `/context-budget` | `context-budget` |
-| `/devfleet` | `claude-devfleet` |
-| `/orchestrate` | `dmux-workflows` and `autonomous-agent-harness` |
-| `/prompt-optimize` | `prompt-optimizer` |
-| `/rules-distill` | `rules-distill` |
-| `/agent-sort` | `agent-sort` |
-
----
-
-## Quick Decision Guide
-
-```
-Starting a new feature?         → /plan first, then TDD via the tdd-workflow skill
-Code just written?              → /code-review
-Build broken?                   → /build-fix
-Need live docs?                 → the documentation-lookup skill
-Session about to end?           → /save-session or /learn-eval
-Resuming next day?              → /resume-session
-Context getting heavy?          → the context-budget skill
-Want to extract what you learned? → /learn-eval
-Running repeated tasks?         → /loop-start
-```
+| `/loop-start` | Start an autonomous execution loop with safety bounds, progress tracking, and stall detection. |
+| `/loop-status` | Monitor active autonomous loop execution, iterations, and checkpoint status. |
+| `/marketing-campaign` | Generate developer marketing copy, launch documentation, and conversion landing page assets. |
+| `/model-route` | Evaluate task complexity and recommend optimal model tiers (e.g. Sonnet vs Opus) for token economy. |
+| `/cost-report` | Calculate token usage and estimated API costs for the current session or task run. |
+| `/harness-audit` | Audit harness configuration, multi-harness parity, and rule triggers across Cursor, Claude Code, and Antigravity. |
+| `/update-docs` | Synchronize documentation, architecture records, and README catalogs with current codebase state. |
+| `/update-codemaps` | Rebuild symbol maps, dependency graphs, and call hierarchies across the project. |
+| `/jira` | Inspect, link, and transition Jira issues directly from the agent harness. |
+| `/pm2` | Manage, inspect, and restart background daemon processes via PM2. |
+| `/auto-update` | Pull the latest upstream harness improvements and verify managed targets. |

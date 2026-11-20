@@ -26,7 +26,7 @@ A structured feature-development workflow that emphasizes understanding existing
 
 ### 4. Architecture Design
 
-- use `code-architect` to design the feature
+- use `architect` to design the feature
 - provide the implementation blueprint
 - wait for approval before implementing
 

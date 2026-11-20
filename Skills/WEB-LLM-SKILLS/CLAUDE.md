@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the **Ruygrok Group Platform Development & Management Skill Collection** — a unified library of 42 specialized skills, 45 subagents, 83 commands, and automated workflows. Designed for collective actions towards developing and managing platforms, websites, and web applications across Google Antigravity, Claude Code, and Cursor IDE.
+This is the **Ruygrok Group Platform Development & Management Skill Collection** — a unified library of 43 specialized skills, 23 subagents, 34 commands, and automated workflows. Designed for collective actions towards developing and managing platforms, websites, and web applications across Google Antigravity, Claude Code, and Cursor IDE.
 
 ## Prompt Defense Baseline
 
@@ -78,6 +78,6 @@ Use the following skills and rules when working on related files:
 |---------|-------|
 | `README.md` | `/readme` |
 | `.github/workflows/*.yml` | `/ci-workflow` |
-| `*.tsx`, `*.jsx`, `components/**` | `rules/react/patterns.md`, `rules/react/testing.md` — for React-specific work invoke `/react-review`, `/react-build`, `/react-test` |
+| `*.tsx`, `*.jsx`, `components/**` | `rules/react/patterns.md`, `rules/react/testing.md` — for React-specific work invoke `/code-review`, `/build-fix`, `/test-coverage` |
 
 When spawning subagents, always pass conventions from the respective skill into the agent's prompt.
