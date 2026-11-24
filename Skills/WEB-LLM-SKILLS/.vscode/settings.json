@@ -1,7 +1,0 @@
-{
-  "search.exclude": {
-    "**/skills/design-taste-frontend/assets/**/*.html": true,
-    "**/skills/design-taste-frontend/assets/**/*.css": true,
-    "**/skills/design-taste-frontend/assets/ui/_lab/**": true
-  }
-}
