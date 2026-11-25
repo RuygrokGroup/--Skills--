@@ -445,7 +445,7 @@ function run(script, argv, cwd, limit, dirs) {
     const c = spawn(process.execPath, [script, ...argv], { cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, detached: process.platform !== 'win32' });
     children.add(c);
     let wd = null;
-    try { wd = spawn(process.execPath, ['-e', WATCHDOG, String(c.pid), ...dirs], { stdio: ['pipe', 'ignore', 'ignore'], detached: true, windowsHide: true }); wd.on('error', () => {}); wd.stdin.on('error', () => {}); wd.unref(); } catch { wd = null; }
+    try { wd = spawn(process.execPath, ['-e', WATCHDOG, String(c.pid), ...dirs], { stdio: ['pipe', 'ignore', 'ignore'], detached: true, windowsHide: true }); wd.on('error', () => { }); wd.stdin.on('error', () => { }); wd.unref(); } catch { wd = null; }
     const settle = () => { try { wd && wd.stdin.end('ok'); } catch { /* gone */ } };
     let out = '', err = '', timedOut = false;
     c.stdout.on('data', d => { out += d; });
@@ -707,7 +707,7 @@ if (HOOK) {
   if (mine >= MAX + EXTRA || recent >= RECENT) allow(`blocked ${mine} times for this build${early ? ' before the gate was run by hand' : ''} (${recent} in 6 hours here); stop allowed`);
 }
 
-const print = HOOK ? () => {} : (...a) => console.log(...a);
+const print = HOOK ? () => { } : (...a) => console.log(...a);
 const HOW = `${GATE} --start <page.html> (a framework build: --start http://localhost:<port>/ with its dev server running, or --start dist/index.html --root dist after a build), then ${GATE}`;
 const P = findPage(projDir, marker);
 let html = '', setup = null;
