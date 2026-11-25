@@ -31,7 +31,7 @@ export const meta = {
 //     stats: { dimensions, failed, raw, unique, confirmed, unverified, uncertain, refuted } }
 // ---------------------------------------------------------------------------
 
-// Language → ECC reviewer agent. Mirrors the agents present in agents/.
+// Language → reviewer routing descriptors aligned with canonical skills/.
 const LANGUAGE_REVIEWER = {
   typescript: 'ecc:typescript-reviewer',
   javascript: 'ecc:typescript-reviewer',

@@ -2,6 +2,7 @@
 name: frontend-architecture
 description: "Core frontend and UI/UX architecture specification. Governs the Next.js (Websites) vs Vite React (Webapps) split, Critical First Paint & prefetching (Option A/B), Zero-Value number input cycles, optimistic UI error modals, the Four Pillars of Frontend Architecture, 5 Data Contract states, and the Zero-LocalStorage private data caching law. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), Rust/Go services, Python ML, or CLI tools."
 metadata:
+  invocation: proactive-model
   origin: Frontend-Extra-Skills (Ruygrok Group)
 ---
 

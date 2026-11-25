@@ -1,13 +1,27 @@
 ---
 name: e2e-testing
-description: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies.
+description: "End-to-end testing workflow and Playwright/Agent-Browser patterns: Page Object Model, semantic locators, flake quarantine, CI integration, and artifact management for critical user journeys."
 metadata:
-  origin: ECC
+  invocation: user-workflow
 ---
 
-# E2E Testing Patterns
+# E2E Testing Workflow & Playwright Patterns
 
-Comprehensive Playwright patterns for building stable, fast, and maintainable E2E test suites.
+Create, run, and maintain resilient end-to-end suites covering critical user journeys (auth, checkout/payments, CRUD, core workflows) with **Vercel Agent Browser** (semantic snapshots/auto-wait) or **Playwright**.
+
+## Execution Workflow & Quick Commands
+
+1. **Prioritize Journeys by Risk:** `HIGH` (auth, billing, mutations) $\to$ `MEDIUM` (search, nav) $\to$ `LOW` (polish).
+2. **Author Deterministically:** Follow POM + `[data-testid]` / semantic role locators; wait on network/state (`waitForResponse` / auto-wait locators), **never** `waitForTimeout()`. Keep tests fully isolated.
+3. **Verify Stability & Quarantine Flakes:** Run new critical tests 3–5x locally (or `--repeat-each=10` when triaging), quarantine genuine flakes with `test.fixme(true, 'Issue #...')`, and retain traces/screenshots (`trace: 'on-first-retry'`).
+
+```bash
+# Agent Browser (when installed: npm install -g agent-browser)
+agent-browser open http://localhost:3000 && agent-browser snapshot -i
+
+# Playwright standard execution
+npx playwright test --trace on && npx playwright show-report
+```
 
 ## Test File Organization
 

@@ -3,6 +3,7 @@ name: skill-creator
 description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
 metadata:
   origin: Anthropic Official Skills
+  invocation: user-workflow
 ---
 
 # Skill Creator
@@ -488,6 +489,7 @@ The agents/ directory contains instructions for specialized subagents. Read them
 
 The references/ directory has additional documentation:
 - `references/schemas.md` — JSON structures for evals.json, grading.json, etc.
+- `references/extract-from-git-and-health.md` — Extracting skill conventions from git history and running pure-Markdown skill health audits.
 
 ---
 

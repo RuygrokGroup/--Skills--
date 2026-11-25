@@ -1,21 +1,38 @@
 ---
 name: postgres-patterns
-description: PostgreSQL database patterns for query optimization, schema design, indexing, and security. Based on Supabase best practices.
+description: "PostgreSQL patterns & schema/query review specialist: indexing (B-tree/GIN/BRIN/partial/covering), Supabase RLS optimization, migrations, EXPLAIN ANALYZE diagnostics, concurrency/SKIP LOCKED, and connection pooling."
 metadata:
-  origin: ECC
+  invocation: proactive-model
 ---
 
-# PostgreSQL Patterns
+# PostgreSQL Patterns & Database Review
 
-Quick reference for PostgreSQL best practices. For detailed guidance, use the `database-reviewer` agent.
+Query optimization, schema design, Row Level Security (RLS), concurrency safety, and pre-merge SQL review incorporating Supabase PostgreSQL best practices.
 
 ## When to Activate
+- Writing SQL queries, Drizzle/Prisma/SQLAlchemy schemas, or database migrations
+- Reviewing database changes (`EXPLAIN ANALYZE`, indexing, lock contention, N+1 queries)
+- Designing multi-tenant Row Level Security (RLS) policies or worker queues (`SKIP LOCKED`)
 
-- Writing SQL queries or migrations
-- Designing database schemas
-- Troubleshooting slow queries
-- Implementing Row Level Security
-- Setting up connection pooling
+## Schema, Index & Review Checklist
+
+1. **Query Performance (`CRITICAL`):**
+   - Index every `WHERE`, `JOIN`, and foreign key column (verify composite order: equality first, then range).
+   - Inspect hot queries with `EXPLAIN ANALYZE`—eliminate sequential scans on large tables and N+1 loops.
+   - Prefer cursor pagination (`WHERE id > $last ORDER BY id LIMIT N`) over `OFFSET`.
+2. **Schema & Types (`HIGH`):**
+   - Use `bigint` / UUIDv7 (or `IDENTITY`) for PKs, `text` over arbitrary `varchar(255)`, `timestamptz` over bare `timestamp`, `numeric` for money, `boolean` for flags, `lowercase_snake_case` identifiers.
+   - Define explicit `PK`, `FK ... ON DELETE`, `NOT NULL`, and `CHECK` constraints.
+3. **Security & Concurrency (`CRITICAL`):**
+   - Enable RLS on multi-tenant tables wrapping auth checks as `(SELECT auth.uid())`, and index policy filter columns.
+   - Never run `SELECT *` in hot endpoints or grant `GRANT ALL` to app roles (`REVOKE ALL ON SCHEMA public FROM public`).
+   - Keep transactions short (never hold row locks across network/API calls); lock rows deterministically (`ORDER BY id FOR UPDATE`) and use multi-row batch `INSERT` / `COPY`.
+
+```bash
+# Live diagnostics when psql $DATABASE_URL is available
+psql -c "SELECT query, mean_exec_time, calls FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;"
+psql -c "SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) FROM pg_stat_user_tables ORDER BY pg_total_relation_size(relid) DESC;"
+```
 
 ## Quick Reference
 
@@ -138,10 +155,7 @@ SELECT pg_reload_conf();
 ```
 
 ## Related
+- `backend-patterns` — API layering, transactions, and caching integration
+- `coding-standards` — Tenant scoping invariant and parameterized query enforcement
 
-- Agent: `database-reviewer` - Full database review workflow
-- Skill: `backend-patterns` - API and backend patterns
-
----
-
-*Based on Supabase Agent Skills (credit: Supabase team) (MIT License)*
+*Based on Supabase Agent Skills (MIT License).*

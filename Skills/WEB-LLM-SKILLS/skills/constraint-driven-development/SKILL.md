@@ -2,6 +2,7 @@
 name: constraint-driven-development
 description: Establishes a project's quality bar as a written contract and stops agents quietly lowering it. Interviews the user on which dimensions matter, supplies sane default thresholds when they have no number in mind, records everything in CONSTRAINTS.md, and watches the diff for a weakened bar — new @ts-ignore or eslint-disable suppressions, skipped or deleted tests, assertions stripped out, unimplemented stubs, thresholds edited down. Use when no quality bar is written down, when the user says "set up constraints" or "define our standards", when the user wants dimensions they care about — accessibility, web performance, coverage — set up as enforced constraints, when an agent keeps silencing checks or skipping tests to get to green, when you need a coverage or performance threshold and don't know what number to pick, or when an agent writes more code than anyone will read.
 metadata:
+  invocation: user-workflow
   origin: agent-skills / Addy Osmani
 ---
 
@@ -32,7 +33,7 @@ Apply this skill when:
 
 - The project already has a `CONSTRAINTS.md` and the user isn't changing it — read it and follow it instead
 - One-off scripts, spikes, throwaway prototypes
-- The user wants a code review right now (`receiving-code-review` / `code-reviewer` agent) or a CI pipeline built (`rules/common/git-workflow.md`)
+- The user wants a code review right now (`receiving-code-review` / `code-review`) or a CI/git workflow (`../coding-standards/references/development-and-git-workflow.md`)
 - Pre-product-market-fit code with a two-week expected lifetime — the floor below is still worth it, the rest isn't
 
 ## Loading Constraints
@@ -52,7 +53,7 @@ Never ask what you can read. Before the first question, gather:
 | Existing linters | `eslint.config.*`, `biome.json`, `.ruff.toml` |
 | Coverage today | `coverage/` output, or run the suite once |
 | CI | `.github/workflows/`, `.gitlab-ci.yml` |
-| Agent harness | `.claude/`, `.codex/`, `AGENTS.md` |
+| Agent harness | `.cursor/`, `.claude/`, `.gemini/`, root instruction file |
 
 Report what you found in two lines, then ask only what's left.
 
@@ -139,7 +140,7 @@ number and no command in this column is an aspiration, not a constraint.
 | W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @addy | 2026-11-01 |
 ```
 
-Then add one line to `AGENTS.md` and `CLAUDE.md`: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
+Then add one line to the repository's primary agent instruction file (if used): `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
 
 ### Step 4: Install what each dimension needs
 
@@ -307,7 +308,7 @@ The skill was applied correctly when:
 - [ ] At least one constraint is external (not judged by this project's own tests)
 - [ ] Measured-only metrics record today's value and a direction
 - [ ] Exceptions have an owner and an expiry date
-- [ ] `AGENTS.md` or `CLAUDE.md` points at the file
+- [ ] Project agent instructions (if present) point at `CONSTRAINTS.md`
 - [ ] A trial run on the current branch produces no failures the user disagrees with
 - [ ] Each enforced command fails on a deliberate violation and scanner error, passes a clean control, and preserves the agreed severity threshold
 
@@ -315,7 +316,7 @@ The skill was applied correctly when:
 
 - `interview-me` — the one-question-at-a-time discipline this skill's intake borrows
 - `receiving-code-review` — how to process review feedback; this skill decides what constraints enforce
-- `rules/common/git-workflow.md` — guidelines for the CI/CD pipeline these constraints run in
+- `../coding-standards/references/development-and-git-workflow.md` — guidelines for the git/CI workflow these constraints run in
 - `tdd-workflow` — the suite that coverage and mutation constraints measure
 - `security-review` — what the security dimension should contain
-- `performance-optimizer` agent — where the performance targets come from
+- `performance-optimizer` — where performance targets come from

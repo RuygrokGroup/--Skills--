@@ -1,6 +1,8 @@
 ---
 name: claude-api
 description: "Claude API and Anthropic SDK: model IDs, adaptive thinking, streaming, eager input streaming, migration, and prompt audit"
+metadata:
+  invocation: proactive-model
 ---
 
 # Claude API & Anthropic SDK Reference

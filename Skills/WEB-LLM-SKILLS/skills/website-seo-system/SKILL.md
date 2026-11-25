@@ -1,8 +1,8 @@
 ---
 name: website-seo-system
-description: "Proactive build-time SEO and crawlability standard for public websites, landing pages, and search-relevant web applications. Enforces Next.js App Router metadata, sitemap.ts, robots.ts, structured data JSON-LD, Core Web Vitals (LCP <=2.5s, INP <=200ms, CLS <=0.1), and tracking setup preservation with direct gtag.js. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), private dashboards, or internal admin applications."
+description: "Build-time SEO standard and technical SEO audit checklist for public websites & Next.js apps: metadata, sitemap.ts, robots.ts, JSON-LD, canonicals, Core Web Vitals (LCP <=2.5s, INP <=200ms, CLS <=0.1), and gtag.js preservation. DO NOT trigger for backend APIs, DB schemas, or private apps."
 metadata:
-  origin: Frontend-Extra-Skills (Ruygrok Group)
+  invocation: proactive-model
 ---
 
 # Website SEO System
@@ -196,3 +196,20 @@ Apply the relevant subset for the task at hand:
 - `[FAIL]` **Never index authenticated dashboards or expose private customer routes to crawlers.**
 - `[FAIL]` **Never fabricate schema review scores, ratings, or fake physical business addresses.**
 - `[FAIL]` **Never return soft-404 pages (status 200 with "Not Found" content).**
+
+---
+
+## 9. Technical SEO Audit Checklist & Report Format
+
+When auditing an existing site/PR, prioritize findings by crawl and ranking impact:
+- **`CRITICAL`:** Crawl/index blockers, conflicting `robots.txt`/meta-robots, canonical loops/broken canonicals, >2-hop redirect chains, broken internal links on key paths.
+- **`HIGH`:** Missing/duplicate titles or meta descriptions, broken heading hierarchy, missing/malformed JSON-LD, Core Web Vitals regressions.
+- **`MEDIUM`:** Thin content, missing image `alt` text, weak anchor text, orphan pages, keyword cannibalization.
+
+Report actionable findings strictly grounded in actual repo files:
+```text
+[CRITICAL|HIGH|MEDIUM] Issue Title
+Location: path/to/file.tsx:42 (or URL)
+Issue: Why it hurts crawling/ranking
+Fix: Exact remediation
+```

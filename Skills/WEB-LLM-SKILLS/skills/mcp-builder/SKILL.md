@@ -4,6 +4,7 @@ description: Guide for creating high-quality MCP (Model Context Protocol) server
 license: Complete terms in LICENSE.txt
 metadata:
   origin: Anthropic Official Skills
+  invocation: user-workflow
 ---
 
 # MCP Server Development Guide
@@ -57,7 +58,7 @@ Key pages to review:
 
 **Load framework documentation:**
 
-- **MCP Best Practices**: [[DOC] View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
+- **MCP Best Practices**: [[DOC] View Best Practices](./references/mcp_best_practices.md) - Core guidelines
 
 **For TypeScript (recommended):**
 
@@ -70,12 +71,12 @@ If the project already uses v1, tell the user once, in a sentence or two, that v
 Don't mix the two in one project: v1 code samples (imports from `@modelcontextprotocol/sdk/...`) don't apply to v2.
 
 - **TypeScript SDK (v2)**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`; the full docs index is `https://ts.sdk.modelcontextprotocol.io/v2/llms.txt`
-- [[TS] TypeScript Guide (v2)](./reference/node_mcp_server_v2.md) - TypeScript patterns and examples
-- For v1 projects only: `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md` and the [TypeScript Guide (v1)](./reference/node_mcp_server.md)
+- [[TS] TypeScript Guide (v2)](./references/node_mcp_server_v2.md) - TypeScript patterns and examples
+- For v1 projects only: `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md` and the [TypeScript Guide (v1)](./references/node_mcp_server.md)
 
 **For Python:**
 - **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- [[PYTHON] Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
+- [[PYTHON] Python Guide](./references/python_mcp_server.md) - Python patterns and examples
 
 #### 1.4 Plan Your Implementation
 
@@ -92,8 +93,8 @@ Prioritize comprehensive API coverage. List endpoints to implement, starting wit
 #### 2.1 Set Up Project Structure
 
 See language-specific guides for project setup:
-- [[TS] TypeScript Guide (v2)](./reference/node_mcp_server_v2.md) - Project structure, package.json, tsconfig.json ([v1](./reference/node_mcp_server.md) for existing v1 projects)
-- [[PYTHON] Python Guide](./reference/python_mcp_server.md) - Module organization, dependencies
+- [[TS] TypeScript Guide (v2)](./references/node_mcp_server_v2.md) - Project structure, package.json, tsconfig.json ([v1](./references/node_mcp_server.md) for existing v1 projects)
+- [[PYTHON] Python Guide](./references/python_mcp_server.md) - Module organization, dependencies
 
 #### 2.2 Implement Core Infrastructure
 
@@ -150,7 +151,7 @@ Review for:
 
 **TypeScript:**
 - Run `npm run build` to verify compilation
-- v2 projects: run the self-check script from the [v2 guide](./reference/node_mcp_server_v2.md#verify-your-server) against the built server
+- v2 projects: run the self-check script from the [v2 guide](./references/node_mcp_server_v2.md#verify-your-server) against the built server
 - Test with MCP Inspector: `npx @modelcontextprotocol/inspector`
 
 **Python:**
@@ -165,7 +166,7 @@ See language-specific guides for detailed testing approaches and quality checkli
 
 After implementing your MCP server, create comprehensive evaluations to test its effectiveness.
 
-**Load [[PASS] Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
+**Load [[PASS] Evaluation Guide](./references/evaluation.md) for complete evaluation guidelines.**
 
 #### 4.1 Understand Evaluation Purpose
 
@@ -214,7 +215,7 @@ Load these resources as needed during development:
 
 ### Core MCP Documentation (Load First)
 - **MCP Protocol**: Start with sitemap at `https://modelcontextprotocol.io/sitemap.xml`, then fetch specific pages with `.md` suffix
-- [[DOC] MCP Best Practices](./reference/mcp_best_practices.md) - Universal MCP guidelines including:
+- [[DOC] MCP Best Practices](./references/mcp_best_practices.md) - Universal MCP guidelines including:
   - Server and tool naming conventions
   - Response format guidelines (JSON vs Markdown)
   - Pagination best practices
@@ -227,14 +228,14 @@ Load these resources as needed during development:
 - **TypeScript SDK (v1, existing v1 projects only)**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md`
 
 ### Language-Specific Implementation Guides (Load During Phase 2)
-- [[PYTHON] Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
+- [[PYTHON] Python Implementation Guide](./references/python_mcp_server.md) - Complete Python/FastMCP guide with:
   - Server initialization patterns
   - Pydantic model examples
   - Tool registration with `@mcp.tool`
   - Complete working examples
   - Quality checklist
 
-- [[TS] TypeScript Implementation Guide (SDK v2)](./reference/node_mcp_server_v2.md) - Complete TypeScript guide for `@modelcontextprotocol/server` with:
+- [[TS] TypeScript Implementation Guide (SDK v2)](./references/node_mcp_server_v2.md) - Complete TypeScript guide for `@modelcontextprotocol/server` with:
   - Project setup and the server factory
   - Tool design: Zod 4 schemas, output formats, pagination, errors
   - A complete example serving stdio and Streamable HTTP, plus bearer auth
@@ -243,10 +244,10 @@ Load these resources as needed during development:
   - Links to SDK examples for advanced features
   - A v1 → v2 translation table, migration steps, and a quality checklist
 
-- [[TS] TypeScript Implementation Guide (SDK v1)](./reference/node_mcp_server.md) - The equivalent guide for existing `@modelcontextprotocol/sdk` projects
+- [[TS] TypeScript Implementation Guide (SDK v1)](./references/node_mcp_server.md) - The equivalent guide for existing `@modelcontextprotocol/sdk` projects
 
 ### Evaluation Guide (Load During Phase 4)
-- [[PASS] Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:
+- [[PASS] Evaluation Guide](./references/evaluation.md) - Complete evaluation creation guide with:
   - Question creation guidelines
   - Answer verification strategies
   - XML format specifications

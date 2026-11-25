@@ -2,6 +2,7 @@
 name: karpathy-guidelines
 description: Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to eliminate overcomplication, make surgical changes, surface unverified assumptions, and enforce goal-driven verification loops.
 metadata:
+  invocation: proactive-model
   origin: andrej-karpathy-skills / Forrest Chang
 ---
 

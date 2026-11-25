@@ -1,0 +1,49 @@
+---
+name: harness-audit
+description: "Audit and optimize AI agent harness configurations (skills, context efficiency, verification gates, security guardrails, and model complexity tiering) across Cursor, Claude Code, and Antigravity."
+metadata:
+  invocation: user-workflow
+---
+
+# Agent Harness Audit & Model Routing
+
+Inspect any repository's AI setup (skills, rules, MCP configs, verification workflows) and compute a concrete improvement scorecard without breaking cross-tool portability.
+
+---
+
+## 1. Seven-Axis Deterministic Audit Rubric (`0–10` per applicable axis)
+
+Inspect actual workspace files rather than guessing scores:
+
+1. **Tool & Skill Coverage:** Relevant project workflows documented clearly without redundant overlapping triggers.
+2. **Context Efficiency:** Lean entrypoint prompts (`SKILL.md`), progressive disclosure (`references/`), zero bloated static instructions or stray mirror directories.
+3. **Quality Gates:** Explicit lint, typecheck, build, and test verification loops before completion (`verification-loop`, `coding-standards`).
+4. **Session & Memory Continuity:** Clear plans/handoffs (`writing-plans`, `session-handoff`) preserving failure history across restarts.
+5. **Evaluation & Regression Guards:** Reproducible checks, edge-case testing, and factual evidence contracts.
+6. **Security Guardrails:** Zero hardcoded secrets, untrusted-input boundaries, audited MCP permissions (`security-review`).
+7. **Cost & Model Routing Efficiency:** Appropriate model tiers matched to task complexity (see Matrix below).
+
+*(Add deployment-target checks when `wrangler.toml`, `vercel.json`, `netlify.toml`, or `fly.toml` exist.)*
+
+---
+
+## 2. Model Tier Routing Heuristic
+
+Recommend the most cost-effective reasoning tier without losing correctness:
+
+| Tier | Equivalent Capacity | Best Fit |
+| :--- | :--- | :--- |
+| **Fast / Lightweight** | `haiku` / `flash` | Deterministic mechanical edits, formatting, simple boilerplate, read-only lookups |
+| **Standard Coding** | `sonnet` / balanced | Feature implementation, bounded refactors, unit tests, standard PR prep |
+| **Deep Reasoning** | `opus` / `pro` / high-thinking | System architecture, ambiguous root-cause debugging, security audits, complex reviews |
+
+State: `Recommended Tier` + `Confidence` + `Why` + `Fallback escalation trigger` if first attempt stalls.
+
+---
+
+## 3. Safe Optimization Workflow
+
+1. Audit repo configs and emit concrete baseline findings (`Score / Max`, failing checks with `file:line`, Top 3 high-leverage fixes).
+2. Propose **minimal, reversible** config improvements (never introduce brittle shell quoting or platform-locked daemons).
+3. Keep compatibility intact across Cursor IDE, Claude Code, and Google Antigravity.
+4. Apply approved fixes, verify with read-only checks, and report before/after deltas.

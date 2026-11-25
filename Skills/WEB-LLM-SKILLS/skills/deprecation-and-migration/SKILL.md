@@ -1,6 +1,8 @@
 ---
 name: deprecation-and-migration
 description: "Deprecation and migration: systematic lifecycle for sunsetting systems, API deprecation, and zero-downtime database and service migrations"
+metadata:
+  invocation: proactive-model
 ---
 
 # Deprecation and Migration Protocol

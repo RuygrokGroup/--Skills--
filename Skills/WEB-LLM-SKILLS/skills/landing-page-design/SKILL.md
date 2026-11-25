@@ -3,6 +3,7 @@ name: landing-page-design
 description: >-
   Complete system for building high-converting landing pages: customer intake questions, conversion page structure, layout archetype selection, conversion copywriting formulas, SEO/AEO, and strict visual rules for typography, spacing, corner radius, dark backgrounds, hero layout, and motion. Use whenever building, styling, or writing copy for marketing landing pages, public websites, or conversion funnels. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), or authentication (WorkOS).
 metadata:
+  invocation: proactive-model
   origin: ai-design-skills-main (elayadesign)
 ---
 

@@ -1,6 +1,8 @@
 ---
 name: internal-comms
 description: "Internal communications: 3P team progress reports, incident updates, leadership memos, and company newsletters"
+metadata:
+  invocation: user-workflow
 ---
 
 # Internal Communications Protocols

@@ -1,14 +1,22 @@
 ---
 name: verification-loop
-description: "A comprehensive verification system for Claude Code sessions."
+description: "Pre-completion verification loop across build, typecheck, lint, test coverage, secret/debug scans, and git diff checks before claiming work is done."
 license: MIT
 metadata:
   origin: ECC
+  invocation: proactive-model
 ---
 
 # Verification Loop Skill
 
-A comprehensive verification system for Claude Code sessions.
+Comprehensive pre-completion verification protocol for any AI coding session (Cursor, Claude Code, Antigravity).
+
+## Anti-Rationalization Guardrails
+
+| Common Excuse | Reality / Enforced Mandate |
+| :--- | :--- |
+| *"It's just a tiny edit, the build/types shouldn't be affected."* | Unverified edits frequently break type contracts or adjacent imports. Run fresh verification after the final edit. |
+| *"Tests passed earlier before my cleanup refactor."* | Stale runs prove nothing about the current working tree. Re-run tests after your last edit. |
 
 ## When to Use
 

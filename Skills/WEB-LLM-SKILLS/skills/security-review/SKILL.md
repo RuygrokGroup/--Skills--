@@ -1,8 +1,8 @@
 ---
 name: security-review
-description: Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns.
+description: "Security vulnerability detection, OWASP Top 10 checklist, secrets/injection/SSRF remediation, and agent/MCP surface auditing. Use PROACTIVELY when implementing auth, user input, API endpoints, payments, or sensitive data."
 metadata:
-  origin: ECC
+  invocation: proactive-model
 ---
 
 # Security Review Skill
@@ -491,6 +491,33 @@ Before ANY production deployment:
 - [ ] **CORS**: Properly configured
 - [ ] **File Uploads**: Validated (size, type)
 - [ ] **Wallet Signatures**: Verified (if blockchain)
+
+## Quick Vulnerability Matrix & Triage
+
+| Pattern | Severity | Mandatory Fix |
+| :--- | :---: | :--- |
+| Hardcoded secrets or API keys | `CRITICAL` | Read from `process.env` / secret manager; rotate leaked values immediately |
+| Shell command with unsanitized user input | `CRITICAL` | Use safe parameter arrays (`execFile` / `spawn` with `shell: false`) |
+| String-concatenated SQL | `CRITICAL` | Use parameterized queries / prepared statements |
+| Balance / quota check without row lock | `CRITICAL` | Wrap in DB transaction using `SELECT ... FOR UPDATE` |
+| Missing auth check on mutating route | `CRITICAL` | Enforce auth & object-level authorization middleware server-side |
+| Plaintext password comparison | `CRITICAL` | Use `bcrypt` / `argon2` constant-time verification |
+| `innerHTML` / `dangerouslySetInnerHTML` | `HIGH` | Render text nodes or sanitize at call site via `DOMPurify` |
+| `fetch(userProvidedUrl)` | `HIGH` | Enforce SSRF allowlist & block internal metadata IPs (`169.254.169.254`) |
+| Missing rate limiting on public/auth routes | `HIGH` | Apply sliding-window rate limits per IP/user |
+| Logging tokens, passwords, or PII | `MEDIUM` | Redact sensitive headers/fields before structured log output |
+
+### Common False Positives (Verify Context First)
+- Placeholder env var names in `.env.example` or clearly labeled synthetic test-fixture strings
+- Intentional public publishable client keys (confirm non-privileged)
+- SHA-256 / MD5 used strictly for content checksums (not password hashing)
+
+### Emergency Response (On `CRITICAL` Findings)
+1. Stop feature work and document exact file, line, and exploit vector.
+2. Remediate the root vulnerability and add a regression security test.
+3. Rotate any exposed secret or credential and audit the full repo for sibling occurrences.
+
+For auditing agent permissions, MCP servers, and cloud configurations, see [cloud-infrastructure-security.md](cloud-infrastructure-security.md) and [references/surface-scan.md](references/surface-scan.md).
 
 ## Resources
 

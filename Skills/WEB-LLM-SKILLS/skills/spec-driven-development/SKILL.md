@@ -2,6 +2,7 @@
 name: spec-driven-development
 description: Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exists yet. Use when drafting a PRD or requirements document with objectives and scope, or when requirements are unclear, ambiguous, or only exist as a vague idea. Use when a single requirement spans several independently testable capabilities and needs decomposing into a capability map of modules before specifying. Use when evolving a shipped spec — scoping a V1, deferring ideas to a V2 backlog, or writing a follow-up spec for a change to an existing feature.
 metadata:
+  invocation: user-workflow
   origin: agent-skills / Addy Osmani
 ---
 
@@ -196,7 +197,7 @@ With the validated spec, generate a technical implementation plan:
 
 > Follow `writing-plans` for the dependency-graph mapping and vertical-slicing mechanics behind these steps; it is the canonical source. The bullets above are a lightweight summary; if they ever diverge, `writing-plans` takes precedence.
 >
-> **Output convention:** Save the plan to `docs/plans/YYYY-MM-DD-<feature-name>.md` (with fallback to `.claude/plans/<feature-name>.plan.md`) and record the task list with `- [ ]` checkboxes. Create `docs/plans/` if it does not exist. Downstream commands (`/build`, etc.) expect these defaults.
+> **Output convention:** Save the plan to `docs/plans/YYYY-MM-DD-<feature-name>.md` (or repo-configured plan folder) and record the task list with `- [ ]` checkboxes. Create `docs/plans/` if it does not exist. Downstream commands (`/build`, etc.) expect these defaults.
 
 The plan should be reviewable: the human should be able to read it and say "yes, that's the right approach" or "no, change X."
 

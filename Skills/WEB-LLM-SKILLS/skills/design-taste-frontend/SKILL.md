@@ -10,6 +10,8 @@ description: >-
   and layout verification. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas
   (Neon Postgres, Drizzle ORM), DevOps/CI pipelines, or video editing (use taste for video).
 origin: taste-skill-main (Leonxlnx)
+metadata:
+  invocation: proactive-model
 ---
 
 # Design Taste Frontend (Taste Skill 2.5)

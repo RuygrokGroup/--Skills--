@@ -1,9 +1,8 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes. Enforces root-cause investigation before implementation.
+description: "Use when encountering any ambiguous bug, flaky test, or unexpected behavior before proposing fixes. Enforces read-only root-cause investigation, falsification-ranked hypothesis testing, and root-mechanism proof."
 metadata:
-  version: "1.0.0"
-  origin: superpowers / Jesse Vincent
+  invocation: proactive-model
 ---
 
 # Systematic Debugging
@@ -18,9 +17,15 @@ metadata:
 
 ```
 NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
+DIAGNOSIS DOES NOT AUTHORIZE UNVERIFIED SPECULATIVE EDITS
 ```
 
-If you haven't completed Phase 1, you cannot propose fixes.
+If you haven't completed Phase 1 with observable evidence (read-only logs, traces, reproduction scripts — never trial-and-error edits), you cannot propose product-code fixes. Distinguish observable **symptoms** from underlying **mechanisms**.
+
+### Falsification-Value Ranking (When Multiple Causes Are Plausible)
+Before changing code, list candidate mechanisms and rank them by how rapidly and decisively a **read-only check** can prove each false:
+1. Check `Hypothesis` $\to$ `Expected signature` $\to$ `Fastest read-only check to falsify`.
+2. Eliminate false causes first; isolate the single broken layer cleanly before Phase 3.
 
 ## When to Use
 

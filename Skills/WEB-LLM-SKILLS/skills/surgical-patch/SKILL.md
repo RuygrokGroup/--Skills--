@@ -3,6 +3,7 @@ name: surgical-patch
 description: Fix bugs and small behavior defects at the narrowest responsible layer. Enforces strict zero-drift guardrails, minimal diffs, regression proof, and prohibits unrelated cleanups.
 metadata:
   origin: ECC / Caveman
+  invocation: proactive-model
 ---
 
 # Surgical Patch Skill
@@ -21,8 +22,8 @@ Trigger this skill whenever:
 
 - Adding a new product feature (use `tdd-workflow` or `executing-plans`)
 - Restructuring clean code without changing behavior (use `safe-refactor`)
-- Broad dead code elimination (use `refactor-cleaner`)
-- The root cause is still unknown or ambiguous (use `investigate-first` first)
+- Restructuring clean code or removing dead code without changing behavior (use `safe-refactor`)
+- The root cause is still unknown or ambiguous (use `systematic-debugging` first)
 
 ---
 
@@ -91,3 +92,10 @@ export function calculateDiscount(price: number, code: string): number {
 - [ ] Regression test added or existing test updated to assert fix
 - [ ] Nearest test suite passes
 - [ ] Agent stopped execution without unsolicited follow-up edits
+
+## Anti-Rationalization Guardrails
+
+| Common Excuse | Reality / Enforced Mandate |
+| :--- | :--- |
+| *"While fixing this line, I'll clean up naming/formatting nearby."* | Drive-by cleanups cause unrelated diff noise and subtle regressions. Change only the defect mechanism. |
+| *"I can infer the bug by reading without adding a regression test."* | Without a reproducing regression test, the same defect can reappear in the next commit. |

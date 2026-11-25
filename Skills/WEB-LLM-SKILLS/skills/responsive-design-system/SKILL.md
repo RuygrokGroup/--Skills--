@@ -2,6 +2,7 @@
 name: responsive-design-system
 description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces 4-tier breakpoint geometry (Mobile <=768px, Tablet 768-1024px, Laptop 1024-1920px, Desktop >1920px), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), Rust/Go services, Python ML, or CLI tools."
 metadata:
+  invocation: proactive-model
   origin: Frontend-Extra-Skills (Ruygrok Group)
 ---
 

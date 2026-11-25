@@ -1,242 +1,124 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code. Produces bite-sized, contract-bound implementation plans.
+description: "Use when you have requirements, a spec, or an approved feature scope before touching code. Combines the gated 70% confidence interview protocol with bite-sized, contract-bound implementation plans."
 metadata:
-  version: "1.0.0"
-  origin: superpowers / Jesse Vincent
+  invocation: user-workflow
 ---
 
 # Writing Plans
 
-## Overview
+Write implementation plans for an engineer who has not seen this codebase or spec. Assume they write idiomatic code once given exact file paths, signatures, interfaces, values, and verification steps. DRY. YAGNI. TDD. Atomic commits.
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+---
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+## Scope & Mode Selection
 
-**Context:** If working in an isolated worktree, it should have been created via the `using-git-worktrees` skill at execution time.
+- **Subsystem Check:** If a spec covers multiple independent subsystems, recommend splitting into one plan per subsystem so each delivers working, testable software independently.
+- **Worktree Check:** If isolating work on a feature branch, verify workspace readiness via `using-git-worktrees`.
+- **Execution Paths:**
+  - *PRD / Reference Mode / Inline Task Planning:* Write structured task steps and await explicit confirmation before coding (for PRD/risk templates, see [references/prd-risk-and-discovery.md](references/prd-risk-and-discovery.md)).
+  - *Feature Discovery:* For unexplored codebases, ground the plan using `code-explorer` and `architect` first, then run the 70% Confidence Protocol below.
 
-**Save plans to:** `docs/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
+**Save location (when writing plan artifacts):** `docs/plans/YYYY-MM-DD-<feature-name>.md` (unless user preferences specify otherwise).
 
-## Scope Check
-
-If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+---
 
 ## Unified 70% Confidence Planning Protocol
 
-**Primary Directive: Replace unstructured question-dumping with a gated 70% confidence predictive planning engine.**
+Replace unstructured questionnaires with a disciplined predictive gate before drafting tasks:
 
-During planning across ANY harness, IDE, or tool:
-1. **Step 1 (Deep Internal Interview-Me Sequence):** The agent runs a full internal `interview-me` sequence across architecture, technical trade-offs, UX, data models, edge cases, and constraints. Identify every clarification question that could influence the plan.
-2. **Step 2 (Predictive Answering & Confidence Scoring):** For every question, examine existing codebase conventions, schemas, routes, and tests to predict the most likely answer, assigning a confidence score (0–100%).
-3. **Step 3 (The 70% Confidence Gate):**
-   - **$\ge$ 70% Confidence:** The agent auto-determines the answer and logs it under a dedicated plan section: `Clarifications & Presumed Decisions (Confidence >= 70%)`. Include question, presumed answer, confidence percentage, reasoning, and planning decision.
-   - **< 70% Confidence:** The question is intrinsic. The agent **MUST pause and ask the user these specific questions upfront before drafting the plan**.
-4. **Step 4 (Feedback Propagation Loop):** When the user answers, the agent re-evaluates all previously predicted answers to ensure consistency with the new user feedback. If any predicted answer drops below 70% confidence, the agent prompts for clarification. This loop continues until 100% of questions have an explicit user answer or a predicted answer with $\ge$ 70% confidence.
-5. **Implicit Acceptance:** All presumed answers ($\ge$ 70% confidence) are treated as provisionally accepted unless the user explicitly overrides them during plan review. The user reviews the complete plan and only needs to correct decisions they disagree with.
-6. **Safety Guard:** If missing information materially affects security, financial transactions, legal compliance, or irreversible/destructive operations, explicitly flag the decision as requiring verification before the affected action is executed. Do not treat assumed answers as authorization for destructive operations.
+1. **Deep Internal Interview (`interview-me`):** Internally examine architecture, technical trade-offs, UX, data models, edge cases, and constraints. List every clarification question that could materially shape the plan.
+2. **Predictive Answering & Confidence Scoring (0–100%):** Research existing repo conventions, schemas, routes, and tests to predict the best answer for each question. Never ask what the codebase already answers or reopen settled spec decisions.
+3. **The 70% Confidence Gate:**
+   - **Confidence $\ge 70\%$:** Auto-decide and document cleanly under `## Clarifications & Presumed Decisions (Confidence >= 70%)` (question, confidence %, presumed answer, reasoning, planning decision). The user only overrides items they disagree with.
+   - **Confidence $< 70\%$:** Pause and ask the user those specific questions upfront before drafting the implementation plan.
+4. **Feedback Propagation Loop:** Re-evaluate prior predictions against every user answer. If any answer drops below 70%, clarify before proceeding until 100% are user-resolved or $\ge 70\%$ confident.
+5. **Safety Guard:** Never treat assumed answers as authorization for security changes, financial transactions, legal compliance, or irreversible/destructive actions—flag those explicitly for verification.
 
-## File Structure
+*(Note: During direct coding execution outside planning mode, disable predictive answering and ask the user cleanly whenever ambiguity appears.)*
 
-Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
+---
 
-- Design units with clear boundaries and well-defined interfaces. Each file should have one clear responsibility.
-- You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Prefer smaller, focused files over large ones that do too much.
-- Files that change together should live together. Split by responsibility, not by technical layer.
-- In existing codebases, follow established patterns. If the codebase uses large files, don't unilaterally restructure - but if a file you're modifying has grown unwieldy, including a split in the plan is reasonable.
+## Pattern Grounding & Task Sizing
 
-This structure informs the task decomposition. Each task should produce self-contained changes that make sense independently.
+Before defining tasks, inspect codebase conventions to mirror:
 
-## Task Right-Sizing
+| Category | What to Capture |
+| :--- | :--- |
+| **Naming** | File, function, type, and route conventions in the affected area |
+| **Errors & Logging** | Error classes/envelopes, wrapping style, logger level/library |
+| **Data & Boundaries** | Repository/service layering, schema validation, tenant scoping |
+| **Tests** | Test file location, framework, fixtures, and assertion style |
 
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
-configuration, scaffolding, and documentation steps into the task whose
-deliverable needs them; split only where a reviewer could meaningfully
-reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
+### Task & Step Granularity
+- **File Structure First:** Map files to create/modify and lock in cohesive responsibilities before writing tasks.
+- **Task Right-Sizing:** Smallest independently testable slice worth a fresh review gate. Fold scaffolds/configs into the task that needs them; split only where deliverables are independently verifiable.
+- **Step Granularity:** Every step is one atomic action with a verifiable result:
+  1. Write the failing test (RED)
+  2. Run it and confirm expected failure
+  3. Implement minimal passing code (GREEN)
+  4. Run test suite and verify pass
+  5. Stage/prepare atomic commit (only commit when authorized)
 
-## Step Granularity
+---
 
-**Each step is one action with a checkable result:**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
-
-## Plan Document Header
-
-**Every plan MUST start with this header:**
+## Plan Document Template
 
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-driven-development (recommended) or executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Execution:** Use `subagent-driven-development` (parallel/fresh-subagent per task) or `executing-plans` (single-session inline) to execute task-by-task. Track checkboxes (`- [ ]`).
 
 **Goal:** [One sentence describing what this builds]
-
-**Architecture:** [2-3 sentences about approach]
-
+**Architecture:** [2–3 sentences describing approach and boundaries]
 **Tech Stack:** [Key technologies/libraries]
-
-**Spec:** [path to the spec/design doc this plan implements — the plan
-argues from the spec, so the spec travels with it; executors read both]
+**Spec:** [Path to spec or PRD, if applicable]
 
 ## Clarifications & Presumed Decisions (Confidence >= 70%)
-
-[Document all identified clarification questions and presumed answers here when confidence >= 70%. Any intrinsic question with < 70% confidence must be asked to the user upfront before drafting this plan. If zero ambiguities exist after codebase investigation, explicitly state 'None — all requirements verified against codebase.']
-
-### Q1. [Clarification Question]
-- **Confidence:** [>= 70%, e.g., 85%]
-- **Presumed Answer:** [Predicted response/working decision]
-- **Reasoning:** [Brief justification based on codebase patterns or conventions]
-- **Planning Decision:** [How this influences the implementation tasks]
+- **[Question]** (Confidence: XX%) — **Presumed:** [Answer]. **Reasoning:** [Codebase evidence]. **Decision:** [Impact on plan].
+*(If zero ambiguities exist after codebase check, write: "None — all requirements verified against codebase.")*
 
 ## Global Constraints
-
-[The spec's project-wide requirements — version floors, dependency limits,
-naming and copy rules, platform requirements — one line each, with exact
-values copied verbatim from the spec. Every task's requirements implicitly
-include this section.]
+- [Project-wide invariants, version floors, security/copy rules copied verbatim from spec]
 
 ## Review Focus
+- [Top 5 uncovered input classes or failure modes most likely to bite users; pin tests to the owning tasks]
 
-[The five input classes or failure modes the spec implies but no task's
-tests exercise that are most likely to bite a person using this software
-— one line each, naming the input or condition and the behavior a
-reasonable person would expect, most likely first. The spec is a vision
-document: it says what the software must do, not everything it will
-meet, and its silence on an input is not permission for that input to
-break the program. Write the list here, once, with the spec in front of
-you. Then, for each line, add the test that pins it to the task that
-owns the code, in that task's own step style.]
+## Patterns to Mirror
+- Naming: `path/file:line` — [convention]
+- Errors & Tests: `path/file:line` — [convention]
 
----
-```
-
-## Task Structure
-
-````markdown
 ### Task N: [Component Name]
+**Files:** Create `...` | Modify `path:lines` | Test `...`
+**Interfaces:** Consumes `[signatures]` | Produces `[signatures]`
 
-**Files:**
-- Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py:123-145`
-- Test: `tests/exact/path/to/test.py`
+- [ ] **Step 1: Write the failing test** (exact test name + assertions)
+- [ ] **Step 2: Run test to verify failure** (`<cmd>` $\to$ Expected: FAIL)
+- [ ] **Step 3: Implement `<signature>` in `<file>`**
+- [ ] **Step 4: Run test to verify pass** (`<cmd>` $\to$ Expected: PASS)
 
-**Interfaces:**
-- Consumes: [what this task uses from earlier tasks — exact signatures]
-- Produces: [what later tasks rely on — exact function names, parameter
-  and return types. A task's implementer sees only their own task; this
-  block is how they learn the names and types neighboring tasks use.]
+## Risks & Mitigations
+| Risk | Likelihood | Mitigation |
+| :--- | :---: | :--- |
 
-- [ ] **Step 1: Write the failing test**
-
-```python
-def test_specific_behavior():
-    result = function(input)
-    assert result == expected
-```
-
-- [ ] **Step 2: Run test to verify it fails**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
-
-- [ ] **Step 3: Implement `function(input: InputType) -> ResultType` in `exact/path/to/file.py`**
-
-One line on the approach when the signature and the test leave a choice
-(which library call, which data structure); a code block only for an
-algorithm they do not determine.
-
-- [ ] **Step 4: Run test to verify it passes**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
-
-- [ ] **Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
-```
-````
-
-## What a Step Contains
-
-A step is done when the implementer can write exactly one reasonable thing
-from it. That is the whole requirement: unambiguous, not complete. Each kind
-of step carries what makes it unambiguous and nothing more:
-
-- **A test step:** the test's name and its assertions, as code, with the
-  spec's exact values in them.
-- **A code step:** the exact signature (name, parameters, return type), the
-  file it lives in, and the specific values the spec pins. The implementer
-  writes the body. A body appears only for an algorithm the signature and
-  tests do not determine, or for exact copy the spec fixes.
-- **A verification step:** the command to run and the output that means it
-  passed.
-- **A reference to another task:** that task's Interfaces block says what
-  to use; the plan does not repeat that task's code.
-
-A plan is the set of decisions the implementer cannot make alone. A plan
-longer than the code it describes has written the code instead. Lines that
-decide nothing ("TBD", "handle edge cases", "add appropriate validation",
-"write tests for the above", a type or function no task defines) are the
-opposite failure, and the self-review catches both.
-
-## Self-Review
-
-After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
-
-**1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
-
-**2. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, a function body the signature and tests already determine is a transcript. Fix both.
-
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
-
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
-
-**5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
-
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
-
-## Mandatory Final Plan Section: Recommended Implementation Mode
-
-At the very bottom of every completed implementation plan, evaluate the dependency graph and recommend the optimal execution approach:
-
-```markdown
 ## Recommended Implementation Mode
 - **Mode:** [Build (Single Agent Sequential) / Build in Parallel (MultiTask / Independent Subagents)]
-- **Reasoning:** [Brief justification: sequential dependencies vs. decoupled independent workstreams without file collisions]
-- **Implementation Approach:** [How the work should be structured and executed]
+- **Reasoning:** [Complexity, dependencies, file overlap justification]
 ```
 
-## Execution Handoff
+---
 
-After saving and self-reviewing the plan, link it for your human partner
-to read. If they have already explicitly supplied an execution method, ask
-them to review the plan and confirm it captures what they want; wait for that
-review before implementation, then use the preserved method. Otherwise, ask
-them to review the plan and choose an execution method before implementation.
+## Mandatory Self-Review & Execution Handoff
 
-**When no execution method has already been supplied:**
+Before presenting any plan, verify:
+1. **Spec Coverage:** Every spec requirement maps to a concrete task (no orphans).
+2. **Zero Vague Placeholders:** No `"TBD"`, `"handle edge cases"`, or `"add validation"` without concrete types/behaviors.
+3. **Interface Consistency:** Function signatures, types, and filenames match identically across all tasks.
+4. **Proportion:** Never dump full multi-hundred-line implementations into plans—use exact signatures, values, and assertions.
 
-**"Plan complete and saved to `docs/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
+**Confirmation Gate:** Present the completed plan and **wait for explicit user approval** before modifying any production code. Once approved, hand off to `subagent-driven-development` or `executing-plans`.
 
-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
+---
 
-**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
-
-**When an execution method has already been supplied:**
-
-**"Plan complete and saved to `docs/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
-
-**If Subagent-driven chosen:**
-- **REQUIRED SUB-SKILL:** Use subagent-driven-development
-
-**If Native chosen:**
-- **REQUIRED SUB-SKILL:** Use executing-plans
+## Reference Material
+For PRD milestone templates, refactoring phase sizing, red-flag checklists, feature-dev discovery stages, and a worked Stripe billing plan example, see [references/prd-risk-and-discovery.md](references/prd-risk-and-discovery.md).

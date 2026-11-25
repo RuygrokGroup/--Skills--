@@ -1,6 +1,8 @@
 ---
 name: frontend-design
 description: "Distinctive frontend visual design: aesthetic direction, typography scale, editorial layouts, and anti-AI-slop design studio principles"
+metadata:
+  invocation: proactive-model
 ---
 
 # Frontend Visual Design & Aesthetic Direction

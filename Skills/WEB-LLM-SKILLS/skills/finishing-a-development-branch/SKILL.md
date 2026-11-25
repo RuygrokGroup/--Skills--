@@ -2,6 +2,7 @@
 name: finishing-a-development-branch
 description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work. Structured closeout for branches and worktrees.
 metadata:
+  invocation: user-workflow
   version: "1.0.0"
   origin: superpowers / Jesse Vincent
 ---
