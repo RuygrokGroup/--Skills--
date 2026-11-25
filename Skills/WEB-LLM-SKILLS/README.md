@@ -86,10 +86,10 @@ WEB-LLM-SKILLS/
 ### 5. Frontend, Design Systems, UX & SEO (10)
 * **[frontend-architecture](skills/frontend-architecture/SKILL.md)** `[Proactive Standard]` — Next.js (websites) vs. Vite React (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and mobile ergonomics.
 * **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[Proactive Standard]` — Production design kit, typography/palette dealing, layout geometry, and headless Chrome visual QA scripts.
-* **[figma-designer](skills/figma-designer/SKILL.md)** `[Proactive Standard]` — Figma MCP design system rules: two-layer tokens, auto-layout variables, and component variant matrices.
+* **[figma-designer](skills/figma-designer/SKILL.md)** `[User Workflow]` — Figma MCP design system rules: two-layer tokens, auto-layout variables, and component variant matrices.
 * **[landing-page-design](skills/landing-page-design/SKILL.md)** `[Proactive Standard]` — Conversion-focused landing page structure, 1:1:1 intent law, proof, and objection handling.
 * **[responsive-design-system](skills/responsive-design-system/SKILL.md)** `[Proactive Standard]` — 4-tier breakpoint geometry, mobile-first enhancement, container queries, and 44x44px touch floors.
-* **[website-seo-system](skills/website-seo-system/SKILL.md)** `[Proactive Standard]` — Build-time SEO & crawlability (Next.js metadata, `sitemap.ts`, JSON-LD, CWV targets, `gtag.js`) and site audit checklist.
+* **[website-seo-system](skills/website-seo-system/SKILL.md)** `[User Workflow]` — Build-time SEO & crawlability (Next.js metadata, `sitemap.ts`, JSON-LD, CWV targets, `gtag.js`) and site audit checklist.
 * **[a11y-architect](skills/a11y-architect/SKILL.md)** `[Proactive Standard]` — WCAG 2.2 AA accessibility architecture, semantic HTML, ARIA patterns, and keyboard focus audits.
 * **[break-ui](skills/break-ui/SKILL.md)** `[User Workflow]` — Stress-testing UI layouts with adversarial edge-case data (long names, RTL, missing images, extreme overflows).
 * **[unslop](skills/unslop/SKILL.md)** `[Proactive Standard]` — Stripping generic AI tells, visual bloat, and template chrome across 9 ordered craft passes (includes merged design-studio direction rules).
@@ -115,7 +115,7 @@ WEB-LLM-SKILLS/
 * **[skill-creator](skills/skill-creator/SKILL.md)** `[User Workflow]` — Authoring, benchmarking, git-history extracting, auditing, and packaging high-leverage skills.
 * **[session-learning](skills/session-learning/SKILL.md)** `[User Workflow]` — Extracting, overlap-auditing, and formatting reusable session patterns & portable instincts.
 * **[output-evaluator](skills/output-evaluator/SKILL.md)** `[User Workflow]` — Scoring agent responses against a 5-axis rubric (accuracy, completeness, clarity, actionability, conciseness).
-* **[claude-api](skills/claude-api/SKILL.md)** `[Proactive Standard]` — Anthropic Claude SDK usage: model IDs, adaptive thinking, streaming, and prompt tuning.
+* **[claude-api](skills/claude-api/SKILL.md)** `[User Workflow]` — Anthropic Claude SDK usage: model IDs, adaptive thinking, streaming, and prompt tuning.
 * **[opensource-manager](skills/opensource-manager/SKILL.md)** `[User Workflow]` — Preparing private repositories for clean open-source release with secret sanitization and contributor docs.
 
 ### 8. Document & Format Engineering (4)

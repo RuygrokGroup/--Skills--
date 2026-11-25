@@ -2,7 +2,7 @@
 name: website-seo-system
 description: "Build-time SEO standard and technical SEO audit checklist for public websites & Next.js apps: metadata, sitemap.ts, robots.ts, JSON-LD, canonicals, Core Web Vitals (LCP under 2.5s, INP under 200ms, CLS under 0.1), and gtag.js preservation. DO NOT trigger for backend APIs, DB schemas, or private apps."
 metadata:
-  invocation: proactive-model
+  invocation: user-workflow
 ---
 
 # Website SEO System

@@ -7,18 +7,35 @@ metadata:
 
 # Idea Refine Protocol
 
-Transform raw, vague ideas into sharp, actionable concepts worth building.
+Transform raw, vague ideas into sharp, testable, scope-bounded product or engineering concepts.
 
-## Core Mandates
-1. **Phase 1: Understand & Expand (Divergent):**
-   - Restate the idea as a crisp "How Might We" (HMW) statement.
-   - Ask 3-5 sharpening questions (target user, success definition, constraints).
-   - Generate 5-8 variations using SCAMPER, inversion, and constraint removal.
-2. **Phase 2: Evaluate & Converge:**
-   - Cluster variations by feasibility and strategic value.
-   - Run pre-mortems (imagining failure 12 months out) to expose hidden fatal assumptions.
-   - Select a recommended direction.
-3. **Phase 3: Sharpen & Ship:**
-   - Synthesize findings into a concise markdown one-pager saved to `docs/ideas/<idea-name>.md`.
-   - Include Problem Statement, Recommended Direction, Key Assumptions, MVP Scope, and Not Doing list.
+## Phase 1: Understand & Diverge
 
+1. **HMW Reframing:** Restate the raw prompt as a crisp `"How Might We help [target user] achieve [outcome] without [friction]?"` statement.
+2. **Sharpening Questions (3–5 max):** Target user/ICP, concrete success metric, hard constraints (time, budget, stack), and why existing solutions fail.
+3. **Guided Divergence (5–8 Variants):** Generate distinct variations using:
+   - **Inversion:** What if the user did zero manual configuration?
+   - **Constraint Removal:** What if cost/latency were 10x lower?
+   - **SCAMPER (Combine / Simplify / Eliminate):** Strip to the single highest-leverage wedge.
+
+---
+
+## Phase 2: Converge & Pre-Mortem
+
+1. **Feasibility × Impact Matrix:** Rank variants by engineering effort vs. user value.
+2. **12-Month Pre-Mortem:** *"Imagine this shipped and failed completely 12 months from now — list the top 3 reasons why."* Convert each failure into an explicit testable assumption.
+3. **Select One Wedge:** Recommend a concrete MVP direction with clear rationale.
+
+---
+
+## Phase 3: One-Pager Output (`docs/ideas/<idea-name>.md`)
+
+```markdown
+# Idea: <Name>
+- **Problem Statement (HMW):** ...
+- **Recommended Direction & Why:** ...
+- **Top 3 Fatal Assumptions to Validate First:** ...
+- **MVP Scope (In):** ...
+- **Explicit Not Doing (Out):** ...
+- **Next Step:** `interview-me` / `spec-driven-development` / `writing-plans`
+```

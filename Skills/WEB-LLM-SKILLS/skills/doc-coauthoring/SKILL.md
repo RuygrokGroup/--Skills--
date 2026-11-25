@@ -7,11 +7,32 @@ metadata:
 
 # Collaborative Doc Co-Authoring & Reader Testing
 
-Guide users through structured document creation (PRDs, RFCs, specs, decision docs) with adversarial reader verification.
+Guide structured creation of high-stakes technical documents (PRDs, RFCs, ADRs, specs, decision docs) with adversarial reader verification.
 
-## Core Mandates
-1. **Stage 1 (Context Gathering):** Proactively extract intent, constraints, template requirements, and domain background before drafting.
-2. **Stage 2 (Refinement & Structure):** Iteratively draft section by section, ensuring high-density signal and zero conversational fluff.
-3. **Stage 3 (Reader Testing):** Invoke a fresh subagent with zero prior conversation context to test predicted reader questions, surfacing false assumptions and ambiguities.
-4. **Exit Gate:** Document is ready only when the isolated reader agent answers all verification questions without confusion.
+## Stage 1: Context & Constraint Gathering
 
+Before drafting prose, clarify only what is missing in one concise batch:
+1. **Target Audience & Decision:** Who reads this, and what decision/action must it unlock?
+2. **Hard Constraints:** Timeline, architecture boundaries, non-goals, compliance/security limits.
+3. **Required Template / Length:** Target format (`RFC`, `ADR`, `PRD`) and depth.
+
+---
+
+## Stage 2: Iterative Section-by-Section Drafting
+
+1. **Outline First:** Agree on section headings and 1-line scope per section before writing full body prose.
+2. **Scaffold & Critique:** Draft one cohesive section at a time using concrete tables, typed contracts, and explicit trade-offs—zero filler paragraphs.
+3. **Explicit Non-Goals:** Every RFC/PRD must include an **Out of Scope / Non-Goals** section to prevent silent scope drift.
+
+---
+
+## Stage 3: Blind Subagent Reader Testing (Exit Gate)
+
+Before declaring a critical spec/RFC ready:
+1. Write **3–5 realistic reader questions** a newcomer or reviewer would ask (edge cases, failure modes, ownership, rollback).
+2. Dispatch a fresh subagent (or read with zero prior context) given **only the drafted document** + those questions:
+   ```text
+   Read ONLY the attached document and answer these 4 questions strictly from its text.
+   Flag any ambiguity, undefined term, or missing failure mode as [GAP].
+   ```
+3. Fix every `[GAP]` directly inside the document until an isolated reader answers every question accurately without external verbal explanation.

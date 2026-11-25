@@ -2,7 +2,7 @@
 name: figma-designer
 description: "Design inside Figma with production-grade structure via Figma MCP: two-layer color tokens (Core Colors to Color System with Light/Dark modes), text styles on the Tailwind scale, spacing and radius variables, auto-layout on all parent frames, living Foundations canvas frames with bound swatches, and complete 25-variant component state matrices."
 metadata:
-  invocation: proactive-model
+  invocation: user-workflow
 ---
 
 # Figma Designer: Production-Grade Canvas & Token Architecture
