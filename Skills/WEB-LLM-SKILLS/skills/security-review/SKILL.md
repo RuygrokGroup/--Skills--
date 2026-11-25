@@ -11,7 +11,7 @@ Ensure application code, API boundaries, database access, and agent/cloud integr
 
 ## When to Activate
 
-- Implementing authentication, SSO/OIDC providers (e.g., WorkOS/Auth0), session cookies, or RBAC/tenant authorization
+- Implementing authentication, SSO/OIDC providers, session cookies, or RBAC/tenant authorization
 - Accepting user input, file uploads (object storage e.g., R2/S3), HTML rendering, or webhook payloads
 - Writing SQL/ORM queries, external HTTP calls (SSRF exposure), or payment/quota transitions
 - Handling secrets, `.env` configs, dependency lockfiles, or auditing MCP/cloud configs
@@ -39,7 +39,7 @@ Ensure application code, API boundaries, database access, and agent/cloud integr
 | :--- | :---: | :--- |
 | Hardcoded secrets or API keys | `CRITICAL` | Load from `process.env` / secret manager; rotate leaked values immediately |
 | Shell command with unsanitized user input | `CRITICAL` | Use safe parameter arrays (`execFile` / `spawn` with `shell: false`) |
-| String-concatenated SQL | `CRITICAL` | Use Drizzle parameterized builders or prepared statements |
+| String-concatenated SQL | `CRITICAL` | Use ORM parameterized query builders or prepared statements |
 | Balance / quota check without row lock | `CRITICAL` | Wrap in DB transaction using `SELECT ... FOR UPDATE` |
 | Missing auth or tenant check on mutating route | `CRITICAL` | Verify server-side session & tenant ownership before query execution |
 | Plaintext password comparison | `CRITICAL` | Use `bcrypt` / `argon2` constant-time verification |
@@ -65,4 +65,4 @@ Ensure application code, API boundaries, database access, and agent/cloud integr
 - **OWASP Implementation Code Snippets:** [references/owasp-code-examples.md](references/owasp-code-examples.md)
 - **Cloud, IAM, R2/S3 & CI/CD Hardening:** [references/cloud-infrastructure-security.md](references/cloud-infrastructure-security.md)
 - **Agent Permissions & MCP Surface Audit:** [references/surface-scan.md](references/surface-scan.md)
-- **References:** [OWASP Top 10](https://owasp.org/www-project-top-ten/) · [Next.js Security](https://nextjs.org/docs/security) · [WorkOS Security](https://workos.com/docs)
+- **References:** [OWASP Top 10](https://owasp.org/www-project-top-ten/) · [Next.js Security](https://nextjs.org/docs/security)

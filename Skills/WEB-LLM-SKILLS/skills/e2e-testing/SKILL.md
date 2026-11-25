@@ -292,15 +292,15 @@ jobs:
 - Traces: artifacts/*.zip
 ```
 
-## Authenticated Session Testing (`WorkOS` / Cookie Storage State)
+## Authenticated Session Testing (Cookie Storage State)
 
 ```typescript
 // Reuse authenticated browser context rather than logging in before every spec
 test('authenticated dashboard access', async ({ page, context }) => {
   await context.addCookies([
     {
-      name: 'wos-session',
-      value: process.env.TEST_WORKOS_SESSION ?? 'test-sealed-session',
+      name: 'session',
+      value: process.env.TEST_SESSION_TOKEN ?? 'test-sealed-session',
       domain: 'localhost',
       path: '/',
       httpOnly: true,
@@ -309,7 +309,7 @@ test('authenticated dashboard access', async ({ page, context }) => {
   ]);
 
   await page.goto('/dashboard');
-  await expect(page.locator('[data-testid="org-switcher"]')).toBeVisible();
+  await expect(page.locator('[data-testid="user-menu"]')).toBeVisible();
 });
 ```
 

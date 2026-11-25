@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: "Structured divergent/convergent brainstorming for creative work: designing features, planning new products, building components, or planning anything new in software or beyond (a talk, a business, a renovation). Use when the task involves open-ended creative decisions rather than mechanical execution."
 metadata:
   invocation: proactive-model
   version: "1.0.0"

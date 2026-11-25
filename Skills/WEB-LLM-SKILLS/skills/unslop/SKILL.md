@@ -51,7 +51,7 @@ Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, 
    6. **Layout:** Preserve app shell (`240–280px` sidebar, fluid main) or hero scene/split (`1` primary + max `1` secondary CTA). On mobile, simplify dense previews cleanly (`>=11px` floor strictly on compact read-only micro-labels; interactive `<input>`/`<select>`/`<textarea>` MUST stay `>= 16px`).
    7. **Details:** Nested radii (`inner = outer - padding >= 4px`), ranked chart hierarchy + single highlight accent, KPI stat cards without decorative sparklines, varied grid rhythm, tactile focus/hover states.
    8. **Visuals:** Replace generic blobs/3D filler with real UI previews or domain visuals (see [references/visuals.md](references/visuals.md), [references/effects.md](references/effects.md)).
-   9. **Motion:** Strip infinite pulse/ping/shimmer, `transition-all`, bouncy springs, and hover card zoom; animate strictly `transform`, `opacity`, and colors with one easing curve.
+   9. **Motion:** Strip infinite pulse/ping/shimmer, `transition-all`, bouncy springs, and card-container hover scale; animate strictly `transform`, `opacity`, and colors with one easing curve.
 6. **Verify & Report:** Run checklist below, re-render (max 3 renders), summarize changes per pass, and render Story Video ([references/passes-and-story.md](references/passes-and-story.md)) only if requested.
 
 ---

@@ -2,11 +2,11 @@
 
 > **Parent Skill:** [backend-patterns](../SKILL.md)
 
-Complete TypeScript implementation patterns for caching, centralized API error normalization, retries, JWT/WorkOS RBAC guards, background queues, and structured JSON logging across **Next.js / Fastify / NestJS**.
+Complete TypeScript implementation patterns for caching, centralized API error normalization, retries, RBAC guards, background queues, and structured JSON logging. Examples use common TypeScript/Node.js patterns; adapt for your framework and ORM.
 
 ---
 
-## 1. Repository & Transaction Pattern (`Drizzle ORM` + `Neon Postgres`)
+## 1. Repository & Transaction Pattern (ORM Example)
 
 ```typescript
 // Repository interface isolates domain logic from Drizzle queries

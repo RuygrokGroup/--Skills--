@@ -15,7 +15,7 @@ Production-grade rules for designing inside Figma files via the Figma MCP. Gover
 - Designing landing pages, web applications, dashboards, mobile frames, or components inside Figma.
 - Building interactive component variants (Primary, Secondary, Tertiary, Error, Warning across Default, Hover, Pressed, Focus, Disabled states).
 - Setting up a living `Foundations` frame on the Figma canvas that reflects bound variables.
-- DO NOT trigger for writing raw application source code, backend APIs (NestJS, Fastify, AWS Lambda), or database schemas (Neon Postgres, Drizzle ORM).
+- DO NOT trigger for writing raw application source code, backend APIs, or database schemas.
 
 ## Execution Protocol
 1. **Inspect First:** Check existing variables (`search_design_system`) and styles before creating new items.

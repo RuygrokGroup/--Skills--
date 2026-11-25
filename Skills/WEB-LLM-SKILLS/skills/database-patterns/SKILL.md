@@ -1,13 +1,13 @@
 ---
 name: database-patterns
-description: "Relational database engineering & SQL review patterns: indexing (B-tree/GIN/BRIN/partial/covering), query plan (EXPLAIN) diagnostics, keyset pagination, schema types, multi-tenant RLS isolation, connection pooling, and SKIP LOCKED queues (PostgreSQL/Drizzle examples)."
+description: "Relational database engineering & SQL review patterns: indexing (B-tree/GIN/BRIN/partial/covering), query plan (EXPLAIN) diagnostics, keyset pagination, schema types, multi-tenant RLS isolation, connection pooling, and SKIP LOCKED queues. PostgreSQL shown as primary illustrative example."
 metadata:
   invocation: user-workflow
 ---
 
 # Relational Database Patterns & Schema Review
 
-Stack-agnostic relational database engineering, query optimization, schema design, multi-tenant Row Level Security (RLS), concurrency safety, and pre-merge SQL review — with PostgreSQL & Drizzle ORM shown as illustrative examples.
+Stack-agnostic relational database engineering, query optimization, schema design, multi-tenant Row Level Security (RLS), concurrency safety, and pre-merge SQL review — with PostgreSQL shown as the primary illustrative example. Adapt SQL syntax for your specific RDBMS (MySQL, SQLite, SQL Server, etc.) as needed.
 
 ## When to Activate
 - Designing relational schemas, migrations, or ORM models (Drizzle, Prisma, SQLAlchemy, raw SQL)
@@ -29,7 +29,7 @@ Stack-agnostic relational database engineering, query optimization, schema desig
    - Keep transactions short (never hold row locks across network/API calls); lock rows deterministically (`ORDER BY id FOR UPDATE`) and use multi-row batch `INSERT` / `COPY`.
 
 ```bash
-# Live diagnostics when psql $DATABASE_URL is available
+# Live diagnostics (PostgreSQL example — adapt for your RDBMS)
 psql -c "SELECT query, mean_exec_time, calls FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;"
 psql -c "SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) FROM pg_stat_user_tables ORDER BY pg_total_relation_size(relid) DESC;"
 ```
@@ -108,7 +108,7 @@ WHERE id = (
 ) RETURNING *;
 ```
 
-### Anti-Pattern Detection
+### Anti-Pattern Detection (PostgreSQL)
 
 ```sql
 -- Find unindexed foreign keys
@@ -134,10 +134,10 @@ WHERE n_dead_tup > 1000
 ORDER BY n_dead_tup DESC;
 ```
 
-### Configuration Template
+### Configuration Template (PostgreSQL)
 
 ```sql
--- Connection limits (adjust for RAM)
+-- Connection limits (adjust for RAM and your RDBMS)
 ALTER SYSTEM SET max_connections = 100;
 ALTER SYSTEM SET work_mem = '8MB';
 

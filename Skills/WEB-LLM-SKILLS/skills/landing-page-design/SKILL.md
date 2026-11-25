@@ -1,7 +1,7 @@
 ---
 name: landing-page-design
 description: >-
-  Complete system for building high-converting landing pages: customer intake questions, conversion page structure, layout archetype selection, conversion copywriting formulas, SEO/AEO, and strict visual rules for typography, spacing, corner radius, dark backgrounds, hero layout, and motion. Use whenever building, styling, or writing copy for marketing landing pages, public websites, or conversion funnels. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), or authentication (WorkOS).
+  Complete system for building high-converting landing pages: customer intake questions, conversion page structure, layout archetype selection, conversion copywriting formulas, SEO/AEO, and strict visual rules for typography, spacing, corner radius, dark backgrounds, hero layout, and motion. Use whenever building, styling, or writing copy for marketing landing pages, public websites, or conversion funnels. DO NOT trigger for backend APIs, database schemas, or authentication providers.
 metadata:
   invocation: proactive-model
   origin: ai-design-skills-main (elayadesign)
@@ -174,10 +174,10 @@ Every visual value resolves through this system instead of ad hoc overrides. Ful
 
 ## B1–B4. Typography, Spacing, Radii & Surfaces
 
-- **Fonts:** Use `Geist`, `Manrope`, `Poppins`, or `Geist Mono` (mono for code/data/tabular numbers only). **Never use `Inter`, `Roboto`, `Arial`, `Open Sans`, or `Helvetica`.** Zero italics anywhere; max weight Semibold/Bold (no `900` black); max one primary font family per site.
+- **Fonts:** Use `Geist`, `Manrope`, `Poppins`, or `Geist Mono` (mono for code/data/tabular numbers only). **Never use `Inter`, `Roboto`, `Arial`, `Open Sans`, or `Helvetica`.** Zero italics anywhere; max weight Semibold `600` (zero `700–900` Bold/Black slabs); max one primary font family per site.
 - **Copy Cleanliness:** No `-` hyphens inside prose/headings; set `text-wrap: balance` on headings and `text-wrap: pretty` on body copy to avoid single-word orphans.
 - **Type Scale & Named Styles:** Snap all sizes strictly to Tailwind steps (`text-xs` 12px through `text-9xl` 128px; never arbitrary `text-[19px]`), mapped once to kebab-case styles (`heading-1`, `title-3`, `body-4`, `button-md`, `caption-2`).
-- **Spacing & Nested Radii:** Use strictly the tokenized `Spacing-0`..`Spacing-900` (`4px`–`96px`, main buttons `8px 12px`). Compute nested radii via `inner radius = outer radius - gap` (skip if `<= 2px`).
+- **Spacing & Nested Radii:** Use strictly the tokenized `Spacing-0`..`Spacing-900` (`4px`–`96px`, main buttons `8px 12px`). Compute nested radii via `inner radius = outer radius - gap` (floor `4px`; skip if result `< 4px`).
 - **Borders & Flat Dark Surfaces:** Perimeter hairline borders only (never single-sided accent borders on cards). Background surfaces stay strictly flat on calibrated neutrals (`#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`).
 
 ## B5. Hero Section
@@ -197,7 +197,7 @@ Every visual value resolves through this system instead of ad hoc overrides. Ful
 ## B8–B11. Realism, Error UX, Ship Gates & Tagline Reveal
 
 - **Content Realism:** Real domain copy, specific odd/decimal sample figures, sentence-case buttons/headings, zero hype filler (*revolutionize, supercharge, cutting edge, seamless, transform your workflow*), and `{{placeholder}}` markers when user proof/pricing is missing.
-- **Interactive States & Error Split:** Include Hover, Active (`scale(0.98)`/`translateY(1px)`), Focus ring, shape-matched Skeleton loading (no spinners), composed Empty state, and specific **inline field validation errors** (zero `window.alert()`, deferring unrecoverable network/API retry modals to `frontend-architecture`). Ensure mobile interactive `<input>`/`<select>`/`<textarea>` stay `>= 16px`.
+- **Interactive States & Error Split:** Include Hover, Active (`scale(0.97)`), Focus ring, shape-matched Skeleton loading (no spinners), composed Empty state, and specific **inline field validation errors** (zero `window.alert()`, deferring unrecoverable network/API retry modals to `frontend-architecture`). Ensure mobile interactive `<input>`/`<select>`/`<textarea>` stay `>= 16px`.
 - **Mandatory Tagline Reveal Section:** Separate mid/lower landing section (`>=2` lines, max-width `680px`, `Heading 3`–`Heading 1`) transitioning word-by-word from `25–35%` muted opacity to full ink contrast via `IntersectionObserver` / `rAF` (instant full contrast under `prefers-reduced-motion`).
 - **Ship Checklist:** Privacy/Terms footer links, branded 404, client-side validation, skip-to-content link, favicon + meta/OG tags, semantic HTML (`<nav>`, `<main>`, `<article>`, `<aside>`, `<section>`), and zero horizontal overflow at `390px`.
 *(Full token lookup tables: [references/visual-system-tokens.md](references/visual-system-tokens.md)).*

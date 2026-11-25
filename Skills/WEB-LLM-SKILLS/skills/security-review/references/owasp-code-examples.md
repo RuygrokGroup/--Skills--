@@ -2,7 +2,7 @@
 
 > **Parent Skill:** [security-review](../SKILL.md)
 
-Concrete TypeScript examples for parameterized Drizzle/SQL queries, WorkOS AuthKit session cookies, PostgreSQL tenant Row Level Security (RLS), `DOMPurify` XSS sanitization, strict CSP headers, CSRF double-submit protection, Fastify/NestJS rate limiting, and automated security tests.
+Concrete TypeScript examples for parameterized SQL queries, session cookies, multi-tenant Row Level Security (RLS), `DOMPurify` XSS sanitization, strict CSP headers, CSRF double-submit protection, distributed rate limiting, and automated security tests.
 
 ---
 
@@ -35,7 +35,7 @@ export function validateUpload(file: File, maxBytes = 5 * 1024 * 1024) {
 
 ---
 
-## 2. Parameterized Queries (`Drizzle ORM` & Raw SQL) & Tenant RLS
+## 2. Parameterized Queries (ORM & Raw SQL) & Tenant RLS
 
 ```typescript
 // PASS: Parameterized query builder / bound SQL
@@ -45,7 +45,7 @@ await sql`SELECT id, email FROM users WHERE email = ${userEmail}`;
 ```
 
 ```sql
--- Multi-tenant Row Level Security (works across Neon/vanilla Postgres via session variable, or auth.uid() where used)
+-- Multi-tenant Row Level Security (works across PostgreSQL via session variable, or auth helpers on managed platforms)
 ALTER TABLE records ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY tenant_isolation_select ON records
@@ -58,7 +58,7 @@ CREATE POLICY tenant_isolation_select ON records
 ## 3. Auth Cookies, XSS Sanitization, CSP & CSRF
 
 ```typescript
-// PASS: WorkOS AuthKit / Session token strictly in httpOnly cookie — NEVER localStorage
+// PASS: Session token strictly in httpOnly cookie — NEVER localStorage
 res.setHeader(
   'Set-Cookie',
   `session=${sealedSession}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600`
@@ -93,10 +93,10 @@ export const cspHeader = [
 
 ---
 
-## 4. Distributed Rate Limiting (`Fastify` / `NestJS` / Redis)
+## 4. Distributed Rate Limiting (Framework / Redis)
 
 ```typescript
-// Fastify distributed limiter backed by Redis (avoid in-memory limits across cluster/edge)
+// Framework distributed limiter backed by Redis (avoid in-memory limits across cluster/edge)
 await fastify.register(rateLimit, {
   max: 100,
   timeWindow: '1 minute',

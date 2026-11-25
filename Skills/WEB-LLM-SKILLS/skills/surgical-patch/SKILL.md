@@ -21,7 +21,6 @@ Trigger this skill whenever:
 ## Negative Triggers (When NOT to Use)
 
 - Adding a new product feature (use `tdd-workflow` or `executing-plans`)
-- Restructuring clean code without changing behavior (use `safe-refactor`)
 - Restructuring clean code or removing dead code without changing behavior (use `safe-refactor`)
 - The root cause is still unknown or ambiguous (use `systematic-debugging` first)
 

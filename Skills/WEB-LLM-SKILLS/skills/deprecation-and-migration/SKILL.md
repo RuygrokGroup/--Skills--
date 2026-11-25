@@ -7,7 +7,7 @@ metadata:
 
 # Deprecation & Zero-Downtime Migration Protocol
 
-Safely retire obsolete code, evolve Drizzle/Postgres schemas without downtime, and migrate consumers predictably.
+Safely retire obsolete code, evolve database schemas without downtime, and migrate consumers predictably.
 
 ## 1. Core Principles
 - **Code Is Ongoing Liability:** Unused compatibility shims and dead endpoints add cognitive load and security surface; retire them cleanly once safe.
@@ -20,9 +20,9 @@ Safely retire obsolete code, evolve Drizzle/Postgres schemas without downtime, a
 
 Split breaking column/table renames or type changes across 3 separate deploys (`ALTER TABLE RENAME` breaks live rolling pods):
 
-1. **Phase 1 — Expand:** Add new nullable column/table (`drizzle-kit generate`) alongside legacy column; deploy app code that **dual-writes** both columns while continuing to read legacy if new is `NULL`.
+1. **Phase 1 — Expand:** Add new nullable column/table (via the ORM's migration tool) alongside legacy column; deploy app code that **dual-writes** both columns while continuing to read legacy if new is `NULL`.
 2. **Phase 2 — Migrate & Verify:** Backfill historical rows in bounded cursor batches (avoid lock storms), add constraints safely (`NOT VALID` -> `VALIDATE CONSTRAINT`), then switch reads to the new column while keeping dual-writes active during the rollback window.
-3. **Phase 3 — Contract:** Confirm zero reads hit the legacy column via `pg_stat_statements` / query logs; drop dual-writes in app code first, then drop the legacy column in a clean final migration.
+3. **Phase 3 — Contract:** Confirm zero reads hit the legacy column via query statistics views / query logs; drop dual-writes in app code first, then drop the legacy column in a clean final migration.
 
 ---
 

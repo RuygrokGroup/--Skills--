@@ -7,8 +7,8 @@ description: >-
   trade-calibrated effect budgeting (WebGL strictly on tech/gaming; zero shaders on cafes/shops), quiet
   micro-interactions, anti-slop copy linting, and a headless Chrome verification finish gate.
   Trigger ONLY for frontend web design, landing pages, web applications (React, Next.js, HTML), UI styling,
-  and layout verification. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas
-  (Neon Postgres, Drizzle ORM), DevOps/CI pipelines, or video editing (use taste for video).
+  and layout verification. DO NOT trigger for backend APIs, database schemas,
+  DevOps/CI pipelines, or video editing (use dedicated media workflows).
 metadata:
   invocation: proactive-model
   origin: taste-skill-main (Leonxlnx)

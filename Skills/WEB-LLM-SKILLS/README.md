@@ -79,12 +79,12 @@ WEB-LLM-SKILLS/
 * **[security-review](skills/security-review/SKILL.md)** `[Proactive Standard]` — Stack-agnostic OWASP Top 10 checklist, secrets/SSRF/SQLi remediation, cloud infra security, and MCP/agent surface audits.
 
 ### 5. Frontend, Design Systems, UX & SEO (10)
-* **[frontend-architecture](skills/frontend-architecture/SKILL.md)** `[Proactive Standard]` — Next.js (websites) vs. Vite React (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and mobile ergonomics.
+* **[frontend-architecture](skills/frontend-architecture/SKILL.md)** `[Proactive Standard]` — SSR/SSG/ISR (websites) vs. CSR/SPA (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and mobile ergonomics.
 * **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[Proactive Standard]` — Production design kit, typography/palette dealing, layout geometry, and headless Chrome visual QA scripts.
 * **[figma-designer](skills/figma-designer/SKILL.md)** `[User Workflow]` — Figma MCP design system rules: two-layer tokens, auto-layout variables, and component variant matrices.
 * **[landing-page-design](skills/landing-page-design/SKILL.md)** `[Proactive Standard]` — Conversion-focused landing page structure, 1:1:1 intent law, proof, and objection handling.
 * **[responsive-design-system](skills/responsive-design-system/SKILL.md)** `[Proactive Standard]` — 4-tier breakpoint geometry, mobile-first enhancement, container queries, and 44x44px touch floors.
-* **[website-seo-system](skills/website-seo-system/SKILL.md)** `[User Workflow]` — Build-time SEO & crawlability (Next.js metadata, `sitemap.ts`, JSON-LD, CWV targets, `gtag.js`) and site audit checklist.
+* **[website-seo-system](skills/website-seo-system/SKILL.md)** `[User Workflow]` — Build-time SEO & crawlability (metadata, sitemaps, JSON-LD, CWV targets, analytics — stack-open with Next.js recommended) and site audit checklist.
 * **[a11y-architect](skills/a11y-architect/SKILL.md)** `[Proactive Standard]` — WCAG 2.2 AA accessibility architecture, semantic HTML, ARIA patterns, and keyboard focus audits.
 * **[break-ui](skills/break-ui/SKILL.md)** `[User Workflow]` — Stress-testing UI layouts with adversarial edge-case data (long names, RTL, missing images, extreme overflows).
 * **[unslop](skills/unslop/SKILL.md)** `[Proactive Standard]` — Stripping generic AI tells, visual bloat, and template chrome across 9 ordered craft passes (includes merged design-studio direction rules).
@@ -135,7 +135,7 @@ WEB-LLM-SKILLS/
 1. **Selective Cherry-Picking (Zero Bloat):**  
    Never bulk-copy external repositories. Maintain a curated, non-overlapping core where every added skill contributes a genuinely distinct capability.
 2. **Stack-Open Universality & Recommended Website Default:**  
-   Avoid language- or framework-locked boilerplate skills (use `docs-lookup` for live API syntax). Keep engineering rules general so models adapt naturally to any repository stack, with short illustrative examples where helpful. *(When building new public websites, **Next.js** is recommended for SEO, SSR/ISR, and Core Web Vitals; native mobile skills live separately).*
+   Avoid language- or framework-locked boilerplate skills (use `docs-lookup` for live API syntax). Keep engineering rules general so models adapt naturally to any repository stack, with short illustrative examples where helpful. *(When building new public websites, **Next.js** is recommended for SEO, SSR/ISR, and Core Web Vitals).*
 3. **Immutability, Openness & Safety First:**  
    Keep base standards general and adaptable across stacks; enforce zero hardcoded credentials, schema validation at trust boundaries, and immutable data flow.
 4. **Token Density & Progressive Disclosure:**  
