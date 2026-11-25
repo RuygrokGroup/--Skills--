@@ -30,9 +30,9 @@ Always work through Part A before touching Part B.
 - Applying single-page visual tokens: Tailwind type scale, named text styles (Heading 1-6, Title 1-5, Body 1-6, Button, Caption), spacing tokens (Spacing-0 to 900), nested radius formula (`inner = outer - gap`), and scroll-triggered tagline reveal sections.
 
 ### Negative Triggers (When NOT to Use)
-- **Backend Architecture & APIs:** Do NOT trigger for NestJS controllers, Fastify plugins, AWS Lambda serverless handlers, or REST API endpoint logic (use `backend-patterns` or `api-design`).
-- **Database Engineering:** Do NOT trigger for Neon Postgres schemas, Drizzle ORM queries, migrations, or SQL optimization (use `postgres-patterns`).
-- **Authentication & Security:** Do NOT trigger for WorkOS AuthKit, Enterprise SSO tokens, or JWT verification (use `security-review`).
+- **Backend Architecture & APIs:** Do NOT trigger for backend APIs, serverless handlers, or REST/GraphQL endpoint logic (use `backend-patterns` or `api-design`).
+- **Database Engineering:** Do NOT trigger for database schemas, ORM queries, migrations, or SQL optimization (use `database-patterns`).
+- **Authentication & Security:** Do NOT trigger for auth providers, SSO tokens, or JWT verification (use `security-review`).
 - **Full Website Viewport Geometry & Headless Chrome Audits:** For multi-screen 1440x900 viewport math, trade archetypes, and headless Chrome CDP finish gates, use `design-taste-frontend`.
 - **Micro-Redline Remediation:** For quick 9-pass surgical UI de-slopping on existing code, use `unslop`.
 

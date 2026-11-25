@@ -82,7 +82,7 @@ Skip unless you hold specific contrary proof in this codebase:
 ### MEDIUM / LOW — Maintainability
 - Functions >50 lines, deep nesting (>4 levels), unextracted magic thresholds, formatting inconsistencies (check via formatter gate in [references/pr-review-and-gate.md](references/pr-review-and-gate.md))
 
-Pair with stack/domain references when reviewing specialized code: `coding-standards/references/stack-example-notes.md`, `frontend-architecture`, `fastapi-patterns`, `nestjs-patterns`, `postgres-patterns`, `security-review`.
+Pair with domain references when reviewing specialized code: `coding-standards/references/stack-example-notes.md`, `frontend-architecture`, `backend-patterns`, `database-patterns`, `security-review`.
 
 ---
 

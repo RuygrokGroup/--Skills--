@@ -1,19 +1,19 @@
 ---
 name: security-review
-description: "Security vulnerability detection, OWASP Top 10 checklist, secrets/injection/SSRF remediation, WorkOS AuthKit/RLS auth checks, and agent/MCP surface auditing. Use PROACTIVELY when implementing auth, user input, API endpoints, file uploads, payments, or sensitive data."
+description: "Stack-agnostic security vulnerability detection, OWASP Top 10 checklist, secrets/injection/SSRF remediation, session/RLS auth checks, and agent/MCP surface auditing. Use PROACTIVELY when implementing auth, user input, API endpoints, file uploads, payments, or sensitive data."
 metadata:
   invocation: proactive-model
 ---
 
 # Security Review Skill
 
-Ensure application code, API boundaries, database access, and agent/cloud integrations maintain strict defense-in-depth before shipping.
+Ensure application code, API boundaries, database access, and agent/cloud integrations maintain strict defense-in-depth before shipping — regardless of language or framework.
 
 ## When to Activate
 
-- Implementing authentication, WorkOS AuthKit / SSO, session cookies, or RBAC/tenant authorization
-- Accepting user input, file uploads (Cloudflare R2 / S3), HTML rendering, or webhook payloads
-- Writing SQL/Drizzle ORM queries, external HTTP calls (SSRF exposure), or payment/quota transitions
+- Implementing authentication, SSO/OIDC providers (e.g., WorkOS/Auth0), session cookies, or RBAC/tenant authorization
+- Accepting user input, file uploads (object storage e.g., R2/S3), HTML rendering, or webhook payloads
+- Writing SQL/ORM queries, external HTTP calls (SSRF exposure), or payment/quota transitions
 - Handling secrets, `.env` configs, dependency lockfiles, or auditing MCP/cloud configs
 
 ---
@@ -22,11 +22,11 @@ Ensure application code, API boundaries, database access, and agent/cloud integr
 
 1. **Secrets Management:** Zero hardcoded API keys, DB URLs, or tokens; require env vars / secret manager at boot; confirm `.env*` never enters git history.
 2. **Input & Upload Validation:** Validate every body, query, and param at boundaries with strict schemas (`Zod` / `class-validator` / Pydantic). Enforce max file size, MIME allowlist, extension check, magic-byte inspection, and randomized storage object keys.
-3. **Parameterized SQL & Tenant Isolation:** Zero template-literal SQL concatenation; use Drizzle query builders or bound `$1` parameters. Enforce object-level ownership (`eq(records.orgId, session.orgId)`) and PostgreSQL RLS on multi-tenant tables.
+3. **Parameterized SQL & Tenant Isolation:** Zero template-literal SQL concatenation; use ORM query builders (e.g., Drizzle/Prisma/SQLAlchemy) or bound `$1` parameters. Enforce object-level ownership (`eq(records.orgId, session.orgId)`) and database RLS on multi-tenant tables.
 4. **Authentication & Session Cookies:** **Never** persist session tokens or PII in `localStorage`. Store credentials exclusively in `HttpOnly; Secure; SameSite=Lax/Strict` cookies; verify signatures/issuers/expiration server-side on every mutating route.
-5. **XSS & Strict CSP:** Prefer React auto-escaping; sanitize any required rich HTML through `isomorphic-dompurify`; escape `<` (`\u003c`) inside serialized `<script type="application/ld+json">` payloads; avoid `'unsafe-inline'` and `'unsafe-eval'` in CSP.
+5. **XSS & Strict CSP:** Prefer framework auto-escaping; sanitize any required rich HTML through `DOMPurify`; escape `<` (`\u003c`) inside serialized `<script type="application/ld+json">` payloads; avoid `'unsafe-inline'` and `'unsafe-eval'` in CSP.
 6. **CSRF & Origin Checks:** Enforce CSRF protection or `SameSite` cookies + `Origin`/`Referer` verification on cookie-authenticated mutations.
-7. **Distributed Rate Limiting:** Enforce global & strict route-level limits (auth, search, expensive exports) via Redis / `@fastify/rate-limit` / `@nestjs/throttler` / Cloudflare WAF rather than local memory counters.
+7. **Distributed Rate Limiting:** Enforce global & strict route-level limits (auth, search, expensive exports) via shared stores/gateways (e.g., Redis, framework limiters, Cloudflare WAF) rather than local memory counters.
 8. **Sensitive Data & Error Redaction:** Never log passwords, session tokens, PII, or raw cards; log full diagnostics internally while returning generic error payloads to callers.
 9. **SSRF & Command Safety:** Validate outbound fetch URLs against private/link-local metadata ranges (`169.254.169.254`, `127.0.0.0/8`, `10.0.0.0/8`); execute subprocesses strictly via argument arrays (`shell: false`).
 10. **Dependency & Lockfile Integrity:** Run `npm audit` / lockfile verification (`npm ci` / `pnpm install --frozen-lockfile`) in CI before release.

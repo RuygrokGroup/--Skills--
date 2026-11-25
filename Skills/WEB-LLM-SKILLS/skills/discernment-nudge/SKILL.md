@@ -2,7 +2,7 @@
 name: discernment-nudge
 description: "Cognitive discernment closer: append 2-3 specific reflection prompts after consequential advice, estimates, or plans"
 metadata:
-  invocation: proactive-model
+  invocation: user-workflow
 ---
 
 # Cognitive Discernment Closer Protocol

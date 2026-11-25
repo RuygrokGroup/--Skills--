@@ -1,9 +1,9 @@
 ---
 name: responsive-design-system
-description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces 4-tier breakpoint geometry (Mobile up to 768px, Tablet 768-1024px, Laptop 1024-1920px, Desktop above 1920px), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), Rust/Go services, Python ML, or CLI tools."
+description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces 4-tier breakpoint geometry (Mobile up to 768px, Tablet 768-1024px, Laptop 1024-1920px, Desktop above 1920px), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs, database schemas, systems services, or CLI tools."
 metadata:
   invocation: proactive-model
-  origin: Frontend-Extra-Skills (Ruygrok Group)
+  origin: Frontend-Extra-Skills
 ---
 
 # Responsive Design System
@@ -24,11 +24,10 @@ All UI, component, and layout work must adhere to this responsive design system.
 - Auditing mobile touch targets, viewport zoom behavior, or responsive layout shifts.
 
 ### Negative Triggers (When NOT to Use)
-- **Backend APIs & Lambdas:** NestJS, Fastify, AWS Lambda functions, microservices.
-- **Database Engineering:** Neon Postgres, Drizzle ORM migrations, SQL queries.
-- **Data & ML Pipelines:** Python, FastAPI, Apache Spark, dbt.
-- **Low-Latency & Systems:** Rust services, Go infrastructure tooling.
-- **CLI Tools & Scripts:** Headless terminal utilities, build scripts, GitHub Actions.
+- **Backend APIs & Services:** REST/GraphQL APIs, serverless functions, microservices.
+- **Database Engineering:** Relational schemas, ORM migrations, SQL queries.
+- **Data & Systems Services:** Data pipelines, Rust/Go daemons, ML workflows.
+- **CLI Tools & Scripts:** Headless terminal utilities, build scripts, CI pipelines.
 
 ---
 
@@ -94,7 +93,7 @@ Start with mobile base styles. Mobile is never an afterthought or a scaled-down 
 
 ## 4. Tailwind CSS Configuration & Token Mappings
 
-In Next.js and Tailwind projects, configure custom screen tokens or map to Tailwind utilities with strict consistency:
+In Tailwind CSS projects (e.g., Next.js, Vite), configure custom screen tokens or map to Tailwind utilities with strict consistency:
 
 ```typescript
 // tailwind.config.ts / @theme configuration

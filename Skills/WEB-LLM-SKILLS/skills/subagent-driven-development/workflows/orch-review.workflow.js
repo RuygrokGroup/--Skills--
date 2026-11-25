@@ -33,23 +33,23 @@ export const meta = {
 
 // Language -> installed skill stack guidance for specialized review passes.
 const LANGUAGE_SKILL_GUIDE = {
-  typescript: 'skills/coding-standards/SKILL.md, skills/nestjs-patterns/SKILL.md, and skills/frontend-architecture/SKILL.md',
+  typescript: 'skills/coding-standards/SKILL.md, skills/backend-patterns/SKILL.md, and skills/frontend-architecture/SKILL.md',
   javascript: 'skills/coding-standards/SKILL.md and skills/frontend-architecture/SKILL.md',
-  python: 'skills/python-patterns/SKILL.md and skills/fastapi-patterns/SKILL.md',
-  go: 'skills/coding-standards/SKILL.md (Go idioms and error handling)',
-  rust: 'skills/coding-standards/SKILL.md (Rust ownership, safety, and error handling)',
-  java: 'skills/coding-standards/SKILL.md',
+  python: 'skills/coding-standards/SKILL.md and skills/backend-patterns/SKILL.md',
+  go: 'skills/coding-standards/SKILL.md and skills/backend-patterns/SKILL.md',
+  rust: 'skills/coding-standards/SKILL.md and skills/backend-patterns/SKILL.md',
+  java: 'skills/coding-standards/SKILL.md and skills/backend-patterns/SKILL.md',
   kotlin: 'skills/coding-standards/SKILL.md',
   swift: 'skills/coding-standards/SKILL.md',
-  php: 'skills/coding-standards/SKILL.md',
-  csharp: 'skills/coding-standards/SKILL.md',
+  php: 'skills/coding-standards/SKILL.md and skills/backend-patterns/SKILL.md',
+  csharp: 'skills/coding-standards/SKILL.md and skills/backend-patterns/SKILL.md',
   fsharp: 'skills/coding-standards/SKILL.md',
   react: 'skills/frontend-architecture/SKILL.md, skills/a11y-architect/SKILL.md, and skills/responsive-design-system/SKILL.md',
   vue: 'skills/frontend-architecture/SKILL.md and skills/a11y-architect/SKILL.md',
   flutter: 'skills/coding-standards/SKILL.md',
   dart: 'skills/coding-standards/SKILL.md',
-  django: 'skills/python-patterns/SKILL.md',
-  fastapi: 'skills/fastapi-patterns/SKILL.md and skills/python-patterns/SKILL.md',
+  django: 'skills/coding-standards/SKILL.md and skills/database-patterns/SKILL.md',
+  fastapi: 'skills/coding-standards/SKILL.md and skills/backend-patterns/SKILL.md',
   cpp: 'skills/coding-standards/SKILL.md'
 };
 

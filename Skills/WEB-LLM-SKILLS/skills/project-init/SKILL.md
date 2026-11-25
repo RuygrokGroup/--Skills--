@@ -35,10 +35,9 @@ Present only the relevant subset from `skills/`:
 | Detected Signal | Recommended Canonical Skills |
 | :--- | :--- |
 | **Any Repository (Universal Core)** | `coding-standards`, `writing-plans`, `tdd-workflow`, `verification-loop`, `code-review`, `security-review` |
-| **React / Next.js / Tailwind UI** | `frontend-architecture`, `responsive-design-system`, `design-taste-frontend`, `website-seo-system`, `e2e-testing` |
-| **Node.js / NestJS / REST API** | `nestjs-patterns`, `backend-patterns`, `api-design` |
-| **Python / FastAPI** | `python-patterns`, `fastapi-patterns` |
-| **PostgreSQL / Redis / Containers** | `postgres-patterns`, `redis-patterns`, `docker-patterns` |
+| **Frontend / Web UI** | `frontend-architecture`, `responsive-design-system`, `design-taste-frontend`, `website-seo-system`, `e2e-testing` |
+| **Backend Services & REST APIs** | `backend-patterns`, `api-design`, `docs-lookup` |
+| **Relational Databases & SQL** | `database-patterns`, `docs-lookup` |
 | **MCP Servers / Office Docs** | `mcp-builder`, `docx`, `xlsx`, `pptx`, `pdf` |
 
 ---

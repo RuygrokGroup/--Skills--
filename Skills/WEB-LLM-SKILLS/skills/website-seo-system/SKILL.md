@@ -1,6 +1,6 @@
 ---
 name: website-seo-system
-description: "Build-time SEO standard and technical SEO audit checklist for public websites & Next.js apps: metadata, sitemap.ts, robots.ts, JSON-LD, canonicals, Core Web Vitals (LCP under 2.5s, INP under 200ms, CLS under 0.1), and gtag.js preservation. DO NOT trigger for backend APIs, DB schemas, or private apps."
+description: "Stack-agnostic build-time SEO standard and technical SEO audit checklist for public websites: metadata, sitemaps, robots.txt, escaped JSON-LD, canonicals, Core Web Vitals (LCP under 2.5s, INP under 200ms, CLS under 0.1), and gtag.js preservation (Next.js recommended for new public sites)."
 metadata:
   invocation: user-workflow
 ---
@@ -17,16 +17,14 @@ This is a proactive build-time development standard, not an instruction to run a
 
 ### Positive Triggers (When to Use)
 - Building, editing, or routing public-facing marketing websites, ecommerce pages, blogs, docs, and public landing pages.
-- Implementing Next.js App Router metadata (`metadata`, `generateMetadata`), `app/sitemap.ts`, or `app/robots.ts`.
-- Creating Schema.org JSON-LD structured data in React Server Components.
+- Implementing page metadata, canonicals, `sitemap.xml` / `sitemap.ts`, or `robots.txt` / `robots.ts` across any web framework.
+- Creating Schema.org JSON-LD structured data in server-rendered or static HTML templates.
 - Optimizing media for Core Web Vitals (LCP priority loading, dimensions/aspect ratios for CLS).
 - Implementing canonical URLs, redirects (`301`/`308`), or custom `404` error boundaries.
 - Connecting or maintaining direct `gtag.js` Google Analytics event instrumentation.
 
 ### Negative Triggers (When NOT to Use)
-- **Backend APIs & Lambdas:** NestJS, Fastify, AWS Lambda functions, microservices.
-- **Database Engineering:** Neon Postgres, Drizzle ORM migrations, SQL queries.
-- **Data & ML Pipelines:** Python, FastAPI, Apache Spark, dbt.
+- **Backend APIs, Databases & Pipelines:** REST/GraphQL endpoints, database schemas/migrations, background workers.
 - **Private / Authenticated Webapps:** Private user dashboards, internal admin portals, checkout/cart sessions, settings pages.
 - **Non-Website Repositories:** CLI tools, libraries, offline background jobs.
 
@@ -42,9 +40,11 @@ This is a proactive build-time development standard, not an instruction to run a
 
 ---
 
-## 3. Next.js App Router Primitives
+## 3. Metadata, Sitemaps, Robots & Structured Data Primitives
 
-All public websites in the platform run on **Next.js App Router (TypeScript)** deployed via `@opennextjs/cloudflare` on Cloudflare Workers. Adhere to these exact framework conventions:
+These rules apply cleanly to **any** public website stack (Astro, SvelteKit, Nuxt, HTML/SSR, etc.).
+
+> **Recommended Stack Note:** When building a new public website from scratch, **Next.js (App Router)** is recommended for its built-in Metadata API, `app/sitemap.ts` / `app/robots.ts` generation, SSR/ISR edge caching, and `<Image priority>` LCP optimization. Concrete examples below illustrate these patterns using Next.js.
 
 ### A. Static & Dynamic Metadata
 ```typescript

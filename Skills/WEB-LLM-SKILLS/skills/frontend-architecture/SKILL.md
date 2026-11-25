@@ -1,9 +1,9 @@
 ---
 name: frontend-architecture
-description: "Core frontend and UI/UX architecture specification. Governs the Next.js (Websites) vs Vite React (Webapps) split, Critical First Paint & prefetching (Option A/B), Zero-Value number input cycles, optimistic UI error modals, the Four Pillars of Frontend Architecture, 5 Data Contract states, and the Zero-LocalStorage private data caching law. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), Rust/Go services, Python ML, or CLI tools."
+description: "Core stack-agnostic frontend architecture specification. Governs SSR/ISR public websites vs. CSR/SPA private webapps, Critical First Paint & prefetching (Option A/B), Zero-Value number inputs, inline vs. modal error recovery, 5-state Data Contracts, Zero-LocalStorage Auth Law, and mobile ergonomics (React/Next.js examples)."
 metadata:
   invocation: proactive-model
-  origin: Frontend-Extra-Skills (Ruygrok Group)
+  origin: Frontend-Extra-Skills
 ---
 
 # Frontend Architecture & UI/UX Standards
@@ -20,24 +20,14 @@ The master architecture specification governing frontend engineering, UI/UX inte
 - Implementing UI/UX interaction rules (Zero-Value number input behavior, input constraints, optimistic UI with modal error recovery).
 - Designing private data caching layers (memory / `sessionStorage` vs forbidden `localStorage`).
 - Implementing route prefetching models (Option A Brute-Force vs Option A/B Hybrid).
-- Setting Server Component vs Client Component boundaries in Next.js App Router.
-
-### Negative Triggers (When NOT to Use)
-- **Full Website Viewport Geometry & Headless CDP Gates:** For 1440x900 multi-screen site builds and automated Chrome checks, apply `design-taste-frontend`.
-- **Conversion Copy & Marketing Landers:** Apply `landing-page-design`.
-- **Aesthetic De-Slop Polish:** Apply `unslop` for visual redesigns and redline passes.
-- **Responsive Grids & WCAG 2.2 Compliance:** Apply `responsive-design-system` and `a11y-architect`.
-- **Backend APIs & Lambdas:** NestJS, Fastify, AWS Lambda functions, microservices.
-- **Database Engineering:** Neon Postgres, Drizzle ORM migrations, SQL queries.
-- **Data & ML Pipelines:** Python, FastAPI, Apache Spark, dbt.
-- **Low-Latency & Systems:** Rust services, Go infrastructure tooling.
-- **CLI Tools & Scripts:** Headless terminal utilities, build scripts, GitHub Actions.
+- **Server / Client Boundaries:** Keep interactive client bundles at the smallest leaf boundary when using SSR frameworks (e.g., Next.js App Router, SvelteKit, Nuxt, Astro).
+- **Backend APIs, Databases & CLI:** Do NOT trigger for backend services, database schemas/migrations, or headless CLI scripts.
 
 ---
 
-## 2. Core Stack & Architecture Split
+## 2. Core Architecture Split (Stack-Open)
 
-The platform strictly divides frontend architecture based on application archetype:
+Divide frontend architecture by application archetype rather than forcing one rendering model everywhere:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -45,11 +35,11 @@ The platform strictly divides frontend architecture based on application archety
 ├───────────────────────────────────┬────────────────────────────────────┤
 │ 1. Websites (Public & SEO)        │ 2. Webapps (Private & Tool-Heavy)  │
 ├───────────────────────────────────┼────────────────────────────────────┤
-│ • Next.js App Router + TypeScript │ • Vite React + TypeScript          │
-│ • Tailwind CSS                    │ • Tailwind CSS                     │
-│ • Incremental Static Regen (ISR)  │ • Single Page Application (SPA)    │
-│ • Edge-cached on Cloudflare       │ • Client-Side Rendering (CSR)      │
-│ • Server Components HTML cache    │ • Edge-served static bundle        │
+│ • SSR / SSG / ISR                 │ • Client-Side Rendered (CSR / SPA) │
+│ • Edge-cached HTML & public data  │ • Edge-served static bundle        │
+│ • Minimal client JS (leaf islands)│ • Rich local/session interaction   │
+│ • Example: Next.js (Recommended), │ • Example: Vite + React, Vue,      │
+│   Astro, SvelteKit, Nuxt          │   Svelte, Solid                    │
 └───────────────────────────────────┴────────────────────────────────────┘
 ```
 
@@ -221,12 +211,12 @@ export type DataContractState<T> =
 ### Pillar 4: Data Integration & Caching Rules
 
 #### The Zero-LocalStorage Law for Private Auth Data
-- **Public Edge Caching (Websites):** Public content is cached at the Cloudflare CDN edge via ISR.
-- **Private / Authenticated Data (Session-Only):** Private user data and WorkOS session tokens must be stored strictly in memory or `sessionStorage`. **Private auth data must NEVER be saved to persistent `localStorage`**. Closing the browser/tab destroys the cache, requiring a fresh fetch and auth validation upon reopening.
+- **Public Edge Caching (Websites):** Public content is cached at the CDN edge via ISR / HTTP cache headers.
+- **Private / Authenticated Data (Session-Only):** Private user data and ephemeral client session state must live strictly in memory or `sessionStorage` (with actual auth tokens kept in `HttpOnly` cookies where applicable). **Private auth data must NEVER be persisted to `localStorage`**. Closing the browser/tab clears the cache, forcing a fresh fetch and auth check on reopen.
 - **Staleness Model:**
-  - *Webapps (Vite):* Do not run aggressive background re-fetching for stale private data. Provide a visible manual "Refresh" button in the UI.
-  - *Websites (Next.js):* Public data remains cached during a session; ISR revalidation timers handle background updates for subsequent visitors.
-- **Mutations & Invalidation:** Mutations run through Next.js Server Actions or Vite API calls. Upon success, immediately invalidate affected entity cache tags and revalidate routes.
+  - *Private Webapps (SPA):* Avoid aggressive background re-fetching of stale private data; offer an explicit manual "Refresh" action.
+  - *Public Websites (SSR/ISR):* Public data remains cached during a session while ISR / edge revalidation updates subsequent visits.
+- **Mutations & Invalidation:** Trigger mutations through server actions or API endpoints and immediately invalidate affected entity caches/routes on success.
 - **Server-Side Security:** All authorization and permissions checks must execute on the server. Client-side checks exist solely for UI/UX rendering decisions.
 
 ---

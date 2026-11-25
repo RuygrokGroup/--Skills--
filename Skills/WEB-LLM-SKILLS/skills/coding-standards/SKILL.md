@@ -85,4 +85,4 @@ Load these focused references on demand when needed:
 
 Pair with dedicated skills when working deeply in a domain:
 * **Process & Verification:** `tdd-workflow`, `code-review`, `security-review`, `safe-refactor`, `verification-loop`
-* **Frameworks & Persistence:** `frontend-architecture`, `fastapi-patterns`, `nestjs-patterns`, `python-patterns`, `postgres-patterns`, `redis-patterns`, `docker-patterns`
+* **Architecture & Persistence:** `frontend-architecture`, `backend-patterns`, `api-design`, `database-patterns`, `docs-lookup`

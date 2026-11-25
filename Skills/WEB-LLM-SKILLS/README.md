@@ -1,4 +1,4 @@
-# Ruygrok Group Platform Skill Collection (`WEB-LLM-SKILLS`)
+# Stack-Open Web & Software Engineering Skill Collection (`WEB-LLM-SKILLS`)
 
 > A curated, high-density collection of language-agnostic engineering standards, architecture patterns, workflow protocols, and specialist skills for AI coding assistants (**Cursor IDE**, **Claude Code**, and **Google Antigravity**).
 
@@ -14,9 +14,9 @@ Modeled on the minimalist, single-directory architecture of [`obra/superpowers`]
 
 ```text
 WEB-LLM-SKILLS/
-├── README.md       # Master catalog (all 72 skills), usage guides & intake governance
+├── README.md       # Master catalog (all 66 skills), usage guides & intake governance
 ├── LICENSE         # MIT license
-└── skills/         # Single source of truth for all capabilities (72 skills)
+└── skills/         # Single source of truth for all capabilities (66 skills)
     ├── using-skills/           # Master meta-skill (universal AI bootstrapper)
     ├── coding-standards/       # Universal language-agnostic engineering & quality floor guards
     ├── writing-plans/          # Unified gated planning & contract breakdown
@@ -42,10 +42,10 @@ WEB-LLM-SKILLS/
 
 ---
 
-## Master Skills Directory (72 Canonical Skills)
+## Master Skills Directory (66 Canonical Skills)
 
 ### 1. Meta, Discovery & Planning (9)
-* **[using-skills](skills/using-skills/SKILL.md)** `[Proactive Standard]` — Master governance directive (1% Proactive Rule, trust boundary, canonical SDLC routing).
+* **[using-skills](skills/using-skills/SKILL.md)** `[Proactive Standard]` — Master governance directive (domain-scoped selective loading, trust boundary, mutually-exclusive SDLC routing).
 * **[brainstorming](skills/brainstorming/SKILL.md)** `[Proactive Standard]` — Socratic requirement discovery and design shaping before building.
 * **[interview-me](skills/interview-me/SKILL.md)** `[User Workflow]` — Interactive one-question-at-a-time requirements elicitation protocol.
 * **[writing-plans](skills/writing-plans/SKILL.md)** `[User Workflow]` — Gated 70% confidence planning engine, risk assessment, PRD tracking, and bite-sized contract steps.
@@ -71,17 +71,12 @@ WEB-LLM-SKILLS/
 * **[build-error-resolver](skills/build-error-resolver/SKILL.md)** `[User Workflow]` — Polyglot incremental compiler/type-error resolution (TS, Go, Rust, Python, JVM) without masking warnings.
 * **[deprecation-and-migration](skills/deprecation-and-migration/SKILL.md)** `[Proactive Standard]` — Systematic zero-downtime API deprecation and schema migration workflows.
 
-### 4. Backend, APIs, Persistence & Security (10)
+### 4. Backend, APIs, Persistence & Security (5)
 * **[architect](skills/architect/SKILL.md)** `[Proactive Standard]` — Principal system architecture, domain boundaries, scalability, and ADRs.
-* **[api-design](skills/api-design/SKILL.md)** `[Proactive Standard]` — REST API conventions: resource naming, status codes, pagination, filtering, error envelopes, and rate limiting.
-* **[backend-patterns](skills/backend-patterns/SKILL.md)** `[Proactive Standard]` — Production backend architecture, service/repository boundaries, caching, and resilience patterns.
-* **[nestjs-patterns](skills/nestjs-patterns/SKILL.md)** `[Proactive Standard]` — NestJS enterprise architecture on Fastify, modules, providers, DTO validation, and guards.
-* **[fastapi-patterns](skills/fastapi-patterns/SKILL.md)** `[Proactive Standard]` — Production FastAPI async routes, Pydantic v2 schemas, dependency injection, and auth.
-* **[python-patterns](skills/python-patterns/SKILL.md)** `[Proactive Standard]` — Pythonic idioms, typing protocols, async patterns, generators, and robust package design.
-* **[postgres-patterns](skills/postgres-patterns/SKILL.md)** `[Proactive Standard]` — PostgreSQL B-tree/GIN/partial indexing, RLS optimization, `EXPLAIN ANALYZE` review, `SKIP LOCKED`, and pooling.
-* **[redis-patterns](skills/redis-patterns/SKILL.md)** `[Proactive Standard]` — Redis data structures, cache-aside patterns, distributed locks, rate limiting, and pub/sub.
-* **[docker-patterns](skills/docker-patterns/SKILL.md)** `[Proactive Standard]` — Multi-stage Docker builds, non-root containers, networking, and Compose hygiene.
-* **[security-review](skills/security-review/SKILL.md)** `[Proactive Standard]` — OWASP Top 10 checklist, secrets/SSRF/SQLi remediation, cloud infra security, and MCP/agent surface audits.
+* **[api-design](skills/api-design/SKILL.md)** `[User Workflow]` — REST API conventions: resource naming, status codes, pagination, filtering, error envelopes, and rate limiting.
+* **[backend-patterns](skills/backend-patterns/SKILL.md)** `[User Workflow]` — Stack-agnostic backend architecture: layering, async safety, atomic transactions, caching/TTL/locks, durable queues, and container hygiene.
+* **[database-patterns](skills/database-patterns/SKILL.md)** `[User Workflow]` — Relational database engineering: indexing, `EXPLAIN` query plans, cursor pagination, multi-tenant RLS isolation, pooling, and `SKIP LOCKED`.
+* **[security-review](skills/security-review/SKILL.md)** `[Proactive Standard]` — Stack-agnostic OWASP Top 10 checklist, secrets/SSRF/SQLi remediation, cloud infra security, and MCP/agent surface audits.
 
 ### 5. Frontend, Design Systems, UX & SEO (10)
 * **[frontend-architecture](skills/frontend-architecture/SKILL.md)** `[Proactive Standard]` — Next.js (websites) vs. Vite React (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and mobile ergonomics.
@@ -95,7 +90,7 @@ WEB-LLM-SKILLS/
 * **[unslop](skills/unslop/SKILL.md)** `[Proactive Standard]` — Stripping generic AI tells, visual bloat, and template chrome across 9 ordered craft passes (includes merged design-studio direction rules).
 * **[theme-factory](skills/theme-factory/SKILL.md)** `[User Workflow]` — Multi-theme palette & typography styling toolkit for HTML pages, decks, and documents.
 
-### 6. Development Lifecycle, Git, Ops & Diagnostics (13)
+### 6. Development Lifecycle, Git, Ops & Diagnostics (12)
 * **[code-explorer](skills/code-explorer/SKILL.md)** `[User Workflow]` — Execution-path tracing, dependency mapping, and architecture discovery across existing repos.
 * **[performance-optimizer](skills/performance-optimizer/SKILL.md)** `[Proactive Standard]` — Latency reduction, memory profiling, query tuning, bundle optimization, and caching analysis.
 * **[spec-miner](skills/spec-miner/SKILL.md)** `[User Workflow]` — Reverse-engineering formal Requirement and Invariant specs from existing legacy codebases.
@@ -105,7 +100,6 @@ WEB-LLM-SKILLS/
 * **[finishing-a-development-branch](skills/finishing-a-development-branch/SKILL.md)** `[User Workflow]` — Structured merge/PR/cleanup/discard completion workflow once tests pass.
 * **[create-pr](skills/create-pr/SKILL.md)** `[User Workflow]` — Analyzing branch commits & templates to push clean, well-structured GitHub Pull Requests.
 * **[project-init](skills/project-init/SKILL.md)** `[User Workflow]` — Detecting repo stack manifests and producing a dry-run skills onboarding plan.
-* **[pm2-setup](skills/pm2-setup/SKILL.md)** `[User Workflow]` — Analyzing project services to generate PM2 ecosystem configurations and startup helpers.
 * **[autonomous-loops](skills/autonomous-loops/SKILL.md)** `[User Workflow]` — Managing bounded autonomous execution loops with checkpoints, stop conditions, and stall escalation.
 * **[session-handoff](skills/session-handoff/SKILL.md)** `[User Workflow]` — Saving/resuming evidence-backed Markdown session handoffs and managing git checkpoints.
 * **[harness-audit](skills/harness-audit/SKILL.md)** `[User Workflow]` — Auditing agent harness setups across 7 reliability/context/security dimensions plus model-tier routing.
@@ -131,8 +125,8 @@ WEB-LLM-SKILLS/
 * **[doc-coauthoring](skills/doc-coauthoring/SKILL.md)** `[User Workflow]` — Three-stage collaborative document drafting with blind-spot reader verification.
 * **[internal-comms](skills/internal-comms/SKILL.md)** `[User Workflow]` — 3P status updates, incident reports, engineering memos, and leadership briefings.
 * **[idea-refine](skills/idea-refine/SKILL.md)** `[User Workflow]` — Divergent and convergent ideation turning raw prompts into sharpened high-leverage concepts.
-* **[discernment-nudge](skills/discernment-nudge/SKILL.md)** `[Proactive Standard]` — Appending 2–3 critical reflection prompts after major architectural plans or estimates.
-* **[token-compression](skills/token-compression/SKILL.md)** `[Proactive Standard]` — High-density, zero-fluff communication maximizing technical signal per token.
+* **[discernment-nudge](skills/discernment-nudge/SKILL.md)** `[User Workflow]` — Appending 2–3 critical reflection prompts after major architectural plans or estimates.
+* **[token-compression](skills/token-compression/SKILL.md)** `[User Workflow]` — High-density, zero-fluff communication maximizing technical signal per token.
 
 ---
 
@@ -140,13 +134,8 @@ WEB-LLM-SKILLS/
 
 1. **Selective Cherry-Picking (Zero Bloat):**  
    Never bulk-copy external repositories. Maintain a curated, non-overlapping core where every added skill contributes a genuinely distinct capability.
-2. **Platform Stack Alignment:**  
-   Candidate skills should strengthen or align cleanly with the **Ruygrok Group Platform Infrastructure**:
-   * **Frontend:** Next.js + React + TypeScript on Cloudflare Workers / Edge (plus Vite SPAs for private webapps).
-   * **Backend:** Node.js (NestJS on Fastify) + TypeScript + Drizzle ORM on AWS Lambda.
-   * **Specialized Services:** Rust (low latency/high CPU), Python with FastAPI (data/AI), Go (infrastructure).
-   * **Persistence & Identity:** Neon Postgres (AWS), Cloudflare R2 storage, WorkOS authentication.
-   * *(Native mobile / React Native skills belong in the sibling `NATIVE-LLM-SKILLS` repository).*
+2. **Stack-Open Universality & Recommended Website Default:**  
+   Avoid language- or framework-locked boilerplate skills (use `docs-lookup` for live API syntax). Keep engineering rules general so models adapt naturally to any repository stack, with short illustrative examples where helpful. *(When building new public websites, **Next.js** is recommended for SEO, SSR/ISR, and Core Web Vitals; native mobile skills live separately).*
 3. **Immutability, Openness & Safety First:**  
    Keep base standards general and adaptable across stacks; enforce zero hardcoded credentials, schema validation at trust boundaries, and immutable data flow.
 4. **Token Density & Progressive Disclosure:**  

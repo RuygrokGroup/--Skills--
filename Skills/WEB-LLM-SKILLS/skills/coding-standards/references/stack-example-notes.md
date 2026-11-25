@@ -1,6 +1,6 @@
 # Stack-Specific Illustrative Notes & Edge Cases
 
-Use these concise notes as adaptable reference patterns when working in a matching stack. For deep framework playbooks, load `frontend-architecture`, `design-taste-frontend`, `fastapi-patterns`, `nestjs-patterns`, `python-patterns`, or `postgres-patterns`.
+Use these concise notes as adaptable reference patterns when working in a matching stack. For deep domain playbooks, load `frontend-architecture`, `design-taste-frontend`, `backend-patterns`, `database-patterns`, or `docs-lookup`.
 
 ---
 
@@ -29,7 +29,7 @@ Use these concise notes as adaptable reference patterns when working in a matchi
 
 ## Python
 
-- **Idioms & Typing:** Follow PEP 8 with full type annotations across public functions, `Protocol` for structural duck typing, `@dataclass(frozen=True)` / `NamedTuple` for immutable DTOs, `with` context managers for resource cleanup, and generators for lazy iteration. Never block `async def` FastAPI routes with sync `requests` or sync DB calls (`fastapi-patterns`, `python-patterns`).
+- **Idioms & Typing:** Follow PEP 8 with full type annotations across public functions, `Protocol` for structural duck typing, `@dataclass(frozen=True)` / `NamedTuple` for immutable DTOs, `with` context managers for resource cleanup, and generators for lazy iteration. Never block `async def` routes with sync I/O (`backend-patterns`, `docs-lookup`).
 - **Tooling:** Format/lint with `ruff` / `black` + `isort`, typecheck via `mypy`/`pyright`, test with `pytest` (`@pytest.mark`, `--cov`), and scan with `bandit -r src/`.
 
 ---

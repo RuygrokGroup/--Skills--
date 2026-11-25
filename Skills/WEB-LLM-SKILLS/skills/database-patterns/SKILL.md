@@ -1,18 +1,18 @@
 ---
-name: postgres-patterns
-description: "PostgreSQL patterns & schema/query review specialist: indexing (B-tree/GIN/BRIN/partial/covering), Neon Postgres & Drizzle ORM pooling/migrations, multi-tenant RLS optimization, EXPLAIN ANALYZE diagnostics, and concurrency/SKIP LOCKED."
+name: database-patterns
+description: "Relational database engineering & SQL review patterns: indexing (B-tree/GIN/BRIN/partial/covering), query plan (EXPLAIN) diagnostics, keyset pagination, schema types, multi-tenant RLS isolation, connection pooling, and SKIP LOCKED queues (PostgreSQL/Drizzle examples)."
 metadata:
-  invocation: proactive-model
+  invocation: user-workflow
 ---
 
-# PostgreSQL Patterns & Database Review
+# Relational Database Patterns & Schema Review
 
-Query optimization, schema design, Row Level Security (RLS), concurrency safety, and pre-merge SQL review tailored for **Neon Postgres + Drizzle ORM** while applicable to any PostgreSQL deployment.
+Stack-agnostic relational database engineering, query optimization, schema design, multi-tenant Row Level Security (RLS), concurrency safety, and pre-merge SQL review — with PostgreSQL & Drizzle ORM shown as illustrative examples.
 
 ## When to Activate
-- Writing SQL queries, Drizzle/Prisma/SQLAlchemy schemas, or database migrations
-- Reviewing database changes (`EXPLAIN ANALYZE`, indexing, lock contention, N+1 queries)
-- Designing multi-tenant Row Level Security (RLS) policies, Neon pooled connections, or worker queues (`SKIP LOCKED`)
+- Designing relational schemas, migrations, or ORM models (Drizzle, Prisma, SQLAlchemy, raw SQL)
+- Reviewing slow queries (`EXPLAIN ANALYZE`), index strategy, lock contention, or N+1 access patterns
+- Implementing multi-tenant isolation (RLS / tenant scoping), connection pooling, or durable worker queues (`SKIP LOCKED`)
 
 ## Schema, Index & Review Checklist
 
@@ -158,4 +158,4 @@ SELECT pg_reload_conf();
 - `backend-patterns` — API layering, transactions, and caching integration
 - `coding-standards` — Tenant scoping invariant and parameterized query enforcement
 
-*Based on Supabase Agent Skills (MIT License).*
+*Includes PostgreSQL optimizations adapted from Supabase Agent Skills (MIT License).*

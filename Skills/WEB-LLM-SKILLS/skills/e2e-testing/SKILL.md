@@ -1,13 +1,13 @@
 ---
 name: e2e-testing
-description: "End-to-end testing workflow and Playwright/Agent-Browser patterns: Page Object Model, semantic locators, flake quarantine, CI integration, and artifact management for critical user journeys."
+description: "General browser end-to-end (E2E) testing workflow: risk-prioritized journeys, semantic locators, network-state waits, authenticated storage state, flake quarantine, and trace artifacts (Playwright & browser automation examples)."
 metadata:
   invocation: user-workflow
 ---
 
-# E2E Testing Workflow & Playwright Patterns
+# Browser End-to-End (E2E) Testing Workflow
 
-Create, run, and maintain resilient end-to-end suites covering critical user journeys (auth, checkout/payments, CRUD, core workflows) with **Vercel Agent Browser** (semantic snapshots/auto-wait) or **Playwright**.
+Create, run, and maintain resilient browser E2E suites covering critical user journeys (auth, checkout/payments, CRUD, multi-step uploads) using **any** modern runner (Playwright, Cypress, Vitest browser mode, or Agent Browser — concrete examples below use Playwright).
 
 ## Execution Workflow & Quick Commands
 
