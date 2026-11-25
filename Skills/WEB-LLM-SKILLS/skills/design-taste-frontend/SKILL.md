@@ -9,9 +9,9 @@ description: >-
   Trigger ONLY for frontend web design, landing pages, web applications (React, Next.js, HTML), UI styling,
   and layout verification. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas
   (Neon Postgres, Drizzle ORM), DevOps/CI pipelines, or video editing (use taste for video).
-origin: taste-skill-main (Leonxlnx)
 metadata:
   invocation: proactive-model
+  origin: taste-skill-main (Leonxlnx)
 ---
 
 # Design Taste Frontend (Taste Skill 2.5)
@@ -55,7 +55,7 @@ These nine rules take precedence over everything else in this skill:
    - **The Raycast Principle:** Never animate keyboard shortcuts or command palettes (`animation: none`).
    - **Physical Origin:** Tooltips, popovers, and floating menus scale from their trigger origin (`var(--transform-origin)`), entering from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
    - **Stagger Restraint:** Stagger delays are 30–80ms non-uniform cascading; stagger is decorative and must never block interaction.
-   - No gratuitous 3D tilting, carousel wheels, or auto-cycling timed tabs. Every hero enters once on load (`data-enter`), and every page features 1–2 dealt creative moments.
+   - No gratuitous 3D tilting, carousel wheels, or auto-cycling timed tabs. Every hero enters once on load (`data-enter`); creative reveal moments load only when an optional `assets/moments` kit is installed.
 6. **Real Photographs Over Stock:** Genuine photographs where they fit; licensed stand-in photographs when the client has none (clearly logged in the build report). Never use generic stock models passed off as real employees.
 7. **Authentic Product UI & Real Brand Icons:** Software and tech pages feature live, rewritten HTML UI fragments (`assets/ui/`) and pulsing node diagrams (`assets/diagrams/`). Brand icons use authentic, full-color SVGs resolved by `scripts/icons.mjs`—never hand-drawn lookalikes.
 8. **Trade-Calibrated Effect Budgeting:** Shader grounds (`assets/effects/`) and scroll scenes (`assets/scenes/`) are strictly confined to **Software, Gaming, and Tech** pages, capped at a maximum of 4 live WebGL contexts with static mobile/reduced-motion fallbacks. Places, cafes, bakeries, hotels, shops, and professional services receive photographs and typography with **zero WebGL**.
@@ -91,7 +91,7 @@ Before drafting code or markup, classify the project into one of 6 archetypes:
 | UI Fragments | `assets/ui/` | Lead UI | Device app | Client tools | - | `references/cards.md` |
 | Diagrams & Pulses | `assets/diagrams/` | 0–2 pulsing | 0–2 pulsing | 0–1 still | - | `references/diagrams.md` |
 | Shader Grounds | `assets/effects/` | 1 max (capped) | 1 max (capped) | - (Forbidden) | - (Forbidden) | `references/effects-usage.md` |
-| Creative Moments | `assets/moments/` | 1–2 moments | 1–2 moments | 1–2 (photo/type) | 1–2 (photo/type) | `references/moments.md` |
+| Creative Moments *(optional unbundled kit)* | `assets/moments/` (external add-on) | Optional 1–2 | Optional 1–2 | Optional photo/type | Optional photo/type | `references/moments.md` |
 | Performance Budget | `scripts/perf.mjs` | Audited | Audited | Audited | Audited | `references/perf.md` |
 
 ---
@@ -135,7 +135,7 @@ node skills/design-taste-frontend/scripts/start.mjs deal --page <kind> --trade <
 # 3. Output CSS variables and font links
 node skills/design-taste-frontend/scripts/start.mjs css --page <kind> --palette <id> --type <id> --radius soft
 
-# 4. Pick award-winning creative moments
+# 4. Pick creative moments (optional — skips gracefully when assets/moments is not bundled)
 node skills/design-taste-frontend/scripts/moments.mjs pick --page <kind> --count 1
 ```
 
@@ -187,8 +187,8 @@ When applying `design-taste-frontend` within the Ruygrok Group **Next.js + TypeS
      --accent: #ff4d00;
      --surface: #141618;
      --muted: #8a8f98;
-     --font-display: 'Inter', sans-serif;
-     --font-text: 'Inter', sans-serif;
+     --font-display: 'Geist', sans-serif;
+     --font-text: 'Geist', sans-serif;
    }
    ```
 2. **Next.js Viewport Components:**
@@ -234,7 +234,7 @@ All reference files reside in `skills/design-taste-frontend/references/`:
 - **Layout & Viewports:** [layout-v4.md](references/layout-v4.md), [sections.md](references/sections.md), [sections-library.md](references/sections-library.md)
 - **Design Tokens & Systems:** [system.md](references/system.md), [backgrounds.md](references/backgrounds.md), [cards.md](references/cards.md)
 - **Anti-Slop Copywriting:** [copy.md](references/copy.md), [copy-voice.md](references/copy-voice.md), [copy-tells.md](references/copy-tells.md), [copy-moves.md](references/copy-moves.md), [copy-registers.md](references/copy-registers.md)
-- **Motion & Micro-Interactions:** [motion.md](references/motion.md), [moments.md](references/moments.md)
+- **Motion & Micro-Interactions:** [motion.md](references/motion.md) *(plus optional external [moments.md](references/moments.md) kit if installed)*
 - **Visuals, Photos & Icons:** [photos.md](references/photos.md), [icons.md](references/icons.md), [diagrams.md](references/diagrams.md)
-- **Effects & 3D Objects:** [effects-usage.md](references/effects-usage.md), [effects-creative.md](references/effects-creative.md), [effects-objects.md](references/effects-objects.md), [scenes.md](references/scenes.md)
+- **Effects & Optional Scenes:** [effects-usage.md](references/effects-usage.md), [effects-creative.md](references/effects-creative.md) *(optional unbundled 3D/scene docs: [effects-objects.md](references/effects-objects.md), [scenes.md](references/scenes.md))*
 - **Verification & Gating:** [gate.md](references/gate.md), [perf.md](references/perf.md)

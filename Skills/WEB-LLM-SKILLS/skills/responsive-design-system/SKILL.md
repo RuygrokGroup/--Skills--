@@ -1,6 +1,6 @@
 ---
 name: responsive-design-system
-description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces 4-tier breakpoint geometry (Mobile <=768px, Tablet 768-1024px, Laptop 1024-1920px, Desktop >1920px), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), Rust/Go services, Python ML, or CLI tools."
+description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces 4-tier breakpoint geometry (Mobile up to 768px, Tablet 768-1024px, Laptop 1024-1920px, Desktop above 1920px), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs (NestJS, Fastify, AWS Lambda), database schemas (Neon Postgres, Drizzle ORM), Rust/Go services, Python ML, or CLI tools."
 metadata:
   invocation: proactive-model
   origin: Frontend-Extra-Skills (Ruygrok Group)
@@ -194,7 +194,7 @@ grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 Every mobile UI must respect physical touch ergonomics:
 
 1. **Minimum Touch Target:** Interactive targets (buttons, links, icon toggles, inputs) must be at least **44x44px** in hit area. If visual size is smaller, expand the hit target using `padding` or `::before` pseudo-elements.
-2. **iOS Safari Zoom Prevention:** Inputs on mobile must have `font-size >= 16px` (or `1rem` assuming root `16px`). Any font size below 16px triggers automatic disruptive Safari page zoom.
+2. **iOS Safari Zoom Prevention:** Interactive `<input>`, `<select>`, and `<textarea>` controls on mobile must have `font-size >= 16px` (`1rem` assuming root `16px`) to prevent automatic Safari page zoom. (Compact read-only preview micro-labels from `unslop` down to `11px` never apply to editable form controls).
 3. **Safe Area Inset Respect:** Floating mobile navigation, sticky footers, or bottom sheets must pad for device home indicator bars:
    ```css
    padding-bottom: max(1rem, env(safe-area-inset-bottom));

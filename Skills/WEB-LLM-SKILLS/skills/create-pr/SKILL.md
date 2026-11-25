@@ -74,7 +74,7 @@ Categorize changed files: source, tests, docs, config, migrations.
 ### Planning Artifacts
 
 Check for related artifacts produced during planning workflows:
-- `docs/plans/` / `docs/prds/` (or `.claude/plans/` / `.claude/prds/` if used) — plans and PRDs implemented by this PR
+- `docs/plans/` / `docs/prds/` — plans and PRDs implemented by this PR
 
 Reference these in the PR body if they exist.
 
@@ -166,9 +166,9 @@ Artifacts referenced:
   - <any PRDs/plans linked in PR body>
 
 Next steps:
-  - gh pr view <number> --web   → open in browser
-  - /code-review <number>       → review the PR
-  - gh pr merge <number>        → merge when ready
+  - gh pr view <number> --web          → open in browser
+  - Apply `code-review` on PR #<number> → review the PR
+  - gh pr merge <number>               → merge when ready
 ```
 
 ---

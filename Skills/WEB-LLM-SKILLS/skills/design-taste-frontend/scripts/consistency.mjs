@@ -403,6 +403,7 @@ const MOMENT_PAGES = (() => {
   try { for (const m of JSON.parse(readFileSync(join(ASSETS_ROOT, 'moments', 'index.json'), 'utf8')).moments || []) o[m.id] = { pages: m.retired ? [] : m.pages || [] }; } catch {}
   return o;
 })();
+const HAS_MOMENTS_KIT = Object.keys(MOMENT_PAGES).length > 0;
 const momentFits = (m, kind) => { const x = MOMENT_PAGES[m.id]; return !!x && x.pages.includes(kind) && !(m.id === 'picture-develops' && /print/i.test(m.look || '')); };
 // 6 colours or more with detail under 0.2%: a smooth gradient with nothing on it (lines, text, halftone and
 // photographs score about 0.5% and up)
@@ -1198,7 +1199,7 @@ function effectFindings(ctx, K) {
     F.push(f);
   }
   // its own id (not effect-kind, which reads as "take an effect off"); a WARN here, a FAIL at the gate
-  if (ctx.first && !(K.moments || []).length && !momentsTag && !S.told.has('moment-none')) {
+  if (HAS_MOMENTS_KIT && ctx.first && !(K.moments || []).length && !momentsTag && !S.told.has('moment-none')) {
     S.told.add('moment-none');
     const f = { check: 'moment-none', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${page} deals no moment: every kind carries one, two on a long page (moments.md)`, fix: `deal one (moments.mjs pick --page ${kind}${noEffect ? ' --photo' : ''}) and mount it in its own section` };
     put(ctx, f);

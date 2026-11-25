@@ -21,7 +21,7 @@ This skill closes the gap before it costs anything. The other Define-phase skill
 This skill operates in two distinct modes depending on context:
 
 ### 1. Planning Mode (PRD, Architecture, and Implementation Planning)
-When invoked during planning (via `/plan`, `/plan-prd`, or `writing-plans`):
+When invoked during planning (`writing-plans` or specification discovery):
 - **Deep Internal Generation:** The agent executes the full internal `interview-me` sequence across architecture, technical trade-offs, UX, data models, edge cases, and constraints.
 - **Predictive Answering & Scoring:** For every identified question, the agent evaluates codebase context and past patterns to predict the most likely answer, scoring confidence (0–100%).
 - **The 70% Confidence Gate:**
@@ -55,7 +55,7 @@ Apply this skill when:
 
 ## Loading Constraints
 
-This skill needs a live, responsive user. **Do not invoke in non-interactive contexts** like CI pipelines, scheduled runs, `/loop`, or autonomous-loop. If you're in one of those and the ask is underspecified, flag that as a blocker for the user instead of guessing.
+This skill needs a live, responsive user. **Do not invoke in non-interactive contexts** like CI pipelines, scheduled runs, or `autonomous-loops`. If you're in one of those and the ask is underspecified, flag that as a blocker for the user instead of guessing.
 
 ## The Process
 

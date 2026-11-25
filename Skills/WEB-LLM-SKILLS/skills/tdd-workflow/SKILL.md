@@ -1,9 +1,9 @@
 ---
 name: tdd-workflow
 description: "Test-Driven Development workflow enforcing write-tests-first (RED-GREEN-REFACTOR), native runner detection, 80%+ coverage, edge-case testing, and factual TDD evidence reporting."
-argument-hint: "<path/to/*.plan.md>"
 metadata:
   invocation: proactive-model
+  argument-hint: "<path/to/*.plan.md>"
 ---
 
 # Test-Driven Development Workflow

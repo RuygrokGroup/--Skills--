@@ -24,7 +24,7 @@ Audit a `skills/` repository directly across 5 health axes without external tele
 | Audit Axis | Concrete Checks |
 | :--- | :--- |
 | **1. Frontmatter & Discovery** | Valid `---` YAML delimiters, `name` matches folder, trigger-first `description` (<1,024 chars), `metadata.invocation` set, 100% indexed in `README.md`. |
-| **2. Link & Script Integrity** | Every internal relative `` `[label](target)` `` link resolves cleanly; every referenced helper script exists inside the skill. |
+| **2. Link & Script Integrity** | Every internal relative `[label](target)` link resolves cleanly; every referenced helper script exists inside the skill. |
 | **3. Progressive Disclosure** | `SKILL.md` stays concise (<500 lines), offloading deep schemas, examples, and rubrics cleanly into `references/`. |
 | **4. Non-Redundancy** | Zero overlapping trigger collisions or copy-pasted boilerplate across skills. |
 | **5. Behavioral Rigor** | Clear positive/negative triggers, verification commands, and anti-rationalization tables on critical discipline skills. |

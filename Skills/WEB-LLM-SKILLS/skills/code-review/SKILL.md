@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Unified polyglot code review, PR audit, and silent-failure detection specialist. Enforces >=80% confidence filtering, proof for HIGH/CRITICAL findings, Karpathy simplicity checks, and zero manufactured nits."
+description: "Unified polyglot code review, PR audit, and silent-failure detection specialist. Enforces at least 80% confidence filtering, proof for HIGH/CRITICAL findings, Karpathy simplicity checks, and zero manufactured nits."
 metadata:
   invocation: proactive-model
 ---

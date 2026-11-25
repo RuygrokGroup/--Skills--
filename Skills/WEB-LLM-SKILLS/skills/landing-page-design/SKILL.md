@@ -31,8 +31,8 @@ Always work through Part A before touching Part B.
 
 ### Negative Triggers (When NOT to Use)
 - **Backend Architecture & APIs:** Do NOT trigger for NestJS controllers, Fastify plugins, AWS Lambda serverless handlers, or REST API endpoint logic (use `backend-patterns` or `api-design`).
-- **Database Engineering:** Do NOT trigger for Neon Postgres schemas, Drizzle ORM queries, migrations, or SQL optimization (use `database-reviewer` or `database-migrations`).
-- **Authentication & Security:** Do NOT trigger for WorkOS AuthKit, Enterprise SSO tokens, or JWT verification (use `security-reviewer`).
+- **Database Engineering:** Do NOT trigger for Neon Postgres schemas, Drizzle ORM queries, migrations, or SQL optimization (use `postgres-patterns`).
+- **Authentication & Security:** Do NOT trigger for WorkOS AuthKit, Enterprise SSO tokens, or JWT verification (use `security-review`).
 - **Full Website Viewport Geometry & Headless Chrome Audits:** For multi-screen 1440x900 viewport math, trade archetypes, and headless Chrome CDP finish gates, use `design-taste-frontend`.
 - **Micro-Redline Remediation:** For quick 9-pass surgical UI de-slopping on existing code, use `unslop`.
 
@@ -170,224 +170,37 @@ Never rebuild the whole page on each iteration. Building section by section pres
 
 # PART B -- Visual System
 
-Every visual value must resolve through these rules instead of being invented ad hoc.
+Every visual value resolves through this system instead of ad hoc overrides. Full token lookup tables (type scale snapping, `Heading 1–6` / `Body 1–6` named style matrix, `Spacing-0..900`, dark surfaces `#000000..#131209`, and tagline reveal animation details) live in [references/visual-system-tokens.md](references/visual-system-tokens.md).
 
-## B1. Typography
+## B1–B4. Typography, Spacing, Radii & Surfaces
 
-### Fonts
-- **Use:** Geist, Manrope, Geist Mono, Poppins.
-- **Never use:** Inter, Roboto, Arial, Open Sans, Helvetica.
-- **Never use italic fonts** anywhere in the interface.
-- **One typeface per site.** Do not pair two fonts unless the prompt explicitly asks for it. Geist Mono is allowed alongside a primary font only for code, data, or numeric UI where a monospace is functionally required.
-- **Never use ultra bold weights** (900 / black). Cap at semibold or bold.
-
-### Copy rules
-- **No hyphens in text.** Do not use `-` inside body copy, headings, or labels. Rewrite the phrase instead.
-- **No orphaned words.** A single word must never sit alone on the last line. Apply `text-wrap: balance` for headings and `text-wrap: pretty` for body copy.
-
-### Type scale
-
-Always resolve font sizes to Tailwind's default type scale. Never leave arbitrary values in place, including `text-[19px]`, `font-size: 22px`, or `1.4rem`.
-
-If an existing size does not land exactly on a step, snap it to the **closest step below**, taking both the size and its paired line height.
-
-| Class | Size | Line height |
-|---|---|---|
-| `text-xs` | 12px (0.75rem) | 16px |
-| `text-sm` | 14px (0.875rem) | 20px |
-| `text-base` | 16px (1rem) | 24px |
-| `text-lg` | 18px (1.125rem) | 28px |
-| `text-xl` | 20px (1.25rem) | 28px |
-| `text-2xl` | 24px (1.5rem) | 32px |
-| `text-3xl` | 30px (1.875rem) | 36px |
-| `text-4xl` | 36px (2.25rem) | 40px |
-| `text-5xl` | 48px (3rem) | 1 |
-| `text-6xl` | 60px (3.75rem) | 1 |
-| `text-7xl` | 72px (4.5rem) | 1 |
-| `text-8xl` | 96px (6rem) | 1 |
-| `text-9xl` | 128px (8rem) | 1 |
-
-Do not combine scale snapping with independently set custom line heights. Tracking and line height may only be adjusted **within** the value the matched step already provides.
-
-### Text styles
-
-Every piece of text uses one of these named styles. Never style text with a loose size and weight. Use the names exactly as written:
-
-| Style | Scale step | Size / line height | Weight |
-|---|---|---|---|
-| Heading 1 | `text-6xl` | 60 / 60 | Semibold |
-| Heading 2 | `text-5xl` | 48 / 48 | Semibold |
-| Heading 3 | `text-4xl` | 36 / 40 | Semibold |
-| Heading 4 | `text-3xl` | 30 / 36 | Semibold |
-| Heading 5 | `text-2xl` | 24 / 32 | Semibold |
-| Heading 6 | `text-xl` | 20 / 28 | Semibold |
-| Title 1 | `text-xl` | 20 / 28 | Medium |
-| Title 2 | `text-lg` | 18 / 28 | Medium |
-| Title 3 | `text-base` | 16 / 24 | Medium |
-| Title 4 | `text-sm` | 14 / 20 | Medium |
-| Title 5 | `text-xs` | 12 / 16 | Medium |
-| Body 1 | `text-base` | 16 / 24 | Semibold |
-| Body 2 | `text-base` | 16 / 24 | Medium |
-| Body 3 | `text-base` | 16 / 24 | Regular |
-| Body 4 | `text-sm` | 14 / 20 | Semibold |
-| Body 5 | `text-sm` | 14 / 20 | Medium |
-| Body 6 | `text-sm` | 14 / 20 | Regular |
-| Button-lg | `text-lg` | 18 / 28 | Semibold |
-| Button-md | `text-base` | 16 / 24 | Semibold |
-| Button-sm | `text-sm` | 14 / 20 | Semibold |
-| Button-Xsm | `text-xs` | 12 / 16 | Semibold |
-| Caption 1 | `text-sm` | 14 / 20 | Medium |
-| Caption 2 | `text-sm` | 14 / 20 | Regular |
-| Caption 3 | `text-xs` | 12 / 16 | Semibold |
-| Caption 4 | `text-xs` | 12 / 16 | Medium |
-| Caption 5 | `text-xs` | 12 / 16 | Regular |
-
-**How the groups work:**
-- **Heading:** for page and section headings, largest to smallest. Heading 1 is the hero.
-- **Title:** for card titles, list item titles, labels that lead a block, and nav items.
-- **Body:** for running text. Within each size, 1 is the strongest weight and the last is regular.
-- **Button:** for text inside buttons only. Main buttons use `Button-md`, small header buttons use `Button-sm`.
-- **Caption:** for metadata, helper text, badges, timestamps, and fine print.
-
-In code, define each style once as a reusable class or token in kebab-case (`heading-1`, `body-4`, `button-md`, `caption-2`) and apply that, rather than repeating size and weight utilities on every element.
-
-## B2. Spacing
-
-Only use these spacing tokens. Nothing between them, nothing outside them:
-
-| Token | Value |
-|---|---|
-| Spacing-0 | 0 |
-| Spacing-25 | 2px |
-| Spacing-50 | 4px |
-| Spacing-75 | 8px |
-| Spacing-100 | 12px |
-| Spacing-200 | 16px |
-| Spacing-300 | 24px |
-| Spacing-400 | 32px |
-| Spacing-500 | 40px |
-| Spacing-600 | 48px |
-| Spacing-700 | 64px |
-| Spacing-800 | 80px |
-| Spacing-900 | 96px |
-
-**Main buttons:** 8px vertical padding (`Spacing-75`), 12px horizontal padding (`Spacing-100`).
-
-## B3. Corner Radius
-
-Only use Tailwind's default radius values (`rounded-none`, `rounded-sm`, `rounded`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, `rounded-full`).
-
-**Nested radius formula:** When a shape sits inside another shape and the gap between them is **less than 32px**:
-```
-inner radius = outer radius - gap
-```
-
-Apply this only when the result is **greater than 2**. Below that, leave the inner shape square or unchanged.
-
-*Example:* An outer card at `rounded-2xl` (16px) with 8px of internal padding gives an inner element an 8px radius (`rounded-lg`).
-
-## B4. Borders and Backgrounds
-
-- **Never apply a border to only one side of a card.** Borders go all the way around or not at all.
-- **Never use gradients in backgrounds.** Background surfaces are strictly flat.
-
-### Dark mode background colors
-Use only these calibrated neutral values:
-`#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`.
+- **Fonts:** Use `Geist`, `Manrope`, `Poppins`, or `Geist Mono` (mono for code/data/tabular numbers only). **Never use `Inter`, `Roboto`, `Arial`, `Open Sans`, or `Helvetica`.** Zero italics anywhere; max weight Semibold/Bold (no `900` black); max one primary font family per site.
+- **Copy Cleanliness:** No `-` hyphens inside prose/headings; set `text-wrap: balance` on headings and `text-wrap: pretty` on body copy to avoid single-word orphans.
+- **Type Scale & Named Styles:** Snap all sizes strictly to Tailwind steps (`text-xs` 12px through `text-9xl` 128px; never arbitrary `text-[19px]`), mapped once to kebab-case styles (`heading-1`, `title-3`, `body-4`, `button-md`, `caption-2`).
+- **Spacing & Nested Radii:** Use strictly the tokenized `Spacing-0`..`Spacing-900` (`4px`–`96px`, main buttons `8px 12px`). Compute nested radii via `inner radius = outer radius - gap` (skip if `<= 2px`).
+- **Borders & Flat Dark Surfaces:** Perimeter hairline borders only (never single-sided accent borders on cards). Background surfaces stay strictly flat on calibrated neutrals (`#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`).
 
 ## B5. Hero Section
 
-### Heading color
-- **Dark theme:** Left-to-right gradient on heading text: `#FFFFFF` -> `#9B9B9B`.
-- **Light theme:** Left-to-right gradient on heading text: `#000000` -> `#666666`.
+- **Optional Hero Ink Gradient:** On marketing conversion heroes only, `<h1>` display text may use a subtle monochrome ink fade (`#FFFFFF` -> `#9B9B9B` dark; `#000000` -> `#666666` light). Keep surfaces, cards, and UI text flat solid ink (aligned with `unslop`).
+- **Hero Framing:** Cap hero heading and subheading width at `680px` with deliberate semantic line breaks.
 
-This is the one place gradients are used, and strictly on text, never on background surfaces.
+## B6. Icons & Emoji Policy
 
-### Layout
-- Heading and subheading both get a **max width of 680px**.
-- Read the heading copy and insert line breaks at **meaningful points**. Break where the thought breaks, never cutting a phrase awkwardly.
+- **Geometric Vector Only:** Never use emojis as UI icons or labels. Prefer `Phosphor`, `Solar`, or `Iconamoon` (`Lucide` is also acceptable when harmonizing existing utility/app UI with `unslop`). Never use `Material Icons` or `Material Symbols`.
 
-## B6. Icons
+## B7. Motion & Scroll Reveals
 
-- **Use:** Phosphor, Solar, or Iconamoon.
-- **Never use:** Material Icons, Material Symbols.
+- **Base Curve & Properties:** Use `ease-[cubic-bezier(0.22,1,0.36,1)]` (`duration-500` layout/position; `duration-300` >= 200ms hover colors), animating only `transform` and `opacity` (zero browser default easing).
+- **Navigation & Scroll:** Centered translucent floating nav bar; full-height mobile menu (`24px` item rise, `60ms` stagger, `<=400ms` total); section reveals rise `32px` once via `IntersectionObserver` / `whileInView` (zero unthrottled scroll listeners; plain opacity fade under `prefers-reduced-motion`).
 
-## B7. Motion
+## B8–B11. Realism, Error UX, Ship Gates & Tagline Reveal
 
-Motion should feel weighted and decelerate into place. Never ship browser default curves (`ease`, `linear`, `ease-in-out`).
-
-- **Base curve:** `ease-[cubic-bezier(0.22,1,0.36,1)]` with `duration-500` for layout and position changes.
-- **Color/opacity shifts on hover:** `duration-300`, never shorter than 200ms.
-- **Property restriction:** Animate only `transform` and `opacity`. Never animate `top`, `left`, `width`, or `height`.
-- **Accessibility:** Respect `prefers-reduced-motion` by replacing movement with a plain opacity fade.
-
-### Navigation
-- **Resting state:** A compact bar floating off the top edge rather than sitting flush, centered and sized to content. Translucent surface with background blur (`backdrop-blur`).
-- **Menu toggle:** The open/close icon transforms smoothly between states using the base curve.
-- **Mobile menu:** Opens as a full-height panel, not a small dropdown. Uses the theme's base surface at high opacity with strong blur.
-- **Link entrance:** Links enter in reading order moving up 24px (`Spacing-300`) while fading in. Stagger each item 60ms after the previous one and cap the sequence at 400ms.
-
-### Scroll reveals
-Sections entering the viewport rise 32px (`Spacing-400`) and fade from 0 to full opacity over 600 to 800ms on the base curve. Reveal each section once; do not replay on scroll back up. Trigger with `IntersectionObserver` or Framer Motion's `whileInView`. Never attach work to an unthrottled `window.addEventListener('scroll')`.
-
----
-
-## B8. Content Realism
-
-Every piece of sample content should read like it came from a real product with real users:
-- **Write real copy:** No placeholder Latin, no "Your headline here". Draft real sentences in the product's voice.
-- **People:** Full, believable names fitting the product's audience and geography. Never reuse one face for two people.
-- **Brands and logos:** Names that sound like they belong in the product's specific vertical.
-- **Never invent facts:** On real product pages, prices, guarantees, statistics, customer counts, and testimonials must come from the user. When missing, use marked placeholders like `{{price}}` or `{{testimonial}}`.
-- **Sample numbers:** In fictional demos, avoid suspiciously round figures. Use odd digits or decimals.
-- **Banned filler words:** Do not write "revolutionize", "supercharge", "cutting edge", "effortless", "transform your workflow", "take it to the next level", "harness the power", or "world class". Say what the product does in plain, direct terms.
-- **Sentence case:** Required for headings and buttons.
-- **System messages:** Confirmations are calm and specific ("Invoice sent to Dana"). Errors state what failed and what to do next ("Upload failed. The file is over 20 MB."). No exclamation marks.
-
-## B9. States
-
-Every interactive element ships with its full state set:
-- **Hover:** Background shift, slight scale, or translate.
-- **Active:** `scale(0.98)` or `translateY(1px)` for tactile physical feedback.
-- **Focus:** Visible focus ring. Accessibility requirement, not optional.
-- **Loading:** Skeleton loaders shaped like the real layout, never circular spinners.
-- **Empty:** A composed "getting started" view, never a blank white/dark panel.
-- **Error:** Inline and specific. Never `window.alert()`.
-
-No dead links: A button pointing at `#` is either linked to an anchor or visually disabled. Active nav section must be visually indicated.
-
-## B10. Ship Requirements
-
-- Privacy policy and terms links in footer.
-- Custom, branded 404 page.
-- Client-side form validation for email format and required fields.
-- Skip-to-content link for keyboard users.
-- Cookie consent where jurisdiction requires it.
-- Branded favicon.
-- `<title>`, meta description, `og:image`, and social sharing tags.
-- Alt text on every meaningful image.
-- Semantic HTML: `<nav>`, `<main>`, `<article>`, `<aside>`, `<section>`.
-- A way back from every page.
-- Check at 390px wide: No horizontal overflow, buttons keep text inside, primary action visible in first screen.
-
-## B11. Tagline Reveal Section (Mandatory)
-
-Every landing page includes one large-type section stating the core benefit or tagline, separate from the hero. It sits further down the page as its own focal moment, not stacked directly under the hero.
-
-**Copy:**
-- Minimum two lines of text.
-- A benefit statement or tagline written in the voice of A5, not a generic section heading.
-
-**Typography:**
-- Use Heading 3 to Heading 1 from the B1 text styles.
-- Max width capped at 680px so lines break at meaningful points per B5.
-
-**Animation:**
-- Text starts in a muted tone (25% to 35% opacity of base text color).
-- As the section scrolls into view, each word transitions individually from muted tone to full text color in reading order.
-- Words activate one at a time as they cross the trigger line. Transition uses the B7 base curve.
-- Implemented with `IntersectionObserver` per word or throttled through `requestAnimationFrame`. Never an unthrottled scroll listener.
-- Under `prefers-reduced-motion`, display full color immediately with no per-word animation.
+- **Content Realism:** Real domain copy, specific odd/decimal sample figures, sentence-case buttons/headings, zero hype filler (*revolutionize, supercharge, cutting edge, seamless, transform your workflow*), and `{{placeholder}}` markers when user proof/pricing is missing.
+- **Interactive States & Error Split:** Include Hover, Active (`scale(0.98)`/`translateY(1px)`), Focus ring, shape-matched Skeleton loading (no spinners), composed Empty state, and specific **inline field validation errors** (zero `window.alert()`, deferring unrecoverable network/API retry modals to `frontend-architecture`). Ensure mobile interactive `<input>`/`<select>`/`<textarea>` stay `>= 16px`.
+- **Mandatory Tagline Reveal Section:** Separate mid/lower landing section (`>=2` lines, max-width `680px`, `Heading 3`–`Heading 1`) transitioning word-by-word from `25–35%` muted opacity to full ink contrast via `IntersectionObserver` / `rAF` (instant full contrast under `prefers-reduced-motion`).
+- **Ship Checklist:** Privacy/Terms footer links, branded 404, client-side validation, skip-to-content link, favicon + meta/OG tags, semantic HTML (`<nav>`, `<main>`, `<article>`, `<aside>`, `<section>`), and zero horizontal overflow at `390px`.
+*(Full token lookup tables: [references/visual-system-tokens.md](references/visual-system-tokens.md)).*
 
 ---
 

@@ -400,4 +400,4 @@ Use Pub/Sub for fire-and-forget. Switch to Streams if you need guaranteed delive
 
 - Skill: `postgres-patterns` — relational data patterns & schema management
 - Skill: `backend-patterns` — API and service layer patterns
-- Agent: `database-reviewer` — full database review workflow
+- Skill: `postgres-patterns` — relational data patterns, indexing, & schema review

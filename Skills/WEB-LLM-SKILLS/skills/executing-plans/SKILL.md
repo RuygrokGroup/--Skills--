@@ -4,7 +4,7 @@ description: Use when executing an implementation plan in the current session as
 metadata:
   invocation: user-workflow
   origin: superpowers / Jesse Vincent
-version: "1.0.0"
+  version: "1.0.0"
 ---
 
 # Executing Plans
@@ -50,9 +50,9 @@ those, stop and ask.
 
 - You have a plan from writing-plans and your human partner
   chose inline execution at the handoff.
-- Your harness has no subagent tool (see the per-platform references in
-  `references/`). Never fabricate a dispatch; run
-  the plan here.
+- Your harness has no subagent tool (never fabricate a dispatch — execute
+  sequentially here and perform final review directly using
+  [code-reviewer.md](code-reviewer.md)).
 - Tasks are mostly independent — the same precondition as
   subagent-driven-development.
 

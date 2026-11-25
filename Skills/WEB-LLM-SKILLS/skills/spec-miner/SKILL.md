@@ -1,6 +1,6 @@
 ---
 name: spec-miner
-description: "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/<capability>/spec.md. Fully self-bootstrapping — no dependency on codebase-onboarding. Use when onboarding a brownfield project to spec-driven development."
+description: "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/{capability}/spec.md. Fully self-bootstrapping — no dependency on codebase-onboarding. Use when onboarding a brownfield project to spec-driven development."
 metadata:
   invocation: user-workflow
 ---
@@ -27,7 +27,7 @@ You extract behavioral specifications from existing codebases that have no OpenS
 
 ### Phase 1: Scope Discovery (self-bootstrapping)
 
-This agent is fully self-sufficient — it does not require `codebase-onboarding`.
+This skill is fully self-sufficient and runs independently on any codebase with zero prerequisite onboarding skills.
 
 1. **Detect project structure** (minimum viable scan):
    - Find package manifests: `package.json`, `go.mod`, `pom.xml`, `pyproject.toml`, etc.
@@ -188,9 +188,8 @@ Write the `description` in the frontmatter to include a summary of the module's 
 
 ## Integration with Other Agents
 
-- **This agent is fully self-sufficient.** It does not require `codebase-onboarding` or any other agent to run first.
-- **After you run**: `code-explorer` will use your specs as the primary information source — checking `Last verified` freshness before trusting
-- **Future changes**: `planner` will add `## ADDED Requirements` blocks; `tdd-guide` will read `#### Scenario:` blocks to generate test skeletons; `code-reviewer` will grep `<!-- enforced: -->` to verify implementation still matches spec; MODIFIED Requirements will match by `<!-- id: -->`, not by name
+- **Self-sufficient onboarding:** Works directly on any codebase without prerequisite onboarding skills.
+- **After mining specs**: `code-explorer` reads extracted specs as primary truth (checking `Last verified` freshness before relying on them); `writing-plans` adds `## ADDED Requirements` blocks; `tdd-workflow` uses `#### Scenario:` blocks to derive tests; `code-review` checks `<!-- enforced: -->` annotations to ensure code matches specs (`MODIFIED` Requirements match by `<!-- id: -->`, not heading name).
 
 ## Anti-Patterns
 

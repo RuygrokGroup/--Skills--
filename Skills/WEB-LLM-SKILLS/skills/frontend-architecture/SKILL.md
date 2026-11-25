@@ -23,6 +23,10 @@ The master architecture specification governing frontend engineering, UI/UX inte
 - Setting Server Component vs Client Component boundaries in Next.js App Router.
 
 ### Negative Triggers (When NOT to Use)
+- **Full Website Viewport Geometry & Headless CDP Gates:** For 1440x900 multi-screen site builds and automated Chrome checks, apply `design-taste-frontend`.
+- **Conversion Copy & Marketing Landers:** Apply `landing-page-design`.
+- **Aesthetic De-Slop Polish:** Apply `unslop` for visual redesigns and redline passes.
+- **Responsive Grids & WCAG 2.2 Compliance:** Apply `responsive-design-system` and `a11y-architect`.
 - **Backend APIs & Lambdas:** NestJS, Fastify, AWS Lambda functions, microservices.
 - **Database Engineering:** Neon Postgres, Drizzle ORM migrations, SQL queries.
 - **Data & ML Pipelines:** Python, FastAPI, Apache Spark, dbt.
@@ -151,10 +155,10 @@ export function ZeroValueNumberInput({
 
 ---
 
-### C. Optimistic UI & Error Recovery Modal
-- **Assume Success:** Animate and confirm state changes to the user immediately, assuming the mutation completes successfully before the server responds.
-- **Non-Disruptive Error Handling:** If an action fails or hits a network error, display a popup modal explaining the issue. **Keep the user locked on their current page context—never navigate away or wipe uncommitted form state.**
-- **Modal Retry Loop:** Provide an inline "Retry" button inside the modal that re-executes the operation while keeping the user context preserved.
+### C. Error UX: Inline Validation vs. Optimistic Error Recovery Modal
+- **Inline Validation (Forms):** Field syntax, missing required inputs, and schema errors display inline below the offending control (never `window.alert()`).
+- **Assume Success (Mutations):** Animate and confirm non-destructive optimistic UI changes cleanly while awaiting server response.
+- **Non-Disruptive Modal Recovery (API/Network Failures):** If a mutation fails due to network/server error, display an accessible popup modal explaining what failed with an inline "Retry" button — **keep the user locked on their current page context and never wipe uncommitted form state.**
 
 ---
 

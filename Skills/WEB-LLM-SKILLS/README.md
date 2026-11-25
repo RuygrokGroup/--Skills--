@@ -14,9 +14,9 @@ Modeled on the minimalist, single-directory architecture of [`obra/superpowers`]
 
 ```text
 WEB-LLM-SKILLS/
-├── README.md       # Master catalog (all 74 skills), usage guides & intake governance
+├── README.md       # Master catalog (all 72 skills), usage guides & intake governance
 ├── LICENSE         # MIT license
-└── skills/         # Single source of truth for all capabilities (74 skills)
+└── skills/         # Single source of truth for all capabilities (72 skills)
     ├── using-skills/           # Master meta-skill (universal AI bootstrapper)
     ├── coding-standards/       # Universal language-agnostic engineering & quality floor guards
     ├── writing-plans/          # Unified gated planning & contract breakdown
@@ -42,7 +42,7 @@ WEB-LLM-SKILLS/
 
 ---
 
-## Master Skills Directory (74 Canonical Skills)
+## Master Skills Directory (72 Canonical Skills)
 
 ### 1. Meta, Discovery & Planning (9)
 * **[using-skills](skills/using-skills/SKILL.md)** `[Proactive Standard]` — Master governance directive (1% Proactive Rule, trust boundary, canonical SDLC routing).
@@ -83,17 +83,16 @@ WEB-LLM-SKILLS/
 * **[docker-patterns](skills/docker-patterns/SKILL.md)** `[Proactive Standard]` — Multi-stage Docker builds, non-root containers, networking, and Compose hygiene.
 * **[security-review](skills/security-review/SKILL.md)** `[Proactive Standard]` — OWASP Top 10 checklist, secrets/SSRF/SQLi remediation, cloud infra security, and MCP/agent surface audits.
 
-### 5. Frontend, Design Systems, UX & SEO (11)
+### 5. Frontend, Design Systems, UX & SEO (10)
 * **[frontend-architecture](skills/frontend-architecture/SKILL.md)** `[Proactive Standard]` — Next.js (websites) vs. Vite React (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and mobile ergonomics.
-* **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[Proactive Standard]` — Complete production design kit, typography/palette dealing, layout geometry, and Chrome visual QA scripts.
-* **[frontend-design](skills/frontend-design/SKILL.md)** `[Proactive Standard]` — Concise aesthetic direction, typography authority, and anti-AI-slop visual rules.
+* **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[Proactive Standard]` — Production design kit, typography/palette dealing, layout geometry, and headless Chrome visual QA scripts.
 * **[figma-designer](skills/figma-designer/SKILL.md)** `[Proactive Standard]` — Figma MCP design system rules: two-layer tokens, auto-layout variables, and component variant matrices.
 * **[landing-page-design](skills/landing-page-design/SKILL.md)** `[Proactive Standard]` — Conversion-focused landing page structure, 1:1:1 intent law, proof, and objection handling.
 * **[responsive-design-system](skills/responsive-design-system/SKILL.md)** `[Proactive Standard]` — 4-tier breakpoint geometry, mobile-first enhancement, container queries, and 44x44px touch floors.
 * **[website-seo-system](skills/website-seo-system/SKILL.md)** `[Proactive Standard]` — Build-time SEO & crawlability (Next.js metadata, `sitemap.ts`, JSON-LD, CWV targets, `gtag.js`) and site audit checklist.
 * **[a11y-architect](skills/a11y-architect/SKILL.md)** `[Proactive Standard]` — WCAG 2.2 AA accessibility architecture, semantic HTML, ARIA patterns, and keyboard focus audits.
 * **[break-ui](skills/break-ui/SKILL.md)** `[User Workflow]` — Stress-testing UI layouts with adversarial edge-case data (long names, RTL, missing images, extreme overflows).
-* **[unslop](skills/unslop/SKILL.md)** `[Proactive Standard]` — Stripping generic template styling, visual bloat, and AI-cliché copy from existing interfaces.
+* **[unslop](skills/unslop/SKILL.md)** `[Proactive Standard]` — Stripping generic AI tells, visual bloat, and template chrome across 9 ordered craft passes (includes merged design-studio direction rules).
 * **[theme-factory](skills/theme-factory/SKILL.md)** `[User Workflow]` — Multi-theme palette & typography styling toolkit for HTML pages, decks, and documents.
 
 ### 6. Development Lifecycle, Git, Ops & Diagnostics (13)
@@ -125,10 +124,9 @@ WEB-LLM-SKILLS/
 * **[pptx](skills/pptx/SKILL.md)** `[User Workflow]` — PowerPoint slide creation, master layouts, visual QA thumbnails, and XML validation.
 * **[xlsx](skills/xlsx/SKILL.md)** `[User Workflow]` — Excel spreadsheet modeling, dynamic formulas, LibreOffice recalculation, and formatting.
 
-### 9. Communication, Productivity, Ideation & Strategy (9)
-* **[aside](skills/aside/SKILL.md)** `[User Workflow]` — Answering mid-task side questions cleanly without derailing or losing active workflow state.
+### 9. Communication, Productivity, Ideation & Strategy (8)
+* **[aside](skills/aside/SKILL.md)** `[User Workflow]` — Answering mid-task side questions read-only without derailing or losing active workflow state.
 * **[jira](skills/jira/SKILL.md)** `[User Workflow]` — Fetching Jira tickets, deriving acceptance criteria/tests, commenting, and transitioning statuses via MCP/REST.
-* **[chief-of-staff](skills/chief-of-staff/SKILL.md)** `[User Workflow]` — 4-tier multi-channel message triage, reply drafting, and scheduling follow-through workflows.
 * **[marketing-campaign](skills/marketing-campaign/SKILL.md)** `[User Workflow]` — End-to-end marketing positioning, landing copy, email sequences, social posts, ad variants, and calendars.
 * **[doc-coauthoring](skills/doc-coauthoring/SKILL.md)** `[User Workflow]` — Three-stage collaborative document drafting with blind-spot reader verification.
 * **[internal-comms](skills/internal-comms/SKILL.md)** `[User Workflow]` — 3P status updates, incident reports, engineering memos, and leadership briefings.

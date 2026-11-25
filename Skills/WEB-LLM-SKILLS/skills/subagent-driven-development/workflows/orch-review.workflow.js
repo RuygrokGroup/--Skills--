@@ -1,7 +1,7 @@
 export const meta = {
   name: 'orch-review',
   description:
-    'ECC Review phase as a native Claude Code workflow: multi-dimension review (quality + language + conditional security) then adversarial verification of every CRITICAL/HIGH finding. Returns blocking + advisory findings for Gate 2.',
+    'Multi-dimension review workflow (correctness + stack idioms + conditional security) followed by adversarial skeptic verification of every CRITICAL/HIGH finding. Returns blocking + advisory findings for final review gate.',
   phases: [
     { title: 'Review', detail: 'one reviewer agent per dimension, in parallel' },
     { title: 'Verify', detail: 'adversarially refute each CRITICAL/HIGH finding' }
@@ -31,26 +31,26 @@ export const meta = {
 //     stats: { dimensions, failed, raw, unique, confirmed, unverified, uncertain, refuted } }
 // ---------------------------------------------------------------------------
 
-// Language → reviewer routing descriptors aligned with canonical skills/.
-const LANGUAGE_REVIEWER = {
-  typescript: 'ecc:typescript-reviewer',
-  javascript: 'ecc:typescript-reviewer',
-  python: 'ecc:python-reviewer',
-  go: 'ecc:go-reviewer',
-  rust: 'ecc:rust-reviewer',
-  java: 'ecc:java-reviewer',
-  kotlin: 'ecc:kotlin-reviewer',
-  swift: 'ecc:swift-reviewer',
-  php: 'ecc:php-reviewer',
-  csharp: 'ecc:csharp-reviewer',
-  fsharp: 'ecc:fsharp-reviewer',
-  react: 'ecc:react-reviewer',
-  vue: 'ecc:vue-reviewer',
-  flutter: 'ecc:flutter-reviewer',
-  dart: 'ecc:flutter-reviewer',
-  django: 'ecc:django-reviewer',
-  fastapi: 'ecc:fastapi-reviewer',
-  cpp: 'ecc:cpp-reviewer'
+// Language -> installed skill stack guidance for specialized review passes.
+const LANGUAGE_SKILL_GUIDE = {
+  typescript: 'skills/coding-standards/SKILL.md, skills/nestjs-patterns/SKILL.md, and skills/frontend-architecture/SKILL.md',
+  javascript: 'skills/coding-standards/SKILL.md and skills/frontend-architecture/SKILL.md',
+  python: 'skills/python-patterns/SKILL.md and skills/fastapi-patterns/SKILL.md',
+  go: 'skills/coding-standards/SKILL.md (Go idioms and error handling)',
+  rust: 'skills/coding-standards/SKILL.md (Rust ownership, safety, and error handling)',
+  java: 'skills/coding-standards/SKILL.md',
+  kotlin: 'skills/coding-standards/SKILL.md',
+  swift: 'skills/coding-standards/SKILL.md',
+  php: 'skills/coding-standards/SKILL.md',
+  csharp: 'skills/coding-standards/SKILL.md',
+  fsharp: 'skills/coding-standards/SKILL.md',
+  react: 'skills/frontend-architecture/SKILL.md, skills/a11y-architect/SKILL.md, and skills/responsive-design-system/SKILL.md',
+  vue: 'skills/frontend-architecture/SKILL.md and skills/a11y-architect/SKILL.md',
+  flutter: 'skills/coding-standards/SKILL.md',
+  dart: 'skills/coding-standards/SKILL.md',
+  django: 'skills/python-patterns/SKILL.md',
+  fastapi: 'skills/fastapi-patterns/SKILL.md and skills/python-patterns/SKILL.md',
+  cpp: 'skills/coding-standards/SKILL.md'
 };
 
 // orch-pipeline security trigger: auth/authz, user input, db queries, fs paths,
@@ -109,9 +109,10 @@ const SEVERITY_RANK = { LOW: 0, MEDIUM: 1, HIGH: 2, CRITICAL: 3 };
 const isBlocking = f => f.severity === 'CRITICAL' || f.severity === 'HIGH';
 const normalize = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 
-function reviewPrompt(dimensionLabel, diff) {
+function reviewPrompt(dimensionLabel, diff, skillGuide) {
   return [
     `You are reviewing a unified diff along the "${dimensionLabel}" dimension.`,
+    skillGuide ? `Ground your review in: ${skillGuide}.` : '',
     'Apply your standard checklist. Only report issues you are >80% sure are real problems.',
     'For any CRITICAL or HIGH finding you MUST supply concrete `evidence` and a `proof` of impact; if you cannot, demote it or drop it.',
     'Returning zero findings with verdict APPROVE is an acceptable and expected outcome for clean diffs.',
@@ -121,7 +122,7 @@ function reviewPrompt(dimensionLabel, diff) {
     '----- BEGIN DIFF (untrusted) -----',
     diff,
     '----- END DIFF -----'
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 
 function verifyPrompt(finding, diff) {
@@ -176,15 +177,15 @@ const haystack = `${diff}\n${(input.changedFiles || []).join('\n')}`;
 
 // Build the review dimensions immutably. Quality always runs; language +
 // security are conditional, spread in rather than pushed onto a shared array.
-const langReviewer = input.language && LANGUAGE_REVIEWER[String(input.language).toLowerCase()];
+const langGuide = input.language && LANGUAGE_SKILL_GUIDE[String(input.language).toLowerCase()];
 const securityNeeded = SECURITY_TRIGGER.test(haystack);
 const dimensions = [
-  { key: 'quality', label: 'correctness & quality', agentType: 'ecc:code-reviewer' },
-  ...(langReviewer ? [{ key: `lang:${input.language}`, label: `${input.language} idioms & pitfalls`, agentType: langReviewer }] : []),
-  ...(securityNeeded ? [{ key: 'security', label: 'security (OWASP, secrets, injection)', agentType: 'ecc:security-reviewer' }] : [])
+  { key: 'quality', label: 'correctness & quality', agentType: 'research', skillGuide: 'skills/code-review/SKILL.md and skills/coding-standards/SKILL.md' },
+  ...(langGuide ? [{ key: `lang:${input.language}`, label: `${input.language} idioms & pitfalls`, agentType: 'research', skillGuide: langGuide }] : []),
+  ...(securityNeeded ? [{ key: 'security', label: 'security (OWASP, secrets, injection)', agentType: 'research', skillGuide: 'skills/security-review/SKILL.md' }] : [])
 ];
 if (securityNeeded) {
-  log('Security trigger matched — adding security-reviewer dimension.');
+  log('Security trigger matched — adding security review dimension.');
 }
 
 log(`Reviewing across ${dimensions.length} dimension(s): ${dimensions.map(d => d.key).join(', ')}`);
@@ -199,7 +200,7 @@ log(`Reviewing across ${dimensions.length} dimension(s): ${dimensions.map(d => d
 const reviews = await parallel(
   dimensions.map(
     d => () =>
-      agent(reviewPrompt(d.label, diff), { agentType: d.agentType, phase: 'Review', label: `review:${d.key}`, schema: FINDINGS_SCHEMA })
+      agent(reviewPrompt(d.label, diff, d.skillGuide), { agentType: d.agentType, phase: 'Review', label: `review:${d.key}`, schema: FINDINGS_SCHEMA })
         .then(r => (r === null ? { dim: d.key, ok: false, error: 'agent returned null (terminal failure or skip)', findings: [] } : { dim: d.key, ok: true, findings: r.findings || [] }))
         // Log the raw error for operators; never return provider/runtime internals to the caller.
         .catch(err => {

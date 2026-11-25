@@ -1,18 +1,18 @@
 ---
 name: postgres-patterns
-description: "PostgreSQL patterns & schema/query review specialist: indexing (B-tree/GIN/BRIN/partial/covering), Supabase RLS optimization, migrations, EXPLAIN ANALYZE diagnostics, concurrency/SKIP LOCKED, and connection pooling."
+description: "PostgreSQL patterns & schema/query review specialist: indexing (B-tree/GIN/BRIN/partial/covering), Neon Postgres & Drizzle ORM pooling/migrations, multi-tenant RLS optimization, EXPLAIN ANALYZE diagnostics, and concurrency/SKIP LOCKED."
 metadata:
   invocation: proactive-model
 ---
 
 # PostgreSQL Patterns & Database Review
 
-Query optimization, schema design, Row Level Security (RLS), concurrency safety, and pre-merge SQL review incorporating Supabase PostgreSQL best practices.
+Query optimization, schema design, Row Level Security (RLS), concurrency safety, and pre-merge SQL review tailored for **Neon Postgres + Drizzle ORM** while applicable to any PostgreSQL deployment.
 
 ## When to Activate
 - Writing SQL queries, Drizzle/Prisma/SQLAlchemy schemas, or database migrations
 - Reviewing database changes (`EXPLAIN ANALYZE`, indexing, lock contention, N+1 queries)
-- Designing multi-tenant Row Level Security (RLS) policies or worker queues (`SKIP LOCKED`)
+- Designing multi-tenant Row Level Security (RLS) policies, Neon pooled connections, or worker queues (`SKIP LOCKED`)
 
 ## Schema, Index & Review Checklist
 
@@ -24,7 +24,7 @@ Query optimization, schema design, Row Level Security (RLS), concurrency safety,
    - Use `bigint` / UUIDv7 (or `IDENTITY`) for PKs, `text` over arbitrary `varchar(255)`, `timestamptz` over bare `timestamp`, `numeric` for money, `boolean` for flags, `lowercase_snake_case` identifiers.
    - Define explicit `PK`, `FK ... ON DELETE`, `NOT NULL`, and `CHECK` constraints.
 3. **Security & Concurrency (`CRITICAL`):**
-   - Enable RLS on multi-tenant tables wrapping auth checks as `(SELECT auth.uid())`, and index policy filter columns.
+   - Enable RLS on multi-tenant tables wrapping session context once per statement as `(SELECT current_setting('app.current_tenant_id', true))` (or `(SELECT auth.uid())` if on Supabase), and index policy filter columns.
    - Never run `SELECT *` in hot endpoints or grant `GRANT ALL` to app roles (`REVOKE ALL ON SCHEMA public FROM public`).
    - Keep transactions short (never hold row locks across network/API calls); lock rows deterministically (`ORDER BY id FOR UPDATE`) and use multi-row batch `INSERT` / `COPY`.
 
@@ -78,10 +78,10 @@ CREATE INDEX idx ON users (email) WHERE deleted_at IS NULL;
 -- Smaller index, only includes active users
 ```
 
-**RLS Policy (Optimized):**
+**RLS Policy (Optimized Session Context):**
 ```sql
-CREATE POLICY policy ON orders
-  USING ((SELECT auth.uid()) = user_id);  -- Wrap in SELECT!
+CREATE POLICY tenant_orders_policy ON orders
+  USING (tenant_id = (SELECT current_setting('app.current_tenant_id', true))::uuid);  -- Wrap current_setting / auth helper in SELECT!
 ```
 
 **UPSERT:**

@@ -119,6 +119,9 @@ function validate(meta, folder) {
   return errs;
 }
 function buildIndex({ quiet = false } = {}) {
+  if (!fs.existsSync(DIR)) {
+    return { version: 2, generated: new Date().toISOString(), count: 0, dealt: 0, kinds: {}, pages: PAGES, budget: BUDGET, moments: [], unbundled: true };
+  }
   const dirs = fs.readdirSync(DIR, { withFileTypes: true }).filter(d => d.isDirectory() && !d.name.startsWith('_')).map(d => d.name).sort();
   const moments = [], problems = [];
   for (const id of dirs) {
@@ -258,6 +261,12 @@ export function deal(moments, { count = 1, seed, history = [], exclude = [], kin
 }
 function cmdPick(a) {
   const idx = readIndex();
+  if (idx.unbundled || !idx.moments.length) {
+    const note = 'moments: optional assets/moments kit is not bundled; skipping creative moment deal';
+    if (a.json) console.log(JSON.stringify({ seed: null, page: a.page || a.type || null, unbundled: true, picks: [], notes: [note] }));
+    else console.log(note);
+    return;
+  }
   const count = Math.max(1, Math.min(2, +(a.count || 1)));
   const pg = pageKind(a.page || a.type);
   if (!pg) die(`pick: pass --page <kind>, one of ${PAGES.join(', ')} (SKILL.md section 1). Every kind gets one moment, two on a long page.`);
@@ -321,7 +330,18 @@ function cmdGallery() {
 
 /* ------------------------------------------------------------------ shoot */
 function findChrome() {
-  const c = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'];
+  const c = [
+    process.env.CHROME_PATH,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ];
   const f = c.find(p => p && fs.existsSync(p));
   if (!f) throw new Error('no Chrome found (set CHROME_PATH)');
   return f;

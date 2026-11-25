@@ -204,7 +204,7 @@ export function calculateDiscount(amount: number, percentage: number): number {
 
 ---
 
-## Deep Reference Walkthrough
+## Deep Reference & Companion Standards
 
-For complete before-and-after case studies across Python, TypeScript, and diff architectures, see the detailed reference document:
-- [Karpathy Guidelines: 9 Real-World Case Studies](references/examples.md)
+- **9 Real-World Case Studies (Python, TypeScript, Diff Discipline):** [references/examples.md](references/examples.md)
+- **Technical Engineering & Cross-Language Standards (Validation, Errors, Concurrency, Git/CI):** Defer technical implementation standards to `coding-standards` while `karpathy-guidelines` governs behavioral discipline above.

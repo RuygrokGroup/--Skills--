@@ -59,11 +59,11 @@ Action: Call the resolve-library-id tool (e.g. mcp__context7__resolve-library-id
 
 Output: Concise steps plus a code block for `middleware.ts` (or equivalent) from the docs.
 
-### Example: API usage
+### Example: ORM & Query Usage
 
-Input: "What are the Supabase auth methods?"
+Input: "How do Drizzle ORM Postgres transactions handle rollbacks?"
 
-Action: Call the resolve-library-id tool with libraryName "Supabase", query "Supabase auth methods"; then call the query-docs tool with the chosen libraryId; list methods and show minimal examples from docs.
+Action: Call the resolve-library-id tool with libraryName "Drizzle ORM", query "Postgres transactions rollback"; then call the query-docs tool with the chosen libraryId; summarize usage and show minimal verified examples from docs.
 
-Output: List of auth methods with short code examples and a note that details are from current Supabase docs.
+Output: List of transaction guarantees with short code examples grounded directly in current Drizzle ORM docs.
 

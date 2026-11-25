@@ -40,7 +40,7 @@ The **On-Disk Progress Ledger** (`progress.md`) provides a physical, zero-token-
 - **Task Slice:** Task-3 specification from docs/plans/YYYY-MM-DD-feature-name.md#L45-L68
 - **Context Boundaries:** Touch only `src/api/v1/auth.*`. Do not modify migrations or core auth service.
 - **Verification Command:** `npm test -- src/api/v1/auth.controller.test.ts`
-- **Resumption Command:** `/plan --resume`
+- **Resumption Workflow:** Re-load via `executing-plans` or `subagent-driven-development` from `progress.md`
 ```
 
 ---

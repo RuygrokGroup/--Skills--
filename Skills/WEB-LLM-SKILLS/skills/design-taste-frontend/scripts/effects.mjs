@@ -325,6 +325,7 @@ async function publish(a) {
   if (/(href|src)="\.\.\//.test(page)) die('publish: the page still points at ../ outside the assets block');
 
   fs.mkdirSync(out, { recursive: true });
+  const activeParts = PUBLISH_PARTS.filter(part => fs.existsSync(path.join(ASSETS, part)));
   // a fresh copy each time; screenshots in shots/ stay
   for (const n of ['index.html', 'files.json', ...PUBLISH_PARTS]) fs.rmSync(path.join(out, n), { recursive: true, force: true });
   const files = [];
@@ -335,9 +336,8 @@ async function publish(a) {
     if (rel !== 'index.html') files.push(rel);
   };
   put('index.html', page);
-  for (const part of PUBLISH_PARTS) {
+  for (const part of activeParts) {
     const src = path.join(ASSETS, part);
-    if (!fs.existsSync(src)) die(`publish: assets/${part} is missing`);
     const list = fs.statSync(src).isDirectory() ? walk(src).map(f => `${part}/${f}`) : [part];
     for (const rel of list) {
       if (!PUBLISH_EXT.has(path.extname(rel).toLowerCase())) continue;

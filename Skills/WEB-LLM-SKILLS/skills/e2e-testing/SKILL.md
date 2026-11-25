@@ -292,50 +292,46 @@ jobs:
 - Traces: artifacts/*.zip
 ```
 
-## Wallet / Web3 Testing
+## Authenticated Session Testing (`WorkOS` / Cookie Storage State)
 
 ```typescript
-test('wallet connection', async ({ page, context }) => {
-  // Mock wallet provider
-  await context.addInitScript(() => {
-    window.ethereum = {
-      isMetaMask: true,
-      request: async ({ method }) => {
-        if (method === 'eth_requestAccounts')
-          return ['0x1234567890123456789012345678901234567890']
-        if (method === 'eth_chainId') return '0x1'
-      }
-    }
-  })
+// Reuse authenticated browser context rather than logging in before every spec
+test('authenticated dashboard access', async ({ page, context }) => {
+  await context.addCookies([
+    {
+      name: 'wos-session',
+      value: process.env.TEST_WORKOS_SESSION ?? 'test-sealed-session',
+      domain: 'localhost',
+      path: '/',
+      httpOnly: true,
+      sameSite: 'Lax',
+    },
+  ]);
 
-  await page.goto('/')
-  await page.locator('[data-testid="connect-wallet"]').click()
-  await expect(page.locator('[data-testid="wallet-address"]')).toContainText('0x1234')
-})
+  await page.goto('/dashboard');
+  await expect(page.locator('[data-testid="org-switcher"]')).toBeVisible();
+});
 ```
 
-## Financial / Critical Flow Testing
+## Critical Mutation & Upload Flow Testing
 
 ```typescript
-test('trade execution', async ({ page }) => {
-  // Skip on production — real money
-  test.skip(process.env.NODE_ENV === 'production', 'Skip on production')
+test('project upload and billing checkout submission', async ({ page }) => {
+  // Skip destructive billing tests against live production
+  test.skip(process.env.NODE_ENV === 'production', 'Skip destructive flow in production');
 
-  await page.goto('/markets/test-market')
-  await page.locator('[data-testid="position-yes"]').click()
-  await page.locator('[data-testid="trade-amount"]').fill('1.0')
+  await page.goto('/projects/new');
+  await page.locator('[data-testid="project-name"]').fill('Q4 Analytics');
+  await page.locator('[data-testid="asset-upload"]').setInputFiles('tests/fixtures/sample.pdf');
 
-  // Verify preview
-  const preview = page.locator('[data-testid="trade-preview"]')
-  await expect(preview).toContainText('1.0')
+  await Promise.all([
+    page.waitForResponse(
+      (resp) => resp.url().includes('/api/projects') && resp.status() === 201,
+      { timeout: 15000 }
+    ),
+    page.locator('[data-testid="create-project"]').click(),
+  ]);
 
-  // Confirm and wait for blockchain
-  await page.locator('[data-testid="confirm-trade"]').click()
-  await page.waitForResponse(
-    resp => resp.url().includes('/api/trade') && resp.status() === 200,
-    { timeout: 30000 }
-  )
-
-  await expect(page.locator('[data-testid="trade-success"]')).toBeVisible()
-})
+  await expect(page.locator('[data-testid="project-ready"]')).toBeVisible();
+});
 ```

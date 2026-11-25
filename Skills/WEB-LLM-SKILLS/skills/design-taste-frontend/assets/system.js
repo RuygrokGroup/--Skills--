@@ -577,8 +577,12 @@ function guards() {
    holds a [data-moment]; data-ready waits for them. mount is idempotent, so nothing mounts twice. */
 async function moments() {
   if (!document.querySelector('[data-moment]')) return;
-  const m = await import(new URL('moments/moments.js', HERE).href);
-  await m.ready;
+  try {
+    const m = await import(new URL('moments/moments.js', HERE).href);
+    await m.ready;
+  } catch (e) {
+    console.warn('system.js: optional moments module unavailable', e);
+  }
 }
 
 function init() {

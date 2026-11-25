@@ -485,7 +485,8 @@ const LAYOUT_FIX = {
 
 // two house rules the checker only WARNs (its own kit demos carry neither) and the gate holds: every hero enters
 // once on load, and every page deals a moment (SKILL.md house rules 5 and 8)
-const HELD = new Set(['hero-enter', 'moment-none']);
+const HAS_MOMENTS_KIT = fs.existsSync(path.join(ASSETS_ROOT, 'moments', 'index.json'));
+const HELD = new Set(HAS_MOMENTS_KIT ? ['hero-enter', 'moment-none'] : ['hero-enter']);
 async function browserChecks(target, proj, opts, gateDir) {
   const res = { fails: [], warns: [], crashed: [], seconds: {} };
   // 390 always, the quick look too (the phone is where sections run into each other); the 320 pass (overflow, collide, tap-size) comes with it

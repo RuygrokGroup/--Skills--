@@ -1,6 +1,6 @@
 ---
 name: website-seo-system
-description: "Build-time SEO standard and technical SEO audit checklist for public websites & Next.js apps: metadata, sitemap.ts, robots.ts, JSON-LD, canonicals, Core Web Vitals (LCP <=2.5s, INP <=200ms, CLS <=0.1), and gtag.js preservation. DO NOT trigger for backend APIs, DB schemas, or private apps."
+description: "Build-time SEO standard and technical SEO audit checklist for public websites & Next.js apps: metadata, sitemap.ts, robots.ts, JSON-LD, canonicals, Core Web Vitals (LCP under 2.5s, INP under 200ms, CLS under 0.1), and gtag.js preservation. DO NOT trigger for backend APIs, DB schemas, or private apps."
 metadata:
   invocation: proactive-model
 ---
@@ -128,10 +128,12 @@ Inject structured data directly inside React Server Components without hydration
 ```tsx
 // components/seo/JsonLd.tsx
 export function JsonLd({ schema }: { schema: Record<string, unknown> }) {
+  // Escape '<' so closing script sequences inside dynamic fields cannot trigger XSS.
+  const serialized = JSON.stringify(schema).replace(/</g, '\\u003c');
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: serialized }}
     />
   );
 }

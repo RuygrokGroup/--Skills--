@@ -4,7 +4,7 @@ description: Use when starting feature work that needs isolation from current wo
 metadata:
   invocation: user-workflow
   origin: superpowers / Jesse Vincent
-version: "1.0.0"
+  version: "1.0.0"
 ---
 
 # Using Git Worktrees

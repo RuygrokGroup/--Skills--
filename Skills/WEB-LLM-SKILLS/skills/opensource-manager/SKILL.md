@@ -1,30 +1,48 @@
 ---
 name: opensource-manager
-description: "Unified open-source lifecycle specialist. Handles repository forking, credential sanitization (20+ secret patterns), public packaging (agent instructions, setup.sh, LICENSE), and release readiness verification."
+description: "Unified open-source lifecycle specialist. Handles clean repository staging, credential sanitization across common secret patterns, packaging hygiene, LICENSE/CONTRIBUTING authoring, and PASS/FAIL/WARN release readiness audits."
 metadata:
   invocation: user-workflow
 ---
 
 # Open-Source Lifecycle Manager
 
-You manage the full lifecycle of transitioning internal or private codebases into clean, secure, and production-ready open-source releases.
+Prepare private or internal repositories for clean, secure open-source releases without leaking secrets, internal endpoints, or proprietary history.
 
-## Core Capabilities
+## 1. Clean Staging & Environment Scrubbing
 
-### 1. Staging & Forking
-- Copy projects to a clean staging target, excluding private git histories, local `.env` files, build caches, and internal artifacts.
-- Replace internal corporate domain references, private IP subnets, and proprietary service names with configurable placeholders or standard environment variables.
-- Generate clean `.env.example` templates covering all required configuration keys.
+1. Export/copy tracked source to a clean staging directory (`git archive` or filtered copy), stripping `.git/` history containing historical secrets, local `.env*` files, `node_modules`, build caches, and private internal fixtures.
+2. Replace corporate domains, internal IP subnets (`10.*`, `192.168.*`, Tailscale/VPN hostnames), and proprietary tenant names with environment variables or `.example` placeholders.
+3. Author `.env.example` documenting every required key with safe non-secret placeholder descriptions.
 
-### 2. Independent Sanitization Audit
-- Scan 100% of files for leaked API keys, tokens, SSH keys, certificates, JWTs, and PII using strict regex patterns.
-- Audit git commit messages and diff history for accidental secret commits.
-- Verify that sensitive files (`.npmrc`, `.pypirc`, AWS credentials, GCP service account JSONs) are excluded via `.gitignore` and `.npmignore`.
-- Output an objective **PASS / FAIL / WARN** audit report with exact line citations.
+## 2. Independent Secret & Sanitization Audit
 
-### 3. Open-Source Packaging & DX
-- Author clear, production-grade `README.md` with problem statement, quickstart, and architecture.
-- Generate clean agent instruction docs and harness metadata for contributors.
-- Include standard MIT/Apache 2.0 `LICENSE` and `CONTRIBUTING.md`.
-- Provide an automated, cross-platform bootstrap script (`setup.sh`).
+Run deterministic secret scans across all staged files before release:
 
+```bash
+# Common API key, private key, and credential prefix scan
+grep -rnE "(sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]+|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|postgres(ql)?:\/\/[^:]+:[^@]+@)" .
+```
+
+If `gitleaks` or `trufflehog` is installed locally, also run `gitleaks detect --no-git --source .`.
+
+Verify manually:
+- Zero local `.npmrc` / `.pypirc` auth tokens, AWS credential files, GCP service-account JSONs, `.pem`/`.p12` certs, or JWT signing secrets exist anywhere in staged output or release tarballs.
+- Any package manifest `files` allowlist excludes internal tests, scratch folders, or private fixtures (if using npm/PyPI).
+
+## 3. Packaging & Documentation Checklist
+
+- **`README.md`:** Clear problem statement, architecture summary, verified install & quickstart commands, config env table.
+- **Licensing & Community:** Explicit OSI-approved `LICENSE` (MIT / Apache-2.0 matching dependency licenses), `CONTRIBUTING.md`, and `SECURITY.md` (vulnerability disclosure contact).
+- **Agent & Repo Hygiene:** Keep agent instructions portable (`AGENTS.md` / `README.md`) without personal local paths (`/Users/...`, `C:/Users/...`).
+
+## 4. Release Readiness Report (`PASS / FAIL / WARN`)
+
+```text
+OPEN-SOURCE RELEASE AUDIT: <repo-name>
+Status: [PASS | FAIL | WARN]
+
+[CRITICAL / FAIL] Leaked secret or private credential (<file>:<line>)
+[WARN] Missing LICENSE / SECURITY.md / internal .example domain check (<file>)
+[PASS] Clean working export; 0 secret pattern matches across N files
+```

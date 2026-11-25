@@ -5,36 +5,36 @@ metadata:
   invocation: user-workflow
 ---
 
-# Jira Command
+# Jira Integration Workflow
 
-Interact with Jira tickets directly from your workflow — fetch tickets, analyze requirements, add comments, and transition status.
+Interact with Jira tickets directly from your workflow — fetch tickets, analyze requirements, add comments, and transition status via Jira MCP or REST API.
 
-## Usage
+## Trigger Modes
 
+```text
+get <TICKET-KEY>          # Fetch and analyze a ticket
+comment <TICKET-KEY>      # Add a progress comment
+transition <TICKET-KEY>   # Change ticket status
+search <JQL>              # Search issues with JQL
 ```
-/jira get <TICKET-KEY>          # Fetch and analyze a ticket
-/jira comment <TICKET-KEY>      # Add a progress comment
-/jira transition <TICKET-KEY>   # Change ticket status
-/jira search <JQL>              # Search issues with JQL
-```
 
-## What This Command Does
+## What This Workflow Does
 
 1. **Get & Analyze** — Fetch a Jira ticket and extract requirements, acceptance criteria, test scenarios, and dependencies
 2. **Comment** — Add structured progress updates to a ticket
 3. **Transition** — Move a ticket through workflow states (To Do → In Progress → Done)
 4. **Search** — Find issues using JQL queries
 
-## How It Works
+## Operations
 
-### `/jira get <TICKET-KEY>`
+### 1. Get & Analyze Ticket (`<TICKET-KEY>`)
 
 1. Fetch the ticket from Jira (via MCP `jira_get_issue` or REST API)
 2. Extract all fields: summary, description, acceptance criteria, priority, labels, linked issues
 3. Optionally fetch comments for additional context
 4. Produce a structured analysis:
 
-```
+```text
 Ticket: PROJ-1234
 Summary: [title]
 Status: [status]
@@ -57,23 +57,23 @@ Dependencies:
 - [linked issues, APIs, services]
 
 Recommended Next Steps:
-- /plan to create implementation plan
-- `tdd-workflow` skill to implement with tests first
+- Apply `writing-plans` to create an implementation plan
+- Apply `tdd-workflow` skill to implement with tests first
 ```
 
-### `/jira comment <TICKET-KEY>`
+### 2. Add Progress Comment (`<TICKET-KEY>`)
 
-1. Summarize current session progress (what was built, tested, committed)
+1. Summarize current session progress (what was built, tested, verified)
 2. Format as a structured comment
 3. Post to the Jira ticket
 
-### `/jira transition <TICKET-KEY>`
+### 3. Transition Ticket Status (`<TICKET-KEY>`)
 
 1. Fetch available transitions for the ticket
 2. Show options to user
 3. Execute the selected transition
 
-### `/jira search <JQL>`
+### 4. Search Issues (`<JQL>`)
 
 1. Execute the JQL query against Jira
 2. Return a summary table of matching issues
@@ -94,14 +94,14 @@ export JIRA_API_TOKEN="your-api-token"
 
 If credentials are missing, stop and direct the user to set them up.
 
-## Integration with Other Commands
+## Integration with Other Skills
 
 After analyzing a ticket:
-- Use `/plan` to create an implementation plan from the requirements
-- Use the `tdd-workflow` skill to implement with test-driven development
-- Use `/code-review` after implementation
-- Use `/jira comment` to post progress back to the ticket
-- Use `/jira transition` to move the ticket when work is complete
+- Use `writing-plans` to create an implementation plan from the requirements
+- Use `tdd-workflow` to implement with test-driven development
+- Use `code-review` after implementation
+- Post a summary comment back to the ticket when ready for review
+- Transition the ticket status when work is complete
 
 ## Related
 
