@@ -1,6 +1,7 @@
 ---
 name: session-learning
 description: "Extract reusable engineering patterns, workarounds, and debugging insights from the current session, evaluate overlap/quality before persisting as a skill, and export portable instincts."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

@@ -1,6 +1,6 @@
 ---
 name: responsive-design-system
-description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces 4-tier breakpoint geometry (Mobile up to 768px, Tablet 768-1024px, Laptop 1024-1920px, Desktop above 1920px), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs, database schemas, systems services, or CLI tools."
+description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces standard responsive breakpoint geometry (Mobile <768px, Tablet md:768px, Laptop lg:1024px, Desktop xl:1280px+), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs, database schemas, systems services, or CLI tools."
 metadata:
   invocation: proactive-model
   origin: Frontend-Extra-Skills
@@ -33,14 +33,14 @@ All UI, component, and layout work must adhere to this responsive design system.
 
 ## 2. Breakpoint Geometry & Classification
 
-The platform recognizes exactly four intentional screen categories. Do not invent arbitrary ad-hoc breakpoints.
+The platform aligns directly with standard Tailwind CSS responsive breakpoints to eliminate configuration collisions and ensure seamless portability across UI codebases:
 
-| Device Tier | Viewport Width Range | Target Devices | Base Media Query |
-| :--- | :--- | :--- | :--- |
-| **Mobile** | `width <= 768px` | Smartphones, portrait phablets | Default (Base styles) |
-| **Tablet** | `768px < width <= 1024px` | iPads, Android tablets, small foldables | `@media (min-width: 769px)` |
-| **Laptop** | `1024px < width <= 1920px` | Laptops, desktop monitors, MacBooks | `@media (min-width: 1025px)` |
-| **Desktop** | `width > 1920px` | 4K monitors, ultra-wide displays | `@media (min-width: 1921px)` |
+| Device Tier | Viewport Width Range | Target Devices | Base Media Query | Tailwind Prefix |
+| :--- | :--- | :--- | :--- | :--- |
+| **Mobile** | `width < 768px` | Smartphones, portrait phablets | Default (Base styles) | (none / base) |
+| **Tablet** | `768px <= width < 1024px` | iPads, Android tablets, foldables | `@media (min-width: 768px)` | `md:` |
+| **Laptop** | `1024px <= width < 1280px` | Laptops, small desktop monitors | `@media (min-width: 1024px)` | `lg:` |
+| **Desktop** | `width >= 1280px` | Desktop displays, 4K monitors | `@media (min-width: 1280px)` | `xl:` / `2xl:` |
 
 ---
 
@@ -51,7 +51,7 @@ Start with mobile base styles. Mobile is never an afterthought or a scaled-down 
 ```css
 /* [GOOD] Mobile-first CSS progressive enhancement */
 
-/* 1. Base styles apply to Mobile (width <= 768px) */
+/* 1. Base styles apply to Mobile (width < 768px) */
 .content-grid {
   display: flex;
   flex-direction: column;
@@ -59,8 +59,8 @@ Start with mobile base styles. Mobile is never an afterthought or a scaled-down 
   padding-inline: 1rem;
 }
 
-/* 2. Progressive enhancement for Tablet (769px - 1024px) */
-@media (min-width: 769px) {
+/* 2. Progressive enhancement for Tablet (768px - 1023px) */
+@media (min-width: 768px) {
   .content-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -69,51 +69,38 @@ Start with mobile base styles. Mobile is never an afterthought or a scaled-down 
   }
 }
 
-/* 3. Progressive enhancement for Laptop (1025px - 1920px) */
-@media (min-width: 1025px) {
+/* 3. Progressive enhancement for Laptop (1024px - 1279px) */
+@media (min-width: 1024px) {
   .content-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     padding-inline: 3rem;
-    max-width: 90rem;
+    max-width: 80rem;
     margin-inline: auto;
   }
 }
 
-/* 4. Progressive enhancement for Ultra-wide Desktop (> 1920px) */
-@media (min-width: 1921px) {
+/* 4. Progressive enhancement for Desktop (>= 1280px) */
+@media (min-width: 1280px) {
   .content-grid {
     grid-template-columns: repeat(4, 1fr);
-    max-width: 110rem;
+    max-width: 90rem;
   }
 }
 ```
 
 ---
 
-## 4. Tailwind CSS Configuration & Token Mappings
+## 4. Tailwind CSS Configuration & Standard Utility Mappings
 
-In Tailwind CSS projects (e.g., Next.js, Vite), configure custom screen tokens or map to Tailwind utilities with strict consistency:
+In Tailwind CSS projects (e.g., Next.js, Vite), use standard Tailwind screen tokens (`md:`, `lg:`, `xl:`, `2xl:`) to maintain harmony across skills and eliminate ad-hoc custom prefixes:
 
-```typescript
-// tailwind.config.ts / @theme configuration
-export default {
-  theme: {
-    screens: {
-      tablet: '769px',    // Tablet breakpoint (769px+)
-      laptop: '1025px',   // Laptop breakpoint (1025px+)
-      desktop: '1921px',  // Ultra-wide Desktop breakpoint (1921px+)
-    },
-  },
-};
-```
-
-### Tailwind Class Usage:
 ```tsx
-// [GOOD] Declarative responsive layout with Tailwind
-<div className="flex flex-col gap-4 p-4 tablet:grid tablet:grid-cols-2 tablet:gap-6 laptop:grid-cols-3 laptop:gap-8 desktop:grid-cols-4 max-w-7xl mx-auto">
+// [GOOD] Declarative responsive layout with standard Tailwind utilities
+<div className="flex flex-col gap-4 p-4 md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8 xl:grid-cols-4 max-w-7xl mx-auto">
   <Card />
 </div>
+```
 ```
 
 ---

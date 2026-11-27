@@ -1,6 +1,7 @@
 ---
 name: docs-and-codemaps
 description: "Synchronize repository documentation from source-of-truth files (package.json, env templates, schemas, routes) and generate token-lean architectural codemaps under docs/CODEMAPS/."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

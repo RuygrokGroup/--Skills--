@@ -1,6 +1,7 @@
 ---
 name: autonomous-loops
 description: "Operate, monitor, and safely recover bounded autonomous agent loops (sequential, continuous-pr, rfc-dag, infinite) with pre-loop gates, explicit stop conditions, and stall escalation."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

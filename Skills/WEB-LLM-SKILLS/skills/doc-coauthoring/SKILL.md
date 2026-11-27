@@ -1,6 +1,7 @@
 ---
 name: doc-coauthoring
 description: "Collaborative doc co-authoring: 3-stage drafting with Subagent Reader Testing to eliminate blind spots and verify clarity"
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

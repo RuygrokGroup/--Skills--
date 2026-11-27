@@ -1,6 +1,7 @@
 ---
 name: token-compression
 description: "Token compression: high-density, fluff-free responses with zero ceremony and 100% technical fidelity"
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

@@ -2,8 +2,8 @@
 
 The copy layer. `copy.md` holds the rules every page keeps: the five rules, the contacts, nothing
 invented. This file decides what the words say and how they sound, so two pages for two clients never
-read like one writer. Read it at step 2, before the first sentence; `copy-tells.md` and
-`scripts/copy-lint.mjs` check the result at step 6. The other three files: `copy-moves.md` (the move for
+read like one writer. Read it at step 2, before the first sentence; `copy-tells.md`
+checks the result at step 6. The other three files: `copy-moves.md` (the move for
 each part of the page), `copy-registers.md` (the voices to choose from), `copy-tells.md` (what gives
 model copy away).
 
@@ -133,8 +133,7 @@ Read `copy-moves.md` before drafting a whole page.
 
 ## 5. The device budget, per page
 
-None of these is banned; each works once. The problem is using them by default. `copy-lint.mjs`
-counts them: over the budget is a WARN, twice the budget plus one or more is a FAIL (a tic).
+None of these is banned; each works once. The problem is using them by default. Verify against the device budget table: exceeding the budget indicates repetitive AI slop.
 
 | Device | Budget | Note |
 | --- | --- | --- |
@@ -158,14 +157,13 @@ counts them: over the budget is a WARN, twice the budget plus one or more is a F
 
 At step 6, before the gate (which runs the lint again):
 
-1. **Lint:** `node <skill>/scripts/copy-lint.mjs index.html --kind <kind>`. Fix every FAIL. Fix each
-   WARN, or keep it on purpose and say why in the report.
+1. **Copy Audit:** Audit against the budget table and banned tells in `copy-tells.md`. Fix every
+   slop violation.
 2. **A rival's name:** put a rival's name, or the same trade in another town, into the h1, the sub-line
    and each heading. A line that still reads true says nothing about this client: rewrite it from the
    fact sheet.
-3. **Sameness across pages:** when this session built other pages, pass them all to `copy-lint.mjs`
-   at once and read the first headings side by side, and the heading phrases they share. A shared
-   cadence or joke is a tic: break it.
+3. **Sameness across pages:** when this session built other pages, read the first headings side by side,
+   and check the heading phrases they share. A shared cadence or joke is a tic: break it.
 4. **Read it aloud, as the client.** Cut every sentence they would not say about themselves.
 5. **Over-correction:** after the fixes, look for the habit that replaced the one you removed: "rather
    than" multiplying, every sentence a fragment, everything in pairs, a joke deleted and nothing in its

@@ -1,6 +1,7 @@
 ---
 name: writing-plans
 description: "Use when you have requirements, a spec, or an approved feature scope before touching code. Combines the gated 70% confidence interview protocol with bite-sized, contract-bound implementation plans."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

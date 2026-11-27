@@ -14,9 +14,9 @@ Modeled on the minimalist, single-directory architecture of [`obra/superpowers`]
 
 ```text
 WEB-LLM-SKILLS/
-├── README.md       # Master catalog (all 66 skills), usage guides & intake governance
+├── README.md       # Master catalog (all 61 skills), usage guides & intake governance
 ├── LICENSE         # MIT license
-└── skills/         # Single source of truth for all capabilities (66 skills)
+└── skills/         # Single source of truth for all capabilities (61 skills)
     ├── using-skills/           # Master meta-skill (universal AI bootstrapper)
     ├── coding-standards/       # Universal language-agnostic engineering & quality floor guards
     ├── writing-plans/          # Unified gated planning & contract breakdown
@@ -42,7 +42,7 @@ WEB-LLM-SKILLS/
 
 ---
 
-## Master Skills Directory (66 Canonical Skills)
+## Master Skills Directory (61 Canonical Skills)
 
 ### 1. Meta, Discovery & Planning (9)
 * **[using-skills](skills/using-skills/SKILL.md)** `[Proactive Standard]` — Master governance directive (domain-scoped selective loading, trust boundary, mutually-exclusive SDLC routing).
@@ -80,10 +80,10 @@ WEB-LLM-SKILLS/
 
 ### 5. Frontend, Design Systems, UX & SEO (10)
 * **[frontend-architecture](skills/frontend-architecture/SKILL.md)** `[Proactive Standard]` — SSR/SSG/ISR (websites) vs. CSR/SPA (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and mobile ergonomics.
-* **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[Proactive Standard]` — Production design kit, typography/palette dealing, layout geometry, and headless Chrome visual QA scripts.
+* **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[Proactive Standard]` — Production design kit, typography/palette dealing, layout geometry, and native prebuilt CDP visual verification.
 * **[figma-designer](skills/figma-designer/SKILL.md)** `[User Workflow]` — Figma MCP design system rules: two-layer tokens, auto-layout variables, and component variant matrices.
 * **[landing-page-design](skills/landing-page-design/SKILL.md)** `[Proactive Standard]` — Conversion-focused landing page structure, 1:1:1 intent law, proof, and objection handling.
-* **[responsive-design-system](skills/responsive-design-system/SKILL.md)** `[Proactive Standard]` — 4-tier breakpoint geometry, mobile-first enhancement, container queries, and 44x44px touch floors.
+* **[responsive-design-system](skills/responsive-design-system/SKILL.md)** `[Proactive Standard]` — Standard responsive breakpoint geometry, mobile-first enhancement, container queries, and 44x44px touch floors.
 * **[website-seo-system](skills/website-seo-system/SKILL.md)** `[User Workflow]` — Build-time SEO & crawlability (metadata, sitemaps, JSON-LD, CWV targets, analytics — stack-open with Next.js recommended) and site audit checklist.
 * **[a11y-architect](skills/a11y-architect/SKILL.md)** `[Proactive Standard]` — WCAG 2.2 AA accessibility architecture, semantic HTML, ARIA patterns, and keyboard focus audits.
 * **[break-ui](skills/break-ui/SKILL.md)** `[User Workflow]` — Stress-testing UI layouts with adversarial edge-case data (long names, RTL, missing images, extreme overflows).
@@ -104,21 +104,14 @@ WEB-LLM-SKILLS/
 * **[session-handoff](skills/session-handoff/SKILL.md)** `[User Workflow]` — Saving/resuming evidence-backed Markdown session handoffs and managing git checkpoints.
 * **[harness-audit](skills/harness-audit/SKILL.md)** `[User Workflow]` — Auditing agent harness setups across 7 reliability/context/security dimensions plus model-tier routing.
 
-### 7. Skills Engineering, Learning, Evaluation & Tooling (6)
+### 7. Skills Engineering, Learning, Evaluation & Open Source (5)
 * **[mcp-builder](skills/mcp-builder/SKILL.md)** `[User Workflow]` — Designing, implementing, evaluating, and configuring Model Context Protocol servers (TS/Python + `references/mcp-servers.json`).
 * **[skill-creator](skills/skill-creator/SKILL.md)** `[User Workflow]` — Authoring, benchmarking, git-history extracting, auditing, and packaging high-leverage skills.
 * **[session-learning](skills/session-learning/SKILL.md)** `[User Workflow]` — Extracting, overlap-auditing, and formatting reusable session patterns & portable instincts.
 * **[output-evaluator](skills/output-evaluator/SKILL.md)** `[User Workflow]` — Scoring agent responses against a 5-axis rubric (accuracy, completeness, clarity, actionability, conciseness).
-* **[claude-api](skills/claude-api/SKILL.md)** `[User Workflow]` — Anthropic Claude SDK usage: model IDs, adaptive thinking, streaming, and prompt tuning.
 * **[opensource-manager](skills/opensource-manager/SKILL.md)** `[User Workflow]` — Preparing private repositories for clean open-source release with secret sanitization and contributor docs.
 
-### 8. Document & Format Engineering (4)
-* **[docx](skills/docx/SKILL.md)** `[User Workflow]` — Word document creation, OOXML manipulation, tracked changes, and schema validation.
-* **[pdf](skills/pdf/SKILL.md)** `[User Workflow]` — PDF text/table extraction, form filling, annotation, and programmatic PDF generation.
-* **[pptx](skills/pptx/SKILL.md)** `[User Workflow]` — PowerPoint slide creation, master layouts, visual QA thumbnails, and XML validation.
-* **[xlsx](skills/xlsx/SKILL.md)** `[User Workflow]` — Excel spreadsheet modeling, dynamic formulas, LibreOffice recalculation, and formatting.
-
-### 9. Communication, Productivity, Ideation & Strategy (8)
+### 8. Communication, Productivity, Ideation & Strategy (8)
 * **[aside](skills/aside/SKILL.md)** `[User Workflow]` — Answering mid-task side questions read-only without derailing or losing active workflow state.
 * **[jira](skills/jira/SKILL.md)** `[User Workflow]` — Fetching Jira tickets, deriving acceptance criteria/tests, commenting, and transitioning statuses via MCP/REST.
 * **[marketing-campaign](skills/marketing-campaign/SKILL.md)** `[User Workflow]` — End-to-end marketing positioning, landing copy, email sequences, social posts, ad variants, and calendars.
@@ -145,5 +138,11 @@ WEB-LLM-SKILLS/
 
 ---
 
-## License
-MIT
+## License & Third-Party Attribution
+
+This repository is licensed under the [MIT License](LICENSE).
+
+Individual skills include design heuristics, engineering protocols, and reference specifications inspired by or adapted under permissive open-source licenses:
+- **MIT License:** Skills derived from `obra/superpowers`, `taste-skill`, and community standards.
+- **Apache License 2.0:** Tooling and validation utilities derived from Anthropic's official skills repository.
+- **CC-BY-4.0:** Open architectural documentation and evaluation rubrics.

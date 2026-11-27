@@ -2,10 +2,7 @@
 
 How a feature card is built so it looks like x.ai's and Figma's, not a template. Measured from
 the reference recording (x.ai Grok Bot 2x2, Figma's tile wall) and a study of 41 company sites.
-Showcase: `assets/ui/cards.html` (nine layouts: 2x2, bento, split, stat, integrations,
-testimonial, pricing, tall cards, developer tools; light and dark). Every fragment on its own: `assets/ui/index.html`.
-Styles: `assets/ui/cards.css` (card, panel, placements) and `assets/ui/base.css` (fragments).
-Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/object-card.html`.
+Nine core card layouts: 2x2, bento, split, stat, integrations, testimonial, pricing, tall cards, developer tools (light and dark).
 
 ## Why theirs look expensive
 
@@ -98,10 +95,10 @@ A card holds a picture, and the picture holds the product. That is all:
   numbers, today's dot and status chips are ink tints. Never a row of green dots.
 - **Real icons in their own colours** (house rule: "more colour, more official"): a mark on a
   tile (`.ui-logo`, `.ui-file__icon`, `.ui-field__tile`) sits on a light tile on every surface, in
-  its brand colours: a colour file from `assets/icons` (`icons.mjs fetch` or `scan`,
-  `references/icons.md`) as `<img>`. The kit's sample marks are local files in `assets/ui/icons`
-  (`<img src="assets/ui/icons/x.svg">`): after pasting, write each as the client's tool,
-  `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and `icons.mjs scan --colour` fetches it; no page calls a CDN for an icon. One treatment per set: never colour marks beside ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
+  its brand colours: official SVG files embedded inline or loaded locally (`references/icons.md`)
+  as `<img>`. Write each as the client's tool (`<img data-icon="<id>" src="/icons/<id>.svg" alt="">`);
+  never call a third-party CDN at runtime. One treatment per set: never colour marks beside ink marks.
+  A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
   Glyph marks only; a wordmark (Zoom's) is illegible at tile size.
 - Placement (`.stage` holds them, absolute in the panel; each `meta.json` has its own `place`):
   - `.at-corner`: 28-40px from the top-left, cut by the right and bottom (19 of 41 sites).
@@ -282,9 +279,8 @@ every other fragment holds its finished picture.**
   pale nebula with specks of light (x.ai's voice orb); on a light surface it is a pearl drawn in
   CSS with clouds of the accent and the ink turning slowly inside it and a few specks of light, never
   a plain white disc. The accent is only the thin ring round it. Never a dark glass ball on a light card.
-- **A real object, no photograph** (tech only): an object from `assets/objects` is the whole
-  picture of a `.panel--top` on one of the lit palettes above, centred because it is the subject;
-  how to mount, print and pause it is in `effects-objects.md`. It turns, never tilts the card.
+- **A real object, no photograph** (tech only): an authentic 3D hardware render or product cutaway is the whole
+  picture of a `.panel--top` on one of the lit palettes above, centred because it is the subject. It turns slowly or stays still, never tilting the card.
 - **A lit border** on the one featured object: `data-glow="edge-glow"` and
   `data-glow-params='{"fill":1,"wash":0,"speed":400,...}'` on the featured plan (never `data-fx`).
   It rests on a quiet accent hairline; on hover or keyboard focus one light runs round the edge

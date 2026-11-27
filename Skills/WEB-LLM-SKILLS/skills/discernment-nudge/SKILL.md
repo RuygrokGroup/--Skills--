@@ -1,6 +1,7 @@
 ---
 name: discernment-nudge
 description: "Cognitive discernment closer: append 2-3 specific reflection prompts after consequential advice, estimates, or plans"
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

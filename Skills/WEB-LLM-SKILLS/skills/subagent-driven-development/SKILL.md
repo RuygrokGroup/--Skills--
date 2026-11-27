@@ -1,6 +1,7 @@
 ---
 name: subagent-driven-development
 description: Use when executing implementation plans with independent tasks in the current session. Fresh subagents per task, task review packages, fix loops, and on-disk ledgering.
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
   version: "1.0.0"

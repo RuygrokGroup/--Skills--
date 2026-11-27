@@ -1,6 +1,7 @@
 ---
 name: build-error-resolver
 description: "Unified polyglot build and compilation error resolution specialist. Detects build systems across TypeScript/Node, Go, Rust, Python, and JVM, resolving errors incrementally with minimal safe diffs and zero masking."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

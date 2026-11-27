@@ -83,8 +83,8 @@ Deal the parts a template fixes from your kind's lists, never by taste:
 node -e "for(const l of process.argv.slice(1)){const o=l.split('|');console.log(o[Math.floor(Math.random()*o.length)])}" "<nav>" "<footer>" "<close>" "<rhythm>" "<buttons>" "wordmark|initial|arc|ring|stack|dots"
 ```
 
-The hero comes from `assets/layout/deal.mjs` and the pairing from `start.mjs` (`layout-v4.md`),
-never from this line; a place takes the place hero. Write the results on plan line 2 and in the
+The hero layout and pairing derive from `layout-v4.md` and `library/type.json`;
+a place takes the place hero. Write the planned sections clearly,
 comment at the top of `<body>`, and build exactly those. Deal one part again only when its recipe's
 "use" does not fit. With no photograph to show, these dealt parts do not fit, and each is dealt
 again from its own list without them, never drawn: `nav-cards` (and any nav panel of photograph
@@ -122,11 +122,10 @@ tabs-tour, chapter, steps), [integrations as a `fanin-warehouse` or `hub-tools` 
 integrations-grid only for 9 or more tools the brief lists],
 [quote-stat (a quote the brief gives) or customer-proof-row (customers the brief names); with
 neither, the calm section is pricing or the FAQ], [pricing-three, pricing-two or
-comparison-table], faq, footer.closing. Pictures:
-the client's screens as live HTML, else fragments from `assets/ui` rewritten to its names, each
+comparison-table], faq, footer.closing. Pictures: the client's screens as live HTML, else authentic UI component fragments written to its names, each
 showing the product's own subject (`cards.md`, The fragment on it: a code-review tool shows a red
 and green diff with its Accept action); diagram cards for how things connect; real icons for the
-tools it works with. The effect, moments and scene as `effects-usage.md` deals them.
+tools it works with. Effects and interactions adhere to `effects-usage.md`.
 Nav `nav-mega|nav-cards|nav-centre` · footer `footer-dark|footer-statement|footer-columns` · close
 `close-type|close-word` · rhythm `dark-band|surface-pairs|space` · buttons `solid|pill|tonal|arrow`.
 Never: stock people at screens; an object render in place of the product; a page whose product
@@ -155,24 +154,23 @@ game's world, feature cards and real platform icons. So:
   either way (section 1, client slots): a trailer frame, the screenshot strip, key art on the
   stage.
 - **No art files** (the brief names art it does not supply, or none): the hero is **type-led over
-  a photograph of the game's setting**, never an effect or a random object in its place. Search the
-  place its world is set in, in plain words (`photos.mjs search "flooded coastal town at dusk"`, a
-  harbour at night, a desert mining town, a city in rain), keep three to five frames of one light
-  and grade with nothing readable on them, and deal `deal.mjs --type software --kind gaming --has
-  setting`: it prints the `photo` hero, the game's name as the h1 set large in the box (or straight
+  a photograph of the game's setting**, never an effect or a random object in its place. Source licensed
+  photographs of the place its world is set in, in plain words ("flooded coastal town at dusk", a
+  harbour at night, a desert mining town, a city in rain; per `photos.md`), keep three to five frames of one light
+  and grade with nothing readable on them: it sets the game's name as the h1 set large in the box (or straight
   on a dark, empty part of the frame, `data-box="none"`), the status line under it. The world
   section takes the widest of the frames full bleed in a `media-band` or `dark-band`, the h2 above
   it; the trailer frame's poster and the screenshot strip are client slots holding the other
   frames (section 1, client slots), each named in a comment for the client's file. One shader
   effect may sit behind the words in a section of its own, never on the photographs. Every frame
   is a stand-in: the report lists each one and the art to replace it. A rendered hero object or
-  world (`effects-objects.md`, Product renders) only when the brief asks for 3D or a render.
-- **Platforms:** the real Steam, PlayStation and Epic Games marks (`icons.mjs apps --tag gaming`);
+  world (authentic 3D render) only when the brief asks for 3D or a render.
+- **Platforms:** the real Steam, PlayStation and Epic Games marks (official SVGs per `icons.md`);
   Xbox and Nintendo named in type, never a drawn mark.
 Nav `nav-mega|nav-centre|nav-cards` · footer `footer-dark|footer-statement` · close
 `close-word|close-type` · rhythm `dark-band|media-band|space` · buttons `solid|pill|block`.
 Never: a hero that never names the game; an abstract effect, pattern or `statement` hero in place
-of key art; UI fragments from `assets/ui` (no UI kit on gaming), a dashboard, SaaS widgets on
+of key art; generic dashboard or SaaS widgets on
 panels; a toy object of another kind, a drawn SVG or an empty panel in place of the world; stock
 players at screens.
 
@@ -228,7 +226,7 @@ either only when the brief asks for 3D or a render (below).
   5. **The colour choice changes the picture.** The order card's swatches swap the product's
      picture beside it (a render: each swatch, a button or radio, carries `data-product-swatch="#<frame
      id>"` and `value="<colour id>"` (an id of the spec's `colors`), and `auto.js` swaps the frame's
-     still with no page script, `effects-objects.md`, Views; photographs: one per colour, the swatch
+     still with no page script (multi-angle views; photographs: one per colour, the swatch
      swaps the `src` and `alt`), and every colour offered is shown at least once on the
      page (one colour per section: the hero, the split, the use scene and the order frame each in
      another colour). A colour offered and never shown is a fault.
@@ -241,31 +239,25 @@ either only when the brief asks for 3D or a render (below).
 - **No photographs: the product is shown, never hidden, in photographs** (in testing: a cargo
   bike's page that never showed the bike scored 3 of 10, and pages carried by renders and their
   props read as random 3D objects). A picture the brief gives (a cut-out, a CAD view, its own
-  render) goes on the hero's stage. Else **stand-ins**: `photos.mjs pick --product-without-photos`
-  prints the search, and `photos.mjs search "<the thing in plain words>"` (a cargo bicycle, a desk
-  lamp, a robot arm), then its parts and the places it is used, finds licensed photographs. Keep a
+  render) goes on the hero's stage. Else **stand-ins**: source licensed photographs of the product's
+  exact kind in plain words (a cargo bicycle, a desk
+  lamp, a robot arm) per `photos.md`, then its parts and the places it is used. Keep a
   frame only when it shows the same kind of thing whole or in use (a cargo bike for a cargo bike,
   never a wheel for a bicycle), with no maker's name, logo or badge readable (crop it out or drop
-  the frame), no face passed off as a customer, and one light and grade across the set. Deal the
-  hero with `deal.mjs --type product --has photo` (hardware adds `--kind tech`). The page is the
+  the frame), no face passed off as a customer, and one light and grade across the set. The page is the
   **full product page**, never the short page: the plan gives each section one picture of its own
   kind (the product whole, its use, parts close up, people with it, where it lives), the product
   whole in three sections at most (rule 2), the hero first and the order card last, no other fixed
   order. A colour the stand-ins cannot show stays a named swatch in the order card and goes on the
   report's shot list (rule 5 waits for the client's photographs). Every frame is a stand-in: the
   report lists each one with the photograph to shoot in its place (`photos.md`); nothing on the page
-  says so. **Hardware without photographs goes here too** (in testing: a robot arm's page with a
-  silk shader and an order form lost): stand-ins of the same kind of machine at work; CAD renders,
+  says so. **Hardware without photographs goes here too**: stand-ins of the same kind of machine at work; CAD renders,
   an exploded model or a film the brief names but does not supply each get their slot (section 1,
   client slots). Never a `split` hero holding only an order form or the effect in place of the
   product; the order card is its own section, last.
 - **A render only when the brief asks for 3D or a render** (a configurator, "show it in 3D", a
-  product that exists only as a model): one crafted studio render of this product with the objects
-  kit's product-render helper (`effects-objects.md`, Product renders): a short JSON spec of its own
-  parts, sized from the brief's figures, in its own materials and colours (never a kit spec shipped
-  as the client's), its posters made with `make-posters.mjs`, mounted on the `product` stage
-  (`deal.mjs --type product --has object`), each section a different view (`effects-objects.md`,
-  Views). Stills by default, live only when asked, at most one live context, on the page's flat
+  product that exists only as a model): one crafted studio render of this product on the `product` stage.
+  Stills by default, live only when asked, at most one live context, on the page's flat
   ground; props only where a headline's promise needs them (the four crates of "takes four
   crates"), never a set added for mood. The heading and the text say what the thing is; no line
   calls it a render, model or illustration (house rule 1). Never a drawn SVG, a model of loose
@@ -301,9 +293,8 @@ hairlines and one button style. Where a recipe and this section differ on a plac
 wins. Open these references first for the feel (never copy one): Daunt Books, Prufrock, Bourke
 Street Bakery, Gail's, Tartine, Bonanza (a still where Bonanza has film).
 
-**Never on a place:** an effect, WebGL, canvas, CSS gradient, grain, glass, print, scene, a moment
-other than the one (two on a long page) `moments.mjs pick --page place` deals into its own section,
-a loop, count, UI fragment or diagram; feature or plan cards, tabs, accordions, switches, logo rows,
+**Never on a place:** an effect, WebGL, canvas, CSS gradient, grain, glass, print, scene, a loop,
+count, UI fragment or diagram; feature or plan cards, tabs, accordions, switches, logo rows,
 timelines, fact strips (address or hours as labels), a calendar card, a map of a street the brief
 does not give; a rating, review, figure or quote the brief does not give; words on a photograph, a
 rounded or filtered photograph, a see-through or blurred nav; outline, pale, blurred or rotated
@@ -320,25 +311,18 @@ The nav is not a screen; `footer.closing` is one; a 2-screen section counts two.
   Over 6 screens drop the place, never the booking.
 - **Compact page,** 8 to 12 photographs, 4 or 5 screens: hero, visit, the offer, [the place],
   footer.closing.
-- **Short page,** under 8 usable photographs (below): 3 screens, 2,700px at most at 1440,
+- **Short page,** under 8 usable photographs: 3 screens, 2,700px at most at 1440,
   `<html data-page-mode="short">`.
-- **No client photographs (the draft path):** `photos.mjs pick --trade <trade> --sections <words>
-  --draft-lead --pictures 12` lifts the 1-in-3 cap, and the page is a whole place page that leads
-  with photographs when it reaches 8 frames. `pick` deals one frame per word: repeat a word for each
-  row or detail (`bar,bar,coffee,coffee,beans,beans`; `rooms,rooms,rooms,breakfast,breakfast`)
-  until it returns 8 or more (a cafe 8 to 12, a guesthouse 9). **The hero is always a photograph
-  when any frame fits:** the lead `pick` returns (a cafe's bar); a place whose trade leads with land
+- **No client photographs (the draft path):** Sourcing authentic stand-in photography per `photos.md`
+  allows a full place page that leads with photographs when it reaches 8 frames.
+  **The hero is always a photograph when any frame fits:** a place whose trade leads with land
   (a guesthouse, a lodge, a remote inn) and whose brief names its region (Westfjords, Lofoten, the
-  Lake District, a town) passes that region as `--place "<region as written>"`, and the landscape
-  of that region leads, because a remote place is sold by where it stands (in testing: a remote
-  guesthouse shown as a type band scored 3.5). The `statement` hero on `.ground-brand` only when
-  the library holds no frame of the region and no lead. Every frame is listed in the report as a
-  stand-in to replace; nothing on the page says so. **The count decides, not the trade:** after
-  the words are repeated until `pick` answers "no new motif left" and a live search
-  (`photos.mjs search --trade <trade>`, `photos.md`) has added the frames it finds that pass the
-  full-size look, under 8 frames in all (the client's own included) is the short page, whatever
-  the trade (the library holds a bakery 4, a florist 3, pottery or a restaurant none: examples,
-  not a list); 8 to 12 is the compact page, 12 or more the full page.
+  Lake District, a town) leads with the landscape of that region, because a remote place is sold
+  by where it stands. The `statement` hero on `.ground-brand` is used only when
+  no high-resolution photo of the region or venue exists. Every stand-in frame is listed in the
+  report to replace.
+  **The count decides, not the trade:** under 8 frames in all (the client's own included) is the short page, whatever
+  the trade; 8 to 12 is the compact page, 12 or more the full page.
 
 These three names mean only these lengths everywhere in the skill.
 - **Photographs by section,** all distinct: hero 1; visit 1 (0 with a map); menu or prices 1; rooms
@@ -544,8 +528,7 @@ Each starts hero, visit; the rest in this order, 4 to 6 screens:
   a soft sans for a cafe or a yoga studio. Sizes in `layout-v4.md` section 5.
 - **Motion:** the hover layer only (`motion.md`), and it must show: the nav words and links draw
   their underline, a linked photograph zooms 1.03 inside its frame while its card lifts 2px,
-  buttons step and press, arrows move 3px. On load the hero enters once (`motion.md`); on scroll only
-  the dealt moment's own section moves (`moments.md`); nothing else moves by itself.
+  buttons step and press, arrows move 3px. On load the hero enters once (`motion.md`); nothing moves aggressively on scroll.
 
 ### The short page (under 8 photographs)
 
@@ -560,9 +543,9 @@ exception to "two picture-less sections are never neighbours").
   groups of rows, prices visible), then the visit block as three `span-4` columns on the grid
   (address, hours with today marked, access; a phone only when the brief gives one). A maker's
   story is one 20/30 paragraph at the head of the visit block, never a section of its own.
-- **With its photograph** (a bakery deals 4 frames, so this is the usual case): the groups and the
+- **With its photograph** (a bakery typically uses 4 detail frames): the groups and the
   photograph in one `.grid.grid--top` row, the photograph last (the next frame after the hero's, its
-  `<img>` as `photos.mjs fetch` prints it), its top level with the group
+  `<img>` sized with proper aspect ratio and srcset), its top level with the group
   labels; the visit block across under the row at `margin-top: var(--s-7)`. Three groups: each on
   `span-3` and `<figure class="pl-photo span-3" style="--pl-r: 1">` (1:1, 282x282). Two groups: each
   on `span-3` and `<figure class="pl-photo span-6" style="--pl-r: 1.5">` (3:2, 588x392). Content
@@ -579,13 +562,8 @@ exception to "two picture-less sections are never neighbours").
 - **Re-dealt without pictures** (section 2): `nav-split` with no panel, the close as the head row
   of `close-word` without the name. Either the brand band (the close on `colour-band`) or the name
   set wide in the footer, not both.
-- **Its one moment** (the gate holds `moment-none` on every page). With a photograph in the section,
-  it is `picture-develops` on that photograph: `data-moment="picture-develops"` on its
-  `<figure>` (the moment wants half the wrap or more: two groups and the `span-6` photograph), dealt with `moments.mjs pick --page place --count 1 --fits section --photo`, and dealt
-  again with `--exclude photo-chapters` when it gives `photo-chapters` (three or four screens of its
-  own, past the short page). With no photograph, add one statement section of one screen
-  (`--h: 1`) after the hero for `word-highlight` (`--fits statement`): one statement of 12 to 40
-  words from the brief, so the page is four screens, 3,600px at 1440.
+- **Its one interaction**: With a photograph in the section, apply a subtle entrance or hover reveal. With no photograph, add one statement section of one screen
+  (`--h: 1`) after the hero for a highlighted statement of 12 to 40 words from the brief.
 - **What the deal drops.** The page has no place section and no second offer:
   of the printed deal build the nav, footer, rhythm (`space`), buttons, mark and the offer's
   groups, and skip the place's composition, the type moment and the rooms layout (the `address`
@@ -618,17 +596,14 @@ short page is for a place whose frames, counted as in Plan and length, total und
 
 ## 5. Visuals
 
-- **UI** (`cards.md`): paste `assets/ui/<name>/fragment.html` into the slot its recipe gives and
-  rewrite every name, number, subject and logo, and a loop's arriving text in `data-ui-opts` (its
-  `meta.json` `edit`). A pasted `<img src="assets/ui/icons/x.svg">` is the kit's sample mark: write
-  each as the client's tool, `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and
-  `icons.mjs scan --colour` fetches it. The product UI section shows the product's own subject, never a stand-in
-  fragment. `data-ui-load` shows the kit's sample text: drafts only. None on gaming.
+- **UI** (`cards.md`): build clean semantic HTML/CSS UI components into the card slots,
+  rewriting every name, number, subject and logo to match the client's actual product.
+  The product UI section shows the product's own subject, never a generic stand-in fragment. None on gaming.
 - **Diagram cards** (`diagrams.md`): when the point is how things connect; tech 0 to 2 with pulses,
   product and service one held still, place none.
 - **Real icons** (`icons.md`): every tool, app or file type the page names, in its own colours; on
   other pages only tools the client really uses.
 - **Shader grounds** (tech only): the one effect and the card group's still grounds
   (`effects-usage.md`).
-- **Photographs** (`photos.md`): the client's, else `photos.mjs pick`; every `<img>` carries
-  `data-source` and `data-subject`.
+- **Photographs** (`photos.md`): the client's own, else vetted licensed stand-ins; every `<img>` carries
+  an authentic `alt` description and explicit aspect ratio.

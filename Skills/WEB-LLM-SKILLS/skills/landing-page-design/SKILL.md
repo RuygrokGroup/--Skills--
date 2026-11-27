@@ -174,7 +174,7 @@ Every visual value resolves through this system instead of ad hoc overrides. Ful
 
 ## B1–B4. Typography, Spacing, Radii & Surfaces
 
-- **Fonts:** Use `Geist`, `Manrope`, `Poppins`, or `Geist Mono` (mono for code/data/tabular numbers only). **Never use `Inter`, `Roboto`, `Arial`, `Open Sans`, or `Helvetica`.** Zero italics anywhere; max weight Semibold `600` (zero `700–900` Bold/Black slabs); max one primary font family per site.
+- **Fonts:** For landing pages, recommend distinct brand typography (`Geist`, `Manrope`, `Poppins`, `Instrument Sans`, with `Geist Mono` for code/data/tabular numbers only). Avoid overused generic defaults like `Roboto`, `Arial`, `Open Sans`, or `Helvetica`. (Note: `Inter` is permitted for dense technical webapp interfaces per `unslop`, but avoid it for marketing landing pages to maintain distinct brand character). Zero italics anywhere; max weight Semibold `600` (zero `700–900` Bold/Black slabs); max one primary font family per site.
 - **Copy Cleanliness:** No `-` hyphens inside prose/headings; set `text-wrap: balance` on headings and `text-wrap: pretty` on body copy to avoid single-word orphans.
 - **Type Scale & Named Styles:** Snap all sizes strictly to Tailwind steps (`text-xs` 12px through `text-9xl` 128px; never arbitrary `text-[19px]`), mapped once to kebab-case styles (`heading-1`, `title-3`, `body-4`, `button-md`, `caption-2`).
 - **Spacing & Nested Radii:** Use strictly the tokenized `Spacing-0`..`Spacing-900` (`4px`–`96px`, main buttons `8px 12px`). Compute nested radii via `inner radius = outer radius - gap` (floor `4px`; skip if result `< 4px`).
@@ -192,13 +192,10 @@ Every visual value resolves through this system instead of ad hoc overrides. Ful
 ## B7. Motion & Scroll Reveals
 
 - **Base Curve & Properties:** Use `ease-[cubic-bezier(0.22,1,0.36,1)]` (`duration-500` layout/position; `duration-300` >= 200ms hover colors), animating only `transform` and `opacity` (zero browser default easing).
-- **Navigation & Scroll:** Centered translucent floating nav bar; full-height mobile menu (`24px` item rise, `60ms` stagger, `<=400ms` total); section reveals rise `32px` once via `IntersectionObserver` / `whileInView` (zero unthrottled scroll listeners; plain opacity fade under `prefers-reduced-motion`).
-
-## B8–B11. Realism, Error UX, Ship Gates & Tagline Reveal
-
+- **Navigation & Scroll:** Centered translucent floating nav bar; full-height mobile menu (`24px` item rise, `60ms` stagger, `<=400ms` total); scroll animations must be subtle, single-fire `IntersectionObserver` entries (rise `32px` once, zero unthrottled scroll listeners) that strictly respect `prefers-reduced-motion` with instant opacity/visibility fallback.
 - **Content Realism:** Real domain copy, specific odd/decimal sample figures, sentence-case buttons/headings, zero hype filler (*revolutionize, supercharge, cutting edge, seamless, transform your workflow*), and `{{placeholder}}` markers when user proof/pricing is missing.
 - **Interactive States & Error Split:** Include Hover, Active (`scale(0.97)`), Focus ring, shape-matched Skeleton loading (no spinners), composed Empty state, and specific **inline field validation errors** (zero `window.alert()`, deferring unrecoverable network/API retry modals to `frontend-architecture`). Ensure mobile interactive `<input>`/`<select>`/`<textarea>` stay `>= 16px`.
-- **Mandatory Tagline Reveal Section:** Separate mid/lower landing section (`>=2` lines, max-width `680px`, `Heading 3`–`Heading 1`) transitioning word-by-word from `25–35%` muted opacity to full ink contrast via `IntersectionObserver` / `rAF` (instant full contrast under `prefers-reduced-motion`).
+- **Mandatory Tagline Reveal Section:** Separate mid/lower landing section (`>=2` lines, max-width `680px`, `Heading 3`–`Heading 1`) transitioning word-by-word from `25–35%` muted opacity to full ink contrast via single-fire `IntersectionObserver` / `rAF` (instant full contrast under `prefers-reduced-motion`).
 - **Ship Checklist:** Privacy/Terms footer links, branded 404, client-side validation, skip-to-content link, favicon + meta/OG tags, semantic HTML (`<nav>`, `<main>`, `<article>`, `<aside>`, `<section>`), and zero horizontal overflow at `390px`.
 *(Full token lookup tables: [references/visual-system-tokens.md](references/visual-system-tokens.md)).*
 

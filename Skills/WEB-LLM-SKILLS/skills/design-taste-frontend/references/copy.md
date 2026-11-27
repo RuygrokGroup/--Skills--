@@ -21,15 +21,10 @@ before the first sentence:
 Where they differ, this file wins: nothing invented, nothing bracketed or left open on the page, no
 captions, the h1 names the category, buttons are a verb and an object.
 
-**copy-lint.** `node <skill>/scripts/copy-lint.mjs index.html --kind <kind>` counts the countable
-tells in well under a second a page (no browser). FAIL: residue (a `[NEED]`, a template token,
-markdown, chatbot lines), the old slop words and stock lines, and a device used more than twice its
-budget plus one (three two-fragment headings, five contrast frames, five virtue words): fix every
-one. WARN: a device over its budget, a strip of figures, a default-cast name, a footer sign-off, a
-response-time promise worded twice, proof figures, exclamation marks, puffery, a stale year: fix it or
-keep it and say why in the report. Several pages at once also print their first headings side by side
-and the heading phrases they share. `--json` for scripts; exit 1 on a FAIL. The gate runs it on the
-page as a static check: its FAILs block like the checker's (ids `copy-*`), its WARNs do not.
+**Copy Audit & Verification.** Audit the page against the countable tells:
+- **Strict failures:** residue (a `[NEED]`, a template token, markdown markers, chatbot conversational filler), old slop words ("elevate", "seamless", "cutting-edge"), and devices used more than twice their budget (three two-fragment headings, five contrast frames, multiple virtue words): fix every single one.
+- **Warnings:** a device over its single-page budget, an unverified strip of figures, an unproven superlative, exclamation marks, or empty marketing puffery. Rewrite or remove.
+- When multiple pages exist in a project, compare their primary headings side by side to ensure distinct cadences rather than repeated formulaic patterns.
 
 ## Five rules
 
@@ -131,9 +126,9 @@ figure of speech.
   The picture shows the thing or is left out; the report lists the photographs the client must
   supply.
 - **Credits:** one short line at the end of the footer naming only the sources used, never the
-  photographers: "Photographs via Unsplash and Wikimedia Commons" (as `photos.mjs credits` prints
-  it; 110 characters at most, one line from 1024) that links or opens the credits list. Paste the
-  line and the list exactly as `photos.mjs credits` prints them; never write a credit link per
+  photographers: "Photographs via Unsplash and Wikimedia Commons"
+  (110 characters at most, one line from 1024) that links or opens the credits list.
+  Keep the attribution line concise; never write a separate credit link per
   photograph into the footer (in testing: 18 and 20 credit links in a footer read as a credit wall).
   Map data credits join it. A page that shows real logos
   adds "Product names and logos are trademarks of their owners".

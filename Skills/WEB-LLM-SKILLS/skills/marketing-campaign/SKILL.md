@@ -1,6 +1,7 @@
 ---
 name: marketing-campaign
 description: "Senior marketing strategist and conversion copywriter: audience/competitor research, positioning, landing page copy, email sequences, platform-native social posts, ad variants, short-form video scripts, content calendars, and copy review."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

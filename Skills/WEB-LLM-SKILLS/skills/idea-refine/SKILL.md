@@ -1,6 +1,7 @@
 ---
 name: idea-refine
 description: "Idea refine: refine raw ideas into actionable, high-leverage concepts using structured divergent and convergent ideation frameworks"
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

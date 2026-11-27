@@ -2,9 +2,7 @@
 
 An effect can be a part of the page, not only its ground: the picture in a feature card, a real object
 drawn in dither, the letters of a headline, a button's fill, a border, an icon chip, a chart's area, a
-map. The parts are in `assets/components/` (a folder each: `component.html`, `.css`, `.js`,
-`meta.json`); `index.html` there shows them live with a palette switcher, starting each part only
-while it is near the screen.
+map. Components should mount cleanly and initialize only while near the screen.
 
 **Tech pages only** (site-kind software, gaming or tech: hardware), except `fx-photo` (every kind, as
 a plain photograph) and `fx-map` (every kind with a door, a place included, baked still, and only
@@ -20,8 +18,7 @@ colours and never move (rule 7, MO-57; `sections-library.md` logo-row).
   primary call to action, or one pair, fading in on hover or focus). It sits in the hero or the one
   `[data-visual]` frame, or serves a dealt moment in its own section; never beside a live hero
   ground. Painted panels in a 2x2 are card grounds drawn still, not the effect.
-- **One pointer effect a page:** `fx-button`, `fx-spotlight`, a turning object, or a hover or liquid
-  moment (`moments.md`), never two. The street map and a photograph are content, not effects.
+- **One pointer effect a page:** `fx-button`, `fx-spotlight`, or a turning 3D object, never two. The street map and a photograph are content, not effects.
 - Everything else stays **quiet**: a search glow only while focused, one ring on the recommended
   plan, chips with a still grain. **One lit border a page** (`fx-prompt` or `fx-pricing`).
 - A glow only on a dark ground, once, behind the key object in the hero or `[data-visual]`, still,
@@ -44,11 +41,8 @@ A laptop's graphics chip shares about 2 GB with everything else; too many live c
   more than one context at a time. Never leave a still effect mounted with its frame loop running,
   and never give a still to a pause button (Play would start its loop).
 - **Screenshots wait for the stills.** On a CPU renderer each still takes about a second (a new
-  context, its shader compiled, one frame), so a screen captured a fixed time after a scroll catches
-  some blank and a panel cut by two screens comes out half lit. While stills near the screen have no
-  picture yet, `<html data-cx-baking="n">` says how many. A screenshot must wait until it is gone;
-  `shoot.mjs` and `consistency.mjs` do not wait on it yet, so shoot a page with stills (filled stats,
-  type in an effect, painted panels) with `--wait 1500` and look for unfilled digits before judging.
+  context, its shader compiled, one frame), so allow sufficient settle time after navigation
+  before capturing visual screenshots, verifying digits and graphics are drawn.
 - **Per-pixel and raymarched work at 1 sample per CSS pixel at most** (0.75 when the canvas is large)
   and about 1.5 megapixels at most, whatever the screen's DPR. `fx-dither-object` runs once per
   dither cell (a ninth of the CSS pixels); `painterly-landscape` at 0.6.
@@ -109,7 +103,7 @@ picture or the visual of one split section.
 - Only an object the product really is or sells, on a tech page (a drone, a camera, headphones as
   hardware). One per page, with no caption under the stage: the section
   heading or copy says what it is and gives one real fact from the client.
-- A product none of the four fits gets its own photographs or a render from `assets/objects`, never
+- A product none of the four fits gets its own photographs or an authentic 3D render, never
   the nearest of these four and never mood stock in its place.
 - The print is the render to use. `data-cx-render="studio"` (the same form as a smooth shaded render)
   is not for pages yet: at one sample per CSS pixel its edges stair-step, and next to a real product
@@ -125,14 +119,10 @@ picture or the visual of one split section.
 A visit or contact section shows the real streets around the place, as a map app would, in the page's
 colours: the judges marked a contour pattern standing in for a map as a fake drawing.
 
-- **Bake once** at build time: `node assets/components/fx-map/bake.mjs --lat <lat> --lon <lon> --out
-  map.json` fetches the streets, water, parks, rails and stations from OpenStreetMap (one request to
-  an Overpass server) and writes a small JSON (about 55 KB, 18 KB gzipped, for 3 x 2 km of a city):
-  streets in four classes, water (the sea built from coastlines too), parks, rails and trams, up to
-  14 street names placed along the straightest part of each street. `--from none` (the default) leaves
-  the walk out; only on a tech page whose brief names a station, `--from auto` (the nearest station
-  150 m to 1.6 km away) or `--from lat,lon --from-name` adds the walk with its minutes at 80 m a minute. Paste the JSON inline
-  (`<script type="application/json" class="cx-map__data">`) or name the file in `data-cx-map`.
+- **Bake once** at build time: generate map data from OpenStreetMap
+  and render as static SVG or structured GeoJSON (about 55 KB for 3 x 2 km of a city):
+  streets in four classes, water, parks, rails and stations. Paste the map data inline
+  or reference it cleanly.
 - The part fits the pin, the walk and both names into the free part of the frame (right of the card
   from 900px of width; under 900px the card sits below and the map keeps the whole width), never
   closer than about 1 m a pixel; names go on the side the walk does not leave by (above or below on a
@@ -223,8 +213,8 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 - When the page's deal gives an effect listed in a part's `meta.json` `effects`, use it there
   (`data-cx-effect`, `data-cx-fill` for type); otherwise its `default`. A part with an empty list
   (`fx-photo`, `fx-dither-object`) takes no dealt effect: a photograph is never filtered.
-- Retired effects (`marble-warp`, `truchet-arcs`, `pixel-mosaic` and the others listed in
-  `assets/effects/README.md`) are in no part's list. `grid-pulse` stays out of charts: its traces
+- Retired effects (`marble-warp`, `truchet-arcs`, `pixel-mosaic`)
+  are not used. `grid-pulse` stays out of charts: its traces
   blink at random.
 
 ## Colour

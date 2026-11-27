@@ -1,11 +1,6 @@
 # Layout: one section per screen, equal edges, heroes, type
 
-The layout spec for every page (house rules 3, 4 and 6). `system.css` implements the tokens, the
-section box, the grid and the hero frame; `assets/layout/` holds the heroes (`layout.css`,
-`layout.js`, `heroes.json`, `hero-<id>.html`), the hero dealer (`deal.mjs`) and the check
-(`layout-check.js`, `check.mjs`). Link `layout.css` after `system.css`, `ui/cards.css`,
-`motion/motion.css` and (tech) `backgrounds/backgrounds.css`; load `layout.js` after `system.js`
-(`starter.html` does both). Tokens, buttons and the nav: `system.md`.
+The layout spec for every page (house rules 3, 4 and 6). Section boxes, the grid container (`.wrap`), and hero frames enforce 1440x900 viewport math and consistent container boundaries. Tokens, buttons and the nav: `system.md`.
 
 ## 1. What the good sites do
 
@@ -67,8 +62,7 @@ cut by the tile's edge (seen at 768). Stacked content c at 768x1024 (the stricte
 | 832 to 1,130 | cut to one screen: a lower `--p-h` for the group at tablet, the split's frame as `.fill` (it takes what is left), the grey line or a fourth card out |
 | 1,130 to 1,856 | two screens there, `@media (min-width: 640px) and (max-width: 1023px) { #<id> { --h: 2 } }` (the one page-CSS rule on a section), no card row across the screen line at 1024 |
 
-Run `consistency.mjs` with `--rhythm-widths 1440,820,768,390`: its SR-2 `section-height` then
-fails a section that is not one or two screens at the tablet too (the default runs 1440, 768 and 390; this adds 820). The system's 48px tablet gutter is right: never widen it.
+Verify layout rhythm at 1440, 1024, 768, and 390px using native CDP visual inspection: confirm sections match 1 or 2 screens tall without awkward fold cutoffs. The system's 48px tablet gutter is right: never widen it.
 
 - **Two screens as two groups:** `.g2` (or `.g2m`, phone only) makes the `.wrap` two rows, each at
   most 708px; row 1 holds the h2 and the first group (360 to 708), row 2 the rest (420 to 708) with
@@ -87,13 +81,7 @@ fails a section that is not one or two screens at the tablet too (the default ru
 - **The close and the footer are one section,** `footer.closing` (one screen; `.g2m` allowed on a
   phone): `footer.closing > .wrap` holds exactly two children, row 1 the dealt close and row 2 the
   links and the legal row. No separate closing band.
-- **No scroll tricks:** no scroll-snap, scroll-jacking or smooth-scroll library. The one exception:
-  the big scene (tech) and a dealt scroll moment (every kind, `moments.md`) run inside their own
-  section (`data-big-scene`, `data-moment`), which stays exactly 1H or 2H (a scene with
-  `{"hold": 1}`: two screens live; its composition at rest one or two, `scenes.md`, Its height),
-  except `photo-chapters`, which is (hold + 1) whole screens live (3H for three chapters, 4H for four
-  or five, set by the moment; no `--h` on it) and as tall as its chapters at rest; they may pin only
-  with `position: sticky` inside that box. Nothing else on any page is sticky.
+- **No scroll tricks:** no scroll-snap, scroll-jacking or heavy smooth-scroll libraries. If pinning a multi-step sequence, use clean CSS `position: sticky` inside its own section container. Nothing else on any page is sticky.
 
 ## 3. The hero
 
@@ -137,32 +125,11 @@ fails a section that is not one or two screens at the tablet too (the default ru
 
 ### The eleven heroes
 
-Dealt by kind and by the material the brief really has, never by taste, never the same within three
-pages; a place never deals (the place hero below):
-
-```bash
-node <skill>/assets/layout/deal.mjs --type software|product|place|service [--kind gaming|tech] --has photo,ui,film,object,setting --history .taste-skill/layout-history.json
-```
-
-`--type` is the page type (`SKILL.md` section 1: a game is `software`, hardware `product`). A game
-adds `--kind gaming` (its own weights, never `ui`): `--has film,photo` when the brief supplies its
-trailer or key art, `--has setting` without art files (stand-in photographs of its setting from
-`photos.mjs search`: it prints the `photo` hero, the game's name set large on the calm side; a
-game never deals `statement` or `word`, and always passes `--has`); hardware adds `--kind tech`.
-A product or hardware with no photographs of its own passes `--has photo` for its stand-ins
-(`photos.md`, A product without photographs); `--has object` only for a cut-out or when the brief
-asks for 3D or a render, and it always prints the `product` hero: the product whole on the
-full-width stage, its widest view, never a `split` column or an order form alone (`sections.md`,
-Product). A product page is dealt only the `product`, `photo` and `film` heroes: a `split`,
-`word`, `statement` or `triptych` hero cannot show the product at 80% of the content width.
-Printed, never dealt: the place hero.
-
-It prints the hero (its demo, numbers, and the moment, ground and effect ids that fit the kind; on
-other only the hero itself counts). Copy only its `<section class="hero …">` from
-`assets/layout/hero-<id>.html`: each file is a whole demo page, and its nav, other sections, footer
-and credit line (which names photographers, against `copy.md` Credits) never come with it;
-`hero-place.html`'s latte close-up is a demo, never the place hero. `word` and `statement` are
-dealt only without a strong photograph.
+Select the hero layout matching the project's trade archetype and available client assets:
+- **Gaming:** Key art full-bleed or trailer with plain title.
+- **Software / SaaS:** Authentic product UI leading in an app frame with headline and primary action.
+- **Physical Product / Tech Hardware:** Product featured prominently on flat ground, cutaway view or authentic 3D render.
+- **Place:** Authentic daylight photography of the room, counter, or shopfront.
 
 | id | composition at 1440 | at 390 | its motion |
 |---|---|---|---|
@@ -198,7 +165,7 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
   header (`--photo: 528px`).
 - 640 to 1023: the photograph at most 56vw tall, the words stacked under it, the hero ending by
   H - 24. 390: the photograph at least 390 x 292 (a phone crop, subject centred); with
-  `data-phone-fill` on it (photos.mjs prints it with the 4:5 phone crop) it grows by whatever the
+  `data-phone-fill` on it (cropped to a 4:5 portrait ratio) it grows by whatever the
   words leave of the screen, to 390 x 488 at most (about 390 x 480 at 390x844), so the screen ends
   on the button and never on an empty band; `--hgap` 24, the h1 at 32/37 (three lines at most), the
   sub-line at 18/28, one 342 x 48 button; the stack ends at H - 24 (the phone bar waits until the
@@ -245,25 +212,13 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
 
 ## 5. Type
 
-- **Dealt, never picked:** `start.mjs deal --page <kind>` deals three Google pairings for the
-  kind; take the first (the next only when the first clashes with the client's own logo or
-  photographs, or the hero's stress test fails `hero-lines`), then `start.mjs css --page <kind>`. A `word` or
-  `editorial` hero needs a face with a weight or width axis: deal with `--axis`. Every pairing a
-  kind can be dealt, with its exact Google Fonts link: `start.mjs types --page <kind>`.
-  `library/type.json` is the one source of every face, weight, tracking and `--ly-scale`: keep the
-  `:root` block as start.mjs prints it. (`assets/layout/fonts.html` reads type.json and shows every
-  pairing; a hero demo's face is a specimen, not a source.) Load from Google
-  Fonts with `display=swap`; a fallback face never shows (`font-load` warns a family that
-  never loaded).
+- **Typography Selection:** `library/type.json` is the canonical source of every face, weight, tracking and `--ly-scale`. Select deliberate pairings matching the trade archetype. Load from Google Fonts with `display=swap`.
 - One family, or a display face plus a text face with fixed jobs; never three; at most four font
-  files. Never Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Space Grotesk, Plus Jakarta Sans
-  or the system look.
-- **Weights:** headlines at `--display-weight`, as start.mjs prints it: 400 on product, service and
+  files. Never generic default slabs (Roboto, Open Sans, Montserrat); use calibrated brand faces.
+- **Weights:** headlines at `--display-weight`: 400 on product, service and
   place, 500 on tech; size and tight tracking (-0.5% to -4.5% at 40px and up) carry them, never
   bold-and-big. Text 400 and 500 only (labels, buttons, today's row, strong). 600 is loaded for
-  one thing, the nav mark's initial tile (`.mark--initial`); a static face (Instrument Serif) sets
-  that tile in `var(--display-weight)`. Never 700 or 800 (the letters moment's own 700 aside). No
-  light weight under 20px.
+  the initial mark only. Never 700 or 800. No light weight under 20px.
 - **Sizes** (1440/390): h1 72/38 (the hero; each hero's own token in `heroes.json`), h2 48/30, h3
   and quotes 28/24, lead and card titles 20/18, body 16/26, small 14, labels 13/500 in sentence
   case, a stat 38/28 (`--t-stat`, under the h2). A place: h1 48/53 and 32/37, h2 32/40 and 24/30, names 20/28 and
@@ -272,15 +227,9 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
 - Display text of 40px or more outside a grid item counts as a heading; a statement set at h2 size
   is a fault. A footer wordmark may be larger.
 
-## 6. The check
+## 6. The Visual Verification Check
 
-`layout-check.js` frames every section as a reviewer frames a shot; `check.mjs` runs it in one headless
-Chrome (WebGL on the CPU, closed by its own PID) and writes the framed shots:
-
-```bash
-node <skill>/assets/layout/check.mjs --url index.html --profile <own dir> \
-     --sizes 1440x900,1024x768,820x1180,768x1024,390x844 [--shots <dir>] [--json]     # pass these five: the judges shoot the tablet at 768x1024 and 820x1180
-```
+Perform visual verification using the environment's prebuilt CDP instance (or browser subagent) across responsive viewports: `1440x900`, `1024x768`, `768x1024`, and `390x844`. Confirm:
 
 | Finding | Means |
 |---|---|

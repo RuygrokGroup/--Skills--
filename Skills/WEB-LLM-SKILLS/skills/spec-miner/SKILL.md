@@ -1,6 +1,7 @@
 ---
 name: spec-miner
 description: "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/{capability}/spec.md. Fully self-bootstrapping with zero prerequisite skills. Use when onboarding a brownfield project to spec-driven development."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

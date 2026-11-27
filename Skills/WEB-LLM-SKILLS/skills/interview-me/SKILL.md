@@ -1,6 +1,7 @@
 ---
 name: interview-me
 description: Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified ("build me X" without "for whom" or "why now"), when the user explicitly invokes ("interview me", "grill me", "are we sure?", "stress-test my thinking"), or when you catch yourself silently filling in ambiguous requirements before any plan, spec, or code exists.
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
   origin: agent-skills / Addy Osmani
@@ -15,25 +16,6 @@ What people ask for and what they actually want are different things. They ask f
 The cheapest moment to find this gap is before any plan, spec, or code exists. Once you've started building, switching costs are real, and the user will rationalize the wrong thing into a "good enough" thing. The misfit gets locked in.
 
 This skill closes the gap before it costs anything. The other Define-phase skills assume you already know roughly what you want: `brainstorming` generates variations and explore directions, `spec-driven-development` writes the requirements down, and `constraint-driven-development` binds implementation within platform boundaries. Interview-me is the part before all of those, where you ask one question at a time, with your best guess attached, until you can predict what the user is going to say before they say it.
-
-## Dual-Mode Operation: Planning Mode vs. Agent Execution Mode
-
-This skill operates in two distinct modes depending on context:
-
-### 1. Planning Mode (PRD, Architecture, and Implementation Planning)
-When invoked during planning (`writing-plans` or specification discovery):
-- **Deep Internal Generation:** The agent executes the full internal `interview-me` sequence across architecture, technical trade-offs, UX, data models, edge cases, and constraints.
-- **Predictive Answering & Scoring:** For every identified question, the agent evaluates codebase context and past patterns to predict the most likely answer, scoring confidence (0–100%).
-- **The 70% Confidence Gate:**
-  - **$\ge$ 70% Confidence:** The agent auto-determines the answer and logs it under `Clarifications & Presumed Decisions (Confidence >= 70%)` with reasoning and planning decisions.
-  - **< 70% Confidence:** The question is intrinsic. The agent **MUST pause and ask the user these specific questions upfront before drafting the plan**.
-- **Feedback Propagation Loop:** When the user provides answers, the agent re-evaluates all previously predicted answers to ensure consistency. If any predicted answer drops below 70% confidence, prompt for clarification. This loop continues until 100% of questions have an explicit user answer or $\ge$ 70% confidence.
-- **Implementation Mode Recommendation:** The finalized plan must conclude with an evaluation of Complexity, Dependencies, File Overlap, and Parallelisation potential, recommending either **Build** (sequential single agent) or **Build in Parallel (MultiTask)**.
-
-### 2. Agent / Direct Execution Mode (Non-Planning)
-When executing code, fixing bugs, or running tasks directly:
-- **Predictive presumption is DISABLED.**
-- Follow standard interactive `interview-me`: whenever ambiguity arises during implementation, directly ask the user one question at a time with an attached hypothesis/guess.
 
 ## When to Use
 

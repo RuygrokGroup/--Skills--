@@ -23,10 +23,8 @@ checker or a reviewer catches. A place page follows `sections.md` section 4 wher
   `[data-visual]` frame. Every other frame takes the lit ground plain (`.frame--lit`), a flat
   `--g-alt` panel, a photograph or a diagram. Product, service and place frames hold photographs on
   flat colour: never a code ground.
-- **Fragments** are pasted from `assets/ui/<name>/fragment.html` into their slot and rewritten:
-  every name, number, subject, app and logo becomes the client's (`data-ui-load` shows the kit's
-  sample text: drafts only). They sit in a `.stage` at their true size (`meta.json` `size`,
-  `fluid`), never scaled, at the place the recipe names (else `meta.json`'s `place`). A `.fit` slot
+- **Fragments** are implemented as clean, structured HTML/CSS components in their slots:
+  every name, number, subject, app and logo becomes the client's. They sit in a `.stage` at their true size,
   takes only a fragment whose minimum width fits it (`cards.md`): 324 in a 2x2 card at 1024, 256 in
   a span-4 card. The edge rule (every edge 24px clear, or cut by 24px or more with a fade) holds at
   1440, 1280, 1024 and 768; move `--ax`/`--ay` until it does. On the phone cards.css places each
@@ -37,7 +35,7 @@ checker or a reviewer catches. A place page follows `sections.md` section 4 wher
 - **Classes.** Only the system's, cards.css's and the kit's. Where a recipe needs one more rule it
   says "page CSS"; that only ever sits inside a visual, plus a place's visit panel (`sections.md` section 4).
 - **Photographs** lead every main section of a product, place or service page: the client's own,
-  else picked with `photos.mjs` (`photos.md`), one look, shown plain, credited in the one footer
+  else curated per `photos.md`, one look, shown plain, credited in the one footer
   line. No caption, name, price or link line under a bare picture: a sold item's name and price sit
   inside its card's padding.
 - **Names** in the examples (Ferrow, Rotaro, Kestrow, Ledgewick, Clausewise, Fenn, Halden...) are
@@ -151,8 +149,7 @@ menu; a second row of links; a shadow on the open panel.
 # Heroes
 
 The ten heroes and the place hero, with their numbers at 1440 and 390, are in `layout-v4.md`
-section 3; paste the dealt one from `assets/layout/hero-<id>.html` and rewrite its words and
-pictures. What the recipes add:
+section 3; implement the chosen hero with its words and pictures. What the recipes add:
 
 - **Copy** (`copy.md`): the h1 names the category and the buyer or place in 2 to 8 words; the
   sub-line 15 to 30 words on how it works and the main benefit, with one hard fact (a place: 80
@@ -264,7 +261,7 @@ with `<div data-print="print-…">`, its `hero` preset large and right of centre
 `div.frame__text` at the lower left). A product or hardware with no photograph shows a stand-in
 photograph of its kind in the frame (`sections.md`, Product; `photos.md`); its product render
 (`data-product`, place `stage`, on the page's flat ground, the lit ground on hardware) only when
-the brief asks for 3D (`effects-objects.md`, Product renders).
+the brief asks for 3D (authentic product 3D render).
 
 **At 390.** The h2 at 30px; the frame square, facts under it as a list.
 
@@ -659,7 +656,7 @@ centre and its real tools on the spokes. Big grid: `.frame` on `span-12` (48px p
 
 **At 390.** Cards in one column; tiles four across at 64px.
 
-**Visual.** Icons from `icons.mjs fetch` in their own colours (`icons.md`), never drawn or tinted.
+**Visual.** Official SVG brand icons in their own colours (`icons.md`), never drawn or tinted.
 
 **Motion.** Tech: the first card loops (or the hub pulses); the rest hold still.
 
@@ -762,25 +759,24 @@ behind it; a placeholder as the only label; an error shown only in red or only a
 model or motion video, when the brief says the client has them (`sections.md` section 1): each
 gets a frame that reads finished now and takes the client's file later with one line changed. Tech
 pages (software, gaming, hardware); a product page's CAD frame too. The stand-in is a photograph
-kept from a live search (`photos.mjs search`, `photos.md`: the game's setting, the product's kind
-in use), or a product-render still of the client's own spec when the brief asks for 3D; never mood
+kept from vetted sources (`photos.md`: the game's setting, the product's kind
+in use), or an authentic product-render still of the client's own spec when the brief asks for 3D; never mood
 stock, a drawing or an empty or grey frame; nothing on the page says it is a stand-in, and the
 report lists it.
 
 **The comment.** Every slot opens with one comment the client's team can search for:
-`<!-- CLIENT FILE trailer: assets/client/trailer.mp4 (1920x1080, H.264, the 60 s trailer) and
-assets/client/trailer.jpg (its poster); stand-in poster: <spec>-<view>.webp -->`. The report lists
+`<!-- CLIENT FILE trailer: trailer.mp4 (1920x1080, H.264, the 60 s trailer) and
+trailer.jpg (its poster); stand-in poster: <spec>-<view>.webp -->`. The report lists
 each slot: its name, file, ratio and stand-in.
 
 **Trailer or motion video frame.** Its own section after the hero (or the world's section), the
 h2 above it, the frame across the wrap: `figure.frame.frame--photo.fit-screen` (page CSS `--ratio: 56.25%`; at 16:9 the frame across
-the wrap is about 700px tall at 1440x900, taller than one screen with its heading, so `fit-screen` (`layout.css`: the height one
-screen leaves under the heading, 720px at most, `auto` under 1024px so a tablet and a phone keep 16:9) or a `max-height` on the
+the wrap is about 700px tall at 1440x900, taller than one screen with its heading, so `fit-screen` or a `max-height` on the
 frame keeps the section one screen; the contained poster then sits letterboxed on the dark ground)
 holding `<video class="frame__img" playsinline preload="none" poster="<the stand-in still>">`, the
 poster a stand-in photograph that already reads as the film's first frame (a game: the widest
 photograph of its setting; hardware: the same kind of machine at work). The play control is real or absent, never
-dead. With the file: `controls`, `preload="metadata"`, `<source src="assets/client/trailer.mp4"
+dead. With the file: `controls`, `preload="metadata"`, `<source src="/media/trailer.mp4"
 type="video/mp4">`, the client's poster. Without it: no `<source>` and no `controls` (a missing
 file or a dead control bar is a broken frame); a photograph poster covers the frame. A render
 still (only when the brief asks for 3D) is transparent, so the video
@@ -817,7 +813,7 @@ parts (`sections.md`, Product).
 
 **Key art.** The hero's picture (the `photo` hero's photograph, the `film` hero's poster, or the
 `product` stage) and the world's band: the stand-in photograph of the setting there (a render only
-when the brief asks for 3D), the comment naming `assets/client/key-art.jpg`.
+when the brief asks for 3D), the comment naming the key art file.
 
 **Mistakes.** A slot the brief names and the page leaves out; an empty, grey or black frame; a
 play button that does nothing; a `<source>` pointing at a file that is not there; a caption saying
@@ -1047,49 +1043,46 @@ specs (`rows--spec` beside a photograph of the frame), proof (a review the brief
 faq (four questions), footer.closing. Flat grounds, no effect; the hero's entrance and one dealt moment in its own section.
 
 **With no photographs yet** (*Pellum, a desk lamp*): the lamp is shown in photographs, never
-hidden and never a render by default. `photos.mjs search "desk lamp"` and `"desk lamp detail"`
-give the stand-ins: a desk lamp of the same build whole, its dial or joint close up, a lamp lit on
-a desk at dusk, no maker's name readable, one grade. The hero (`deal.mjs --type product --has
-photo`) holds the lamp whole; product-statement shows the dial close up with three facts (parts);
+hidden and never a render by default. Sourcing licensed stand-in photos per `photos.md` ("desk lamp", "desk lamp detail")
+gives the stand-ins: a desk lamp of the same build whole, its dial or joint close up, a lamp lit on
+a desk at dusk, no maker's name readable, one grade. The hero holds the lamp whole; product-statement shows the dial close up with three facts (parts);
 what it does as a split (the warm pool of light on a desk, the lamp cut by the frame's edge; use);
 how it is used as three steps; specs as `rows--spec` with the real icons of the component brands
 the brief names; ordering as a live order card (the finishes as named swatches, delivery, the
 price): the lamp whole twice, never in every section; faq; footer.closing. Flat grounds, no
 effect, no drawing, no line about missing photographs; the report lists every stand-in and the
-shots to take. Only a brief that asks for 3D (a configurator, "show it turning") gets its product
-render (`effects-objects.md`, Product renders) on the `product` stage instead.
+shots to take. Only a brief that asks for 3D (a configurator, "show it turning") gets its authentic product
+render on the `product` stage instead.
 
 ## Gaming
 
 *Kelpmoor: a co-op sailing game on a drowned coast, coming to Steam.* Dealt: hero `film` (the
 trailer the brief supplies), `nav-centre`, `footer-dark`, close `close-word`, rhythm `media-band`,
-buttons `solid`, mark `wordmark`; effect none (the trailer is the hero's motion); one moment,
-`letters-assemble` (a statement of its own).
+buttons `solid`, mark `wordmark`; effect none (the trailer is the hero's motion); one subtle statement reveal.
 
 Order: hero (the trailer's poster in the cinema frame, plays on a click; h1 "Kelpmoor, a co-op
 sailing game"; "For 1 to 4 players. Coming to Steam in spring."; "Add to Steam wishlist"), the
-world (two in-engine shots as a photo-pair, one grade), the statement with `letters-assemble`, what
+world (two in-engine shots as a photo-pair, one grade), the statement reveal, what
 you do (three open cards, one verb each with its in-engine shot: sail the drowned coast, salvage
 the sunken towns, rebuild the harbour), the world again as the media band (key art full bleed, the
-h2 on its calm sky), platforms and editions (the real Steam, PlayStation and Epic Games marks,
-`icons.mjs apps --tag gaming`; Xbox and Nintendo are in no permitted set: name the console in
+h2 on its calm sky), platforms and editions (the real Steam, PlayStation and Epic Games marks
+per `icons.md`; Xbox and Nintendo are in no permitted set: name the console in
 type, never a drawn mark; prices from), faq, footer.closing. No UI fragment, dashboard or widget
 anywhere.
 
 **With no art files** (named but not supplied, or none): the hero is type over a photograph of the
-setting, never an effect or a random object in its place. `photos.mjs search "flooded village"`,
-`"harbour at dusk"`, `"fishing boat at night"` give the stand-ins, kept at full size: one grade,
-nothing readable, no faces. Dealt `deal.mjs --type software --kind gaming --has setting`: hero
-`photo`, the widest calm frame (water at dusk under a dark sky) full bleed, h1 "Kelpmoor, a co-op
+setting, never an effect or a random object in its place. Licensed photographs of the setting per `photos.md`
+("flooded village", "harbour at dusk", "fishing boat at night") give the stand-ins, kept at full size: one grade,
+nothing readable, no faces. Hero `photo`, the widest calm frame (water at dusk under a dark sky) full bleed, h1 "Kelpmoor, a co-op
 sailing game" set large in the box, "Coming to Steam in spring." and "Add to Steam wishlist" under
 it. Then the trailer frame (client-slots: the harbour frame as the poster, the play control to the
 trailer on the store page the brief gives); the world: a second frame full bleed on the dark band,
 the h2 above it; what you do: the screenshot strip as three open cards, each a verb over one
-stand-in frame, 16:9 (client-slots); a section holding the dealt moment; platforms with the real
+stand-in frame, 16:9 (client-slots); a section holding the statement; platforms with the real
 store icons; faq; footer.closing. The one effect, when dealt, stands in a section of its own,
 never on a photograph. Nothing says "stand-in"; each slot names the client's file in its comment.
 The report names every stand-in and the art to replace it. A rendered sloop and pier
-(`effects-objects.md`, Product renders) only when the brief asks for 3D.
+(authentic 3D render) only when the brief asks for 3D.
 
 ## Place
 

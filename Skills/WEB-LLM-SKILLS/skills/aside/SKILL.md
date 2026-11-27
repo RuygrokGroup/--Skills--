@@ -1,6 +1,7 @@
 ---
 name: aside
 description: "Answer a quick side question read-only without interrupting or losing context from the current task. Resume active work cleanly immediately after answering."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

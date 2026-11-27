@@ -1,6 +1,7 @@
 ---
 name: session-handoff
 description: "Save and resume structured coding session handoffs (verified wins, failed approaches NOT to retry, file states, exact next step) and manage git workflow checkpoints without external daemon scripts."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

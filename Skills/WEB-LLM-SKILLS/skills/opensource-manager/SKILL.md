@@ -1,6 +1,7 @@
 ---
 name: opensource-manager
 description: "Unified open-source lifecycle specialist. Handles clean repository staging, credential sanitization across common secret patterns, packaging hygiene, LICENSE/CONTRIBUTING authoring, and PASS/FAIL/WARN release readiness audits."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

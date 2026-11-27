@@ -1,16 +1,11 @@
 # Motion
 
-Every page loads the micro-interaction layer: `<html data-motion>`, `assets/motion/motion.css`
-after `ui/cards.css`, `assets/motion/motion.js` (module) after `system.js` (`starter.html` has all
-three). **It is not optional:** never remove, skip or override it; if a check complains about it,
-fix the markup, not the layer. A missing or invisible hover layer is a fault on every kind (round
-C: a fintech, a cafe and a guesthouse page lost motion points because a hovered card or button
-showed no change), and since 2.5.1 so is a page without its hero entrance or its dealt moment. Give it markup to act on: a linked card is a `.card`
-holding its link (never `.m-nolift`), a photograph that leads somewhere is `<a class="m-zoom">`
-round its `<img>` (or `img.frame__img` inside a linked frame), buttons are `.btn`, links in
-running text `.link`. Shoot a hovered card and a hovered photograph at 1440 and see
-them change: the card 2px up, the photograph at 1.03. `assets/motion/demo.html` shows every interaction. This file
-holds every hover, press, loop and reduced-motion number; other files point here.
+Apply the quiet micro-interaction layer:
+- Linked cards lift 2px on hover (`transform: translateY(-2px)`).
+- Linked photos zoom 1.02 to 1.03 within their frames.
+- Buttons step on hover and press on click (`transform: scale(0.97)` on `:active`).
+- Underlines and focus rings draw smoothly.
+This file holds every hover, press, loop and reduced-motion specification.
 
 ## The rule: every page moves, in three places
 
@@ -18,12 +13,7 @@ Every page, every kind, has the same three layers of motion, and nothing else mo
 
 1. **The hero's entrance** on load, once (below): the h1 line by line, then its lead and buttons, the
    picture settling. About 1.1 s, then the hero stands.
-2. **One dealt moment** in a section of its own (two on a long page: eight sections or more), big
-   enough to remember: `moments.mjs pick --page <kind>` deals it (`moments.md`). On a place, product
-   or service page it is photo- or type-led (photographs that change in place, a photograph that
-   develops, a statement that lights up); shader and WebGL
-   effects stay on tech, gaming and software (house rule 8: a cafe, bakery, guesthouse or shop gets
-   photographs, never a shader).
+2. **Section Motion / Subtle Interaction**: At most one or two subtle visual interactions on the entire page (e.g. photo cross-fade, light transition, or single-fire chapter emphasis). On place, product, or service pages it is strictly photo- or type-led; shader and WebGL effects stay on tech, gaming, and software (house rule 8: non-tech pages get authentic photography, never shaders).
 3. **The hover and press layer** below, on every link, button, linked card and linked photograph,
    and the swaps a click or a tap makes (a tab on software, a peek-list's photograph).
 
@@ -33,7 +23,7 @@ one timed loop in the hero or the `[data-visual]` frame, one count, and the effe
 picture, pulsing dot or count. An open-now line may be filled once at load; the panel reads right
 without it. A product render is a still by default; live only when asked
 (`data-product-mode="live"`), at most one live context, with its pause button in the corner, a still
-on a phone and under reduced motion (`effects-objects.md`).
+on a phone and under reduced motion.
 
 **Scrolling moves nothing but the dealt moment.** No card, row or tile ever fades, rises or staggers
 in as the page scrolls (stock reveals), no text moves at another speed than the page (parallax on
@@ -61,7 +51,7 @@ Inside a dealt moment a few more cheap properties move, each named in its `meta.
 (a wipe), a filter (a photograph developing), the colour of words (a statement lighting up) and,
 on tech only, a background position (a photograph passing through type). Distances: card lift 2px, photo zoom 1.02 to 1.03, arrow 3px, menu drop 6px, button step 1px
 up (2px on `.btn--xl`; none on the text-link secondary of the `arrow` and `block` looks), press 1px
-down and scale .985 (that secondary: scale only); no others (`assets/motion/motion.css`, buttons).
+down and scale .985 (that secondary: scale only); no others.
 
 ## The hover layer
 
@@ -164,10 +154,10 @@ House rule: a bit faster, and repeating.
   reel, a lit border, a live ground, a turning object, a marquee); its life signs are part of it.
   One timed loop plus the one effect at most; with a live effect in the hero, no other timed loop
   runs. Never two self-moving things in one 900px window, never two loops in one panel. Card loops
-  (one per card group), diagram pulses (one per diagram card) and the dealt moments are outside
+  (one per card group) and diagram pulses (one per diagram card) are outside
   this count.
-- **A count** once a page (`data-m-count` or the `counter-rolls` moment, never both): on load in the
-  hero (1000ms, 1.2 s at most), or as the dealt counter moment in its own section. On the open
+- **A count** once a page: on load in the
+  hero (1000ms, 1.2 s at most), or in a single stat section. On the open
   ground, never in a card, panel or `[data-visual]`; its width reserved; the final figure in the
   HTML, shown under reduced motion, without script and on phones; never a year, price or phone
   number. A live counter changes only its last one to three digits.
@@ -177,31 +167,15 @@ House rule: a bit faster, and repeating.
 - **Pause:** anything still moving 5 s after it is seen has one round pause button per panel: a
   solid 32px disc, 12px in from the bottom-right (in a card beside its title), always shown or
   fading in on hover and focus, the same size and place on every card, never over copy, never on a
-  still. A click freezes the frame and swaps to a play glyph (`ui.pausable(panel, ctrl)` for your
-  own movers). Scroll-driven moments need none.
+  still. A click freezes the frame and swaps to a play glyph.
 - **Timed loops start on load** and never start, stop or resume on scroll; an IntersectionObserver
   only mounts lazily. A canvas may skip drawing off screen only on a clock from load, so no visible
   start shows on return. A hidden tab may pause everything.
 
 ## Scroll
 
-- **Outside the dealt moment's section (and the tech page's big scene), on every kind:** nothing
-  animates on scroll. No card, row or tile reveal of any kind (fade, rise, stagger, mask wipe), no
-  parallax or drift, no scroll-snap, scroll-tinted ground, progress line, scroll-spy marker or count
-  on view.
-- **Every kind:** the one or two dealt moments may follow the scroll, each inside its own section
-  (`data-moment`; on tech also the big scene, `data-big-scene` with `{"hold": 1}`), which stays 1H
-  or 2H (`scenes.md`, Its height; `photo-chapters` is 3H or 4H live, about two thirds of a screen a
-  chapter, `moments.md`), pinned only with `position: sticky` inside that box. A scroll
-  moment is scrubbed to the scrollbar (it runs back on the way up) and shows a finished state at both
-  ends; an enter moment (`picture-develops`) runs once, 1.6 to 1.8 s. Its text is live and visible without the motion (opacity 1,
-  4.5:1 at every step); reduced motion and no script show the finished still; phones run the light
-  ones (`word-highlight`, the film develop, `photo-chapters`: transform, clip, filter or colour, no
-  WebGL) and get the still of the rest; `perf.mjs` passes. It never moves a card, a
-  photograph, pricing, an FAQ, a quote block or the footer. Driven by native `animation-timeline`, a
-  passive scroll read written to a custom property once a frame, or GSAP ScrollTrigger scoped to that
-  section without its pin (tech only). No smooth-scroll library (Lenis, Locomotive, ScrollSmoother)
-  on any page, no animation library at all on other: the kit's moments need none.
+- **General rule on every kind:** nothing animates aggressively on scroll. No continuous parallax on text, no scroll-jacking, smooth-scroll libraries (Lenis, Locomotive), or intrusive scroll-linked distortions.
+- If a section pins content, pin only with clean CSS `position: sticky` inside that section box. Single-fire reveals use `IntersectionObserver` with instant fallback under `prefers-reduced-motion`. Text remains live and fully legible without motion (opacity 1, contrast >= 4.5:1).
 - The header and the phone bar look the same at every scroll position; the bar only comes up once
   the hero's button has scrolled away and steps down while the screen shows one of its actions
   (system.js, 240ms, at once under reduced motion).
@@ -214,14 +188,12 @@ appears without travelling (`motion.css`, reduced motion: `transition-property` 
 opacity and colours on links, `.m-tab-ind`, `.m-switch::before`, `.m-check::before`). The hero
 stands as written. Every loop, effect, moment and scene shows its finished frame, marquees stand as a still row, numbers show their final text, pause buttons are hidden. On a
 phone card loops and effects hold their finished picture or poster, heavy canvases become stills,
-there are no hover states and no pointer simulations; the hero still enters, and the moments light
-enough for a phone run there (`moments.md`, The still rule), so a phone page moves in two places too.
+there are no hover states and no pointer simulations; the hero still enters cleanly.
 
 ## Never
 
-- A card, row or tile that reveals, staggers, slides or fades in as the page scrolls; parallax on
-  text; a scroll scrub outside the dealt moment's section (and the tech page's scene); a shader or
-  WebGL moment on a place, product or service page.
+- A card, row or tile that reveals with aggressive scroll-jacking; parallax on
+  text; a continuous scroll scrub; a shader or WebGL effect on a place, product or service page.
 - A section heading that rises on every section, a second hero entrance, an entrance longer than
   about 1.1 s, or an entrance that hides text a visitor could already be reading.
 - A card that tilts, flips, scales, follows the pointer or glows at the cursor; a magnetic button.

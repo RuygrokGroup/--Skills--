@@ -1,6 +1,7 @@
 ---
 name: spec-driven-development
 description: Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exists yet. Use when drafting a PRD or requirements document with objectives and scope, or when requirements are unclear, ambiguous, or only exist as a vague idea. Use when a single requirement spans several independently testable capabilities and needs decomposing into a capability map of modules before specifying. Use when evolving a shipped spec — scoping a V1, deferring ideas to a V2 backlog, or writing a follow-up spec for a change to an existing feature.
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
   origin: agent-skills / Addy Osmani
@@ -231,7 +232,7 @@ The spec is a living document, not a one-time artifact:
 
 - **Update when decisions change** — If you discover the data model needs to change, update the spec first, then implement.
 - **Update when scope changes** — Features added or cut should be reflected in the spec.
-- **Commit the spec** — The spec belongs in version control alongside the code.
+- **Prompt human to commit the spec** — The spec belongs in version control alongside the code (stage changes and prompt human to commit; never auto-commit per README Rule 5).
 - **Reference the spec in PRs** — Link back to the spec section that each PR implements.
 
 ## Spec Evolution: V1 Scoping and Follow-Up Changes

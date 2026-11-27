@@ -1,6 +1,7 @@
 ---
 name: e2e-testing
 description: "General browser end-to-end (E2E) testing workflow: risk-prioritized journeys, semantic locators, network-state waits, authenticated storage state, flake quarantine, and trace artifacts (Playwright & browser automation examples)."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

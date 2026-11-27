@@ -1,6 +1,6 @@
 # System
 
-One system for the whole page, in `assets/system.css` and `system.js`. Use its classes and tokens;
+One cohesive design system for the whole page. Use its design tokens and standard classes;
 never add a second grid, spacing scale, type scale, radius, button, card, hairline, fade or link
 style. One strict system per page: one button shape, one radius family, one card recipe, one
 hairline, one corner-control size, one link look, one block template repeated. Section heights,
@@ -69,7 +69,7 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   work and real logos. One near-black ink, often warm, never #000, for text, hairlines (12 to 15% of
   it), button borders, interface glyphs and a designed mark.
 - **Real logos keep their own full colours** (house rule): a client's logo or a known product's icon (the
-  Google Docs icon) from `icons.mjs` or the brand's press kit, never redrawn or tinted
+  Google Docs icon) from official brand SVGs or the brand's press kit, never redrawn or tinted
   (`icons.md`). A fictional client's own mark is designed, not borrowed.
 - **One accent at most,** from the client (its product, shopfront paint, tiles, a bag label): the
   primary button (the only filled accent), the focus ring, links, state in visuals, small marks and
@@ -194,7 +194,7 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
 
 ## Access
 
-The page works by keyboard and screen reader as it ships; consistency.mjs FAILs each of these.
+The page works by keyboard and screen reader as it ships; accessibility audits fail each of these:
 
 - **Every control has a name:** a link, a button, a field, a tab, a toggle; an icon-only button gets
   `aria-label` in the page's language [a11y-name].
@@ -216,8 +216,8 @@ Every page's `<head>` holds, as `starter.html` has it:
 - `<title>` "Name: what it is for whom or where" and a `meta description` of one sentence; never
   the same words [page-meta].
 - `og:title`, `og:description`, `og:type` and `og:image`, with `twitter:card`
-  `summary_large_image`. The picture is a still of the page's own hero: copy the hero's tile from
-  `shoot.mjs` (`tiles/desktop-sec-01-a.jpg`) beside the page as `share.jpg`.
+  `summary_large_image`. The picture is a still of the page's own hero: save a clean
+  desktop capture of the page hero beside the page as `share.jpg`.
 - `link rel="icon"`: the client's logo, else the dealt mark as `favicon.svg` (the mark's 24x24 path
   from `system.css` `.mark[data-mark]`, filled with `--p-ink`; for `initial` the letter on a
   rounded square in `--p-ink`).

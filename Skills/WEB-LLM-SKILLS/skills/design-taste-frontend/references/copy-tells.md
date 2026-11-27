@@ -2,8 +2,8 @@
 
 What makes website copy read as model-written, with the fix for each. Dated November 2026: the tells
 move with every model generation, so learn why each one reads as a model and do not just memorise the
-list. One tell proves little; clusters and repetition are the signal. `scripts/copy-lint.mjs` counts the
-ones that can be counted; its id is in brackets.
+list. One tell proves little; clusters and repetition are the signal. Audit the copy against the
+measurable tells listed below; key tell identifiers are indicated in brackets.
 
 Severity: **ban** (one is a tell), **cap** (fine once, a tell when repeated), **context** (counts only
 beside other tells).
@@ -122,5 +122,5 @@ These look like good copy, which is why they survive review.
 Perfect grammar. Plain "is" and "has". "In order to". A transition word on its own. Title case when it
 is the client's house style. One "no card needed" when it is true. A narrow superlative the brief can
 prove. A refrain repeated on purpose. A list of three when there are three things. Copy the client wrote
-themselves (when copy-lint FAILs a word of it, the gate takes a waiver for that one hit with the brief
-as the reason: `gate.md`). Selling on a sales page: persuasion is the genre; the test is whether it stands on facts.
+themselves (when a copy audit flags a word of it, accept a waiver for that one hit with the brief
+as the reason). Selling on a sales page: persuasion is the genre; the test is whether it stands on facts.

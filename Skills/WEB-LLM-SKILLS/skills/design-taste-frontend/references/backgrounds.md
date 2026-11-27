@@ -12,7 +12,7 @@ same order at 390. Photograph layers and the tech grounds below do not count amo
 
 - **`--g-main`:** white, or a tint of lightness 0.80 to 0.97 with low saturation (channel spread
   0.12 or less), taken from the client: a place's walls, paper or shopfront (the palette
-  `start.mjs deal --page place --trade <trade>` deals for its trade, never one fixed off-white for
+  `library/palettes.json` provides for its trade, never one fixed off-white for
   every place; white for a shop that sells mostly online), a product's photo backdrop, warm
   greys for a service, blue-leaning or cool grey for software. It covers 55% of the page's height or
   more (60% on software and product). Never pure-white panels on a cream page.
@@ -25,7 +25,7 @@ same order at 390. Photograph layers and the tech grounds below do not count amo
 - **The brand band** (`.ground-brand`, product and place): one section in the brand's own colour
   (from the product or the shopfront) may replace the dark band, once, in the second half. On a
   place its lightness is 0.03 to 0.60 and its saturation 0.25 or more, never a neutral near-black;
-  every word on it (heading, text, label, link) takes the colour that passes 7:1, the one number: darken the brand colour until it does (`check.mjs` and `consistency.mjs` ask 7:1 for text people read and 4.5:1 for labels, so 7:1 clears both); the primary button is inverted. Otherwise
+  every word on it (heading, text, label, link) takes the colour that passes 7:1, the one number: darken the brand colour until it passes 7:1 for text people read and 4.5:1 for labels to guarantee WCAG AAA/AA readability; the primary button is inverted. Otherwise
   saturated colour lives in the accent and the pictures; one mid-tone section at most, never as the
   main ground.
 - Grounds change in big blocks at the section edge: never on `.wrap` or a wrapper, no border-top or
@@ -38,42 +38,22 @@ same order at 390. Photograph layers and the tech grounds below do not count amo
 Product, service and place (site-kind other): every ground and panel is a flat CSS colour and
 photographs are shown as they are. No gradient (a hard-stop two-tone included), grain, paper,
 halo, texture, pattern, glass, contour, canvas, `backdrop-filter`, gradient mask, or shadow or tint
-on the interface. Never run `pick.mjs` for them: its `index.json` still lists grounds for product,
-service and place, and those are not used. A product page with site-kind tech is dealt as tech.
+on the interface. Product, service, and place archetypes stay strictly on flat neutral tokens. A product page with site-kind tech is treated as tech.
 
 ## Tech: the CSS grounds
 
-Sixteen grounds drawn in CSS (no WebGL) in `assets/backgrounds`. Link `backgrounds.css` after
-`system.css` and `cards.css`; load `backgrounds.js` plain at the end of `<head>`. One class on a
-section or the hero's wrapper (`<section class="section bg-halo">`); `stage` only as `<div
-class="bg-stage">` around one visual card; `paper` on `<body>` and `topglow` around the nav and hero
-set no tokens, the thirteen section grounds set the page tokens so cards and buttons work unchanged.
-Ink keeps 7:1 and muted 4.5:1 on every palette (`check.mjs` measures it). `index.json` holds each
-ground's mood, roles, pairs, avoids and sections.
+Subtle technical grounds drawn in pure CSS (no WebGL, no heavy script). Applied via class on a section or the hero's wrapper (e.g. `<section class="section bg-halo">`). Ink keeps 7:1 and muted 4.5:1 on every palette to guarantee readability.
 
 - **Soft:** `mist` colour wash; `halo` light behind a heading; `ruled` fine grid on the container's
   edges, clear behind the heading; `dots` dots in the margins; `arcs` rings rising, for the close;
   `liquid` a slow mesh of colour ellipses, the only ground that moves.
-- **Hard:** `grain` tint with film grain; `dusk` one tone melting into the page; `band` the lit
-  ground's second tone; `field` a grainy gradient (Figma's sand tile); `photo` a photograph layer;
-  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool (x.ai's).
-- **Deal:**
-
-  ```bash
-  node <skill>/assets/backgrounds/pick.mjs --type software --sections <the plan's ids> --mode light|dark --history .taste-skill/bg-history.json
-  ```
-
-  Hardware runs it as `--type product --kind tech`; with an effect or scene already dealt, add
-  `--effect`, and leave the section that holds it (an effect hero, the `[data-visual]` section, the
-  scene's section) out of `--sections`: it brings its own ground.
-
-  Mark a section the rhythm already makes a band: `id:dark`, `id:band` (lit ground), `id:surface`.
-  Build what it prints, then hold the rules: at most two dealt grounds a page beyond the tokens, each
-  once, never on a card, never two strong ones as neighbours, one loud one at most, never two that
-  list each other in `avoids`.
+- **Hard:** `grain` tint with subtle CSS grain; `dusk` one tone melting into the page; `band` the lit
+  ground's second tone; `field` a subtle gradient; `photo` a photograph layer;
+  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool (x.ai style).
+- **Application Rules:**
+  Apply at most one or two subtle CSS grounds per page on technical pages; keep non-tech pages strictly flat. Never stack two strong grounds as neighbours, and never apply a textured ground to a card.
 - **The effect rule:** a ground with grain, dither or texture (`grain`, `field`, `stage`, `deep`) or
-  motion (`liquid`) is the page's one effect (`effects-usage.md`); with another effect dealt, deal
-  again without them. `liquid` runs on a clock from load with a pause disc and holds still under
+  motion (`liquid`) is the page's one effect (`effects-usage.md`). `liquid` holds still under
   reduced motion.
 - **The lit ground** (`<html data-ground="sand|sky|sage|painting">`) is tech only: behind UI, in a
   closing band, in `footer-statement`; it is the tone of `band` and `field`.

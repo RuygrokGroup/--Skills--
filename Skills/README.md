@@ -8,34 +8,38 @@
 
 ## 1. Overview & Structure
 
-This directory houses the unified, specialized LLM skill collections for **Ruygrok Group** software engineering. To eliminate prompt pollution, avoid rule collisions, and optimize context window budgets, capabilities are divided into two completely decoupled, self-contained repositories:
+This directory houses the unified, specialized LLM skill collections for **Ruygrok Group** software engineering. To eliminate prompt pollution, avoid rule collisions, and optimize context window budgets, capabilities are divided into completely decoupled, self-contained repositories:
 
-```
+```text
 Skills/
 ├── README.md                      <-- Root directory architecture and workspace routing
-├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend)
-└── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
+├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [61 skills]
+├── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
+└── TOOLING-LLM-SKILLS/            <-- Document & Office Tools (docx, pptx, xlsx, pdf, claude-api)
 ```
 
 ---
 
-## 2. The Two Universes
+## 2. Domain Taxonomy
 
-| Dimension | `WEB-LLM-SKILLS` | `NATIVE-LLM-SKILLS` |
-| :--- | :--- | :--- |
-| **Primary Domain** | **Platform Infrastructure & Web Engineering** | **Native Device & Mobile Applications** |
-| **Application Targets** | Websites (SSR/ISR) & Webapps (SPA), Cloud Services | iOS, Android, macOS, Mobile Device Applications |
-| **Frontend Technologies** | Next.js 15+ App Router, React 19, Tailwind CSS, TypeScript | Swift, SwiftUI, Kotlin, Jetpack Compose, React Native, Expo, Flutter |
-| **Backend & Cloud** | NestJS on Fastify (AWS Lambda), Neon Postgres, Drizzle, Rust, Python, Go, Cloudflare Workers & R2 | Local SQLite, Cloudflare R2 Presigned URLs, On-Device AI models |
-| **Design Standards** | 1440x900 viewport math, trade palettes, 4px scale, Core Web Vitals (LCP, INP, CLS) | Platform Human Interface Guidelines (HIG), Material 3, native gestures |
-| **Status** | **Curated & Tested Production Core** (23 agents, 34 commands, 43 skills, 47 rules) | **Device Staging & Skill Home** (React Native rules, on-device AI skills, Liquid Glass design) |
+| Dimension | `WEB-LLM-SKILLS` | `NATIVE-LLM-SKILLS` | `TOOLING-LLM-SKILLS` |
+| :--- | :--- | :--- | :--- |
+| **Primary Domain** | **Platform Infrastructure & Web Engineering** | **Native Device & Mobile Applications** | **Document & API Tooling** |
+| **Application Targets** | Websites (SSR/ISR) & Webapps (SPA), Cloud Services | iOS, Android, macOS, Mobile Device Applications | Office document automation, PDF processing, LLM SDKs |
+| **Frontend Technologies** | Next.js 15+ App Router, React 19, Tailwind CSS, TypeScript | Swift, SwiftUI, Kotlin, Jetpack Compose, React Native, Expo | N/A |
+| **Backend & Cloud** | NestJS on Fastify (AWS Lambda), Neon Postgres, Drizzle, Rust, Python, Go | Local SQLite, Cloudflare R2 Presigned URLs, On-Device AI models | Python OpenXML, defusedxml, PyPDF2/pdfplumber, Anthropic SDK |
+| **Design Standards** | 1440x900 viewport math, trade palettes, 4px scale, Core Web Vitals | Platform Human Interface Guidelines (HIG), Material 3 | ECMA-376 / ISO-IEC 29500-4 schemas, corporate templates |
+| **Status** | **Curated Production Core** (61 skills) | **Device Staging & Skill Home** | **Deduplicated Tooling Suite** (5 skills, shared validator) |
 
 ---
 
 ## 3. Strict Operating Invariant (Workspace Usage)
 
 > [!IMPORTANT]
-> **Strict Isolation Law (Never Upload Both):**
-> Upload or open **either** `WEB-LLM-SKILLS` **or** `NATIVE-LLM-SKILLS` in your IDE or AI coding environment depending on your active task — **never load both simultaneously**.
+> **Strict Isolation Law:**
+> Load **only the single relevant collection** in your IDE or AI coding environment depending on your active task:
+> - Work on webapps, websites, cloud APIs, and full-stack software: open `WEB-LLM-SKILLS`.
+> - Work on mobile and native device apps: open `NATIVE-LLM-SKILLS`.
+> - Work on document generation, spreadsheet formulas, slide decks, PDFs, or Anthropic SDK: reference `TOOLING-LLM-SKILLS`.
 >
-> Both repositories are 100% self-contained and share **zero cross-repo dependencies, symlinks, or parent imports**. Opening them independently guarantees zero rule collisions (e.g. React Web DOM vs React Native StyleSheet) and maximum reasoning precision.
+> All repositories are self-contained and share **zero cross-repo dependencies or parent imports**, guaranteeing zero rule collisions and maximum reasoning precision.

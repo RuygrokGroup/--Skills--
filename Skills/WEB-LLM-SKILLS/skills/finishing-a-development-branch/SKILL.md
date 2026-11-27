@@ -1,6 +1,7 @@
 ---
 name: finishing-a-development-branch
 description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work. Structured closeout for branches and worktrees.
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
   version: "1.0.0"
@@ -192,7 +193,7 @@ Worktree removal refused — these files were never committed:
 
 <file list>
 
-1. Commit them to <branch> before cleanup
+1. Stage and prompt human to commit them to <branch> before cleanup
 2. Move them into <main repo root>
 3. Delete them (unrecoverable)
 

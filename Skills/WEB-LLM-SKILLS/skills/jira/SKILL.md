@@ -1,6 +1,7 @@
 ---
 name: jira
 description: "Retrieve a Jira ticket, analyze requirements, update status, or add comments via Jira MCP server or authenticated REST API."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

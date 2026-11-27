@@ -1,6 +1,7 @@
 ---
 name: harness-audit
 description: "Audit and optimize AI agent harness configurations (skills, context efficiency, verification gates, security guardrails, and model complexity tiering) across Cursor, Claude Code, and Antigravity."
+disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---
