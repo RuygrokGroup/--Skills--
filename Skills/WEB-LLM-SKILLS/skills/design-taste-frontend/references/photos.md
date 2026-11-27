@@ -30,7 +30,7 @@ in authentic photographs on neutral backdrops. A photograph never stands where a
 
 - **Modern Formats:** Serve images in WebP or AVIF formats.
 - **Responsive Sizing (`srcset`):** Provide `1x` and `2x` resolutions (e.g. 1200px and 2400px wide for desktop hero, 390px and 780px for mobile).
-- **Zero Layout Shift:** Always declare explicit `width` and `height` attributes (or CSS `aspect-ratio`) on every `<img>` element. Use a subtle neutral background fill (`--g-alt`) while the image loads.
+- **Zero Layout Shift:** Always declare explicit `width` and `height` attributes (or CSS `aspect-ratio`) on every `<img>` element. Use a subtle neutral background fill (`var(--surface)`) while the image loads.
 - **Loading Strategy:**
   - Hero image: Eager loading with `fetchpriority="high"`.
   - Below-the-fold images: `loading="lazy"` and `decoding="async"`.

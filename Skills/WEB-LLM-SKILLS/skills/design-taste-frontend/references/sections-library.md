@@ -1,1113 +1,262 @@
 # Section library
 
-The recipe of every section id in `sections.md`. Read only the recipes you use. Each gives the job,
-the numbers at 1440 and 390, the copy with an example, the visual, the motion and the mistakes the
-checker or a reviewer catches. A place page follows `sections.md` section 4 wherever it differs.
+Detailed implementation recipes for every section pattern in `sections.md`. Read only the recipes needed for the current page plan. Each recipe defines desktop (`1440px`) and mobile (`390px`) geometry, copy guidance, visual rules, motion limits, and common defects. Place pages follow `sections.md` section 4 wherever specialized rules apply.
 
-## What every recipe assumes
+## Shared Baseline Across Recipes
 
-- **Frame.** `system.css` at 1440: `.wrap` 1280 at x 80 (a place 1200 at x 120), gutter 24, h1 72,
-  h2 48; at 390: 342 at x 24. Every section is one or two screens, its h2 first, `--padt` under its
-  top (`layout-v4.md`). Never add a number the system lacks; a missing value becomes a token.
-- **Splits** are the page's one split pair, text left and the visual right, top-aligned
-  (`.grid`, never `.grid--middle` on a split), never mirrored; on a phone text first.
-- **Cards.** `cards.md` builds the card, its panel, the ground and the UI on it, and wins over
-  anything here except the depth rule: two boxes at most. A card whose panel holds UI is
-  `.card--open` (no box: its words on the page ground, the panel under them with four round
-  corners) or runs its panel flush (`.panel--flush`); an inset panel holds only a picture. From 640
-  to 1023 a card with a panel takes the full row; from 1024 to 1279 span-4 cards with a panel go
-  two-up, so a span-4 panel is never under 304px.
-- **Grounds in frames (tech).** The page has one effect and one card group's still grounds
-  (`effects-usage.md`). Where a recipe below says "the card ground", it means that group's dealt id
-  with its own seed per panel; "the effect" means the page's one effect, only in the hero or the one
-  `[data-visual]` frame. Every other frame takes the lit ground plain (`.frame--lit`), a flat
-  `--g-alt` panel, a photograph or a diagram. Product, service and place frames hold photographs on
-  flat colour: never a code ground.
-- **Fragments** are implemented as clean, structured HTML/CSS components in their slots:
-  every name, number, subject, app and logo becomes the client's. They sit in a `.stage` at their true size,
-  takes only a fragment whose minimum width fits it (`cards.md`): 324 in a 2x2 card at 1024, 256 in
-  a span-4 card. The edge rule (every edge 24px clear, or cut by 24px or more with a fade) holds at
-  1440, 1280, 1024 and 768; move `--ax`/`--ay` until it does. On the phone cards.css places each
-  fragment 16px in, its top at `--ay-sm` (24px unless set).
-- **Motion.** Fragments hold their finished picture; the one loop of a card group, split or wide
-  frame carries `data-ui-loop` and its pause button; below the hero two loops are never on one
-  screen; nothing moves because the page scrolled. Every timing: `motion.md`. Other kinds: no loops.
-- **Classes.** Only the system's, cards.css's and the kit's. Where a recipe needs one more rule it
-  says "page CSS"; that only ever sits inside a visual, plus a place's visit panel (`sections.md` section 4).
-- **Photographs** lead every main section of a product, place or service page: the client's own,
-  else curated per `photos.md`, one look, shown plain, credited in the one footer
-  line. No caption, name, price or link line under a bare picture: a sold item's name and price sit
-  inside its card's padding.
-- **Names** in the examples (Ferrow, Rotaro, Kestrow, Ledgewick, Clausewise, Fenn, Halden...) are
-  invented to show the form. Copy how they are written, never the words. Proof, quotes, customers
-  and figures come only from the brief (`copy.md`).
-- **Logo, buttons, links.** `.nav__logo` holds the client's SVG, else the dealt mark and the name
-  (the same in the footer). Buttons take the dealt look from `<html data-buttons>`; the nav's main
-  action is `.btn.btn--primary` at the one button height (`system.md` Nav). Nav words, buttons and footer links go to `#ids`, the logo
-  to `#top`, Contact to `#contact`; Privacy and Imprint to pages you write, or left out.
+- **Container & Rhythm:** symmetric inner container (`1280px` max inside `80px` gutters at `1440px`; `1200px` at `x = 120..1320` on place pages; `342px` at `x = 24..366` on `390px` mobile), `24px` column gaps (`12px` mobile), `h1: 72px`, `h2: 48px`. Every section is `100svh` or `200svh` with `<h2>` starting at `120px` top padding (`96px` mobile) (`layout-v4.md`).
+- **Splits:** use one consistent column split ratio across the whole page, text left and visual right, top-aligned (`align-items: start`), never mirrored; mobile stacks text first.
+- **Cards:** governed by `cards.md` (max two boxes deep: card -> panel -> UI fragment). Use open borderless text headers (`open card`) or flush panels when UI sits inside a panel; reserve inset-margined panels for clean photography or calm graphics. At `640–1023px`, panel cards span full row width; at `1024–1279px`, 3-col panel cards shift 2-up so UI panels stay `>= 304px` wide.
+- **Panel Grounds (tech only):** max 1 live effect per page (hero or one dedicated visual showcase) plus at most 1 card group with distinct still calm grounds (`effects-usage.md`). Other frames use a quiet neutral surface (`--surface`), photograph, or diagram. Product, service, and place frames use photos on flat solid color—never shaders or WebGL.
+- **Live UI Fragments (`cards.md`):** write semantic HTML/CSS UI previews tailored to the client's exact domain data, tools, and icons, respecting minimum readable widths (`>= 324px` in 2x2 at `1024px`, `>= 256px` in 3-col cards) and leaving either `>= 24px` clean margin or clipping cleanly by `>= 24px` with an edge fade across `1440`, `1280`, `1024`, and `768px` (`16px` mobile inset).
+- **Motion:** keep fragments at their completed state; permit at most one looping fragment (`with 32px WCAG pause button if >5s`) per card group/split, never two loops in one screen, zero scroll-triggered loops (`motion.md`), and zero loops on non-tech pages.
+- **Photography:** lead product, place, and service sections with client or vetted stand-in photography (`photos.md`), consistently graded, no captions or price lines floating under bare images (prices belong inside card padding), credited in one concise footer `<details>` line.
+- **Example names:** client names below (*Ferrow, Rotaro, Kestrow, Ledgewick, Clausewise, Fenn, Halden*) illustrate copy structure only—never reuse them, and never invent proof, quotes, or figures outside the brief (`copy.md`).
+- **Links & Logo:** header brand lockup links to `#top`; nav items, buttons, and footer links point to real `#section-id` targets (or real sub-pages like Privacy/Terms); never use dead `#` links.
 
 # Navigation
 
-All four share the bar in `system.md`: fixed, opaque, 72px (56 on a phone), a 1px hairline, the
-same at every depth; a panel opens after 150ms of hover with a fade and a 6px drop, a click on the
-word goes to its section, never `preventDefault`. system.js adds the phone sheet, Esc and
-`aria-expanded`; never write a second handler.
+All navigation bars share `system.md` invariants: fixed, opaque `--bg` (or dark inverse on dark tech pages), `72px` tall (`56px` mobile), crisp `1px` bottom hairline, zero scroll-blur/shrink/transparency; dropdown opens after `150ms` hover intent with `6px` fade-drop; clicking parent link scrolls directly to its section; mobile toggle manages `aria-expanded` and full-screen sheet cleanly.
 
 ## nav-mega
 
-**Job and use.** The company's map one hover away: the product grouped by what the visitor wants,
-each link named and explained in one grey line, the newest release in one picture card. Software
-with 6 to 12 feature pages, or a company with several product lines.
-
-**At 1440.** `header.nav` > `.wrap.nav__bar`: the logo, 4 to 6 one-word `.nav__link`s (a `.chev`
-only on those that open), then `.nav__actions` with Sign in (a plain `.nav__link`, only for an app
-with accounts) and the primary. A menu is the item's `.nav__menu`, full width under the bar,
-holding `.wrap.grid`: two or three `.menu-col.span-3`, then one `a.menu-card.span-3` ending at x
-1360 (`start-10` with two columns). A column is a `.t-label` heading over 3 or 4 links, each the
-feature's name with one grey line of at most 30 characters. Small menus (Resources, Company) open
-the same panel with plain columns and no card.
-
-**At 390.** The system's sheet: rows of 56px; a word with a menu opens its links in place under
-it on a tap (system.js's `.nav__expand`; it opens at once, nothing animates height), the menu
-card as a plain row, the two buttons full width at the foot.
-
-**Copy.** Bar labels: one plain word in the buyer's words. Links: the feature's name (1 to 3 words)
-and what it does (3 to 7 words). Example, Ferrow (booking and notes software for physio clinics):
-bar Product, Clinics, Pricing, Resources, Company; Product: Front desk (Online booking / Patients
-book a free slot; Reminders / Texts before each visit) and Treatment (Patient notes / Templates for
-every treatment). Card: New / Online payments / Take a deposit at booking.
-
-**Visual.** Only the menu card: its `.panel` (160px) holding a `.stage.stage--fade-br` with one
-fragment `.at-corner` (24px in) cut by the right and bottom, rewritten to the newest feature, held
-still, on the lit ground plain. No icons in the columns.
-
-**Mistakes.** A bar narrower than the `.wrap` or links wrapping; chevrons on plain links; a menu off
-the grid; a second picture card; grey lines over 30 characters; vague labels ("Solutions",
-"Platform").
+- **Use:** Software or multi-product companies with 6–12 feature destinations grouped by buyer intent.
+- **1440px:** full container bar (`logo` left, `4–6` single-word links with chevron indicators only on dropdown parents, `Sign in` plain link only if product has accounts + `primary CTA` right). Dropdown spans full viewport width below bar, laying out 2–3 `span-3` link columns (`13px` group label + 3–4 links each with `<= 30`-char grey description) and 1 `span-3` featured release card (`160px` panel with corner-cropped live UI fragment of newest feature, still, on calm surface). No icons inside link columns.
+- **390px:** full-screen drawer sheet (`56px` tap rows; tapping dropdown parent expands links instantly with zero height animation; featured card becomes plain row; full-width CTAs at bottom).
+- **Copy example (*Ferrow* clinic software):** `Product, Clinics, Pricing, Resources, Company` -> *Front desk* (`Online booking / Patients book a free slot`; `Reminders / Texts before each visit`), *Treatment* (`Patient notes / Templates for every treatment`), Featured Card (`New / Online payments / Take a deposit at booking`).
+- **Avoid:** chevrons on non-dropdown links, off-grid menus, >1 featured visual card, grey descriptions >30 chars, vague labels (`"Platform"`, `"Solutions"`).
 
 ## nav-cards
 
-**Job and use.** Two to four distinct products shown as picture cards with a plain name and one
-line; resources as plain link columns. A company with two to four products that each have a screen
-or a real photograph, a studio with three service lines and real work, or a place's offer (four
-photograph cards).
-
-**At 1440.** The bar as in nav-mega. Product's `.nav__menu` holds `.wrap.grid` with three
-`a.menu-card.span-4` (410 wide): a `.panel` (page CSS `.menu-card .panel { --p-h: 200px }`) with
-that product's fragment `.at-corner` in a `.stage.stage--fade-br`, or its photograph filling the
-panel; the title in `.t-card`, one grey line of at most 52 characters, inside the card. A place:
-three span-4 cards at 384x288 (4:3), each the client's photograph, the name at 16/500 and the price
-from, no fragment, ground or shadow.
-
-**At 390.** The sheet shows each menu card as a row, its title over its line, the picture hidden.
-
-**Copy.** Card title: the product's name or plain job; the line what it does. Example, Ferrow: Online
-booking / Patients book a free slot from your website; Patient notes / Notes from your own
-templates.
-
-**Mistakes.** One seed on all three; panels of different heights; text on the panel; titles
-wrapping; names that mean nothing alone ("Flow", "Pulse").
+- **Use:** Multi-product SaaS, studios with 3 service lines, or hospitality places showcasing 3–4 visual offers.
+- **1440px:** dropdown spans full width holding 3 `span-4` visual cards (410px wide, `200px` panel holding corner-cropped product fragment or photo; or on place pages 3 `span-4` `4:3` photos `384x288` with `16/500` name and `from` price, zero shadow).
+- **390px:** renders each card as a clean text row (title + summary, hiding thumbnail).
+- **Avoid:** identical background hues across all three cards, unequal panel heights, text overlaid on panels, cryptic single-word product names (`"Pulse"`).
 
 ## nav-centre
 
-**Job and use.** The quietest bar: the words in the middle of the bar, the logo on the left line,
-the main action on the right line. Software and services with four or five plain words.
-
-**At 1440.** `header.nav.nav--centre`: system.css centres the `.nav__links` group on the page axis;
-the logo and actions keep the `.wrap` lines. Four or five words, never wrapping at 1024. Menus as
-nav-mega's small menus.
-
-**At 390.** The logo left, the toggle right; the system's sheet.
-
-**Mistakes.** A group so wide it touches the logo or the button at 1024; a second row.
+- **Use:** Quiet software or service bars with 4–5 single-word links.
+- **1440px:** logo pinned left container edge, 4–5 nav links centered horizontally (`nowrap` at `1024px`), primary CTA pinned right container edge. Small text-only dropdown columns where needed.
+- **Avoid:** link clusters colliding with logo/CTA at `1024px`, multi-line nav wrapping.
 
 ## nav-split
 
-**Job and use.** A place, shop, restaurant or studio people visit: the name in the middle, three
-short words on the left, the main action on the right. One word (Rooms, Menu, Classes, Shop) opens
-the panel with photograph cards of what is offered.
-
-**At 1440.** `header.nav.nav--split`: system.css puts the links in the left third, the logo (mark and
-name, 28px in the display face) on the page's centre line and the actions in the right third.
-Four words, the low end of `system.md` Nav's four to six, since they share the left third; at
-1024 a word never wraps.
-The menu word's `.nav__menu` holds `.wrap.grid` with three or four `a.menu-card.span-3` (on a place
-four at 282x212, 4:3), each the client's photograph (`img.frame__img`, no effect) with the name in
-`.t-card` and the price from inside the card. Actions: the primary ("Book a table") and at most one
-plain word the client really has (Gift cards when it sells them), else none.
-
-**At 390.** The logo moves left, the toggle right; the sheet (a place adds the street and the week's
-hours at its foot).
-
-**Copy.** Example, Fenn (a pottery studio in Leipzig): Classes (menu: Taster evening / from €39;
-Six-week course / from €260; Open studio / €18 a day), Shop, Studio, Visit; "Gift cards", "Book a
-class".
-
-**Mistakes.** Unequal thirds pushing the logo off centre; more than four words; UI fragments in the
-menu; a second row of links; a shadow on the open panel.
+- **Use:** Cafés, restaurants, shops, and local studios (`3–4` short links left, centered `28px` display brand lockup, primary CTA + optional `Gift cards` text link right).
+- **1440px:** equal `1/3` flex/grid tracks so brand lockup stays truly centered; one menu word (*Menu, Rooms, Classes, Shop*) opens a flat dropdown of 3–4 `span-3` (`282x212`, `4:3`) clean photographs with name + `from` price inside card padding (no shadows, no UI fragments).
+- **390px:** brand moves left, toggle right; drawer appends street address and weekly hours at foot.
+- **Copy example (*Fenn* pottery studio):** `Classes` (*Taster evening / from €39*; *Six-week course / from €260*; *Open studio / €18 a day*), `Shop, Studio, Visit` + `Gift cards` + `Book a class`.
+- **Avoid:** lopsided tracks shifting centered logo, >4 left links, UI widgets inside place dropdowns.
 
 # Heroes
 
-The ten heroes and the place hero, with their numbers at 1440 and 390, are in `layout-v4.md`
-section 3; implement the chosen hero with its words and pictures. What the recipes add:
+Full-screen geometry for all 10 hero variants plus the Place hero lives in `layout-v4.md` section 3. Implementation details:
 
-- **Copy** (`copy.md`): the h1 names the category and the buyer or place in 2 to 8 words; the
-  sub-line 15 to 30 words on how it works and the main benefit, with one hard fact (a place: 80
-  characters with today's hours); the primary as a verb and an object, word for word in the nav, the
-  close and the phone bar, and one quieter action (a place: none). Example, Halden Dental (a clinic
-  in Malmö): "Dental clinic in central Malmö"; "Check-ups, cleaning and fillings from €95. Book
-  online, most visits within a week."; "Book a check-up", "See prices".
-- **Pictures** are the work: a photograph of the product in use, the place or the people (product,
-  place, service); a phone for an app (a `.device` 280x570 built in page CSS, an 8px bezel, radius
-  32, one fragment in its phone layout, `role="img"`); one window for a web app (`.frame--split` with
-  `window` `.at-corner.to-edge` 56/56 and `cursor` or `notify` `.at-over` its lower-right edge); a
-  technical product's object (`<div data-print="print-…">` on the lit ground, tech only). App
-  buttons in text ("Download for iPhone"), never store badges beside the system buttons.
-- **Window heroes** (`centred`, `collage`, a split window): the fragments pasted and rewritten to the
-  client's names; the main one may loop (tech, with the frame's pause button), the second holds
-  still; never more than two pieces, never tilted or scaled, never the kit's sample text, never a
-  lone fragment floating in the middle of the frame.
-- **The drawing** (`figure.drawing`, `starter.html`): only as a dimension figure beside a
-  product's specs, on a page whose photographs already show the product: its side view as one
-  inline SVG in true proportions (one unit a millimetre; `viewBox` the product plus 6%; `--ar` its
-  width over height), two or three dimension lines (`.dim`) with their figures as
-  `span.drawing__dim`. Never the hero, never the product's only picture, never on hardware (a
-  technical product shows its photographs or the client's render), never on a page without
-  photographs: that page shows stand-in photographs of its kind (`sections.md`, Product; in testing: a drawn SVG
-  arm as a robot maker's hero).
+- **Copy (`copy.md`):** `<h1>` states category + buyer/place in `2–8` words; sub-line explains how + benefit in `15–30` words with one concrete brief fact (`<= 80` chars including today's hours on places); primary CTA (`verb + object`) matches nav/close/mobile bar word for word, plus max 1 quieter secondary link/button (`none` on places). Example (*Halden Dental*): `"Dental clinic in central Malmö"` / `"Check-ups, cleaning and fillings from €95. Book online, most visits within a week."` / `"Book a check-up"` + `"See prices"`.
+- **Pictures:** real product/place/staff photos (`product/place/service`); sleek CSS-framed `280x570px` mobile bezel (`8px` border, `32px` radius, single crisp UI screen, `role="img"`) for mobile apps; split live-HTML application window (`56px` inset corner crop + optional small lower-right notification card) for web apps; clean hardware photo or requested 3D stage on tech hardware. Write app store buttons in plain text (`"Download for iPhone"`), never third-party store badge graphics beside system buttons.
+- **Window heroes (`centred`, `collage`, `split`):** write realistic client UI into the showcase frame (max 1 looping primary piece with WCAG pause control if `> 5s`, optional secondary card held still—never >2 nested pieces, never tilted/scaled, never generic demo text).
+- **Technical spec dimension drawing:** permitted only as an inline orthographic SVG (`1 unit = 1mm`, crisp `2–3` dimension callout lines) beside specs on a product page that ALREADY displays real product photographs—never as the hero or sole product visual, and never on hardware lacking photos (source real equipment photos per `photos.md`).
 
 # Proof
 
-Proof only from the brief: real customers, quotes, reviews, press and figures (`copy.md`). Without
-it, leave proof out; never invent it.
+Show only brief-supplied customers, quotes, reviews, press, and metrics (`copy.md`). Omit proof sections entirely when the brief provides none—never fabricate logos or metrics.
 
 ## logo-row
 
-**Job and use.** Real organisations that use the product, docked under the hero's content (software
-and product only): only the client's real customers whose logos may be shown.
-
-**At 1440.** The hero's docked row (`layout-v4.md`, at most 96px): `p.t-small.muted` (14px, grey,
-on the left line, 24px above the row), then `.logos`, one row from x 80 to 1360: up to six logos
-28px tall, each the customer's own SVG in its full colours (rule 7, `icons.md`). Still: no
-marquee, light band, fade or tiles; a logo never moves (MO-57).
-
-**At 390.** Hidden, unless the hero still ends by H - 24 - bar; then a 3-column grid.
-
-**Copy.** The line over the row: who uses it, plain ("Clinics using Ferrow").
-
-**Mistakes.** Logos of non-customers or invented wordmarks; a marquee; mono or dimmed marks; a boasting line; a logo
-row on a service or place page.
+- **Use:** Real named client organizations (with display permission), docked cleanly inside the bottom of software/product heroes (`layout-v4.md`, max `96px` tall).
+- **1440px:** `14px` muted caption (`"Clinics using Ferrow"`) above one horizontal row (max 6 logos, `28px` tall) using official SVGs (`icons.md`). Strictly static—zero marquee scrolling, zero monochrome dim fading if official color is permitted (or consistent neutral mono across the whole row).
+- **390px:** hidden unless hero still clears mobile CTA comfortably (`3-col` grid).
+- **Avoid:** fictional customer logos, scrolling marquees, boasting copy, or logo rows on service/place pages.
 
 ## quote-stat
 
-**Job and use.** A named customer the brief gives says what changed, beside one number that backs
-it up. Merged into the section above when it would hold under 495px (`sections.md`).
-
-**At 1440.** As the last block of the section above, or its own `section.section.ground-surface`.
-`.grid`: `figure.quote.span-8` and a `div.stat-aside.span-3.start-10`, both from one top line. The
-`blockquote` (28px, at most 40 words), then 32px under it `div.person` (a `div`, never a
-`figcaption`): a 40px photograph of the person (a quote needs a face) or the company's logo, the
-name over role and company. The stat: `p.t-stat` (38 at 1440, 28 at 390) and a grey line of up to eight words.
-
-**At 390.** Quote, person, then the stat, a 1px hairline and 24px above it.
-
-**Copy.** A before and an after, no praise words. Example form: "We used to rebuild the rota every
-Sunday night. Now it takes twenty minutes on Friday." / name, role, home / "20 min", "to plan a week
-of shifts".
-
-**Visual and motion.** Still. On tech the number may be filled with the effect (`fx-stat`) only when
-that is the page's one effect.
-
-**Mistakes.** A quote the brief does not give; a stock or missing portrait; a stat that is a slogan;
-a count-up.
+- **Use:** Verbatim named customer quote paired with one supporting brief statistic. Merge into bottom of section above if total height `< 495px`.
+- **1440px:** `12-col` grid: `span-8` `<figure>` holding `28px` `<blockquote>` (`<= 40` words) + `32px` below a `div.person` (`40px` real portrait or company logo + name + role/company), beside `span-3` (`col 10`) stat column (`38px` desktop / `28px` mobile figure + `<= 8`-word muted label).
+- **390px:** stacked quote, person, then `1px` top divider + `24px` gap + stat.
+- **Visual/Motion:** static (tech pages may apply subtle ink/gradient fill to the stat figure only if it is the page's single permitted effect). Never invent quotes, use stock portraits, or animate count-ups.
 
 ## customer-proof-row
 
-**Job and use.** Three named customers from the brief, one measured result each. B2B software,
-studios, products sold to businesses.
-
-**At 1440.** `.section-head.section-head--row`: the h2 left, `a.link` "All customer stories" right
-on its bottom line. 48px below, three `article.card.span-4`: the customer's logo as an `img` 28px
-high, or its name as `p.t-card`; 24px; the story title (one line, at most 7 words); one line;
-`a.link` "Read the story"; then `.panel.panel--flush` with `stat` `.at-corner.to-edge` (`--ax: 24px;
---ay: 40px`, `data-ui-opts='{"fill":true}'`) in a `.stage.stage--fade-br`, cut by the right and
-bottom, its number and change in view. A service or studio: a photograph of each customer's work
-fills the panel instead.
-
-**At 1024 to 1279.** Two cards, then the third across the row. **At 768 and 390.** One column.
-
-**Copy.** Title: who did what. Stat: what was counted (at most 28 characters), whole numbers, the
-change chip, "Before x · After y".
-
-**Motion.** Tech: the first card's stat loops; the other two hold still.
-
-**Mistakes.** Customers the brief does not name; a percentage as the count; a carousel; cards turned
-into quote cards.
+- **Use:** Three brief-named B2B customers with one concrete outcome each.
+- **1440px:** header row (`<h2>` left, `"All customer stories"` link right) + `48px` gap + 3 equal `span-4` cards (company logo `28px` or `20px` title, `24px` gap, `<= 7`-word outcome heading, 1 summary line, `"Read the story"` link, and bottom flush panel with cropped stat/chart UI showing real before/after metric—or real customer project photo on service/studio sites).
+- **1024–1279px:** `2+1` grid; **768px & 390px:** 1 column.
+- **Motion:** tech pages may animate at most the first card's chart highlight; cards 2 and 3 remain still.
 
 # Features
 
 ## product-statement
 
-**Job and use.** One plain paragraph on what the product is and what makes it different, then the
-product in one wide picture with three facts. Products (never on a place). Never straight after a
-hero frame of the same width.
-
-**At 1440.** The statement on `span-8`: an h2 (48px, at most 4 lines), the first sentence in ink,
-the rest in `<span class="muted">`. 48px below, `.frame.frame--hero` on `span-12` (page CSS
-`aspect-ratio: 2 / 1`) holding the cut-out photograph, centred, at least 64px from every edge; 48px
-below, three facts on `span-4`: a 1px hairline, the value at 28px with its unit, a grey line. A
-technical product may show the client's render or its object of its own kind instead (`.frame--lit`
-with `<div data-print="print-…">`, its `hero` preset large and right of centre, the facts in
-`div.frame__text` at the lower left). A product or hardware with no photograph shows a stand-in
-photograph of its kind in the frame (`sections.md`, Product; `photos.md`); its product render
-(`data-product`, place `stage`, on the page's flat ground, the lit ground on hardware) only when
-the brief asks for 3D (authentic product 3D render).
-
-**At 390.** The h2 at 30px; the frame square, facts under it as a list.
-
-**Copy.** Example, Pellum (a desk lamp): "Pellum lights a whole desk without glare. <grey>One dial
-dims it and turns it from warm light to daylight.</grey>"; facts "1,100 lm" Brightness, "2,700 to
-6,500 K" Colour, "9 W" Power.
-
-**Motion.** A cut-out: none. A technical product's object: its slow turn and its answer to the
-pointer (the page's effect), with its own pause button.
-
-**Mistakes.** A slogan; the grey part in a second paragraph; a cut-out in a box or touching the
-edge; an object that is not the client's kind of product; facts that are claims.
+- **Use:** Product sites (never places): one concise paragraph defining what makes the product different, followed by a wide hero-scale product showcase (`2:1` aspect ratio cutout/photo with `>= 64px` clear margin, or hardware stage) and 3 hard brief specs below (`span-4` columns: `1px` hairline, `28px` value + unit, muted label). Never place directly after a full-width hero image of identical framing.
+- **1440px:** `span-8` `<h2>` (`48px`, `<= 4` lines: first sentence `--ink`, remainder `<span class="muted">`), `48px` gap, wide showcase frame, `48px` gap, 3 spec columns. On tech hardware without client photos, use vetted stand-in equipment photos (`photos.md`), reserving 3D stages solely for briefs requesting 3D (`with pause control` if slowly turning).
+- **390px:** `30px` `<h2>`, `1:1` frame, stacked spec list.
+- **Copy example (*Pellum* desk lamp):** `"Pellum lights a whole desk without glare. One dial dims it and turns it from warm light to daylight."` · `"1,100 lm"` Brightness · `"2,700 to 6,500 K"` Colour · `"9 W"` Power.
 
 ## features-2x2
 
-**Job and use.** What it does, in one screen: four features of equal weight, each with its own
-small working visual (the 2x2: a headline, two lines, an inset panel with a smaller card on it).
-When one feature matters more, use the bento.
-
-**At 1440.** `.section-head` with an h2 that runs on in grey. 48px below, `.grid` with four
-`article.card.card--row.span-6`, two boxes deep: on a light page `.card--open` (the title and lines
-on the page ground, the panel under them), on a dark page the card's box with `.panel.panel--flush`
-(x.ai's cards). Each card: the title, two lines in ink (16 to 20 words), then the panel (page CSS
-`#<section> .panel { --p-h: 336px }`) holding a `.stage.stage--fade-b` with one pasted fragment:
-- `chat` `.at-rise.fit` (`--fit-max: 400px; --ax: max(24px, 50% - 200px)`, `--ay` and `--ay-sm`
-  56px): out through the bottom by 24px or more; `search` or `stat` the same with `.to-edge`
-  (`stat` with `data-ui-opts='{"fill":true}'`);
-- a short stack (`notify` with titles of at most 26 characters, `checklist`, `integrations`)
-  `.at-rise.fit` low, `--ay` and `--ay-sm` `calc(100% - 180px)`, its last row cut;
-- `toggles` `.at-right.to-edge` (`--ax: 32px; --ay: 56px`), cut by the bottom;
-- `window` (`{"compact":true}`) `.at-corner` 24/28 on a flush `.panel--device` whose bar names the
-  app and its status;
-- a diagram card (`diagrams.md`): `<div class="dg" data-diagram="<preset>">` filling the panel.
-Not `calendar` (its month must show whole), `doc` or `code` (wider than the 324px slot at 1024).
-
-**At 1024.** The panels are 372 wide: a `.fit` fragment narrows to 324, the others stay cut.
-**At 768 and 390.** One card per row; each fragment at its corner in its own layout.
-
-**Copy.** The h2 at most 12 words with its grey part. Titles: a verb and a concrete object. Lines:
-one or two sentences with one concrete detail. No buttons in the cards. Example, Ferrow: "Run your
-practice from one app. <grey>Bookings, notes and payments.</grey>"; "Takes online bookings", "Takes
-card payments", "Builds treatment plans", "Sends text reminders".
-
-**Visual.** Tech: the card ground, one seed per panel, `data-fx-params='{"drift":0}'`, lit by
-system.js; four different fragments or diagrams, real app icons where it names an app. Product or
-service: a photograph of each feature fills the panel.
-
-**Motion.** Tech: the first card's fragment or diagram loops (`data-ui-loop`); the others hold still
-and play while the pointer rests on their card. Linked cards lift 2px.
-
-**Mistakes.** A card that moves on scroll; panels out of line; a fourth line of text; the kit's
-sample text; noun titles ("Peace of mind"); three boxes deep; a widget floating dead centre; a
-1-23px strip of ground under a fragment.
+- **Use:** Equal-weight 4-feature breakdown inside one screen (`x.ai` style: title, 2 lines, cropped panel holding realistic UI). Use `bento` if one feature dominates.
+- **1440px:** `<h2>` (with optional `.muted` continuation) + `48px` gap + four `span-6` equal-height cards (light pages: open borderless text above `12px`-radius panel; dark pages: `#151517` card with `1px` border and flush bottom panel `~336px` tall). Each card holds a crisp verb+object title, `<= 2` lines (`16–20` words in primary `--ink`), and a panel with bottom fade containing one distinct realistic UI preview (live chat thread, low-stacked notification list/checklist, right-cropped toggle rules, compact device window, or crisp node diagram—never tiny `calendar`, `doc`, or `code` blocks that break readability at `324px` (`1024px` width)).
+- **768px & 390px:** 1 card per row; keep UI readable (`>= 16px` mobile margins, bottom crop only).
+- **Copy example (*Ferrow*):** `"Run your practice from one app. Bookings, notes and payments."` -> `"Takes online bookings"`, `"Takes card payments"`, `"Builds treatment plans"`, `"Sends text reminders"`.
+- **Visual & Motion:** tech uses calm distinct still panel hues (`sand/sky/sage/mist`), max 1 looping demo (card 1, with WCAG pause button next to title; cards 2–4 static until hovered/focused). Product/service uses 4 crisp photographs of each feature.
 
 ## bento
 
-**Job and use.** One main feature large and four small. Software with one lead feature, or a
-product with real photographs of its main part and four details.
-
-**At 1440.** `.grid`: row one `article.card.card--row.span-8` and `.span-4`, row two three
-`.span-4`. Every card: title, two lines in ink, then the panel, two boxes deep as in features-2x2,
-one `--p-h` for the group (336px). Wide card: `window` `.at-corner` (40/48, cut by the right and
-bottom, `.stage--fade-br`), or `files` `.at-corner.wide` (`--w: 680px`). Small cards (panel 347 at
-1440, a `.fit` slot of 256): one fragment cut by the bottom: one that narrows to 256 centred
-`.at-rise.fit` (`chat`, `search` with `.to-edge`, a short stack low); `toggles`
-`.at-right.to-edge`; or a wider one (`stat`, `notify`, `cursor`) at its true width `.at-corner`
-(`--ax: 24px; --ay: 40px`), cut by the right and bottom. A `voice` call goes where its `meta.json`
-says and is then the group's loop.
-
-**At 1024 to 1279.** The wide card across the row, the four small ones two by two.
-**At 768 and 390.** One card per row.
-
-**Copy.** Wide card: the main feature as a verb and an object; small ones 2 to 4 words. Example,
-Ledgewick (bookkeeping for freelance designers): "Reads every receipt" / "Drop in PDFs or phone
-photos. The date, amount and VAT are filled in."; small: "Matches bank payments", "Tracks VAT",
-"Sends invoices", "Exports for your accountant".
-
-**Visual.** As features-2x2. A product: photographs in every panel, one look.
-
-**Motion.** Tech: the wide card loops; the four small ones hold still. Never two loops in one bento.
-
-**Mistakes.** Text in different places on different cards; small-card copy over two lines;
-`calendar`, `doc` or `code` in a small card; a bento next to another card grid.
+- **Use:** One flagship feature (`span-8`) paired with four supporting features (`span-4`, 2-row asymmetric grid).
+- **1440px:** Row 1: `span-8` wide card (`window` or multi-column `files` grid cropped cleanly right/bottom) + `span-4` card; Row 2: three `span-4` cards (`~336px` uniform panel height). Keep small card titles/copy concise (`2–4` words + 1–2 crisp lines); avoid cramped wide fragments (`calendar`/`doc`/`code`) in small `span-4` cards.
+- **1024–1279px:** wide card full width across top, 4 small cards in 2x2 below; **768px & 390px:** 1 column.
+- **Motion:** tech loops only the flagship wide card (or voice orb if present); all four small cards stay still.
 
 ## split-text-left
 
-**Job and use.** One thing the product does, in a few sentences and three facts, beside a picture
-that shows exactly that. The workhorse for software, products and studios.
-
-**At 1440.** `.grid`, top-aligned: the text on `span-5` (h2; 24px; two or three sentences at 20px;
-24px; up to three short facts as plain lines; 24px; one `.link`) and
-`.frame.frame--split.span-6.start-7` (5:4, square on a phone) holding a `.stage.stage--fade-br`. The
-main piece is cut by the bottom, never floating with ground on all four sides:
-- `window` or the client's screenshot `.at-corner.to-edge` at `--ax`/`--ay` 56px, cut by the right
-  and bottom; `files` the same with `.wide` (`--w: 680px`);
-- a narrower piece (`doc`, `code`, `chat`, `search`, `checklist`) `.at-rise.to-edge`, centred by
-  `--w` and 56px down; a short one (`slider`, `toggles`) `.at-rise.fit` 40px down, cut below its
-  second row.
-One small piece that shows the result (`cursor`, `notify`) only over a `window` or screenshot:
-`.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (Figma's
-panel with a small card over the product UI).
-A product or service: the frame holds the photograph of the part or the work the text names
-(`.frame--photo`, 628x471), never UI.
-
-**At 1024 to 1279.** The frame is 436 to 564 wide: the main piece alone.
-**At 768 and 390.** Text first, the frame 48px below, full width.
-
-**Copy.** Heading: the job and its result. Sentences in the order the picture plays. Example,
-Clausewise (contract review for small law firms): "Finds risky clauses in contracts"; "Upload a
-contract and every clause is checked against your firm's playbook."; link "See how review works";
-`doc` rising out of the bottom with "unlimited liability" marked.
-
-**Visual.** Tech: the effect when this frame is the page's `[data-visual]`, else the lit ground
-plain. The main piece shows the text step for step; the small one shows what comes out.
-
-**Motion.** Tech: one loop, in the small piece or the main one.
-
-**Mistakes.** Text and frame not top-aligned; a four-line h2; a picture that shows something the
-text does not say; a button pair instead of one link; a second split on the other side.
+- **Use:** Detailed explanation of one key workflow/capability beside a `5:4` visual (`1:1` mobile) that proves it step-for-step.
+- **1440px:** `span-5` text column (`<h2>`, `24px`, 2–3 sentences at `20px`, `24px`, max 3 plain facts, `24px`, 1 `.link`) + `span-6` (`col 7`) visual frame (`5:4`), top-aligned (`align-items: start`). Show either real domain UI cropped cleanly at bottom (with max 1 small overlapping action card at lower-right—never obscuring top rows) or a crisp `4:3` (`628x471px`) photograph on product/service pages.
+- **1024–1279px:** drop overlapping float cards so main visual keeps clean breathing room; **768px & 390px:** text first, `48px` gap, full-width visual.
+- **Copy example (*Clausewise*):** `"Finds risky clauses in contracts"` / `"Upload a contract and every clause is checked against your firm's playbook."` / `"See how review works"` beside a cropped contract review view highlighting `"unlimited liability"`.
 
 ## tabs-tour
 
-**Job and use.** Software only: three to six jobs, one at a time, in a frame that stays still.
-Click only, never timed.
-
-**At 1440.** `.grid`, top-aligned: left `span-5`, the `.section-head` (h2, grey line), then
-`div.tabs[role=tablist]` with 3 to 6 `button.tab[role=tab]`, each with `aria-controls` naming its
-`[role=tabpanel]` (two sentences and a `.link`) and its screen (`aria-controls="tab-1 screen-1"`).
-Right, `.frame.frame--split.span-6.start-7` with a `.stage.stage--fade-br`: one slot per tab (all
-but the first `hidden`), each placed as split-text-left's main piece, cut by the bottom; every panel
-one fixed height, so the frame never resizes. system.js shows a tab's panel and screen together.
-
-**At 390.** The tabs wrap onto rows (never a swipe row); the frame 48px under the active panel.
-
-**Copy.** Tab labels: a verb and an object, 2 or 3 words, one grammar. Example, Ferrow: "Book a
-session", "Move an appointment", "Pay by card", "Follow exercises".
-
-**Motion.** The indicator slides on a click (`motion.md`); only the shown screen loops.
-
-**Mistakes.** Tabs built as divs; noun labels; a frame that changes size; the same fragment on two
-tabs; tabs on a product, service or place page.
+- **Use:** Software only: interactive click-driven tour of `3–6` workflows inside one steady preview frame.
+- **1440px:** left `span-5` holds `<h2>`, grey sub-line, semantic `role="tablist"` of `3–6` verb+object tab buttons (`"Book a session"`, `"Move an appointment"`, `"Pay by card"`), active tab panel (2 sentences + `.link`) locked to one **uniform fixed height** so switching tabs never shifts page height; right `span-6` (`col 7`) displays the matching `role="tabpanel"` UI frame (cropped at bottom). Clicking a tab swaps both description and screen simultaneously (`240ms` sliding indicator via `transform`, `motion.md`).
+- **390px:** tabs wrap cleanly onto rows (never horizontal scroll); preview frame sits `48px` below active copy.
+- **Avoid:** clickable `<div>` tabs, noun-only labels, resizing frames, identical previews across tabs, or tabs on non-software sites.
 
 ## chapter
 
-**Job and use.** One feature area in depth: a paragraph, a link, a wide frame of the product doing
-it, four feature names. Two to four in a row for a platform: a chapter series is the one place
-where neighbours share a layout. Usually a two-screen section (`.g2`).
+- **Use:** Deep dive into one major platform pillar (`usually 2 screens` via two-screen rows), optionally repeated 2–4 times in sequence for multi-product suites (one of the rare places adjacent sections may share structure).
+- **1440px:** top header grid (`<h2>` on `span-5`, ~25-word summary + `.link` on `span-6 col 7`), `64px` gap, wide `16:7` showcase frame across full container (`window`/`code`/`doc`/`files` cropped at bottom + max 1 focal action card on right), `48px` gap, 4 `span-3` sub-feature columns (short title + 1 muted line).
+- **390px:** text first, `1:1` visual frame, 4 sub-features stacked.
+- **Motion:** at most one loop per chapter (in a multi-chapter sequence, alternate chapters static so no two loops sit adjacent).
 
-**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, and on `span-6 start-7` a grey paragraph
-(about 25 words) with a `.link`. 64px below, `.frame.frame--hero` with a `.stage` (16:7): the area's
-main screen (`window`, `code`, `doc` or `files`) `.at-rise.to-edge` 64px down and the one action
-(`cursor`, `notify`, `stat`, `search`) `.at-over` its right edge. 48px below, four `div.span-3`: a
-feature name and one grey line.
+## Full-Width Product Showcase (Two-Pane App View)
 
-**At 390.** Text first; the square frame keeps the main screen; the four names as a list.
-
-**Copy.** Example, Kestrow (freight booking for haulage firms): "Book loads in one place"; "See
-every load your customers send, quote it and book a truck from one screen."; names "Imports orders"
-/ "From email or a CSV file".
-
-**Motion.** One loop per chapter; in a series only every other chapter loops. Nothing revealed or
-scrubbed by scroll.
-
-**Mistakes.** Fragments half-transparent or tilted; the action covering the main screen's only
-readable rows; repeats that change the template.
-
-## app-frame
-
-**Job and use.** The product itself, big, the way Linear, Cursor and Vercel show it: one real app
-window across the `.wrap`, the list beside the open item, the app's own chrome. Every software page
-has one, in the hero or within the first three sections (in testing: a code-review page whose review
-was one small diff card centred on a sage panel scored about 3.5 points under Linear, whose review
-band puts the pull-request list beside a full-width diff in one app frame). Never on gaming,
-product, service or place.
-
-**The two panes** (kit fragments, rewritten to the client's names; the list is always `window`):
-
-| Product | List pane | Open pane |
-|---|---|---|
-| Code review | `window`: pull requests | `diff-review` (the comment and Apply in its top 250px) |
-| Support, inbox, CRM, agents | `window`: conversations | `chat` (the open thread) |
-| Docs, contracts, knowledge | `window`: documents | `doc` (the page with its marked phrase) |
-| CI, deploys | `window`: runs | `pipeline-board` (wide: nodes and log) or `terminal-run` |
-| Booking, scheduling | `window`: bookings | `calendar` |
-
-The `window`'s rows: `.ui-win__who` the person (author, customer, owner), `.ui-win__sub` the item
-and its detail ("Retry settle jobs · +4 −3"), the status chip the product's own states (`data-open`,
-`data-work`, `data-done`), sidebar labels one word each. Write 9 or more rows and enough lines in
-the open item (24 or more for a diff) that both panes run past the frame's bottom: the frame cuts
-them under its fade, never an empty strip of pane under the last row.
-
-**At 1440.** One screen. `.grid`, top-aligned: the h2 on `span-5`, a grey paragraph (about 25
-words) with one `.link` on `span-6 start-7`. 48px below, the frame takes the rest of the screen as
-`.fill` (about 1280 x 550):
-
-```html
-<div class="ui app fill" role="img" aria-label="[what the window shows]" data-ui-pause-host>
-  <div class="app__pane app__pane--list"> [window fragment] </div>
-  <div class="app__pane app__pane--open" data-ui-loop> [the open item's fragment] </div>
-</div>
-```
-
-`class="ui"` gives the frame the kit's tokens, and tells the checks it is one drawn window. Page
-CSS (the whole recipe):
-
-```css
-.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-@media (max-width: 1023px) {
-  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .app > .app__pane--list { max-height: 252px; }
-  .app > .app__pane--list::after { display: none; }
-  .app .ui-win__side { display: none; }
-  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-}
-@media (max-width: 639px) {
-  .app.ui { grid-template-rows: minmax(0, 1fr); }
-  .app > .app__pane--list { display: none; }
-  .app > .app__pane + .app__pane { border-top: 0; }
-}
-```
-
-The `window` lays itself out for its pane (rows stacked name over item at 1440, columns on a
-tablet). The fragments keep their natural height: the pane cuts them, never their own box. One box:
-the frame is the window, the panes are its columns, no panel, card or ground behind it (it sits on
-the section's ground; on a `dark-band` the kit's dark surface). A second piece over it (`cursor`,
-`notify`) only `.at-over` the open pane's lower-right, never over the list.
-
-**At 1024 to 1279.** The list narrows to 4 columns (its sidebar goes); the open item takes 8.
-**At 768 to 1023.** The list on top (its bar, column heads and four whole rows, 252px), the open
-item under it to the section's foot. **At 390.** The open item alone, its own header as the chrome.
-
-**Copy.** The h2 names what the window shows ("Every pull request, reviewed in one place"); the
-paragraph says the steps in the order the window shows them.
-
-**Motion.** One loop: the open item (`data-ui-loop` on its pane: the Apply pressed, the answer
-written); the list holds still. Nothing scrolls inside the window.
-
-**Mistakes.** The open item alone on a lit panel (that is a card, not the product); the list and
-the item as two boxes side by side with ground between; a pane that ends in empty white; the kit's
-sample rows; a fragment stretched to the pane's height (its own overflow then cuts its text).
+- **Use:** Every software/SaaS page features the full product **whole** once across the container (Linear/Cursor/Vercel pattern) in section 2 or 3—putting the real item list beside the active workspace inside one unified application window (`~1280x550px`). Never use on gaming, product, service, or place pages.
+- **Two-Pane Pairings (write real client names/statuses, `9+` list rows and `24+` content lines so both panes bleed cleanly beneath the `64px` bottom fade):**
+  - *Code review:* Pull requests list + inline red/green diff review (`Apply` action in top `250px`).
+  - *Support / CRM / Agents:* Conversations list + live reply thread.
+  - *Docs / Contracts:* Documents list + highlighted document body.
+  - *CI / Deploys:* Pipeline runs list + node graph & logs / terminal run.
+  - *Booking / Scheduling:* Bookings list + calendar view.
+- **Responsive Window Grid:**
+  - `1440px`: `5fr / 7fr` split columns inside one unified `1px`-bordered, rounded (`12–20px`) window container (`overflow: hidden`) with a subtle `64px` linear fade to `--bg` along the bottom edge (never two separate floating boxes with ground between them).
+  - `1024–1279px`: `4fr / 8fr` split (hide inner left sidebar inside list pane).
+  - `768–1023px`: stack list pane (`max-height: 252px`, 4 crisp rows) above open workspace pane separated by a `1px` horizontal border.
+  - `390px`: hide list pane cleanly and show the active workspace pane full width.
+- **Motion:** loop only the active right workspace pane (typing reply or clicking Apply, with pause button); keep the left list pane calm and still.
 
 ## steps
 
-**Job and use.** How the product is used, in order, each step's result shown. Only with three real
-steps.
+- **Use:** Strictly sequential 3-step workflows (`1 -> 2 -> 3`).
+- **1440px:** `<h2>` (including count: `"Set up Ledgewick in 3 steps"`) + three `span-4` equal-height cards (`step number`, verb+object title, 1–2 lines, `336px` visual panel—live UI on tech, crisp step photos on service). Zero connecting arrows or stair-stepped vertical offsets.
+- **1024–1279px:** `2+1`; **768px & 390px:** 1 column.
+- **Motion:** tech loops card 1 only; cards 2 and 3 hold still.
 
-**At 1440.** `.section-head`, then `.grid` with three `article.card.card--row.span-4`:
-`span.step-num`, the title (a verb and an object, one line), one or two lines in ink, then the
-panel, two boxes deep (336px; a service: a photograph of the step fills it), with one fragment
-placed as in the bento's small cards. Not `calendar`, `files`, `doc` or `cursor`. No arrows or lines
-between the cards.
-
-**At 1024 to 1279.** Two cards, then the third across the row. **At 768 and 390.** One column.
-
-**Copy.** The heading holds the count. Example, Ledgewick: "Set up Ledgewick in 3 steps"; "Upload
-your receipts" / "Drop in PDFs or phone photos."; "Check the matches" / "You confirm the few it is
-unsure about."
-
-**Motion.** Tech: the first card loops; the others hold still. Never chained or staggered.
-
-**Mistakes.** Arrows or stair-stepped cards; huge display numerals; panels of different heights.
-
-# Photographs, rooms, services and people
+# Photographs, Rooms, Services & People
 
 ## photo-band
 
-**Job and use.** The page's media section (rhythm `media-band`, product and service, never a place):
-one photograph across the screen as the section's layer, a headline on its calm, dark part.
-
-**At 1440.** `section.photo-band.photo-band--bleed` in `main`, one screen: the `img` as the layer,
-then `div.photo-band__text` in a `.wrap`: an h2 of at most eight words, one line, an optional
-`.link`, on the photograph's calm side (`--left`, or `--light` with dark words on a pale crop). No
-scrim, gradient or box. A muted film (tech only) plays with a pause button.
-
-**At 390.** The photograph's phone crop with a calm area, or the words under it on the ground.
-
-**Copy.** Example, Brinwood (standing desks made in Porto): "Built to order in Porto"; "Each desk is
-cut, oiled and tested in our workshop before it ships."
-
-**Mistakes.** Two bands on a page; words over the subject or a busy area; the hero's photograph
-again.
+- **Use:** Full-bleed media band (`product` and `service` only, never `place`), showing one crisp photograph across the entire viewport with `<h2>` (`<= 8` words, 1 line) + optional `.link` placed over a naturally calm corner (never adding fake gradient scrims or using the hero image again).
+- **390px:** crop photo cleanly to retain calm copy corner, or stack text cleanly below on `--bg`.
 
 ## photo-pair
 
-**Job and use.** Two photographs side by side: inside and out, a detail and the whole, two cases of
-work. A light section between heavier ones.
-
-**At 1440.** The h2 and one line above, then `.grid` with two photographs on `span-6`, 4:5 or 4:3,
-one ratio, one light. Nothing under them; what they show is said in the line above.
-
-**At 390.** One column.
-
-**Mistakes.** Two photographs in different light; captions or titles under the pictures; three or
-more (use a row of three).
+- **Use:** Two side-by-side `span-6` photographs (`4:5` or `4:3`, identical aspect ratio and lighting grade) under a shared heading + single summary line—ideal visual breather between denser sections. Zero captions under individual photos.
 
 ## line-up
 
-**Job and use.** The models or sizes of a product, picture first, each with a price from, so the
-buyer can choose (8 of 15 good product sites show the range early).
-
-**At 1440.** `.section-head.section-head--row` (h2 "Three sizes", `.link` "Compare sizes"), then
-`.grid` with three `a.tile.span-4` (four `span-3` for four), each a card: the cut-out on `--g-alt`
-(`object-fit: contain`, 32px in) or a photograph from one angle at the top, then inside the card's
-padding the name in `h3`, "from €1,290" and one facts line ("Top 140 x 70 cm · 65 to 130 cm").
-
-**At 390.** One column, or two-up at 165.
-
-**Visual.** Every model at one scale on one backdrop, or one camera angle; a technical product may
-show the client's render per size. No line-up without pictures of every model.
-
-**Mistakes.** Plan cards with checks and a featured badge; a monthly price; mixed angles and scales.
+- **Use:** Product pages showing `3–4` models/sizes early (`span-4` for 3, `span-3` for 4): consistent-angle photo or cutout on `--surface` (`32px` padding, `object-fit: contain`), `<h3>` model name, `"from €1,290"`, and 1 factual spec line (`"Top 140 x 70 cm · 65 to 130 cm"`). Never render physical product line-ups like SaaS subscription cards with checkmarks or `"Most popular"` badges.
 
 ## rooms-list
 
-**Job and use.** Rooms, cabins or studios to rent. On a place the rooms are `sections.md` section 4
-(Rooms: tiles, row or side). A service or product with rooms (a co-working space) uses the same
-tiles: a 4:3 photograph of the whole room, the name, the facts, the price from with its season,
-"Book this room".
-
-**Mistakes.** Rooms as plan cards with checks or badges; a calendar standing in for the photographs;
-a price without its season; rooms that alternate sides.
+- **Use:** Rooms, cabins, or co-working studios: `4:3` straight-on window-lit photos, name, concise facts, seasonal `from` price, `"Book this room"` link (`sections.md` section 4).
 
 ## services-list
 
-**Job and use.** What a clinic, firm or trade does, each service with one line and a price from: a
-list beside one photograph of the work, never a grid of icon cards.
-
-**At 1440.** `.grid`, top-aligned: the h2, one line and `ul.rows` on `span-5` (per service
-`span.rows__name`, a `<p>` line, `span.rows__value` "from €95"; a `.link` under the list), and the
-photograph on `span-6 start-7` (`.frame.frame--photo`, 4:5 or 4:3).
-
-**At 390.** The text and list first, the photograph 48px under it.
-
-**Copy.** Example, Halden Dental: "Check-up and clean" / "Every six months, 40 minutes" / "from
-€95".
-
-**Mistakes.** Services as icon cards; prices missing; more than eight rows (link to a page).
+- **Use:** Clinics, firms, and trades: `span-5` service list (`<h2>`, summary, ruled `.rows` with service name, 1-line detail, `"from €95"` right-aligned, bottom `.link`) beside `span-6` (`col 7`) `4:5` or `4:3` work photograph. Never replace with grids of generic icon cards; limit to `<= 8` rows (link remainder).
 
 ## peek-list
 
-**Job and use.** A short list beside one photograph that changes to the row under the pointer, the
-focus or a tap: a studio's rooms, a clinic's treatments, a bakery's kinds of bread. Every row needs
-its own photograph; with fewer, use services-list.
-
-**At 1440.** `starter.html` `peek-list`: `.grid[data-peek]`, top-aligned: on `span-5` `ul.rows` of
-three to six `li[data-peek-to][tabindex="0"]` (the name, one line in ink, the value right), and on
-`span-6 start-7` the photograph frame holding one `img.frame__img[data-peek-for]` per row (all but
-the first `hidden`, none lazy). system.js swaps the photograph (instant on other kinds; a 200ms
-fade on tech) and marks the row in view.
-
-**At 768 and 390.** The list first, the photograph 48px under it; a tap on a row changes it.
-
-**Mistakes.** A row without its own photograph; the same photograph twice; a caption on the
-photograph; more than six rows; the list on the right.
+- **Use:** Interactive hover/focus/tap image switcher (`3–6` rows) where **every single row has its own distinct photograph** (otherwise use `services-list`).
+- **1440px:** `span-5` `<ul>` of interactive rows (`tabindex="0"`, `role="button"` or buttons, name + line + price) beside `span-6` (`col 7`) frame swapping between preloaded `<img>` elements (instant swap on place/product/service, `200ms` cross-fade on tech) with no captions.
+- **768px & 390px:** list above photo; tapping a row updates the photo cleanly.
 
 ## people-row
 
-**Job and use.** The people a client will meet, a portrait each, for a service or a small maker,
-only the real team the brief gives.
+- **Use:** Real named staff portraits (`max 8` people, strictly from brief) in borderless `span-3` cards (`4:5` consistent-lighting portrait above name `<h3>`, role, and 1 plain line on what they do). Two-up `165px` grid on mobile. Never use stock headshots.
 
-**At 1440.** `.section-head`, then `.grid` with four `.tile.tile--portrait.span-3` cards: the
-portrait (4:5) at the top, then inside the card's padding the name in `h3`, the role and one line
-on what they do.
-
-**At 390.** Two-up at 165, the names under in the card.
-
-**Mistakes.** Stock or invented portraits; mixed light and grounds; more than eight people.
-
-# Sections for a kind of content
+# Specialized Content Sections
 
 ## integrations-grid
 
-**Job and use.** Which tools and file types the product works with, by their real full-colour icons
-(house rule). When the point is what feeds the product, a `fanin-warehouse` or `hub-tools` diagram card
-with the real icons on its spokes, inside a feature section. Up to eight tools: four cards. The big
-grid only for 9 or more tools the brief lists.
-
-**At 1440.** Four cards: `.section-head`, then four `article.card.card--row.span-6`, each a title
-naming the tool ("Syncs with Notion and Dropbox"), two lines, and the panel (336px) holding one
-fragment: `integrations` with its apps swapped for the client's real tools, `.at-rise.fit` low
-(`--fit-max: 380px`, `--ay` and `--ay-sm` `calc(100% - 180px)`); `files` with the real files and
-icons, `.at-corner.wide` (`--w: 680px`); or a hub diagram (`hub-tools`) with the product at the
-centre and its real tools on the spokes. Big grid: `.frame` on `span-12` (48px padding) with eight
-72px tiles across (24px column gap, 32px row gap), each a real icon over the tool's name in
-`.t-label`; no "See all integrations" link (a one-page site has nowhere to send it).
-
-**At 390.** Cards in one column; tiles four across at 64px.
-
-**Visual.** Official SVG brand icons in their own colours (`icons.md`), never drawn or tinted.
-
-**Motion.** Tech: the first card loops (or the hub pulses); the rest hold still.
-
-**Mistakes.** Drawn or recoloured logos; tools the product does not support; more than five tiles
-in a card.
+- **Use:** Showcase genuine tool/file integrations using **official full-color brand SVGs** (`icons.md`):
+  - *Up to 8 tools:* 4 `span-6` cards showing integration UI previews or a `hub` / `fanin` node diagram (`diagrams.md`).
+  - *9+ brief-listed tools:* one full-width `span-12` container (`48px` padding) displaying 8 `72px` icon tiles per row (`24px` col gap, `32px` row gap; `4` across at `64px` on mobile) with `13px` tool name beneath each mark. Omit `"See all integrations"` links on single-page sites.
 
 ## calendar-frame
 
-**Job and use.** The dates the product deals with, on the client's real month, beside what they are
-for. Tech only, with real dates.
-
-**At 1440.** As split-text-left, with the frame one height at every width so the month shows whole
-(page CSS `#dates .frame--split { --ratio: 0px; min-height: 600px }`), holding the pasted `calendar`
-alone, `.at-rise.fit.to-edge` 48px down (`--fit-max: 440px; --ax: max(48px, 50% - 220px)`). No
-second piece.
-
-**At 390.** Text first; the frame 600 tall, the calendar in its phone layout.
-
-**Copy.** A heading that says what the dates are for. Example, Keelday (booking for sailing
-schools): "Plan the season's courses".
-
-**Visual.** Set the month label, `data-month`, the leading `.is-out` days for the weekday of the 1st,
-`data-d` on every real day, `data-start`/`data-end`, one `is-mark`, the three `[data-ev]` rows, as
-the calendar's `meta.json` says; `is-today` only in the current month.
-
-**Mistakes.** The wrong weekday for the 1st; the kit's sample month; the calendar scaled or cut
-through its rows.
+- **Use:** Tech scheduling apps only, showing real calendar months with accurate weekday alignment (`split` layout with `>= 600px` frame height so full month renders without vertical text slicing).
 
 ## timeline-rail
 
-**Job and use.** Four dated moments in order on one line, each with a small panel: releases, a
-history. Software and product only, never a place.
-
-**At 1440.** `.section-head--row` with the h2 and a `.link`. 48px below, `ol.grid.rail`: four
-`li.span-3`, each with a `.panel` on top (200px), then the rail row (page CSS: a 1px line to the
-next column, an 8px still dot, the newest in `--accent`), the date in `.t-label`, the title in
-`.t-card`, one sentence of at most 10 words.
-
-**At 390.** One column; the rail vertical.
-
-**Motion.** At most one loop, in the newest panel (tech). Nothing on the rail moves.
-
-**Mistakes.** Points zig-zagging; a pulsing dot; panels of different heights.
+- **Use:** Software/product release history (`4` dated milestones in `ol` `span-3` columns): `200px` top panel, horizontal `1px` rail with `8px` static dot (`--accent` on newest item only), `13px` date, card title, `<= 10`-word sentence. Zero zig-zags or pulsing dots.
 
 ## menu-in-type
 
-**Job and use.** A menu or price list in readable type beside a photograph. On a place it is
-`sections.md` section 4 (Menu or prices: open groups, no tabs). A product sold by weight or size
-reads the same way ("250 g · €14").
-
-**Mistakes.** Ragged prices or two currency formats; each dish in its own card; the menu only as a
-PDF or an image; tabs or an accordion.
+- **Use:** Typography-led menu/price rows (`sections.md` section 4): tabular aligned currency figures, single format, never PDFs/images/tabs/accordions.
 
 ## visit-map
 
-**Job and use.** Where the place is, when it opens and how to get there, with the practical facts
-(parking, dogs, step-free access, check-in) as two to six rows. Showrooms, studios, services with a
-door; on a place the visit section is `sections.md` section 4 (Visit) and this recipe gives only
-the map.
-
-**At 1440.** The page's split: the text (h2, the `<address>` as street and district (no street in the brief: the district, `copy.md`), the hours as
-`dl.hours` with `data-tz`, the phone and email only when the brief gives them, the main action and
-Get directions (with a street from the brief; a district only: "See the area"; a town only: no map link)); on the right the street map: `fx-map` baked from OpenStreetMap
-(`effects-creative.md`) only for a street the brief gives, the pin on the street line, still on
-other kinds; otherwise a photograph of the shopfront.
-
-**At 390.** Text first; the map or photograph 342 wide.
-
-**Copy.** Example, Fenn (a pottery studio): "Visit the studio"; "Book a class", "Get directions".
-
-**Mistakes.** A map embed or screenshot; a map of a street the brief does not give; a moving route
-on an other page; the credit on the map (it joins the footer line); today from the visitor's clock.
+- **Use:** Showrooms, studios, and local services (`sections.md` section 4 for places): `6/6` split with address (street + district only, never house number/postcode), `<dl>` hours, brief-only phone/email, primary CTA + `"Get directions"` (OSM search link—`"See the area"` if district only, omitted if town only) beside a **static OpenStreetMap vector/SVG map** (only if street given in brief, pin placed on street line, footer attribution only; otherwise shopfront photo). Never embed third-party iframes or fake contour patterns (`effects-usage.md`).
 
 ## booking-form
 
-**Job and use.** The one task of a place or service page: send a booking request. When the client
-books through a system, its link is the button instead.
+- **Use:** Place/service booking or enquiry (`system.md` Forms): left `<h2>` (`"Book a room"`) + brief reply expectation; right `--surface` panel (`48px` padding, beside/below space photo on places) holding `<= 6` clearly labeled controls (`48px` height, `16px` mobile font), wired to the client's form endpoint or `mailto:hello@brand.example` stand-in, with inline submit validation. Link out directly if brief specifies an external booking platform.
 
-**At 1440.** The page's split: text on the left (h2 "Book a room", what happens next, the phone
-and email only when the brief gives them); on the right the form on `--g-alt` (48px padding, never
-over a photograph, texture or glass), beside or under a photograph of the room or counter on a
-place (`sections.md`, Booking): dates, guests, name, email, at most six fields, the `.btn-row` with
-the primary, the status line and the reply line: `starter.html` `booking-form`, run by system.js
-(`system.md`, Forms). It posts to `data-endpoint`, the client's form address, when the brief gives
-one; else its `action` is a `mailto:` on `.example`, a stand-in the report lists. Labels you can
-see, each error under its field, the type and autocomplete each field needs. Text fields, not
-`type="date"`, on a page not in English.
+## Client Asset Slots
 
-**At 390.** Text first, the form full width, one field a row.
+Reserve clean, finished-looking slots whenever the brief states the client has media not yet delivered (`sections.md` section 1):
+- **HTML comment marker:** `<!-- CLIENT FILE trailer: trailer.mp4 (1920x1080 H.264) & poster trailer.jpg; stand-in: <file> -->` (list every slot in the handoff report).
+- **Trailer / Video slot:** `16:9` container (`max-height` bounded inside `100svh`) holding `<video playsinline preload="none" poster="...">` with vetted setting/equipment stand-in poster (`photos.md`). Include `controls` + `<source>` ONLY if real media file exists; if the brief supplies an external store/trailer link, link a clean centered play disc (`<a>`) to that URL; otherwise leave clean poster still. Muted tech loops (`autoplay muted loop`) require a pause button and freeze under `prefers-reduced-motion` and mobile.
+- **Screenshot strip:** `3–5` uniform `16:9` captures (`trio` or 4-col row; 1-col mobile), zero device chrome/shadows/captions, filled with distinct vetted setting photos (`photos.md`, one grade).
+- **CAD / Exploded frames:** `split` or `bleed` frame holding client render or vetted equipment/part close-ups (`max 3` whole-product appearances page-wide).
 
-**Copy.** Labels say what goes in ("Arrival", "Guests"); the button is the main action word for
-word; a line says when the reply comes ("We reply within a day").
-
-**Mistakes.** A form that sends nowhere; more than six fields; a success message with no send
-behind it; a placeholder as the only label; an error shown only in red or only at the top; a modal.
-
-## client-slots
-
-**Job and use.** The client's own trailer, key art, in-engine screenshots, CAD renders, exploded
-model or motion video, when the brief says the client has them (`sections.md` section 1): each
-gets a frame that reads finished now and takes the client's file later with one line changed. Tech
-pages (software, gaming, hardware); a product page's CAD frame too. The stand-in is a photograph
-kept from vetted sources (`photos.md`: the game's setting, the product's kind
-in use), or an authentic product-render still of the client's own spec when the brief asks for 3D; never mood
-stock, a drawing or an empty or grey frame; nothing on the page says it is a stand-in, and the
-report lists it.
-
-**The comment.** Every slot opens with one comment the client's team can search for:
-`<!-- CLIENT FILE trailer: trailer.mp4 (1920x1080, H.264, the 60 s trailer) and
-trailer.jpg (its poster); stand-in poster: <spec>-<view>.webp -->`. The report lists
-each slot: its name, file, ratio and stand-in.
-
-**Trailer or motion video frame.** Its own section after the hero (or the world's section), the
-h2 above it, the frame across the wrap: `figure.frame.frame--photo.fit-screen` (page CSS `--ratio: 56.25%`; at 16:9 the frame across
-the wrap is about 700px tall at 1440x900, taller than one screen with its heading, so `fit-screen` or a `max-height` on the
-frame keeps the section one screen; the contained poster then sits letterboxed on the dark ground)
-holding `<video class="frame__img" playsinline preload="none" poster="<the stand-in still>">`, the
-poster a stand-in photograph that already reads as the film's first frame (a game: the widest
-photograph of its setting; hardware: the same kind of machine at work). The play control is real or absent, never
-dead. With the file: `controls`, `preload="metadata"`, `<source src="/media/trailer.mp4"
-type="video/mp4">`, the client's poster. Without it: no `<source>` and no `controls` (a missing
-file or a dead control bar is a broken frame); a photograph poster covers the frame. A render
-still (only when the brief asks for 3D) is transparent, so the video
-also takes `.slot__poster` and page CSS `.frame > .frame__img.slot__poster { object-fit: contain }`
-(the kit's `cover` crops the still to a fragment of the product), the frame the world's or the
-page's dark ground, its stills made on that ground (`make-posters.mjs --grounds dark`: a light-ground still keeps a pale floor patch on dark). The play control is `<a
-class="ly-play" href="<the trailer's page the brief gives: the store page>"
-aria-label="Watch the trailer">` with its `.ly-play__disc`: the `.frame` is a centring flex box, but system.css's rule `.frame > :not(canvas, .stage, .loop-pause, .frame__fx, .frame__img, [data-print], [data-scene], .print3d)` makes the
-control `position: relative`, so `.ly-play`'s `left` and `bottom` (`--s-6` each) move the disc 32px right and up of dead centre, not
-to a corner; page CSS `.frame > .ly-play { left: auto; bottom: auto }` centres it; with no such page,
-no control: the poster stands as the section's still until the file lands. With its file, a
-motion video on tech may play muted and looped instead (`autoplay muted loop`), with its pause
-button (`motion.md`), the poster alone under reduced motion and on a phone; never with sound.
-
-**Screenshot strip.** The world shown as the game is played: three to five frames framed like
-captures, 16:9, the same size (a `trio` or a row of four on the `.wrap`; a phone: one column), square
-corners or the page radius, no device chrome, no shadow, no caption. With the files: each
-`<img class="frame__img">` in `figure.frame.frame--photo`. Without them: each frame holds one
-stand-in photograph of the game's setting from a live search (`sections.md`, Gaming; `photos.md`,
-Live search), one grade across the strip, no two of one place or one series, cropped 16:9 with
-`object-fit: cover`. When the brief asks for 3D, each frame instead holds one job scene of the
-world spec, the frame itself the `[data-product]` element (`div.frame.slot`, page CSS
-`.frame.slot[data-product] { --ratio: 56.25%; background: <the world's water, fog or night colour> }`:
-`layout.css` clears a `.frame[data-product]`'s ground, so a weaker selector leaves the render on
-white), a still, never `data-product-fill` over 1 (in testing the frame drew empty). As the "what
-you do" cards it is three to five open cards, each a verb over its capture.
-
-**CAD or render frame.** The client's CAD render of the whole product: the product section's
-split frame (`frame--split`) or a `bleed`, the render on a light flat ground, square corners. Its
-stand-in is a stand-in photograph of the product's kind no other section uses (a render view only
-when the brief asks for 3D), and it counts as one of the object's three sections. **Exploded
-frame:** the parts section's picture, the client's exploded model, else close-up photographs of the
-parts (`sections.md`, Product).
-
-**Key art.** The hero's picture (the `photo` hero's photograph, the `film` hero's poster, or the
-`product` stage) and the world's band: the stand-in photograph of the setting there (a render only
-when the brief asks for 3D), the comment naming the key art file.
-
-**Mistakes.** A slot the brief names and the page leaves out; an empty, grey or black frame; a
-play button that does nothing; a `<source>` pointing at a file that is not there; a caption saying
-the file is coming; one stand-in photograph in every slot.
-
-# Price and questions
+# Pricing & Questions
 
 ## pricing-three
 
-**Job and use.** Software: three plans side by side, the middle one recommended, an optional
-monthly or yearly switch.
-
-**At 1440.** `.section-head` on the left line: "Pricing", one grey line, and the switch (two
-`role=tab` buttons). 48px below, three `.card.card--plan.span-4`, the middle `.is-featured` with a
-"Most popular" `.badge`. Each: the name, who it is for, the `.price` with "/month", a billing line
-in both modes, a full-width button (`.btn--primary` only in the middle), 5 to 7 lines of what it
-includes. From 1024 each card is a subgrid of its rows so buttons and lines align. Every price
-carries `data-monthly` and `data-yearly`.
-
-**At 390.** One column in plan order.
-
-**Copy.** Example, Rotaro: "Priced per restaurant. Try any plan free for 14 days."; Team: "For
-restaurants with 15 to 50 staff", €59/month.
-
-**Visual and motion.** No ground; still. On tech the featured plan's border may be lit
-(`fx-pricing`, or `data-glow="edge-glow"`: one light round its edge on hover or focus) when that is
-the page's one effect.
-
-**Mistakes.** Cards that change height on the switch; a saving that does not match the prices; plans
-for something that is no subscription (a product, a place).
+- **Use:** Software: 3 `span-4` plan cards (middle featured with `"Most popular"` badge and single `--accent` primary CTA; optional accessible `role="tab"` monthly/yearly toggle updating prices cleanly without changing card heights; CSS subgrid aligning buttons and `5–7` feature rows from `1024px`). Tech pages may put one subtle hover-lit border on the featured plan if it is the page's single permitted effect. Never use subscription plan cards for physical products or hospitality places.
 
 ## pricing-two
 
-**Job and use.** A free and a paid plan, or two fixed prices for a service; what both include said
-once.
-
-**At 1440.** `.grid`: on `span-4` the h2 "Pricing", a grey line, what every plan includes and a
-`.link`; on `span-4 start-5` and `span-4 start-9` two `.card.card--plan` (name, who for, price,
-button, 5 to 7 lines), the recommended one `.is-featured`.
-
-**At 390.** One column.
-
-**Mistakes.** Buttons at different heights; the every-plan list repeated in the cards.
+- **Use:** `span-4` header column (`"Pricing"`, summary, shared inclusions, `.link`) beside two `span-4` plan/service cards (`cols 5–8` and `9–12`).
 
 ## comparison-table
 
-**Job and use.** Plans or models, or the product against how the job is done today, row by row.
-
-**At 1440.** `.section-head`, then rows of `.grid` with `role=table` and its roles: the feature on
-`span-4`; two options on `span-4 start-5` and `span-4 start-9`, three on `span-2`. A header row on
-`--g-main` with each option's name, price and a button (`.btn--primary` only for the recommended).
-Group headings in `.t-label`; 48px rows, each closed by a 1px rule; a check with an `.sr-only`
-"Included", a grey dash ("Not included") or a short value. Nothing sticky.
-
-**At 390.** Each option as its own block of rows; never sideways scroll.
-
-**Mistakes.** Sideways scroll on the phone; columns off the grid; a sticky header.
+- **Use:** Semantic `role="table"` grid comparing 2–3 plans/models against requirements (`48px` rows with `1px` dividers, `.sr-only` `"Included"` checkmarks, `"Not included"` dashes, non-sticky header; mobile stacks each option cleanly as its own block with zero horizontal scroll).
 
 ## faq
 
-**Job and use.** The buyer's last questions (price, data, cancelling, formats), every answer open.
-Merged into the section above under 495px.
+- **Use:** Split layout (`<h2>` `"Questions"`, summary, contact link left; `5–8` `<h3>` + `<p>` pairs separated by `1px` rules right). **No accordions**—all answers visible on load (`<= 60`-char questions, `< 50`-word direct answers). Merge into previous section if `< 495px`.
 
-**At 1440.** The page's split: on the left the h2 "Questions", a grey line and a `.link` to
-`#contact` (a `mailto:` or `tel:` only with an address or number the brief gives); on the right
-`.faq` with 5 to 8 `.faq__item`s (the question in `h3`, the answer under it, each closed by a 1px
-rule). No accordion: answers are open on load.
+# Closes & Footers
 
-**At 390.** One column.
+Closing CTA (row 1) and directory (row 2) always live together inside `<footer class="closing">` (`100svh`):
 
-**Copy.** Questions in the buyer's words, at most 60 characters; answers under 50 words, starting
-with the answer. Example, Ferrow: "Can I cancel at any time?" "Yes. Cancel in Settings and you are
-not billed again."
+## Close Variants
 
-**Mistakes.** Questions the company wants asked; answers that dodge; closed answers.
+- **`close-type`:** `<= 8`-word `<h2>`, muted trial/hours line, oversized primary CTA (`88px` tall / `32px` display text across container on software; `640x72px` on product/service; `48px` full-width on mobile).
+- **`close-photo`:** Place/product/service: `<= 8`-word `<h2>`, summary line, primary CTA, and unused `1:1` (`span-5` on places) or full-width clean photograph down to footer links (zero captions/overlays on photo).
+- **`close-word`:** `<h2>` + CTA row above the brand name set wide across the container (`<= 12vw`, static, carefully sized so `1024px` never overflows).
 
-# Closes
+## Footer Variants
 
-The close is row 1 of `footer.closing` (`layout-v4.md`), on the footer's own ground, never a band of
-its own. It asks for the main action once more, word for word.
+- **`footer-columns`:** `span-4` brand lockup + `<= 8`-word `28px` summary, four `span-2` link columns matching nav + `#contact`, optional single-input `Subscribe` newsletter, legal row (`brand`, `year`, `Privacy`, `Terms`, brief-only `Imprint`, brief-only social links, single `<details>` credits line). `2-col` on mobile.
+- **`footer-dark`:** Dark inverse ground (one step darker + top hairline on already-dark pages), `span-4` large `48px` brand lockup (`30px` mobile), 4 link columns, legal row. Never stack directly beneath another dark section.
+- **`footer-statement`:** Tech only: subtle `8px`-inset rounded slab on calm neutral tone (`sand/sky/sage/mist`, full bleed square on mobile) pairing oversized `close-type` CTA (`96px` below) with directory columns and legal row.
+- **`footer-visit`:** Place / local firm: `span-7` large address (`32/40px` place, `48px` service) linked to OSM search + transit note + `"Get directions"` link, `span-4` (`col 9`) `"Opening hours"` `<dl>`, compact nav row, legal + single credits line, and optional `<= 12vw` brand wordmark (omit if using `brand-band` or `name` moment).
 
-## close-type
+# Worked Page Examples (Reference Structure Only)
 
-**Job and use.** One big line and one big primary button. Any kind; no picture: the button is the
-picture.
-
-**At 1440.** `.closing__cta.close--type`: the h2 (at most eight words, on the left line), an optional
-`.t-small.muted` line (the trial terms, the opening hours), then `a.btn.btn--primary.btn--xl`
-across the `.wrap` (88px tall, its label in the display face at 32px) on software, 640 wide and 72
-tall on product and service (a slab that wide reads blunt on a clinic).
-
-**At 390.** The button full width, 48px tall with an 18px label.
-
-**Copy.** Example, Rotaro: "Plan next week's rota in ten minutes" / "Start free trial" / "Free for
-14 days. No card needed."
-
-**Mistakes.** A second button; the big button anywhere else on the page; a ground behind it.
-
-## close-photo
-
-**Job and use.** The close for a place, a product or a service: the main action beside a photograph
-of the place or the product in use. Always the close on a place.
-
-**At 1440.** `.closing__cta.close--photo`: a head row (the h2 of at most eight words, one line such
-as "Open today 7:30 to 16:00", the main action), then the client's photograph down to the links,
-from line to line, never used above, never with words on it. A place: the 1:1 photograph on
-`span-5` and the words beside it (`sections.md`, Close).
-
-**At 390.** The words and the full-width button, then the photograph.
-
-**Copy.** Example, Fenn: "Book a Saturday wheel class"; "Three hours, €65, clay and firing
-included."; "Book a class".
-
-**Mistakes.** The hero's photograph again; words over the photograph; a band out to the viewport.
-
-## close-word
-
-**Job and use.** The h2 and the button, then the client's name set across the `.wrap` in the display
-face. Software, product and service (never on a place's `colour-band`).
-
-**At 1440.** `.closing__cta.close--word`: the h2 and the button on one head row, then the name as
-one line from line to line (hand-set size per breakpoint, never scaled by transform).
-
-**At 390.** The head stacked; the name across 342.
-
-**Mistakes.** The name larger than the page can hold at 1024; the name repeated in a footer
-wordmark.
-
-# Footers
-
-Row 2 of `footer.closing`: the directory on one ground and the legal row (`system.md`).
-
-## footer-columns
-
-**Job and use.** The quiet footer on the base ground: the company in one plain line, the sitemap,
-the legal row. Software, products, services.
-
-**At 1440.** As `starter.html`: the company block on `span-4` (the logo, then `p.footer__lede`, one
-line of at most eight words in the display face at 28px), four `.footer__col.span-2` named and
-ordered as the nav, each link a section of the page and Contact `#contact`; the newsletter field
-(once, "Subscribe") when the page has one; then `.footer__legal`: the brand and year, Privacy, Terms
-(an Imprint only when the brief gives the company's own details), the empty `.socials`, the credits
-line last.
-
-**At 390.** Columns two-up, the legal row stacked.
-
-**Mistakes.** Columns that differ from the nav; links to pages the build does not have; drawn or
-coloured social icons; effects in the footer.
-
-## footer-dark
-
-**Job and use.** Figma's and x.ai's footer: a dark ground, the name set large, the link columns.
-Software and product (the one dark band at the end).
-
-**At 1440.** `footer.closing.footer--dark.ground-inverse`: `.grid` with the company block on
-`span-4` (the mark and the name at 48px in the display face), four `.footer__col.span-2`, the legal
-row. On a dark page system.css keeps it a step darker than the page with a hairline on top.
-
-**At 390.** The name at 30px, columns two-up.
-
-**Mistakes.** A second dark section right above it.
-
-## footer-visit
-
-**Job and use.** A place's or a local firm's footer: where it is, set large, with the way there
-and the hours, so a visitor needs nothing else.
-
-**At 1440.** `footer.closing.footer--visit` as `starter.html` (`links-visit`): on `span-7`
-`address.footer__address` (street and district on two lines, the district alone when the brief names no street, 32/40 on a place, 48px elsewhere, in the
-display face), one line on the way there (the stop, minutes on foot) and `a.link` "Get directions"
-(the OpenStreetMap search, `copy.md`; "See the area" with a district only, none with a town only); on
-`span-4 start-9` "Opening hours" over `dl.hours` with
-`data-tz` (system.js marks today). Then the nav row (the logo, the nav's words, Contact), the legal
-row with the credits line last; then on a place the name set wide across the `.wrap` in the display
-face at 400, except on `colour-band`. No button.
-
-**At 390.** The address at 24 to 30px, the hours under it, the nav row wrapping.
-
-**Mistakes.** Hours that differ from the visit section; today from the visitor's clock; a map in
-the footer; a printed email or phone the brief does not give.
-
-## footer-statement
-
-**Job and use.** The close and the footer as one designed slab on the page's lit ground (sand, sky,
-sage or painting): one big line, one full-width button, then the columns (Figma's close and footer).
-Tech only.
-
-**At 1440.** `footer.closing.footer--statement`: system.css insets it 8px from the window's sides
-and bottom with `--r-lg` corners. The close as close-type's, 96px to the columns, the legal row.
-
-**At 390.** Full bleed, square corners.
-
-**Mistakes.** A second big button; an effect on it.
-
-# Page plans
-
-Five worked deals, one per kind (a game apart from software). Yours comes from the dealers, so the same kind looks different
-every time. Neighbours never share a layout, splits keep one side, a calm section follows at most
-two visual ones, a card layout shows at most twice.
-
-## Software
-
-*Fernbill: invoicing for agencies of 2 to 20 people.* Dealt: hero `split`, `nav-mega`,
-`footer-dark`, close `close-type`, rhythm `dark-band`, buttons `pill`, mark `ring`; effect
-`painterly-landscape` in the hero frame, card ground `grain-gradient`; one moment,
-`word-highlight` (one statement section of its own).
-
-Order: hero (the open invoice as a `doc`, `notify` "Invoice 2041 paid" over its edge),
-app-frame (the invoice list in `window` beside the open invoice's thread with its client as `chat`),
-features-2x2 (the card ground; `notify` payments matched, `toggles` reminder rules, a lanes
-diagram for one invoice split to three ledgers, `chat` a client's question), the statement with
-`word-highlight` (its own one-screen section), split-text-left (`files` with real receipts, the lit
-ground plain), tabs-tour on the dark band, integrations (a `fanin-warehouse` diagram card with the real icons on its spokes, beside its text),
-pricing-three, faq, footer.closing. No logo row: the brief names no
-customers; no quote either.
-
-## Product
-
-*Brinwood: solid-oak standing desks, built to order in Porto.* Dealt: hero `photo`, `nav-cards`,
-`footer-columns`, close `close-photo`, rhythm `media-band`, buttons `arrow`, mark `stack`.
-
-Order: hero (the desk in a real room), product-statement (the cut-out and three facts: load 120 kg,
-height 65 to 130 cm, delivery in 3 weeks), line-up (three sizes from €1,290), split-text-left (the
-oak top: a photograph of the grain), photo-band ("Built to order in Porto"), split-text-left again
-(the handset with its presets: a photograph, since a product never shows UI it does not have),
-specs (`rows--spec` beside a photograph of the frame), proof (a review the brief gives, merged),
-faq (four questions), footer.closing. Flat grounds, no effect; the hero's entrance and one dealt moment in its own section.
-
-**With no photographs yet** (*Pellum, a desk lamp*): the lamp is shown in photographs, never
-hidden and never a render by default. Sourcing licensed stand-in photos per `photos.md` ("desk lamp", "desk lamp detail")
-gives the stand-ins: a desk lamp of the same build whole, its dial or joint close up, a lamp lit on
-a desk at dusk, no maker's name readable, one grade. The hero holds the lamp whole; product-statement shows the dial close up with three facts (parts);
-what it does as a split (the warm pool of light on a desk, the lamp cut by the frame's edge; use);
-how it is used as three steps; specs as `rows--spec` with the real icons of the component brands
-the brief names; ordering as a live order card (the finishes as named swatches, delivery, the
-price): the lamp whole twice, never in every section; faq; footer.closing. Flat grounds, no
-effect, no drawing, no line about missing photographs; the report lists every stand-in and the
-shots to take. Only a brief that asks for 3D (a configurator, "show it turning") gets its authentic product
-render on the `product` stage instead.
-
-## Gaming
-
-*Kelpmoor: a co-op sailing game on a drowned coast, coming to Steam.* Dealt: hero `film` (the
-trailer the brief supplies), `nav-centre`, `footer-dark`, close `close-word`, rhythm `media-band`,
-buttons `solid`, mark `wordmark`; effect none (the trailer is the hero's motion); one subtle statement reveal.
-
-Order: hero (the trailer's poster in the cinema frame, plays on a click; h1 "Kelpmoor, a co-op
-sailing game"; "For 1 to 4 players. Coming to Steam in spring."; "Add to Steam wishlist"), the
-world (two in-engine shots as a photo-pair, one grade), the statement reveal, what
-you do (three open cards, one verb each with its in-engine shot: sail the drowned coast, salvage
-the sunken towns, rebuild the harbour), the world again as the media band (key art full bleed, the
-h2 on its calm sky), platforms and editions (the real Steam, PlayStation and Epic Games marks
-per `icons.md`; Xbox and Nintendo are in no permitted set: name the console in
-type, never a drawn mark; prices from), faq, footer.closing. No UI fragment, dashboard or widget
-anywhere.
-
-**With no art files** (named but not supplied, or none): the hero is type over a photograph of the
-setting, never an effect or a random object in its place. Licensed photographs of the setting per `photos.md`
-("flooded village", "harbour at dusk", "fishing boat at night") give the stand-ins, kept at full size: one grade,
-nothing readable, no faces. Hero `photo`, the widest calm frame (water at dusk under a dark sky) full bleed, h1 "Kelpmoor, a co-op
-sailing game" set large in the box, "Coming to Steam in spring." and "Add to Steam wishlist" under
-it. Then the trailer frame (client-slots: the harbour frame as the poster, the play control to the
-trailer on the store page the brief gives); the world: a second frame full bleed on the dark band,
-the h2 above it; what you do: the screenshot strip as three open cards, each a verb over one
-stand-in frame, 16:9 (client-slots); a section holding the statement; platforms with the real
-store icons; faq; footer.closing. The one effect, when dealt, stands in a section of its own,
-never on a photograph. Nothing says "stand-in"; each slot names the client's file in its comment.
-The report names every stand-in and the art to replace it. A rendered sloop and pier
-(authentic 3D render) only when the brief asks for 3D.
-
-## Place
-
-*Fenn: a pottery studio and shop on Karl-Heine-Straße, Leipzig-Plagwitz.* Dealt: `nav-split`,
-`footer-visit`, rhythm `surface-pairs`, buttons `block`, mark `arc`, the offer `tall-small`, the place
-`trio`, the type moment `address`, rooms none.
-
-Order: the place hero (the workshop in morning light; "Pottery classes in Leipzig-Plagwitz";
-"Wheel classes on Saturdays, open studio Tuesday to Sunday from 10."; "Book a class"), visit
-(screen 2: "Karl-Heine-Straße, Plagwitz" set large across the `.wrap`, linked to the map; the week's
-hours; step-free entrance; the shopfront 4:3), the offer on the surface band (classes and prices as
-two open groups beside `tall-small`: a class at the wheel tall, a glazed bowl small, each linking to
-its class), the place (`trio`: the workshop, a shelf of drying pots, a hand trimming a foot ring,
-tops on one line), booking (a photograph of the class room beside the form), footer.closing
-(`footer-visit`, the name capped at 12vw, the one credits line, `data-tz="Europe/Berlin"`).
-Fourteen photographs, all the studio's own; no effect; the hero's entrance and one dealt moment; every linked photograph zooms
-1.03 under the pointer.
-
-## Service
-
-*Halden Dental: a dental clinic in central Malmö.* Dealt: hero `split`, `nav-mega`,
-`footer-visit`, close `close-photo`, rhythm `surface-pairs`, buttons `tonal`, mark `dots`.
-
-Order: hero (a treatment room, 4:5), services-list (six treatments from €95 beside a photograph of
-the reception), steps (book online, the check-up, the plan: a photograph each), people-row (the four
-dentists the brief names), pricing-two (Check-up and Check-up with cleaning as fixed prices), faq
-(merged with a patient's quote the brief gives), booking-form with the address and hours,
-footer.closing. Flat grounds, no effect.
+1. **Software (*Fernbill* agency invoicing):** `nav-mega`, `split` hero (invoice preview + payment notification), `Two-pane app showcase` (invoice list + client thread), `features-2x2` (calm still panel tints: matched payouts, toggle rules, 3-ledger lanes diagram, client chat; card 1 looping), standalone typographic statement section, `split-text-left` (receipts), `tabs-tour` on dark inverse band, integrations (`fanin` diagram with official icons), `pricing-three`, `faq`, `close-type` + `footer-dark`.
+2. **Product (*Brinwood* standing desks):** `nav-cards`, `photo` hero (desk in room), `product-statement` (cutout + 3 specs), `line-up` (3 sizes from €1,290), `split-text-left` (oak grain close-up), `photo-band` (`"Built to order in Porto"`), `split-text-left` (handset photo), `specs` (`rows` beside frame photo), brief review merged, `faq`, `close-photo` + `footer-columns`. Flat grounds, zero shaders. *(Without client photos: source vetted lamp/desk photos per `photos.md`, max 3 whole shots, interactive finish swatches, 3D only if requested.)*
+3. **Gaming (*Kelpmoor* co-op sailing game):** `nav-centre`, `film` hero (trailer poster, `"Kelpmoor, a co-op sailing game"`, `"Add to Steam wishlist"`), `photo-pair` (2 in-engine world shots), typographic statement, `3` open verb cards (*Sail, Salvage, Rebuild*), `media-band` (full-bleed key art), platforms & editions (official Steam/PS/Epic SVGs + Xbox/Nintendo text), `faq`, `close-word` + `footer-dark`. *(Without art files: `photo` hero with game title over vetted setting landscape + stand-in trailer/screenshot strip slots annotated in HTML comments.)*
+4. **Place (*Fenn* pottery studio):** `nav-split`, place hero (`480px` morning workshop photo, `"Pottery classes in Leipzig-Plagwitz"`), Visit screen 2 (`address` type moment + hours + step-free row + `4:3` shopfront), Offer on `--surface` band (`tall-small` wheel/bowl photos beside 2 equal class groups), Place (`trio` workshop/shelves/trimming shots), Booking split (`photo` + `--surface` form), `close-photo` + `footer-visit` (14 real photos, flat grounds, hover zoom `1.03`).
+5. **Service (*Halden Dental*):** `nav-mega`, `split` hero (treatment room `4:5`), `services-list` (6 priced treatments beside reception photo), `steps` (3 photographed steps), `people-row` (4 brief dentists), `pricing-two`, `faq` (with merged patient quote), `booking-form` + address/hours, `close-photo` + `footer-visit`. Flat grounds, zero shaders.

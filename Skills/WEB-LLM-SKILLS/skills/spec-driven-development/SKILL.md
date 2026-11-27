@@ -72,7 +72,7 @@ Build order: identity → billing, notifications → reporting
 
 **The map is gated like every phase.** The human reviews module boundaries, dependency direction, and build order before any module spec is written. Getting the map wrong is expensive; reviewing ten lines is not.
 
-**Then recurse per module.** Run Specify → Plan → Tasks → Implement for each module in dependency order. Each module gets its own spec, scoped to that module's objective, boundaries, and success criteria. Save the approved map at the project root and each module's spec alongside it, named by module id (`SPEC-identity.md`, `SPEC-billing.md`) — the map, not filename guessing, is the index of what exists.
+**Then recurse per module.** Run Specify → Plan → Tasks → Implement for each module in dependency order. Each module gets its own spec, scoped to that module's objective, boundaries, and success criteria. Save the approved map under `docs/specs/` (e.g. `docs/specs/capability-map.md`) and each module's spec alongside it, named by module id (`docs/specs/identity.md`, `docs/specs/billing.md`) — the map, not filename guessing, is the index of what exists.
 
 ### Phase 1: Specify
 
@@ -160,11 +160,7 @@ Don't silently fill in ambiguous requirements. The spec's entire purpose is to s
 [Anything unresolved that needs human input]
 ```
 
-**External spec tools:** This workflow is format-agnostic. If the project
-already uses OpenSpec or another specification system, keep that system's
-artifact format and storage conventions instead of creating a duplicate
-`SPEC.md`. This skill owns the clarification, content, and approval gates; the
-external tool owns how the approved spec is represented.
+**Output & external spec tools:** Save standalone specs under `docs/specs/` (e.g. `docs/specs/YYYY-MM-DD-<topic>.md`). If the project already uses OpenSpec or another specification system, keep that system's artifact format and storage conventions instead of creating a duplicate spec under `docs/specs/`. This skill owns the clarification, content, and approval gates; the external tool owns how the approved spec is represented.
 
 **Reframe instructions as success criteria.** When receiving vague requirements, translate them into concrete conditions:
 
@@ -198,7 +194,7 @@ With the validated spec, generate a technical implementation plan:
 
 > Follow `writing-plans` for the dependency-graph mapping and vertical-slicing mechanics behind these steps; it is the canonical source. The bullets above are a lightweight summary; if they ever diverge, `writing-plans` takes precedence.
 >
-> **Output convention:** Save the plan to `docs/plans/YYYY-MM-DD-<feature-name>.md` (or repo-configured plan folder) and record the task list with `- [ ]` checkboxes. Create `docs/plans/` if it does not exist. Downstream commands (`/build`, etc.) expect these defaults.
+> **Output convention:** Save the plan to `docs/plans/YYYY-MM-DD-<feature-name>.md` (or repo-configured plan folder) and record the task list with `- [ ]` checkboxes. Create `docs/plans/` if it does not exist. Downstream execution workflows (`executing-plans`, `subagent-driven-development`) expect these defaults.
 
 The plan should be reviewable: the human should be able to read it and say "yes, that's the right approach" or "no, change X."
 
@@ -270,7 +266,7 @@ Status: proposed
 [Only deltas from the original spec's boundaries; everything else inherits.]
 ```
 
-Save it alongside the original (e.g. `SPEC-postgres-migration.md` next to `SPEC.md`) and run it through the same gated workflow: human review, then plan, tasks, implement (`writing-plans`, `executing-plans`, or `autonomous-loops`). Execution workflows recognize `SPEC-<change>.md` as a follow-up planning artifact. Keep one change per delta spec — that keeps each plan/build cycle small and reviewable.
+Save it alongside the original under `docs/specs/` (e.g. `docs/specs/YYYY-MM-DD-postgres-migration-delta.md` next to the feature spec) and run it through the same gated workflow: human review, then plan, tasks, implement (`writing-plans`, `executing-plans`, or `autonomous-loops`). Execution workflows treat `docs/specs/*-delta.md` as a follow-up planning artifact. Keep one change per delta spec — that keeps each plan/build cycle small and reviewable.
 
 After the change ships, fold the outcome into the original spec (per Keeping the Spec Alive) so it stays the source of truth for what exists, and mark the delta implemented by changing its `Status:` line to `Status: implemented`. The original spec always describes the current system; delta specs describe transitions.
 

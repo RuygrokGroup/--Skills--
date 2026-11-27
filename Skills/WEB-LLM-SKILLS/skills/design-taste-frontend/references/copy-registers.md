@@ -50,7 +50,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 - **Sounds like:** "Hot sauce from one farm in Kent. Medium is hot. Hot is a mistake you make once."
 - **Moves:** a straight face about a small product; the joke in the sub-line or a card, with the fact
   right under it; house words the brief gives; the microcopy in full voice; failures on display. Hype
-  words stay out even as a joke: copy-lint FAILs them, ironic or not.
+  words stay out even as a joke—ironic or not.
 - **Fits:** drinks, snacks, small consumer goods, small studios, playful apps.
 - **Fails when:** the jokes are random, aimed at the customer, or put on a serious purchase (money,
   health).

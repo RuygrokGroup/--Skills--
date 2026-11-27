@@ -34,11 +34,11 @@ Subagent (general-purpose):
     **Head:** [HEAD_SHA]
     **Diff file:** [DIFF_FILE]
 
-    Read the diff file once — it contains the fix commits, a stat summary,
-    and the fix diff with surrounding context. Do not re-run git commands.
-    If the diff file is missing, fetch the diff yourself:
-    `git diff --stat [FIX_BASE_SHA]..[HEAD_SHA]` and
-    `git diff [FIX_BASE_SHA]..[HEAD_SHA]`.
+    Read the diff file once — it contains the working-tree status or fix
+    commits, a stat summary, and the fix diff with surrounding context. Do
+    not re-run git commands. If the diff file is missing, fetch the diff
+    yourself: `git diff --stat [FIX_BASE_SHA]` (or `[FIX_BASE_SHA]..[HEAD_SHA]`
+    when committed) and `git diff [FIX_BASE_SHA]`.
 
     Your review is read-only on this checkout. Do not mutate the working
     tree, the index, HEAD, or branch state in any way.
@@ -107,7 +107,7 @@ Subagent (general-purpose):
 - `[FINDINGS]` — the Critical/Important findings and spec gaps from the
   previous review, copied verbatim, one per bullet
 - `[REPORT_FILE]` — the implementer's report file (fix reports appended)
-- `[FIX_BASE_SHA]` — the head the previous review saw
+- `[FIX_BASE_SHA]` — the head/BASE the previous review saw (equals `BASE` under Zero Auto-Commits)
 - `[HEAD_SHA]` — current commit
 - `[DIFF_FILE]` — the path `bash scripts/review-package PLAN_FILE FIX_BASE HEAD` printed
   (run by its absolute path, from the working tree you're executing in)

@@ -1,206 +1,106 @@
 # Motion
 
 Apply the quiet micro-interaction layer:
-- Linked cards lift 2px on hover (`transform: translateY(-2px)`).
-- Linked photos zoom 1.02 to 1.03 within their frames.
-- Buttons step on hover and press on click (`transform: scale(0.97)` on `:active`).
-- Underlines and focus rings draw smoothly.
-This file holds every hover, press, loop and reduced-motion specification.
+- Linked cards lift `2px` on hover (`transform: translateY(-2px)`).
+- Linked photographs zoom `1.02` to `1.03` cleanly inside their clipped frames (`overflow: hidden`).
+- Buttons step up slightly (`-1px` / `-2px` on oversized CTAs) on hover and press (`translateY(1px) scale(0.985)` or `scale(0.97)`) on `:active`.
+- Underlines draw smoothly; focus rings appear instantly without transition delay.
+- **The Raycast Principle:** Never animate keyboard shortcuts or command palettes (`animation: none`).
+- **Physical Origin:** Tooltips, popovers, and floating menus scale from their trigger origin (`transform-origin`), entering from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
+- **Stagger Restraint:** Stagger delays are `30–80ms` non-uniform cascading; stagger is strictly decorative and never blocks user interaction.
 
 ## The rule: every page moves, in three places
 
-Every page, every kind, has the same three layers of motion, and nothing else moves:
+Every page, regardless of trade archetype, shares three restrained layers of motion, and nothing else moves:
 
-1. **The hero's entrance** on load, once (below): the h1 line by line, then its lead and buttons, the
-   picture settling. About 1.1 s, then the hero stands.
-2. **Section Motion / Subtle Interaction**: At most one or two subtle visual interactions on the entire page (e.g. photo cross-fade, light transition, or single-fire chapter emphasis). On place, product, or service pages it is strictly photo- or type-led; shader and WebGL effects stay on tech, gaming, and software (house rule 8: non-tech pages get authentic photography, never shaders).
-3. **The hover and press layer** below, on every link, button, linked card and linked photograph,
-   and the swaps a click or a tap makes (a tab on software, a peek-list's photograph).
+1. **The hero's entrance** on load, once: `<h1>` reveals smoothly (`~700ms` line by line), followed by its sub-line and CTAs (`520ms` fade up `12px`), while the hero visual settles cleanly (`1.05 -> 1` for photos over `1.1s`, `0.98 -> 1` for UI windows over `900ms`). Total duration `~1.1s`, then the hero stands completely still.
+2. **Subtle section interaction:** At most one or two quiet interactions across the page (e.g., photo cross-fade in a showcase list, or single-fire emphasis on a statement section). On place, product, and service pages, motion stays strictly photo- or type-led; shaders and WebGL remain strictly on tech, gaming, and software (`effects-usage.md`).
+3. **The hover and press layer** on links, buttons, linked cards, linked photographs, and explicit click interactions (tabs on software pages, image swaps on interactive feature lists).
 
-On tech, gaming and software pages also: loops inside a card's visual (diagram pulses included),
-one timed loop in the hero or the `[data-visual]` frame, one count, and the effect and scene
-`effects-usage.md` deals. Other pages have none of those: no ticker, marquee, slideshow, looping
-picture, pulsing dot or count. An open-now line may be filled once at load; the panel reads right
-without it. A product render is a still by default; live only when asked
-(`data-product-mode="live"`), at most one live context, with its pause button in the corner, a still
-on a phone and under reduced motion.
+On tech, gaming, and software pages only: at most one subtle UI demo loop per card group (or diagram pulse), one timed hero/featured-frame loop, one optional load-time count, and the single subtle background effect (`effects-usage.md`). Non-tech pages omit all tickers, marquees, slideshows, looping widgets, pulsing status dots, and count-ups. 3D product renders stay still by default unless explicitly requested live (max 1 context, with a corner pause button, still on mobile and under `prefers-reduced-motion`).
 
-**Scrolling moves nothing but the dealt moment.** No card, row or tile ever fades, rises or staggers
-in as the page scrolls (stock reveals), no text moves at another speed than the page (parallax on
-text), and the page is never held or steered by script (scroll-jacking, smooth-scroll libraries).
-A moment may hold its own section on screen with `position: sticky` while the page scrolls natively.
+**Scrolling never animates elements aggressively.** No cards fading/rising/staggering continuously on scroll, no text parallax, and zero scroll-jacking or smooth-scroll hijacking libraries. Sticky multi-step sequences use native CSS `position: sticky` inside their own section container only.
 
-**Why it moves.** The plan names each motion and its purpose in a few words, one line each: "hero
-entrance: the name arrives first, then what to do"; "photo-chapters in Rooms: three rooms shown in
-the space of one"; "hover: every link answers". A motion with no purpose is cut. Content is
-readable at rest, without script and under reduced motion: motion only ever adds to a page that is
-already whole.
+**Purposefulness test:** Name the purpose of every animation in one phrase (e.g., *"hero entrance: establishes subject then action"*, *"hover: signals clickable card"*). Any decorative loop lacking concrete utility gets cut. Every element remains legible at `opacity: 1` without JavaScript and under `prefers-reduced-motion`.
 
-## Tokens
+## Timing & Easing Tokens
 
-`--m-in` 150ms (hover in), `--m-out` 120ms (hover out), `--m-press` 90ms, `--m-panel` 200ms (a menu opening), `--m-close` 120ms, `--m-slide`
-240ms (an indicator travelling), `--m-image` 600ms in and `--m-image-out` 400ms, `--m-cycle` 3.2s;
-tech loop tokens: `--m-roll` 700ms, `--m-count` 1000ms, `--m-level` .6s, `--m-bob` 3.2s.
-Curves: one UI ease-out, `--ease` in `system.css` = cubic-bezier(.2,.8,.2,1) (`--m-ease` and the
-fragments' `--u-ease` read it) for every UI step; `--m-ease-enter` cubic-bezier(.22,1,.36,1) for
-an entrance settling (the hero, a moment, a digit roll; `--u-spring` in `ui/base.css` is the same
-curve); `--m-ease-io` cubic-bezier(.65,0,.35,1) only for travel; linear for loops and drifts. No
-curve passes its mark: no bounce, no overshoot. The motion layer moves transform, scale and opacity
-only (a hover also changes colours) and never animates width, height, top, left, margin or padding.
-Inside a dealt moment a few more cheap properties move, each named in its `meta.json`: a clip-path
-(a wipe), a filter (a photograph developing), the colour of words (a statement lighting up) and,
-on tech only, a background position (a photograph passing through type). Distances: card lift 2px, photo zoom 1.02 to 1.03, arrow 3px, menu drop 6px, button step 1px
-up (2px on `.btn--xl`; none on the text-link secondary of the `arrow` and `block` looks), press 1px
-down and scale .985 (that secondary: scale only); no others.
+- **Durations:**
+  - Hover in: `150ms` (`180ms` for linked card lift); hover out: `120ms`; press (`:active`): `90ms`
+  - Menu panel open: `200ms` (after `150ms` hover intent); close: `120ms`
+  - Tab indicator slide: `240ms`
+  - Linked photo zoom: `600ms` in, `400ms` out
+  - Tech card UI demo cycle: `2.5–4.0s` (`3.2s` default)
+  - Tech entrance/roll helpers: `700ms` roll, `1000ms` hero count, `600ms` level bar, `3.2s` gentle hover/sway
+- **Curves:**
+  - Standard UI transitions: `cubic-bezier(0.2, 0.8, 0.2, 1)`
+  - Entrances settling: `cubic-bezier(0.22, 1, 0.36, 1)`
+  - Sliding travel (tab indicators): `cubic-bezier(0.65, 0, 0.35, 1)`
+  - Continuous tech loops/drifts: `linear`
+  - **Zero overshoot / bounce** on UI transitions.
+- **GPU-composited properties only:** animate `transform` and `opacity` (plus `color`/`background-color`/`border-color` on hover). Never animate `width`, `height`, `top`, `left`, `margin`, or `padding`. (Inside self-contained tech demos, `clip-path` or `background-position` on small text spans is acceptable).
+- **Exact distances:** linked card lift `2px`, photo zoom `1.02–1.03`, arrow icon nudge `3px`, dropdown panel drop `6px`, button hover step `1px` up (`2px` on oversized closing CTAs; none on plain text-link secondaries), press `1px` down + `scale(0.985)`.
 
 ## The hover layer
 
-Hover moves only for a fine pointer (`(hover: hover) and (pointer: fine)`; keyboard focus shows the
-same state anywhere); every hover control also works by tap and keyboard and has a focus state; nothing resizes or pushes a neighbour; no rotate, skew, glow, shine sweep or chip glide.
+Hover effects apply only on fine-pointer devices (`@media (hover: hover) and (pointer: fine)`); keyboard `:focus-visible` mirrors the active state clearly. Every interactive element works by tap and keyboard without layout shift, rotation, skew, glow, shine sweeps, or pill glides.
 
-| Part | Motion | Time |
+| Element | Interaction | Timing |
 |---|---|---|
-| Button | on hover the fill steps 14% toward the ink (an outline gains a faint fill and a stronger border) and the box steps up 1px (2px on `.btn--xl`); press sinks it to 1px below rest and scales .985, so a hover shot and a press shot each show a move; the text-link secondary of the `arrow` and `block` button looks keeps its underline and does not step (its press scales .985 only); fine pointer only; page CSS never sets a `.btn`'s `transform` or `transition` | 150ms in, 120ms out, 90ms press |
-| Arrow | `svg.m-arrow` moves 3px right and settles back; one arrow style a page | 150 / 120ms |
-| Link | one underline style at regular weight: running text and `.link` rest on a faint 1px hairline and an ink line draws left to right, leaving to the right; nav and footer words rest bare, darken and draw a 1px line 4px under the word | 150 / 120ms |
-| Nav | the words take the drawn underline (no gliding pill on any kind); the panel opens after 150ms of intent, fades in with a 6px drop with its columns together (one surface, never column after column), closes in 120ms; with one open the next word swaps it at once; the chevron turns 180 degrees on tech, flips at once on other | 200ms, 120ms |
-| Current page | a 2px bar under its nav word (`aria-current="page"`) | still |
-| Tabs (software, click only) | one indicator slides to the clicked tab by transform alone (it takes the new tab's size at once, starts scaled to the old one and settles to scale 1): the ink pill `system.css` draws, its label in the ground colour; the panel swaps (200ms at most); every panel one fixed height; on other no tabs | 240ms |
-| Card with a link | lifts 2px, its border darkens a step, an optional soft shadow (blur 24px, 10% ink at most, only on hover) | 180ms in, 120ms out |
-| Card without a link | nothing (`.m-nolift`) | |
-| Photograph in a linked card or link | scales 1.02 to 1.03 inside its frame (`overflow: hidden`); the frame, card and boxes never grow; never dims, fades or takes an overlay; a product card's name underlines with it (`.m-zoom` for any other wrapper) | 600ms in, 400ms out |
-| Focus | a 2px ring in the action colour, 2px off the control, drawn in full in the frame the focus lands; no transition | none |
-| Field | the action border and a 3px soft ring | 140ms |
-| `.m-switch`, `.m-check` (tech) | the knob slides 16px and stretches 4px while pressed, both by transform; the tick fades in as it grows from 70% to full size; on other they jump | 180, 90, 160ms |
-| Copy button (tech) | the glyph swaps to a check in place, holds 1.5 to 2 s, returns | 150ms |
+| Primary / Secondary Button | Background shifts `14%` toward ink (outline gains subtle fill + stronger border) and lifts `1px` (`2px` oversized CTA); `:active` presses `1px` down + `scale(0.985)`; text-link secondaries keep underline and scale `0.985` only | `150ms` in, `120ms` out, `90ms` press |
+| Arrow Icon | Moves `3px` right on parent hover and settles back; one consistent arrow glyph per page | `150ms` / `120ms` |
+| Inline Link | Subtle `1px` hairline at rest with crisp `1px` ink underline drawing left-to-right on hover; nav/footer links draw `1px` line `4px` below text | `150ms` / `120ms` |
+| Header Navigation | Dropdown menu opens after `150ms` intent, fades in with `6px` drop (entire panel together, never column-by-column), closes in `120ms`; chevron rotates `180deg` on tech, flips cleanly on other kinds | `200ms` / `120ms` |
+| Current Page Link | Crisp `2px` underline bar under active nav item (`aria-current="page"`) | Static |
+| Software Tabs (click only) | Sliding indicator moves strictly via `transform` (`240ms`), inverting label color cleanly; content panels swap (`<= 200ms`) inside a fixed container height (zero layout resize). Non-tech pages never use tabs | `240ms` |
+| Linked Card | Lifts `2px`, border darkens one step, optional subtle hover shadow (`blur 24px`, `<= 10%` ink opacity) | `180ms` in, `120ms` out |
+| Static Card (no link) | Zero hover lift or shadow change | None |
+| Photo in Linked Card | Scales `1.02–1.03` inside clipped `overflow: hidden` frame (`frame` never grows, image never dims); product title underlines cleanly | `600ms` in, `400ms` out |
+| Focus Ring | Solid `2px` `--accent` outline, `2px` offset, instant appearance (`transition: none`) | Instant |
+| Form Field | Focus border in `--accent` with crisp `3px` subtle focus halo | `140ms` |
+| UI Switches / Checkboxes (tech) | Thumb slides `16px` via `transform` with slight press stretch; check fades/scales `70% -> 100%`; instant toggle on non-tech | `180ms`, `90ms`, `160ms` |
+| Copy-to-Clipboard Button (tech) | Icon swaps cleanly to checkmark in place, holds `1.5–2.0s`, reverts | `150ms` |
 
-FAQs show every answer open (`system.css`): no accordion, and nothing ever animates height,
-max-height or padding. Hooks: `[data-m-loop]` (your own CSS loop, tech), `data-ui-loop` (a card
-group's one fragment loop, tech), `data-m-count` (tech hero only), `.m-link`, `.m-zoom`, `.m-nolift`.
+FAQs always render all answers expanded (`no accordions`, never animate `height` or `max-height`).
 
 ## The hero's entrance (every kind)
 
-Once on load the hero arrives, then stands: the h1 rises line by line out of word masks (700ms each,
-the lines 80ms apart, at most 240ms between the first and the last; each word starts wholly under
-its mask), then whatever follows it in its column (the lead, each button, the facts) fades up 12px,
-520ms each, 60ms apart, starting as the last line is half way up; a line above the h1 (a notice, a
-pill) comes with its first line. The hero's picture is never hidden and never fades: a photograph
-settles from 1.05 to 1 over 1.1 s inside its frame (a full-bleed one inside the hero), a window,
-object or collage from .98 over 900ms, each as one block (the words on a menu card or a note in it
-never step on their own); a panel the words sit on stands from the first paint. All of it about
-1.1 s, ease-out (`--m-ease-enter`), transform, scale and opacity only, once a visit, never again on
-scroll.
-An h1 that `layout.js` reworks (a live word, letters that answer the pointer, a picture in the
-line) rises whole instead of line by line.
+Once on initial load, the hero settles smoothly and stops:
+- `<h1>` enters line-by-line from clean overflow masks (`700ms` per line, `80ms` stagger, `<= 240ms` span between first and last line).
+- Subsequent hero column items (lead paragraph, CTAs, brief facts) fade up `12px` (`520ms`, `60ms` apart) as the headline settles.
+- Hero photography settles gently from `scale(1.05)` to `1` over `1.1s` inside its frame; product UI windows settle from `scale(0.98)` over `900ms` as one unified unit (never animating individual text lines inside UI cards).
+- **Non-blocking progressive safety:** never hide hero copy behind JS gates that risk blank text if scripts delay or fail; ensure CSS fallback reveals text within `<= 700ms`, and display immediately at rest without script or under `prefers-reduced-motion`. Never add splash preloaders or entry gates.
 
-The builder writes two things, and nothing else (`starter.html` has both):
+## Loops inside a card's visual (tech only)
 
-```html
-<!-- in <head>, after the stylesheets (where starter.html has it): the words wait for motion.js instead of flashing -->
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<!-- on the dealt hero's section -->
-<section class="hero hero--split" data-enter aria-labelledby="hero-h">
-```
+- **One cycle = `2.5–4.0s`** (`3.2s` default), repeating cleanly. Seed every visual on its **completed state** (never start on a blank card or greyed placeholder): hold the completed UI state briefly (`~600ms`), demonstrate one focused interaction step (prompt typing, status changing, pointer clicking at `scale(0.96)`), and hold the finished state for the final `10–15%` of the cycle before gently resetting without blanking.
+- **Hover / Focus Restart:** hovering or focusing a static card inside a tech group can play its single demo cycle once while hovered; a paused loop stays paused. Never zoom, tilt, or pan the UI window frame itself.
+- **One Loop Per Card Group:** at most **one** feature card (or diagram) in a grid loops autonomously (`<= 1` active loop visible per screen below the hero); all sibling cards hold their completed state cleanly.
+- **Micro Life Signs (inside active tech visuals only):** crisp `1s` spinner (`12–16px` resolving to check), subtle `2.4s` live ring pulse around a still dot, `1s` hard-stepped input caret inside a field, or `0.6s` subtle audio/activity level bars. Never place unmotivated pulsing dots elsewhere or blinking cursors after headlines.
+- **Mobile & Reduced Motion:** on small screens (`< 640px`) and under `prefers-reduced-motion`, card loops (except an essential voice call visual if present) hold their crisp completed still state with pause buttons hidden.
 
-Optional: `data-enter-media` on the hero's picture when it is none of the layouts' own
-(`.hero__bg`, `.hero__media`, `.hero__stage`, `.hero__art`, `.hero__window`, `.hero-visual`,
-`.ly-collage`); `data-enter-whole` on an h1 that must rise as one; `data-enter="off"` on a hero
-that holds a big scene with its own load motion (the checker takes the scene as the entrance, and only
-inside such a hero). `motion.js` does the rest (`enter()`): it lends
-the h1 its word masks for the length of the entrance and gives the h1 its own nodes back afterwards
-(`.is-entering` while it runs, `.is-entered` after). Only the words are hidden, and only while
-`html.m-enter` is on and before `motion.js` takes over or the 700ms mark passes: without script,
-under reduced motion, in print and with `data-motion="off"` the hero stands as written; when the
-script is later than the mark, the words fade in over 400ms and the picture settles by CSS alone. A headless screenshot sees the hero at rest (as it sees a count's final number)
-unless `<html data-motion="live">`. Never a loader, a gate, a delay before reading, or a second
-entrance (`headline-arrives` is retired for it).
+## Tech visual budget
 
-## Loops inside a card's visual (tech)
+- **One timed hero/featured loop max:** at most one timed motion (UI tour, reel, lit border, live canvas, turning 3D object) in the hero or primary showcase frame. If the hero runs a live shader/effect, run zero additional timed hero loops. Never place two self-moving elements inside one `900px` viewport.
+- **Optional count-up:** at most once per page (hero or one stat block), `1.0–1.2s` on load, reserving tabular width (`font-variant-numeric: tabular-nums`) so digits never shift layout. Never count-up years, prices, or phone numbers, and render the final number directly in HTML for zero-JS / reduced-motion / mobile.
+- **WCAG 2.2.2 Pause Control:** any autonomous loop running longer than **5 seconds** requires a single `32px` circular pause/play toggle button (`12px` inset from bottom-right of its visual panel, or beside the card title in text column so it never occludes cropped UI). Keep the exact same size and position across cards, never over text, never on static visuals. Clicking freezes the active loop and swaps the icon to Play.
+- **Visibility Gating:** pause all `requestAnimationFrame` loops and WebGL renders when off-screen (`IntersectionObserver`) or when the browser tab is hidden (`visibilitychange`). Never restart animations simply because the user scrolled past and returned.
 
-House rule: a bit faster, and repeating.
+## Scroll & Mobile Chrome
 
-- One cycle is 2.5 to 4 s (`--m-cycle`, 3.2 s default), then it starts again. It is seeded on its
-  finished picture and never shows an empty window: a ui.js fragment rests 600ms on it before the
-  first cycle; a `[data-m-loop]` starts at once; the last 10 to 15% of each cycle holds the finished
-  picture, and a reset dims and rewrites, never blanks.
-- The pointer or keyboard focus entering its card restarts it from the top (not in its first
-  800ms). A paused loop stays paused. The card, its panel and the window never move: no zoom, tilt
-  or camera pan inside the window.
-- One subject per cycle (a pointer clicks, a status turns, a bar fills, a line is written): one
-  change every 1 to 2 s, each change 300ms or less. Several subjects: the next one each cycle. A
-  changing label never shows two words at once.
-- One fragment loop per card group (`data-ui-loop`); the other fragments hold their finished
-  picture and play while the pointer rests on their card. A small diagram card's pulse is that
-  card's own loop, on the same cycle, restart and pause rules (house rule: pulses running along the
-  lines); system.js never holds it (`data-ui-still` does not reach a diagram). Below the hero, two
-  loops are never on one screen: in a group with a pulsing diagram, give the fragments
-  `data-ui-still` too, or hold the diagram with `data-dg-still` (it then plays under the pointer).
-- A page's own CSS loop sits in `[data-m-loop]`, every keyframe on `var(--m-cycle)`, `--m-still`
-  (0 to 1) the finished frame, a 48px band (`--m-safe`) kept clear for the pause button.
-- Life signs inside the looping visual only: spinner 1s (12 to 16px, then a check), live dot 2.4s
-  (the dot still, a ring grows and fades), caret 1s with a hard step inside a field, level bars .6s.
-  No typing dots, no lone pulsing dot elsewhere, no block cursor after a headline.
-- Kinds of card story (each in a box of fixed height): a prompt types at 12 to 20 characters a
-  second and holds; an answer streams about a bubble a second; a notification enters at the top and
-  the oldest leaves through the fade; a checklist ticks about once a second; a calendar's events
-  fade in one by one; a pointer glides about 200px in 1 s, presses (scale .96 at least, a 28px ring)
-  and holds. A speaker or avatar front item changes no more than every 3 s. A chart stays still.
-- Not yet placed, so not used: a stepping slot strip, a before/after divider, path-following items,
-  a dock tab that grows, a pointer-linked mascot, a comet along a hero strand.
-
-## Tech budget
-
-- **One timed loop** a page, in the hero or the `[data-visual]` frame, in whatever form (a story, a
-  reel, a lit border, a live ground, a turning object, a marquee); its life signs are part of it.
-  One timed loop plus the one effect at most; with a live effect in the hero, no other timed loop
-  runs. Never two self-moving things in one 900px window, never two loops in one panel. Card loops
-  (one per card group) and diagram pulses (one per diagram card) are outside
-  this count.
-- **A count** once a page: on load in the
-  hero (1000ms, 1.2 s at most), or in a single stat section. On the open
-  ground, never in a card, panel or `[data-visual]`; its width reserved; the final figure in the
-  HTML, shown under reduced motion, without script and on phones; never a year, price or phone
-  number. A live counter changes only its last one to three digits.
-- **Load:** the hero's entrance above, on every kind. On tech also at most one load-once motion
-  inside the `[data-visual]` frame (a visual assembling, 600 to 1200ms), settled by 1.5 s; a click
-  swap 400 to 600ms. No gate, loader or intro.
-- **Pause:** anything still moving 5 s after it is seen has one round pause button per panel: a
-  solid 32px disc, 12px in from the bottom-right (in a card beside its title), always shown or
-  fading in on hover and focus, the same size and place on every card, never over copy, never on a
-  still. A click freezes the frame and swaps to a play glyph.
-- **Timed loops start on load** and never start, stop or resume on scroll; an IntersectionObserver
-  only mounts lazily. A canvas may skip drawing off screen only on a clock from load, so no visible
-  start shows on return. A hidden tab may pause everything.
-
-## Scroll
-
-- **General rule on every kind:** nothing animates aggressively on scroll. No continuous parallax on text, no scroll-jacking, smooth-scroll libraries (Lenis, Locomotive), or intrusive scroll-linked distortions.
-- If a section pins content, pin only with clean CSS `position: sticky` inside that section box. Single-fire reveals use `IntersectionObserver` with instant fallback under `prefers-reduced-motion`. Text remains live and fully legible without motion (opacity 1, contrast >= 4.5:1).
-- The header and the phone bar look the same at every scroll position; the bar only comes up once
-  the hero's button has scrolled away and steps down while the screen shows one of its actions
-  (system.js, 240ms, at once under reduced motion).
+- Nothing triggers aggressive motion on scroll: no continuous scroll-scrubbed text/card reveals, no parallax text, and no scroll-jacking libraries. Single-fire reveals (where used) run once via `IntersectionObserver` with instant visible fallback under `prefers-reduced-motion`.
+- The fixed header stays identical at every scroll position. The mobile bottom action bar slides up (`240ms`, instant under `prefers-reduced-motion`) only once the hero's primary CTA scrolls out of view, and steps away whenever another equivalent primary CTA or footer action enters the viewport.
 
 ## Reduced motion, no script, phones
 
-Colours still change; menus fade; a press shows as a deeper tone instead of a move; the tab
-indicator and the switch knob jump to their place; the tick appears at full size; the underline
-appears without travelling (`motion.css`, reduced motion: `transition-property` limited to
-opacity and colours on links, `.m-tab-ind`, `.m-switch::before`, `.m-check::before`). The hero
-stands as written. Every loop, effect, moment and scene shows its finished frame, marquees stand as a still row, numbers show their final text, pause buttons are hidden. On a
-phone card loops and effects hold their finished picture or poster, heavy canvases become stills,
-there are no hover states and no pointer simulations; the hero still enters cleanly.
+Under `prefers-reduced-motion: reduce`, colors and hover states still respond, menus fade gently, presses shift tone rather than moving, tab/switch controls snap cleanly, underlines appear without travel, heroes stand settled immediately, all loops/effects/diagrams render their completed frame, and pause buttons stay hidden. On mobile (`< 640px`), heavy canvases degrade to static high-DPI posters with zero simulated pointer animations, while preserving the clean hero entrance.
 
 ## Never
 
-- A card, row or tile that reveals with aggressive scroll-jacking; parallax on
-  text; a continuous scroll scrub; a shader or WebGL effect on a place, product or service page.
-- A section heading that rises on every section, a second hero entrance, an entrance longer than
-  about 1.1 s, or an entrance that hides text a visitor could already be reading.
-- A card that tilts, flips, scales, follows the pointer or glows at the cursor; a magnetic button.
-- A carousel, a slider that advances by itself, timed tabs, a rotating notice, a logo marquee.
-- Blinking at random: twinkling dots, glitter, flicker, hue cycling, scrambled text; every change
-  shows a state, a step or real data.
-- A loop that plays once (outside a card story's replay), a card loop's cycle over 4 s, two loops in
-  one panel.
-- A hover slower than its token, an overshooting ease, a delay before a button reacts, a focus ring
-  that animates, a second underline or indicator style, an animated width, height or margin.
+- Scroll-jacking, continuous text parallax, or cards fading/staggering on unthrottled scroll listeners; shaders or WebGL on place, non-tech product, or service pages.
+- Repeating entrance animations on every section heading, entrances longer than `1.1s`, or delayed text reveals blocking initial read.
+- 3D tilting cards, scaling cards on hover, magnetic buttons, or cursor-following glow blobs.
+- Auto-advancing carousels, timed auto-switching tabs, rotating announcement bars, or moving logo marquees.
+- Random blinking dots, glitter, hue cycling, or scrambled text effects.
+- Card demo cycles longer than `4s` or two loops inside one panel.
+- Hover transitions slower than `150–180ms`, bouncy overshoot curves, delayed button clicks, animated focus rings, or animating `width`/`height`/`margin`/`padding`.

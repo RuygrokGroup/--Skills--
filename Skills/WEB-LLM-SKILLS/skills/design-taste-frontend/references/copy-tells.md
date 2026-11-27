@@ -26,7 +26,7 @@ habit needs a positive move beside it, or the model reaches for the nearest subs
   "robust" for the failure case, "powerful" for the figure. A word that is literal for the trade stays:
   a climbing harness, bespoke tailoring, a seamless knit, an elevated terrace, a game's realm. So
   does the client's own name (Elevate Pilates) where the logo, the title before its ":" or
-  `og:site_name` writes it: one WARN [copy-brand-word], kept when the brief gives the name.
+  `og:site_name` writes it: flagged for brief-name verification [copy-brand-word], kept when the brief gives the name.
 - **Stock lines** [copy-stock-phrase]: "In today's fast-paced world", "Unlock the power of", "The
   future of X is here", "Say goodbye to", "Whether you're A or B", "Join thousands of", "Trusted by teams
   worldwide", "Imagine a world where", "Ready to transform your X?", "Look no further", "one-stop shop",
@@ -84,7 +84,7 @@ These look like good copy, which is why they survive review.
   Amara Okafor, Marcus, Dana, Aisha, Lena M., Tomas, Nora, Maya, Mara and Theo, Isla, Ines, Jess, Sarah J.,
   Elara. Companies: Fieldnote, Kestrel, Halcyon, Brightloop, Acme, Northwind, Lumen, Nimbus, Apex, Zenith,
   Vertex. Fix: person names only from the brief; a mock's names fit its town and generation; a coined
-  brand is none of these (`copy.md`, names.json).
+  brand is none of these (`copy.md`).
 - **The section template.** Eyebrow, claim heading, short lede, three or four cards, every section;
   "Kind words" over the quotes; step numbers on parallel features [copy-numbered]; a small label set
   over each section's heading [copy-eyebrows]; "Most popular" on the middle plan. Fix: shape from the reader's questions

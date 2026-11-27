@@ -1,609 +1,158 @@
 # Sections
 
-A page is built from its kind's plan; a deal changes the parts a template would fix. Every id has a
-recipe in `sections-library.md`. The kind and what it may carry: `SKILL.md` sections 1 to 3 and
-`effects-usage.md`. Heights and edges: `layout-v4.md`.
+A page is built from its trade archetype's plan, choosing distinct section structures suited to the client's brief and assets. Every section pattern has a detailed recipe in `sections-library.md`. Trade classification and visual limits live in `SKILL.md` sections 1–3 and `effects-usage.md`; heights and grid edges live in `layout-v4.md`.
 
 ## 1. Plan in screens
 
-Write the plan before building: line 1 the kind, line 2 the deal, then one line per section: its
-id, its one idea, its picture, its screens (1 or 2, from the content height: `layout-v4.md`
-section 2) and, on tech, the section that holds the effect, the scene or a moment.
+Write a crisp screen-by-screen plan before building: line 1 the trade archetype & site kind, line 2 the chosen palette/typography & structural layout pairing, then one line per section: its pattern, its single idea, its visual subject, its desktop screen count (`1` or `2` screens from `layout-v4.md` section 2), and (on tech pages) which single section holds the subtle visual effect or interaction.
 
-- **Every section shows the real thing:** a photograph, a portrait, real icons, the client's UI, a
-  diagram card or (tech only) the effect. A section without a picture is allowed only for a price
-  list, an FAQ, a specs table, a booking form or a dealt statement moment's own section, once each,
-  and two picture-less sections are never neighbours (the short page with no photograph, its
-  statement hero, its statement moment and its one section, is the one exception, section 4). A quote needs a face or merges into the section above. The picture takes a real share:
-  half a tile or more, 50/50 in a split, a whole screen as a layer. The close is its own picture (a
-  photograph, the big button or the name set wide).
-- **One object never carries the page** (in testing: a robot arm in six sections and a game's
-  salvage rig in six, each "one object six times", both capped at 4 to 4.5). The object shown whole
-  (the product's photograph, a game's key art) leads the hero and **at most two
-  more sections**; every other picture section is carried by another kind of visual the brief
-  supports, from its row below, no kind more than twice. A new angle, a recolour or a crop of the
-  whole is the object again; a use photograph counts as use only when its setting fills the frame
-  (the bench, the street, the room, half the picture or more; the object one thing in it). Write
-  each plan line's kind; three object lines at most.
-
-  | Kind | the object whole: hero + 2 | carries the other sections |
+- **Every section shows the real subject:** a photograph, portrait, official tool logos, authentic live UI, a diagram card, or (tech only) the single subtle effect. A picture-less section is permitted only for pricing, an open FAQ, a spec table, a booking form, or a standalone typographic statement section—once each, and two picture-less sections are never adjacent (except the rare short place page with zero photos, section 4). Quotes require a real portrait or merge into the section above. Visuals command real presence: half a card tile or more, `50/50` in a split, or full-bleed background layer. The closing section carries its own visual (photo, oversized primary CTA, or full-width brand display word).
+- **One object never carries the whole page.** Showing the main product/art whole (product cutout/photo, game key art, full two-pane application showcase) leads the hero and **at most two more sections**. All remaining visual sections use distinct visual evidence from the trade row below (no visual category more than twice). A re-crop, mirror, or recolor of the same product angle still counts as the whole object; an "in-use" photo counts as context only when the surrounding environment (bench, street, room) fills at least half the frame.
+  | Trade Kind | Whole subject (hero + max 2) | Carries remaining sections |
   |---|---|---|
-  | Software | the `app-frame` | UI fragments of its subject on cards, a diagram card, real tool icons, a type moment, a named quote with its face, the effect or scene |
-  | Gaming | the client's key art (none: the setting's photograph under the game's name) | the world (in-engine shots, else photographs of its setting), the crew at work (the client's screenshots), the trailer frame, the screenshot strip, a type moment, the real platform marks |
-  | Tech hardware | the product (photograph, the client's CAD render; a render only when the brief asks for 3D) | its use (the device at a bench or in its place), parts close up, the motion video frame, a diagram card held still, a type moment (one figure set large), a context photograph of the trade (a workshop, a lab) |
-  | Product | the product (photograph; a render only when the brief asks for 3D) | its use (loaded, carried, at home), people with it, close-ups of its parts, a diagram card held still, a type moment, a context photograph of where it lives |
+  | Software | Two-pane application showcase window | Focused UI fragments in cards, diagram cards, official tool icons, typographic statement, named quote with portrait, subtle effect |
+  | Gaming | Game key art (or setting photograph under title) | Game world shots (in-engine or setting photos), crew/team captures, trailer video slot, 3–5 screenshot strip, typographic statement, official platform marks |
+  | Tech hardware | Product whole (client photo or CAD render; 3D render only if brief asks for 3D) | Machine in use at bench/site, close-ups of parts, motion video slot, static diagram card, oversized spec figure, workshop/lab context photo |
+  | Product | Product whole (photo; 3D render only if brief asks for 3D) | Product loaded/carried/at home, real users, part close-ups, static diagram card, statement figure, environment context photo |
+- **Client-supplied asset slots read finished today:** when the brief states the client owns a trailer, key art, in-engine screenshots, CAD renders, or exploded views that aren't supplied yet, reserve properly sized slots (`sections-library.md`, Client Asset Slots) holding vetted stand-in photography of that exact world or equipment class (`photos.md`; 3D renders only when requested), annotated with a clear HTML comment naming the expected client file. Never leave grey placeholder boxes or "asset coming soon" copy on screen. Document every stand-in slot in the handoff report.
+- **One idea per section:** one `<h2>`, at most one secondary action besides the primary CTA (pair only in the hero, or `Compare` beside `Buy`). Two-screen sections hold one cohesive list/form or two clear visual groups of the same subject—never two unrelated topics.
+- **Consistent primary CTA wording:** the main action reads identically, word for word, across the nav, hero, closing CTA, and mobile bottom bar, and appears nowhere else as a filled button (if the main action on a place page is `Get directions`, keep it out of the desktop nav—use `Visit` link there).
+- **Merge short blocks:** standalone quotes, logo strips, stat rows, or FAQs under `495px` (`464px` mobile) merge cleanly into the bottom of the preceding section (`64–96px` gap, no extra `<h2>` or background change). An open FAQ reaching `495px+` gets its own section.
+- **Prevent repetition:** reuse any card layout (`2x2`, `bento`, `3-col`, `split-card`) at most twice per page, never on adjacent sections; alternate dense visual sections with a calmer typographic/list section (`quote`, `pricing`, `FAQ`) at least every two visual blocks, keeping the back third calm before closing.
+- **Brief-only proof:** show only real named customers, verbatim quotes (with portrait), footnoted metrics, press lines, or ratings explicitly present in the brief. Omit proof entirely if none exists—never invent logos, quotes, or stat strips.
+- **Two boxes deep max:** card + panel, or panel + UI fragment. Drop outer card borders when panels contain crisp UI boxes (`open card`) or run media panels flush to card edges.
+- **Single-page real anchors:** nav links, CTAs, and footer links point cleanly to `#section-id` targets (brand mark to `#top`). Main CTA targets `#booking`, `#order`, `#visit`, or a `mailto:` on `.example` (`copy.md`) when no endpoint exists. Never point top-level links to `#contact` inside `<footer>`, never link to non-existent `/routes`, and never leave bare `href="#"`.
+- **Responsive fidelity (`1024px`, `768px`, `390px`):** mobile preserves desktop palette grounds, photographs, and section sequence with text before visuals. Tablet (`768x1024`) ensures stacked content stays within 1 or 2 screens (`832px` per screen) and ends screen 1 cleanly on an intact visual or intentional bleed (`layout-v4.md`).
 
-- **The client's own assets get designed slots.** When the brief says the client has a trailer,
-  key art, in-engine screenshots, CAD renders, an exploded model or a motion video, each gets a slot
-  that reads finished now: the frame at the file's final ratio, holding a stand-in photograph (a
-  kept live-search frame of the game's setting or of the product's kind in use, `photos.md`; a kit
-  render still only when the brief asks for 3D), named in a comment for the client's file, never an
-  empty, grey or broken frame and never a line saying the file is missing. The slots
-  (`sections-library.md`, client-slots): the **trailer or motion video frame** (a real `<video>`
-  with a stand-in poster, and a play control only when there is a page or file to play), the **screenshot strip** (three to five
-  stand-in photographs of the setting, framed like captures), the **CAD or render frame**, the **exploded
-  frame**; key art fills the hero's stage. The report lists every slot, its file and its stand-in.
-- **One idea per section,** one h2, one action at most besides the main one (a pair only in the
-  hero, or where a product needs "compare" beside "buy"). A two-screen section holds one list, table
-  or form, or one idea in two groups, never two ideas.
-- **The main action** reads the same, word for word, in the nav, the hero, the close (or the
-  booking) and the phone bar, and nowhere else as a filled button (a place whose action is Get
-  directions keeps it out of the nav, section 4).
-- **Merge short blocks:** a quote, logo row, stat row or FAQ that alone would hold under 495px (464
-  at 390) goes into the section above as its last element, 64 to 96px under its content, with no
-  heading or ground of its own. An FAQ that reaches 495px with its answers open is its own section.
-- **Repeats:** a card layout (2x2, bento, three cards, split card, open tiles) at most twice a page;
-  neighbours never share a layout; on software, product and service a calmer section (quote, prices,
-  FAQ) after at most two visual ones, and the back third of the page calm before the close. Repeat
-  the section scaffold (head, padding, ground logic) so it is learned once.
-- **Proof as small exact objects,** only from the brief: a named quote with a face, a footnoted
-  figure, press lines, a rating line, real customer logos with permission. No row of big stat
-  numbers, no filler stat strips, no check-icon lists, no customer-logo wall.
-- **Two boxes deep at most:** a card and its picture panel, or a panel and its UI. A card whose
-  panel holds UI drops its box (`.card--open`) or runs the panel flush (`.panel--flush`).
-- **One page, real links:** every nav word, button and footer link goes to an `#id` on the page, the
-  logo to `#top`. The main action goes where it is done: the booking form's or the order section's
-  id, `#visit` (the visit block) for Get directions, or, when the page has no form or booking system,
-  a `mailto:` on `.example` (`copy.md`). Never `#contact` from outside the footer: `footer.closing`
-  carries that id, and the checker WARNs a link that lands in the footer. Privacy, Terms and
-  Imprint go to small pages you write (Imprint only when the brief gives the company's own details),
-  or are left out. Never `/contact`, `/[page]` or a bare `#`.
-- **At 390** the page keeps the desktop's grounds, photographs and order, each photograph after
-  its text.
-- **At 768 and 820** (the judges' tablet, held upright) plan the screens again: each section's
-  stacked content within its screens (832px a screen at 768x1024), else two screens there or less
-  that stacks; the first screen ends on a whole picture or a clear bleed (`layout-v4.md` sections 2
-  and 3). Write the tablet count on the plan line when it differs ("2 at 768").
+## 2. Structural Layout Selection
 
-## 2. The deal
+Choose a cohesive, non-templated combination of navigation, footer, closing CTA, section rhythm, button style, and minimal geometric mark tailored to the client's trade archetype and asset inventory (never copy the exact same layout stack across consecutive builds):
 
-Deal the parts a template fixes from your kind's lists, never by taste:
+- **Navigation (`system.md`):**
+  - `nav-mega` (grouped link columns + 1 featured preview card in dropdown)
+  - `nav-cards` (2–4 product/offer visual cards in dropdown)
+  - `nav-centre` (centered 4–5 nav links, logo left, CTA right)
+  - `nav-split` (place/hospitality: 3–4 links left, centered brand lockup, CTA right)
+  - Dark navigation bar allowed on dark tech sites only.
+- **Footer (`footer.closing` row 2):** `footer-columns`, `footer-dark`, `footer-statement` (lit neutral slab, tech only), `footer-visit` (large address + transit + hours for places/local services).
+- **Close (`footer.closing` row 1):** `close-type` (oversized primary button across container), `close-photo` (heading + CTA + unused photo down to links), `close-word` (heading + CTA + brand wordmark across container). Adapt automatically if photos are absent (`close-photo` falls back to `close-word` head row without big wordmark; `nav-cards` falls back to `nav-split` or `nav-centre`; `media-band` falls back to `space`).
+- **Rhythm:** `dark-band` (one dark inverse section mid-to-late holding strongest visual), `media-band` (one full-bleed photo layer mid-page, never on places), `surface-pairs` (one `--surface` band spanning 1–2 sections), `space` (single `--bg` ground parted by whitespace), `brand-band` (one flat brand-colored section in the second half on product/place pages). Never separate sections with hairline borders.
+- **Buttons:** commit to one consistent family site-wide: `solid`, `pill`, `tonal`, `arrow`, or `block`.
+- **Mark:** client's official SVG logo, or a minimal geometric emblem (`arc`, `ring`, `stack`, `dots`, `petal`, `leaf`, or initial monogram) matching the footer lockup.
 
-```bash
-node -e "for(const l of process.argv.slice(1)){const o=l.split('|');console.log(o[Math.floor(Math.random()*o.length)])}" "<nav>" "<footer>" "<close>" "<rhythm>" "<buttons>" "wordmark|initial|arc|ring|stack|dots"
-```
+## 3. Archetype Blueprints
 
-The hero layout and pairing derive from `layout-v4.md` and `library/type.json`;
-a place takes the place hero. Write the planned sections clearly,
-comment at the top of `<body>`, and build exactly those. Deal one part again only when its recipe's
-"use" does not fit. With no photograph to show, these dealt parts do not fit, and each is dealt
-again from its own list without them, never drawn: `nav-cards` (and any nav panel of photograph
-cards) to `nav-split` with no panel, or `nav-centre`; `close-photo` to the head row of `close-word`
-without the name (the h2 and one line on the left, the main button on the right, both on the
-`.wrap` lines); `media-band` to `space` (a game without art keeps it: a photograph of its setting is the layer); a place's hero to the `statement` hero on `.ground-brand`.
-Write the change and its reason on plan line 2.
+Optional parts in brackets; build in sequence so the visitor understands what it is, sees it working, sees brief proof, and acts. Tabs belong strictly to software (click-driven only).
 
-- **Nav** (one fixed, opaque bar on the `.wrap`; `system.md`): `nav-mega` (link columns and one
-  picture card in the panel), `nav-cards` (three or four picture cards), `nav-centre` (the words in
-  the middle), `nav-split` (the words left, the name in the middle). `nav--tone` puts the bar on the
-  inverse ground (tech only).
-- **Footer** (`footer.closing` row 2): `footer-columns`, `footer-dark`, `footer-statement` (the lit
-  ground, tech only), `footer-visit` (a place or a service with a door).
-- **Close** (`footer.closing` row 1): `close-type` (the h2, a line, the big button across the
-  `.wrap`), `close-photo` (the head row, then the client's photograph down to the links),
-  `close-word` (the h2 and the button, then the name set across the `.wrap`).
-- **Rhythm:** `dark-band` (one `.ground-inverse` section at the page's middle or later, holding the
-  strongest visual), `media-band` (one full-width photograph layer section mid-page, never on a
-  place), `surface-pairs` (one `.ground-surface` band of one or two sections), `space` (one ground,
-  sections parted by space only), `brand-band` (product: one section in the brand's own colour,
-  `.ground-brand`, in the second half). No hairline rhythm.
-- **Buttons** on `<html data-buttons>`: `solid`, `pill`, `tonal`, `arrow`, `block`.
-- **Mark** beside the name in the nav and footer (`system.md`); a client's own logo replaces it.
+**Software (SaaS, AI, developer tools, fintech).** Nav -> Hero -> [Docked customer logo row] -> **Two-pane application showcase** (product shown whole: list pane beside active open workspace across container in section 2 or 3; `sections-library.md`) -> 2–3 distinct feature layouts (`features-2x2`, `bento`, `split-text-left`, `tabs-tour`, `chapter`, `steps`) -> [Integrations hub/fan-in diagram card; 9+ tools grid only if listed in brief] -> [Brief quote+stat or customer proof cards; otherwise calm pricing/FAQ] -> [Pricing or comparison table] -> FAQ -> Closing Footer. Use live HTML/CSS UI fragments showing the product's actual workflow (`cards.md`), diagram cards for data flow, and official full-color brand icons. Effects obey `effects-usage.md`.
+*Recommended pairs:* `nav-mega|nav-cards|nav-centre` · `footer-dark|footer-statement|footer-columns` · `close-type|close-word` · `dark-band|surface-pairs|space` · `solid|pill|tonal|arrow`.
+*Avoid:* stock people at laptops, hardware 3D props replacing software UI, or pages showing only tiny disconnected widget cards without a full application showcase.
 
-## 3. The plans
+**Gaming (games & game studios; site kind `gaming`).** Nav -> Hero (names the game + genre) -> [Trailer video slot] -> Game World (1–2 full-bleed world sections) -> Gameplay Verbs (`3–5` open verb cards e.g. *Sail*, *Salvage*, *Rebuild* with captures) -> [Game system diagram card: matchmaking/saves] -> Platforms & Editions (official Steam, PlayStation, Epic Games icons; Xbox/Nintendo set in clean type; `from` pricing) -> [Brief press lines or quote] -> [FAQ] -> Closing Footer (`Add to Steam wishlist` / `Pre-order`).
+- **Hero names the game:** `<h1>` gives game name + genre (`<= 40` chars on product stage, `<= 32` on photo hero) with brief launch date/status (`"Out 12 March on Steam"`, `"Coming to PC"`—never invent a date).
+- **Art & world lead:** use client key art, trailer, and in-engine captures graded consistently. If art files are not supplied yet, lead with a **type-led hero over vetted setting photography** (`photos.md`: e.g. `"flooded coastal town at dusk"`, `"harbor at night"`), keeping 3–5 matching frames without readable signage for the world band, trailer poster slot, and screenshot strip (`sections-library.md`). A subtle tech effect may sit behind text in its own non-photo section; 3D renders only if brief requests 3D.
+*Recommended pairs:* `nav-mega|nav-centre|nav-cards` · `footer-dark|footer-statement` · `close-word|close-type` · `dark-band|media-band|space` · `solid|pill|block`.
+*Avoid:* unnamed game titles, abstract shaders standing in for key art, SaaS dashboards/widgets, or stock gamers at screens.
 
-Optional parts in brackets; each list is the order on the page. Tell it as a story: say what it
-does, show it, prove it, let people explore. Tabs only on software, click only.
+**Product (consumer goods & technical hardware).** Nav -> Hero -> Product range / line-up within first 3 sections -> 2–3 distinct feature sections (one benefit each, varied compositions) -> Technical specs (`rows` or `comparison-table`) -> Brief proof -> [Showroom visit/map] -> [FAQ, max 5] -> Closing Footer with newsletter. Show product whole in **at most 3 sections** (hero + 2); carry remaining sections via in-use scenes, part close-ups, people using it, static diagrams, or context photography. Prices use `"from"` format (`Price on request` or omitted if absent from brief—never monthly toggles on physical goods). Tech hardware (`site-kind: tech`) permits one subtle effect; standard consumer products stay flat; 3D renders appear only when the brief requests 3D.
+- **Scale & variety rules (Figure / 1X standard):**
+  1. **Large presence:** product fills `80–100%` of its hero/anchor stage cleanly on `--bg` (no mid-size gadget trapped inside grey rounded boxes on a grey page).
+  2. **Max 3 whole shots, zero repeats:** never reuse the same angle mirrored or resized as a "new" visual.
+  3. **Prove every headline visually:** a child-seat bike shows the seat + belts; a lamp claim shows light spread across a desk.
+  4. **Varied compositions + 1 contrasting band:** alternate `bleed`, `pair`, `trio`, `strip`, `tall-small`, `split`, and final `order` section (max 1 `dark-band` or flat `brand-band`).
+  5. **Interactive color swatches:** swatch selection in the order card swaps the adjacent product image/angle, and every offered colorway appears at least once down the page (or list missing colorways in the handoff shot list if using stand-in photos).
+  6. **Zero duplicate specs:** highlight 3 selling metrics early; keep full technical rows once in Specs.
+  7. **Crisp button/card hover:** linked product cards lift `2px` and zoom photos `1.03`.
+- **No client photos yet:** source clean licensed stand-in photos of that exact product class (`photos.md`)—crop/exclude rival brand logos, avoid fake customer faces, match lighting grade, and list every stand-in on the handoff shot list.
+*Recommended pairs:* `nav-cards|nav-split|nav-mega` · `footer-columns|footer-dark` · `close-photo|close-type|close-word` · `dark-band|brand-band` · `arrow|solid|block|pill`.
+*Avoid:* unrelated gadgets, fake app UI screens, customer logo rows, tabs, or grey-box thumbnails.
 
-**Software** (and AI, developer tools, fintech). nav, hero, [logo-row docked in the hero],
-**app-frame** (the product big: its list beside the open item in one app window across the
-`.wrap`, as section 2 or 3; `sections-library.md`), two or three feature sections in different layouts (features-2x2, bento, split-text-left,
-tabs-tour, chapter, steps), [integrations as a `fanin-warehouse` or `hub-tools` diagram card;
-integrations-grid only for 9 or more tools the brief lists],
-[quote-stat (a quote the brief gives) or customer-proof-row (customers the brief names); with
-neither, the calm section is pricing or the FAQ], [pricing-three, pricing-two or
-comparison-table], faq, footer.closing. Pictures: the client's screens as live HTML, else authentic UI component fragments written to its names, each
-showing the product's own subject (`cards.md`, The fragment on it: a code-review tool shows a red
-and green diff with its Accept action); diagram cards for how things connect; real icons for the
-tools it works with. Effects and interactions adhere to `effects-usage.md`.
-Nav `nav-mega|nav-cards|nav-centre` · footer `footer-dark|footer-statement|footer-columns` · close
-`close-type|close-word` · rhythm `dark-band|surface-pairs|space` · buttons `solid|pill|tonal|arrow`.
-Never: stock people at screens; an object render in place of the product; a page whose product
-shows only as small fragments centred on coloured panels (in testing: about 3.5 points under Linear).
+**Service (clinics, firms, agencies, studios, trades).** Nav -> Hero -> Services list (1 line + `from` price if in brief, or interactive hover/focus image list when each service has its own photo) -> Selected Work (`3–6` project photos or pairs) -> Process steps -> Team portraits (real brief staff only) -> Brief quote -> [Fixed pricing / rows] -> [FAQ] -> Booking form + address -> Closing Footer.
+*Recommended pairs:* `nav-mega|nav-split|nav-centre` · `footer-visit|footer-dark|footer-columns` · `close-type|close-photo` · `surface-pairs|dark-band|space` · `solid|tonal|block|arrow`.
+*Avoid:* fake software dashboards, stock handshakes, invented client logos, or tabs.
 
-**Gaming** (a game, a studio launching its game; page type software, site-kind gaming). nav, hero
-(the game, named), [the trailer frame], the world (one or two sections, full bleed), what you do
-(the screenshot strip as three to five open cards, one verb each, sail, salvage, rebuild, each
-with its capture), [a system of
-the game as a diagram card: matchmaking, saves, stores], platforms and editions (the real store and
-platform icons, prices from), [press lines or a quote the brief gives], [faq], footer.closing with
-the main action (Add to Steam wishlist, Pre-order). In testing, a game page that never named the game
-and showed an abstract effect for key art lost 3.5 to 5.5 to one with a launch date, a scene of the
-game's world, feature cards and real platform icons. So:
-- **The hero names the game:** the h1 is its name and genre ("Northline, a co-op survival game",
-  40 characters at most on the `product` stage, 32 on the `photo` hero), or its wordmark (the client's logo file) over an
-  h1 naming the genre. The lead or a line under it carries the launch date or status the brief
-  gives ("Out 12 March on Steam", "Early access now"); with no date, the status ("Coming to PC"),
-  never an invented date.
-- **Key art in the hero and the world sections, full bleed:** the client's trailer (a film hero),
-  key art and in-engine shots, one grade, as layers or on the column lines. Deal the hero with
-  `deal.mjs --type software --kind gaming --has film,photo` when the art is supplied.
-- **The world and the crew carry the page, not the hero object** (section 1, One object): the
-  hero object whole in the hero and two more sections at most; the world, the crew at their jobs,
-  the trailer frame and the screenshot strip carry the rest. Art the brief names gets its slot
-  either way (section 1, client slots): a trailer frame, the screenshot strip, key art on the
-  stage.
-- **No art files** (the brief names art it does not supply, or none): the hero is **type-led over
-  a photograph of the game's setting**, never an effect or a random object in its place. Source licensed
-  photographs of the place its world is set in, in plain words ("flooded coastal town at dusk", a
-  harbour at night, a desert mining town, a city in rain; per `photos.md`), keep three to five frames of one light
-  and grade with nothing readable on them: it sets the game's name as the h1 set large in the box (or straight
-  on a dark, empty part of the frame, `data-box="none"`), the status line under it. The world
-  section takes the widest of the frames full bleed in a `media-band` or `dark-band`, the h2 above
-  it; the trailer frame's poster and the screenshot strip are client slots holding the other
-  frames (section 1, client slots), each named in a comment for the client's file. One shader
-  effect may sit behind the words in a section of its own, never on the photographs. Every frame
-  is a stand-in: the report lists each one and the art to replace it. A rendered hero object or
-  world (authentic 3D render) only when the brief asks for 3D or a render.
-- **Platforms:** the real Steam, PlayStation and Epic Games marks (official SVGs per `icons.md`);
-  Xbox and Nintendo named in type, never a drawn mark.
-Nav `nav-mega|nav-centre|nav-cards` · footer `footer-dark|footer-statement` · close
-`close-word|close-type` · rhythm `dark-band|media-band|space` · buttons `solid|pill|block`.
-Never: a hero that never names the game; an abstract effect, pattern or `statement` hero in place
-of key art; generic dashboard or SaaS widgets on
-panels; a toy object of another kind, a drawn SVG or an empty panel in place of the world; stock
-players at screens.
+## 4. Place (Hospitality, Retail & Local Venues)
 
-**Product.** nav, hero, the range or line-up within the first three sections, two or three feature
-sections (one benefit each, each its own composition, below), specs (`rows--spec` or
-comparison-table), proof (a review or press line the brief gives), [visit-map for a showroom],
-[faq, five questions at most], footer.closing with the newsletter. Every main section shows the
-product's world, two or three photographs a screen (one per feature section of the part it names;
-a grid of 4 to 8 cut-outs on one backdrop): the product whole in three at most (section 1, One
-object), its use, its parts and the people with it in the rest. Prices are "from" prices on cards or in a table, never a plan
-table or a monthly switch; only prices the brief gives (none given: "Price on request" or no price, `copy.md`, What may
-be assumed). Photographs first: the client's, else stand-ins (below). A technical
-product (site-kind tech) may take the effect; any other product takes no effect; a render on
-either only when the brief asks for 3D or a render (below).
-- **The product is the hero, not every frame.** The bar is Figure and 1X: where the product is
-  shown whole it fills the frame at large scale, and its use, parts and place carry the rest. In testing, a rendered product page scored 5.5,
-  creativity 4.5 ("a safe grey template"), because every visual was a mid-size product in a grey
-  rounded panel on a grey ground, five pictures in three poses, one structure three times. With
-  photographs or with the render alike:
-  1. **Big.** In the hero and at least one more section the product fills most of its frame (its
-     long side 80 to 100% of the frame's width, or cropped so it runs off an edge) or stands on the
-     section's own ground at anchor scale (8 or more of the 12 columns at 1440, the full column at
-     390). The `product` hero does it by itself (`layout.css` 3b): a render or a cut-out stands
-     on the page's ground across the wrap, no box, no gradient, no radius, the stage down to 24px
-     above the fold and the product as tall as the stage, so its widest view spans 80% or more of
-     the wrap at 1440 (the kit's city bike: its `side` 1046 of 1280; its `three-quarter` only
-     818, under 8 columns); a product photograph runs edge to edge down to the fold, cropped
-     (`--ly-pos`) so the product spans 80% of the wrap. Never a mid-size product inside a grey
-     rounded `.panel` on a grey ground: a render is transparent and stands on the ground itself
-     (`layout.css` takes the fill, border and padding off every `.frame[data-product]`), a
-     cut-out the same; a photograph is the frame.
-  2. **The whole product in three sections at most, a different picture in every section.** The
-     product whole (any angle, any colour) in the hero and two more; the rest carried by its use
-     (loaded, at the bench, at home: the setting fills the frame), close-ups of its parts, an
-     exploded view, people with it, a diagram card held still or a type moment (section 1, One
-     object). Never one view twice: a smaller file (`-700`), a recolour or a mirror of a view is
-     the same view. Each plan line names its section's picture and its kind; no two alike.
-  3. **Every promise in a headline is shown in a picture.** A family bike shows the child bench
-     with its belts; a lamp shows the light it throws on the table; "takes four crates" shows four
-     crates, readable at the section's size. A promise with no picture: add the picture or cut
-     the promise.
-  4. **Dealt compositions, one contrasting ground.** Each picture section deals its composition
-     from section 4's five (`bleed`, `pair`, `trio`, `strip`, `tall-small`), plus `split` (text
-     beside one big picture, once a page, never right after a `bleed`) and the order
-     section (the order card beside the product, last, a form, never counted as the split);
-     neighbours never the same, no structure (heading,
-     panel, picture) twice. For the product: `bleed` the product at anchor scale across the
-     viewport; `pair` two views at one ratio; `trio` the whole, a part, a detail; `strip` four
-     close-ups of the parts the rows name; `tall-small` the product in use tall, a detail small.
-     One section stands on a contrasting ground (the rhythm below, `dark-band` or `brand-band`)
-     and holds the strongest view; the rest share one flat ground. Frames take the page radius,
-     never a panel inside a panel.
-  5. **The colour choice changes the picture.** The order card's swatches swap the product's
-     picture beside it (a render: each swatch, a button or radio, carries `data-product-swatch="#<frame
-     id>"` and `value="<colour id>"` (an id of the spec's `colors`), and `auto.js` swaps the frame's
-     still with no page script (multi-angle views; photographs: one per colour, the swatch
-     swaps the `src` and `alt`), and every colour offered is shown at least once on the
-     page (one colour per section: the hero, the split, the use scene and the order frame each in
-     another colour). A colour offered and never shown is a fault.
-  6. **No fact twice.** A stat strip never repeats the spec rows below it: the strip takes the
-     three figures that sell (load, range, price), the rows the rest (sizes, weight, motor,
-     battery, warranty). One fact, one place, one wording.
-  7. **Buttons step on hover and press on click.** The motion layer does it (`motion.md`,
-     Button); no page CSS sets a `.btn`'s `transform` or `transition`. A feature card that leads
-     somewhere is a linked card (it lifts 2px, its picture zooms 1.03).
-- **No photographs: the product is shown, never hidden, in photographs** (in testing: a cargo
-  bike's page that never showed the bike scored 3 of 10, and pages carried by renders and their
-  props read as random 3D objects). A picture the brief gives (a cut-out, a CAD view, its own
-  render) goes on the hero's stage. Else **stand-ins**: source licensed photographs of the product's
-  exact kind in plain words (a cargo bicycle, a desk
-  lamp, a robot arm) per `photos.md`, then its parts and the places it is used. Keep a
-  frame only when it shows the same kind of thing whole or in use (a cargo bike for a cargo bike,
-  never a wheel for a bicycle), with no maker's name, logo or badge readable (crop it out or drop
-  the frame), no face passed off as a customer, and one light and grade across the set. The page is the
-  **full product page**, never the short page: the plan gives each section one picture of its own
-  kind (the product whole, its use, parts close up, people with it, where it lives), the product
-  whole in three sections at most (rule 2), the hero first and the order card last, no other fixed
-  order. A colour the stand-ins cannot show stays a named swatch in the order card and goes on the
-  report's shot list (rule 5 waits for the client's photographs). Every frame is a stand-in: the
-  report lists each one with the photograph to shoot in its place (`photos.md`); nothing on the page
-  says so. **Hardware without photographs goes here too**: stand-ins of the same kind of machine at work; CAD renders,
-  an exploded model or a film the brief names but does not supply each get their slot (section 1,
-  client slots). Never a `split` hero holding only an order form or the effect in place of the
-  product; the order card is its own section, last.
-- **A render only when the brief asks for 3D or a render** (a configurator, "show it in 3D", a
-  product that exists only as a model): one crafted studio render of this product on the `product` stage.
-  Stills by default, live only when asked, at most one live context, on the page's flat
-  ground; props only where a headline's promise needs them (the four crates of "takes four
-  crates"), never a set added for mood. The heading and the text say what the thing is; no line
-  calls it a render, model or illustration (house rule 1). Never a drawn SVG, a model of loose
-  primitives the helper did not compose, mood stock, a photograph of another maker's product
-  passed off as the client's, or an object of another kind.
-Nav `nav-cards|nav-split|nav-mega` · footer `footer-columns|footer-dark` · close
-`close-photo|close-type|close-word` · rhythm `dark-band|brand-band` (one contrasting ground,
-rule 4) · buttons `arrow|solid|block|pill`.
-Never: a photograph of something else; screens of an app the product does not have; logo rows;
-tabs; anything that apologises for what is missing; the product mid-size in a grey panel; the
-product whole in more than three sections; one
-view twice; a promise not shown; a colour offered and never shown; a fact twice.
+Cafés, bars, bakeries, restaurants, guesthouses, small hotels, bookshops, florists, bike shops, and local studios (if customers visit a physical door, it is a `place`, even with an online shop section). Driven by real still photography, crisp typography, and flat surfaces (`--bg`, `--surface`, hairlines, single `2px`-radius button look). Study benchmarks: *Daunt Books, Prufrock, Bourke Street Bakery, Gail's, Tartine, Bonanza* (never copy directly).
 
-**Service** (clinics, firms, agencies, studios, trades). nav, hero, services-list (each with one line
-and a price from when the brief gives one; a peek-list when each service has its own photograph), work (a grid of 3 to 6
-project photographs, or photo-pair, one per case), steps, people-row, proof (a quote the brief
-gives), [pricing-two or a `rows` price list], [faq], booking-form with the address, footer.closing.
-Pictures: photographs of the work, the team at work and the rooms, one or two a screen; real icons
-for tools a studio really uses.
-Nav `nav-mega|nav-split|nav-centre` · footer `footer-visit|footer-dark|footer-columns` · close
-`close-type|close-photo` · rhythm `surface-pairs|dark-band|space` · buttons `solid|tonal|block|arrow`.
-Never: product UI the firm does not run; stock handshakes; logos of invented clients; tabs.
+**Strictly forbidden on place pages:** WebGL, canvas effects, CSS gradients, grain, glassmorphism, textures, autonomous loops, counters, UI fragments, diagrams, SaaS feature/pricing cards, tabs, accordions, switches, logo walls, timelines, fact strips, maps for ungiven streets, invented quotes/reviews, text over photographs, rounded/filtered photos, translucent navbars, outline/rotated display type, or dark sections (other than the single flat brand band).
 
-## 4. Place
+### Plan length & photo count
 
-Cafes, bars, bakeries, restaurants, guesthouses and small hotels, shops, bookshops, florists, bike
-shops, local studios (pottery, yoga; a creative agency stays service; a maker people visit who
-also teaches or sells online stays a place: the door decides, the web shop is its goods section).
-`<html data-type="place">`,
-`<meta name="page-kind" content="place">`, place CSS under `html[data-type="place"]`. Real still
-photographs, type and flat colour carry the page; the interface around them is one ground, one ink,
-hairlines and one button style. Where a recipe and this section differ on a place, this section
-wins. Open these references first for the feel (never copy one): Daunt Books, Prufrock, Bourke
-Street Bakery, Gail's, Tartine, Bonanza (a still where Bonanza has film).
+Navigation does not count as a screen; `<footer class="closing">` counts as 1; a 2-screen section counts as 2.
 
-**Never on a place:** an effect, WebGL, canvas, CSS gradient, grain, glass, print, scene, a loop,
-count, UI fragment or diagram; feature or plan cards, tabs, accordions, switches, logo rows,
-timelines, fact strips (address or hours as labels), a calendar card, a map of a street the brief
-does not give; a rating, review, figure or quote the brief does not give; words on a photograph, a
-rounded or filtered photograph, a see-through or blurred nav; outline, pale, blurred or rotated
-display type; SaaS furniture (a two-tone headline, a filled-plus-outline pair, a dotted timeline
-rail, a carousel); a dark section except the one brand band.
+- **Full page (`12–20` photos, max 6 screens):** Hero -> Visit (screen 2) -> Offer (menu/rooms/goods) -> Place/atmosphere -> [Orders/Booking before footer] -> Closing Footer. (If exceeding 6 screens, omit Place atmosphere rather than Booking.)
+- **Compact page (`8–12` photos, `4–5` screens):** Hero -> Visit -> Offer -> [Place] -> Closing Footer.
+- **Short page (`< 8` usable photos, 3 screens / `<= 2,700px` at `1440px`):** Hero -> Combined Visit & Offer -> Closing Footer (details below).
+- **No client photos yet (draft path):** curate authentic stand-in photography (`photos.md`) so the page reaches `8+` frames where suitable. Remote guesthouses/lodges naming a region (*Westfjords, Lofoten, Lake District*) lead the hero with landscape photography of that region; fall back to a flat brand-colored typographic `statement` hero only when zero high-res relevant photos exist. Document all stand-in frames in the handoff report.
+- **Photo budget per section (all distinct):** Hero `1`; Visit `1` (`0` if rendering static OSM map); Menu/Prices `1`; Rooms `2–6`; Goods `4`; Place `1–4`; Orders `2–3` or Booking `1`; Close `1`.
 
-### Plan and length
+### Structural variety without effects
 
-The nav is not a screen; `footer.closing` is one; a 2-screen section counts two.
+A place page feels bespoke through photography cadence, varied multi-photo compositions, and one bold typographic moment—never repetitive single-photo splits (`<= 1` single-photo split outside Visit):
 
-- **Full page,** 12 to 20 photographs, 2 to 3 a screen, at most 6 screens: hero, visit, the offer
-  (a second offer may follow: a roaster's beans after the menu), the place, then orders or booking
-  when taken (last before the footer, its cards or form in place of the close), footer.closing.
-  Over 6 screens drop the place, never the booking.
-- **Compact page,** 8 to 12 photographs, 4 or 5 screens: hero, visit, the offer, [the place],
-  footer.closing.
-- **Short page,** under 8 usable photographs: 3 screens, 2,700px at most at 1440,
-  `<html data-page-mode="short">`.
-- **No client photographs (the draft path):** Sourcing authentic stand-in photography per `photos.md`
-  allows a full place page that leads with photographs when it reaches 8 frames.
-  **The hero is always a photograph when any frame fits:** a place whose trade leads with land
-  (a guesthouse, a lodge, a remote inn) and whose brief names its region (Westfjords, Lofoten, the
-  Lake District, a town) leads with the landscape of that region, because a remote place is sold
-  by where it stands. The `statement` hero on `.ground-brand` is used only when
-  no high-resolution photo of the region or venue exists. Every stand-in frame is listed in the
-  report to replace.
-  **The count decides, not the trade:** under 8 frames in all (the client's own included) is the short page, whatever
-  the trade; 8 to 12 is the compact page, 12 or more the full page.
+- **Five photo compositions (`1200px` container, `24px` gap; 3-col `282px`, 4-col `384px`, 5-col `486px`, 6-col `588px`, square corners, consistent grade, zero captions/text on photos):**
 
-These three names mean only these lengths everywhere in the skill.
-- **Photographs by section,** all distinct: hero 1; visit 1 (0 with a map); menu or prices 1; rooms
-  2 to 6; goods 4; the place 3 (row), 1 (story) or a wall; orders 2 or 3, or booking 1; close 1. Nav
-  panel photographs do not count.
-
-### The deal
-
-Never by taste; the hero and the splits are never dealt, the close is `close-photo` while a
-photograph is left to show (else the re-deal of section 2):
-
-```bash
-node -e "for(const l of process.argv.slice(1)){const o=l.split('|');console.log(o[Math.floor(Math.random()*o.length)])}" "nav-split|nav-cards" "footer-visit|footer-columns" "surface-pairs|space|colour-band" "block|solid|arrow" "dots|arc|ring|petal|leaf|stack" "pair|strip|tall-small" "bleed|trio|strip|pair|wall|story" "address|name" "row|side"
-```
-
-Read them in order: nav, footer, rhythm, buttons, mark, the offer's composition, the place's
-composition (deal it again while it equals the offer's), the type moment, the rooms layout. Rhythm:
-`surface-pairs` (the offer on one full `--g-alt` band; the visit section on the page ground with its
-panel on `--g-alt`), `space` (one ground throughout, sections parted by space), `colour-band` (the
-close on `.ground-brand`, a flat fill in the place's own colour; then the footer has no name across
-it).
-
-### Designed variety without effects
-
-A place earns its creativity from photographs, their arrangement and one moment of type, never
-from an effect (in testing: correct cafe and guesthouse pages scored creativity 2.5 to 4 and motion 3
-to 4.5 because every section was text beside one picture and nothing answered the pointer).
-
-- **Never two sections built round one picture.** The visit keeps its 6/6 split with one
-  photograph; every other photographed section takes a composition, the offer and the place each a
-  different one, neighbours never the same. Text beside a single photograph happens once a page
-  besides the visit (`story`, or the booking form).
-- **The five compositions** (1200 column, gap 24; grid widths span-3 282, span-4 384, span-5 486,
-  span-6 588; square corners, one grade, no words on any photograph):
-
-  | id | at 1440 | at 390 |
+  | Composition | Desktop (`1440px`) | Mobile (`390px`) |
   |---|---|---|
-  | `bleed` | the head row on the `.wrap` (its line at the right), then one photograph across the whole viewport, 1440x560, nothing on it; once a page, never right after the hero | 390x488 (4:5 crop) |
-  | `pair` | two photographs on span-6, the same ratio (4:3 at 588x441 or 4:5 at 588x735 in a 2-screen section), tops level; the head row above | stacked, 342 wide, 24 apart |
-  | `trio` | the offset trio: three photographs on span-5 (4:5, 486x607), span-4 (1:1, 384x384) and span-3 (4:3, 282x212), tops on one line, three sizes of one subject family (the room, its table, a cup) | the first 342 wide, the other two two-up at 165 |
-  | `strip` | the detail strip: four 1:1 details on span-3 (282x282) or six on span-2 (180x180) from line to line, hands, tools and materials of one trade, under the section's text or groups | two-up at 165, four at most |
-  | `tall-small` | a tall 4:5 photograph on span-6 (588x735) at the left line; on span-5 at the right the h2, its lines and link at the top and a 1:1 on span-3 (282x282) at the bottom, its foot level with the tall one's | text, the tall one at 342, the small one at 165 |
+  | `bleed` | Header row inside container, then 1 full-bleed `1440x560px` photo across viewport (once per page, never immediately after hero) | `390x488px` (`4:5` crop) |
+  | `pair` | Two equal `6-col` (`588px`) photos sharing one aspect ratio (`4:3` or `4:5` in 2-screen section), top-aligned under header row | Stacked `342px` wide, `24px` gap |
+  | `trio` | Asymmetric offset trio: `5-col` (`4:5`, `486x607`), `4-col` (`1:1`, `384x384`), `3-col` (`4:3`, `282x212`), top-aligned across one subject family | First `342px` wide, next two side-by-side at `165px` |
+  | `strip` | Detail strip: four `1:1` (`282x282`) or six `2-col` (`180x180`) close-up craft shots (hands, tools, ingredients) beneath copy/groups | Two-up `165px` (max 4) |
+  | `tall-small` | Tall `4:5` photo (`6-col`, `588x735`) on left; right `5-col` stacks `<h2>`, copy, link at top + `1:1` photo (`3-col`, `282x282`) bottom-aligned with tall photo | Copy, tall `342px`, small `165px` |
 
-  The offer deals `pair`, `strip` or `tall-small`: `strip` runs under the menu's groups, `pair`
-  and `tall-small` take the photograph slot beside them (the groups narrow to span-6). The place
-  deals `bleed`, `trio`, `strip`, `pair`, `wall` or `story` (below). Rooms keep their own grid.
-- **One display-type moment** (dealt `address|name`): `address` sets the street and district large (no street in the brief: the
-  district alone, never an invented street, `copy.md`) right under the visit section's h2 ("Find us" at the page's h2 size, so the heading scale holds):
-  `<p class="type-moment"><a href="<map search>">Mill Street, Leith</a></p>`, page CSS
-  `.type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display);
-  letter-spacing: -0.03em }`, one or two lines on the `.wrap`'s left line, the drawn underline on
-  hover; `name` makes the
-  close `close-word` (the h2 and the button, then the name across the `.wrap`), its photograph
-  going to the place's composition. Ink on the ground or on the brand
-  band, never outline, pale, rotated or on a photograph. One a page; the footer's name set wide is
-  then capped at `12vw` (about 170px at 1440) or left out.
-- **Hover you can see:** every photograph that leads somewhere is a link (a room to its booking, a
-  goods photograph to its card, the place to its story) and zooms 1.03 inside its frame while its
-  card lifts 2px; the head row's link carries the arrow; the nav words draw their underline
-  (`motion.md`). Each section after the hero holds at least one such link.
-- **One main action a screen:** a transaction (Book a room, Order a cake) is the nav's button and
-  the hero's, as on any page, and nowhere else but the booking or close and the phone bar. Get
-  directions is never repeated: the hero's one button and the phone bar's (and the nav's button on a desktop: two on a
-  screen at most, `action-repeat`); the nav says "Visit"
-  as a word to `#visit`, the visit block adds no second button for it, and the footer gives the
-  address linked to the map, never a button (in testing: Get directions in the bar, the hero and the
-  footer read as clutter).
-- **List text at 16px:** menu rows, descriptions, room facts and hours at 16/24 at least (the muted
-  colour, never a smaller size, marks a description); 13px only for a group label.
-- **Credits:** the one footer line that links the credits list (`photos.md`, Credits), never one
-  link per photograph in the footer.
+- **Choose distinct compositions:** Offer uses `pair`, `strip`, or `tall-small`; Place uses `bleed`, `trio`, `strip`, `pair`, `wall`, or `story` (never matching the Offer's layout).
+- **One typographic moment (choose `address` OR `name`):**
+  - *Address moment:* sets street + district large (`clamp(48px, 7vw, 104px)/1.02`, tracking `-0.03em`) on 1–2 lines below `"Find us"` `<h2>` in Visit, linking to OpenStreetMap search.
+  - *Name moment:* sets brand wordmark wide across container in closing section (`close-word`). Keep footers capped at `<= 12vw` (`~170px` at `1440px`) and never repeat the giant wordmark twice.
+- **Visible hover affordances:** every linked photo zooms `1.03` inside its square frame while its card lifts `2px`, header row links nudge arrows `3px`, nav links draw crisp `1px` underlines (`motion.md`). Include at least one linked element in every post-hero section.
+- **Never duplicate `Get directions`:** if `Get directions` is the hero CTA, omit it as a button in Visit (use `"Visit"` nav link to `#visit` and keep footer address as a text link) so at most hero + mobile bar show the action.
+- **Readable lists:** menus, room specs, and hours stay `>= 16/24px` (`--muted` for descriptions, never tiny `14px` text; `13px` strictly for group labels).
+- **Single footer credits link:** one concise footer line (`"Photographs via Unsplash and Wikimedia Commons"` + map credit if applicable) linking/toggling `<details>` credits (`copy.md`).
 
-### The sections (1200 column, x 120 to 1320)
+### Place section specifications (`1200px` container, `x = 120..1320`)
 
-- **Hero:** the place hero (`layout-v4.md` section 3). What, where and one fact: h1 "Bakery on Mill
-  Street, Leith" (40 characters at most); sub-line "Sourdough, rye and cardamom buns from 7:30,
-  Tuesday to Sunday." (80 at most); one button, the main action.
-- **Visit, always screen 2,** marked `data-place="visit"` and `id="visit"`, directly after the hero:
-  a panel on `--g-alt` (page CSS: `.visit { background: var(--g-alt); padding: 48px }`, on span-6
-  only: a ground box 80% of the section or wider is a band and FAILs `one-section`) and a 1:1 or 4:3 photograph of the shopfront straight-on or the
-  room from the door, 6/6, the panel left. With the `address` type moment the h2 and the street
-  set large run across the `.wrap` above the split (the photograph then 4:3) and the panel opens
-  with the open-now line; else the panel's top line is the h2 "Visit", the open-now line
-  (`[data-open-now]`) at its right, never a 13px eyebrow; the open-now line only with hours the brief gives (assumed
-  hours carry `data-assumed` and no such line, `copy.md`). 16px below, two columns 24 apart: the address on two lines at
-  20/30, linked to the map search, the phone as a `tel:` link only when the brief gives one, then
-  one secondary button: "Get directions" when the main action is something else and the brief gives the street ("See
-  the area" with a district only; no map link with only a town), "Call" only when
-  the brief gives a phone, else none; and
-  the week's hours (days left, times right in tabular figures, one line per day or range, one size;
-  a holiday change as one line above). Under both, at most two 44px rows: access, a florist's
-  delivery (area, price, cut-off), a guesthouse's check-in and check-out, a bike shop's repair
-  turnaround, or "By appointment" for a studio. At 390 the panel first (24px padding, address
-  18/28), then the photograph at 342, which grows from its ratio to 4:5 at most into what the
-  panel leaves of the screen (system.css), so the screen ends in the photograph, not an empty band:
-  keep it a `.pl-photo`, the last child of the split. Hours, address and directions are never only in the footer.
-- **Map** only when the brief gives the street: `fx-map` baked still (`effects-creative.md`) in the
-  photograph's frame, the pin on the street line; never an embed, a contour or a dot pattern.
-- **The offer** opens with a head row: the h2 on the left line, one line, 40 characters at most
-  (32/40; 24/30 at 390); at its right, on its baseline, one 16px line and a link ("Full menu", "See
-  all"); 56px to the content.
-  - **Menu or prices** (drinks, a bakery counter, repairs, bouquet sizes, classes): the groups with
-    the offer's dealt composition (Designed variety): `strip`: three groups on span-4, the strip of
-    four details under them; `pair` or `tall-small`: two groups on span-3 at the left, the
-    photographs on the right span-6, their top level with the group labels; the two groups hold
-    the same number of rows (4 against 5 fails `row-lines`, SR-7: 245/303px). A group: a 13px label
-    (`.t-label`, weight 500, ink), 12px of air under it and no rule (a rule under a label fails
-    `section-air`, SR-3: parts are told apart by air and weight), then `.rows` (each row closes
-    with its own 1px rule, none above the first): the name at 16/24/500 left, the price right in tabular
-    figures, an optional description at 16/24 muted; rows 44px (64 with a description), at most 6
-    with descriptions or 8 without, the rest behind the head row's link. Always text, whole, prices
-    visible: never an image, a PDF, tabs or an accordion. At 390 one column, the photographs after
-    the first group.
-  - **Rooms:** h2 "Rooms and prices", the side line "Breakfast 8 to 10. Check-in from 15, check-out
-    by 11." Each room: a 4:3 photograph of the whole room, straight-on, window light; 20px; the name
-    (`h3.t-card`, 20/28); the facts at 16/24 muted ("2 guests · 18 m² · garden side"); the price
-    from with its season at 16/24; a "Book this room" link. `row`: three rooms on span-4 (384x288)
-    or four on span-3 (282x212); two rooms always `side`. `side`: the head as the first cell at the
-    left line, top-aligned with the tiles (two rooms span-4; three span-3; four: rooms 2x2 on span-4,
-    `--h: 2`). Five or six rooms: rows of three on span-4 in a two-screen section. At 390 one column,
-    342x256, 48px apart.
-  - **Goods** (beans, bread, books, parts, bouquets): four linked cards on span-3, 1:1 at 282x282
-    (bouquets 4:5 at 282x352), one ratio per grid, one backdrop, angle and light. Each card a flat
-    fill one step off the ground or a 1px hairline, no shadow, radius or pill; inside its padding
-    under the photograph only the name (a two-line slot, 16/500) and the price; an outline Add
-    button aligned across the row where it sells online. One or two full rows. At 390 two-up at 165,
-    four or six, then a full-width button to the range; no swipe row.
-- **The place** (dealt): one of the five compositions under the head row (Designed variety), `wall`
-  (the head row, then a wall of photographs from line to line, gap 0 or 2px) or `story` (6/6, text
-  left: the h2 on one or two lines, three to six lines at 20/30 on who runs it, since when and what
-  exactly, one link; a 4:3 photograph of people at work right, 588x441). One story row a page. No
-  names under the photographs. At 390 `wall` two-up, `story` text first.
-- **Orders** (cakes, a bike service, weddings, classes): three kinds on span-4 under the head row,
-  or two beside the head in the first span-4. Each: a 4:3 photograph of this business's own goods
-  (384x288), a 1px hairline, a 13px label, the title at 20/28, one or two sentences at 16/26 with the
-  lead time, where to collect and the price from, one text link with an arrow. A florist's events
-  kind says what to send: date, venue, guests, budget.
-- **Booking** (rooms, or classes with dates): the head row ("Book a room"; "We reply within a
-  day."), then a 4:3 photograph on span-6 (588x441) and beside it the form on `--g-alt`, the same
-  height, 48px padding: arrival and departure on one row, guests and name on the next, email, the
-  main action, the reply line at 14px. Text fields, not `type=date`, on a page not in English. Never
-  a photograph, texture or glass under the form. A booking system the brief names replaces the form.
-- **Close:** `close-photo`: the h2 (eight words at most), one line ("Open today 7:30 to 16:00"), the
-  main action, a 1:1 photograph never used above and never with words on it. On `colour-band` it
-  sits on `.ground-brand`, every word at 7:1 (`backgrounds.md`), the button inverted.
-- **Footer:** `footer-visit` (the address at 32/40 on span-7, linked to the map search, with one
-  line on the way there and no button, the hours from the split line with today marked, the nav
-  row, the legal row with the one credits line; then the name set wide across the `.wrap` in the
-  display face at 400, at most `12vw`, except on `colour-band` or with the `name` moment) or
-  `footer-columns` (Visit, Contact as given, the nav's words, delivery or check-in or the
-  newsletter; the legal row).
-- **Phone bar** (`nav.actionbar`, required): the order or booking as one full-width button; without
-  either, Get directions (primary; "See the area" when the brief gives no street) and Call (secondary, only with a
-  phone the brief gives). system.js keeps it off the phone's first screen until the hero's button has scrolled away,
-  and away from any screen that already shows one of its actions (`system.md`, Nav; `copy.md` rule 5).
-- **Notice line** (a florist's delivery cut-off, changed or holiday hours): one still 14px line with
-  a number above the h1 (`layout-v4.md`), repeated where the fact belongs; never rotating.
-- **Splits** 6/6, text left, top-aligned, never mirrored; on a phone the text first.
+- **Hero:** place hero (`layout-v4.md` section 3). What + where (`<= 40` chars), sub-line (`<= 80` chars with today's hours), one primary CTA button.
+- **Visit (always screen 2, `#visit`):** `6+6` split with `--surface` panel (`48px` padding, strictly `6` columns wide—never `80%+` wide!) beside a `1:1` or `4:3` straight-on shopfront/interior photo (or static OpenStreetMap SVG map if brief gives a street). Panel opens with `<h2>` (`"Visit"`) and right-aligned live status only when real brief hours + timezone are supplied (never show live status for assumed hours). Below (`16px` gap): 2 sub-columns (`24px` gap) showing `20/30px` address (linked to OSM search if street/district given), `tel:` link (only if brief provides phone), secondary button (`"Get directions"` / `"See the area"` if primary CTA differs, `"Call"` only if phone given), and weekly `<dl class="hours">` aligned with `tabular-nums`. Below both: max 2 compact `44px` practical rows (step-free access, delivery cutoff, check-in/out, repair turnaround, or `"By appointment"`). Mobile (`390px`): panel first (`24px` padding), then photo (`342px` wide).
+- **The Offer:** header row (`<h2>` `<= 40` chars left; concise `16px` line + action link right; `56px` margin below).
+  - *Menu / Prices:* `strip` (3 equal groups on `span-4` above detail photos) or `pair`/`tall-small` (2 equal-row-count groups on `span-3` beside right `span-6` photos). Group label `13px` weight `500` (`12px` air below, no underline rule), then `1px` bottom-ruled rows (`44px`, `64px` with descriptions; max 6–8 rows, link remainder). Always live text with prices—never PDFs, images, tabs, or accordions.
+  - *Rooms:* `<h2>` `"Rooms and prices"` + check-in/out summary. Each room: `4:3` straight-on window-lit room photo, `20px` gap, `<h3>` (`20/28px`), `16/24px` muted facts (`"2 guests · 18 m² · garden side"`), `from` price with season, `"Book this room"` link. Lay out cleanly as `3–4` columns (`row` or `side` header cell; 5–6 rooms use 2-screen `3+3` rows).
+  - *Goods:* 4 equal `span-3` square (`1:1`, `282x282`, or `4:5` `282x352` for bouquets) flat cards under consistent lighting/angle; inside card padding show only 2-line product name (`16/500`) + price + aligned outline `Add` button where online checkout exists. Mobile: 2-up `165px` grid.
+- **The Place:** header row + chosen photo composition (`bleed`, `trio`, `strip`, `pair`, `wall` `0–2px` gap, or `story` `6/6` left bio + right `4:3` team-at-work shot—max 1 story row per page, zero captions under photos).
+- **Orders:** `3` cards on `span-4` (4:3 photo, `1px` hairline, `13px` label, `20/28px` title, 1–2 sentences with lead time/pickup/`from` price, arrow link). Florist events specify what to send (*date, venue, guests, budget*).
+- **Booking:** header row -> `4:3` room/space photo (`span-6`) beside `--surface` form (`span-6`, `48px` padding: arrival, departure, guests, name, email, primary CTA, reply expectation; use text inputs for dates on non-English pages; never place form over a photo or glass). Link externally if brief specifies a booking platform.
+- **Closing Footer:** `close-photo` (`<= 8` word `<h2>`, hours line, primary CTA, unused `1:1` photo on `span-5`, or flat `brand-band` fill at `7:1` ink contrast with inverted button) + `footer-visit` (`32/40px` address linked to map on `span-7`, transit note, opening hours on `span-4`, nav row, legal + credits row, and optional `<= 12vw` brand display name if not using `brand-band` or `name` moment).
+- **Mobile bottom bar:** primary CTA (`Order`/`Book`, or `Get directions` + optional `Call`) hidden on screen 1 until hero CTA scrolls away and hidden whenever the same CTA is visible on screen (`system.md`).
+- **Notice line:** single still `14px` line containing a brief figure (delivery cutoff, holiday hours) `16px` above `<h1>`.
+- **Splits:** always `6/6`, copy left, visual right, top-aligned (`390px`: copy first).
 
-### Order by trade
+### Place order by trade (`4–6` screens)
 
-Each starts hero, visit; the rest in this order, 4 to 6 screens:
-- **Cafe:** menu as text with its composition; the place (its composition or a story row); beans
-  or goods only if sold.
-- **Bakery:** what it bakes (goods with prices); orders (one card per kind); the process (its
-  composition, a `strip` or `trio`, one screen at most). Several shops: a ruled list, each with its street.
-  Under 8 frames (the library deals a bakery 4) it is the short page (section 4, The short page).
-- **Guesthouse or small hotel:** the hero is the landscape of its region when the brief names one
-  (a remote house is sold by where it stands, as Fogo Island Inn is); location as the visit (how to
-  arrive, the `address` moment fits); rooms; the house (shared spaces and breakfast in its
-  composition, `bleed` for the land around it, no labels); booking. Check-in and check-out beside the rooms and in the footer.
-- **Shop or bookshop:** new in (goods with Add); categories as a plain text list; one story row; the
-  footer with each shop's address and hours and the newsletter. Nav: four to six category words (`system.md` Nav; four on nav-split).
-- **Bike shop:** visit and workshop (usual repair turnaround); workshop prices as ruled rows with
-  "Book a service"; new in (cut-outs on white, name and price); brands as a plain text list; story.
-- **Florist:** a notice line with delivery area, cut-off and price; delivery and visit as screen 2;
-  bouquets (four 4:5 tiles, each with a price from); weddings and events (three photographs of real
-  installations, what to send); workshops as ruled rows.
+- **Cafe:** Hero -> Visit -> Text Menu + composition -> Place/Story -> [Beans/Goods if sold] -> Close/Footer.
+- **Bakery:** Hero -> Visit -> Goods with prices -> Orders -> Process (`strip`/`trio`) -> Multiple locations as ruled street list -> Close/Footer. (Use short page below if `< 8` usable frames.)
+- **Guesthouse / Small Hotel:** Hero (region landscape if named) -> Visit (`address` moment fits well) -> Rooms -> Shared house/breakfast (`bleed` surrounding landscape) -> Booking -> Close/Footer (include check-in/out).
+- **Shop / Bookshop:** Hero -> Visit -> New In goods -> Categories text list -> Story row -> Multi-shop addresses/hours + newsletter in Footer (nav: 4–6 category nouns).
+- **Bike Shop:** Hero -> Visit + repair turnaround -> Workshop ruled price list (`Book a service`) -> New bikes (clean white-backdrop cutouts + prices) -> Brands text list -> Story -> Close/Footer.
+- **Florist:** Notice line (delivery zone/cutoff/fee) -> Hero -> Visit + Delivery -> Bouquets (`4:5` tiles with `from` prices) -> Weddings/Events (`3` installations + inquiry requirements) -> Workshops ruled list -> Close/Footer.
 
-### Look
+### Place Palette & Typography Rules
 
-- **Palette, dealt by trade:** `start.mjs deal --page place --trade <trade>` deals three palettes
-  made for the trade (`library/palettes.json`, `trades`: a cafe, a bakery, a guesthouse, a yoga
-  studio and a bike shop each have their own), away from the last builds, so two cafes never share
-  a ground and an accent. Only grounds that fit a place come (light, low saturation: the `--g-main`
-  rule in `backgrounds.md`). Take the first, then `start.mjs css --page place --palette <id> --type
-  <pairing>`; the next only when the first clashes with the client's own logo or photographs.
-  Plan line 2 names it with one sentence on why it fits the trade, from what the palette answers
-  in it ("flour-terracotta: a flour-white ground and the terracotta of a bread oven's tiles"),
-  never a fact the brief does not give. The client's own colours (a painted shopfront, a logo, a
-  bag label the brief gives) replace the deal: `start.mjs brand --bg "#.." --ink "#.." --accent
-  "#.." --type <pairing>`, the ground from its walls, paper or shopfront (colours quoted: a bare `#`
-  starts a shell comment).
-- **Grounds:** the palette's ground and surface, one full surface band at most; one brand band
-  (`backgrounds.md`); no dark section except that band (the nav bar may take the dark ink). Flat
-  colour only (`backgrounds.md`).
-- **Accent:** the palette's one accent on the primary button, the focus ring and the `colour-band`
-  close, as `start.mjs` prints it (`--p-action` and its label). A client's own colour through
-  `brand`: darken it in steps until its label passes 4.5:1 and it passes 3:1 on both grounds.
-- **Type:** the first pairing `start.mjs deal --page place --trade <trade>` prints (it puts the
-  trade's group first), display 400, text 400 and 500: a serif head with a plain sans for a bakery,
-  restaurant or guesthouse; one plain sans in two weights for a shop, bike shop, florist or studio;
-  a soft sans for a cafe or a yoga studio. Sizes in `layout-v4.md` section 5.
-- **Motion:** the hover layer only (`motion.md`), and it must show: the nav words and links draw
-  their underline, a linked photograph zooms 1.03 inside its frame while its card lifts 2px,
-  buttons step and press, arrows move 3px. On load the hero enters once (`motion.md`); nothing moves aggressively on scroll.
+- **Palette:** select a trade-matched light, low-saturation palette from `library/palettes.json` (`trades` field—e.g. `flour-terracotta`, `barista-amber`, `linen-olive`), or calibrate directly from the client's own shopfront/bag colors (ensuring `>= 4.5:1` label contrast on accent and `>= 3:1` accent contrast against `--bg` and `--surface`). Never pick identical palettes across similar venues consecutively. Document the rationale in the build plan (*"flour-terracotta: flour-white ground and bread-oven terracotta tiles"*—never invent brief facts).
+- **Grounds:** flat `--bg`, at most one full `--surface` band, and at most one flat `brand-band` (`backgrounds.md`).
+- **Typography:** choose a trade-appropriate pairing from `library/type.json` (display `400`, text `400` and `500`): editorial serif heading + clean sans for bakeries/restaurants/guesthouses; crisp single sans for shops/bike shops/florists/studios; friendly soft sans for cafés/yoga studios (`layout-v4.md` section 5).
+- **Motion:** hover/press layer only (`motion.md`) plus single hero entrance on load (`~1.1s`).
 
-### The short page (under 8 photographs)
+### The short place page (under 8 usable photos)
 
-Under 8 usable, whatever the trade (the count in Plan and length): three screens, 2,700px at most at 1440 (the tablet
-runs longer, below; four with no photograph, Its one moment below): hero, one `--h: 1` section holding the
-visit and the offer, footer.closing. With one or two good photographs, the best is the hero's and
-the other is the section's, in one row with the groups (With its photograph, below). With none, the hero is a statement on `.ground-brand` (`deal.mjs --hero statement`: the
-h1, the sub-line, the inverted button) and the section has no picture on purpose (the one
-exception to "two picture-less sections are never neighbours").
-- **The section** is open type on the page ground, never a card or a ground box (across the `.wrap`
-  that is a band): the offer as ruled text in groups (a maker's tableware and its classes are two
-  groups of rows, prices visible), then the visit block as three `span-4` columns on the grid
-  (address, hours with today marked, access; a phone only when the brief gives one). A maker's
-  story is one 20/30 paragraph at the head of the visit block, never a section of its own.
-- **With its photograph** (a bakery typically uses 4 detail frames): the groups and the
-  photograph in one `.grid.grid--top` row, the photograph last (the next frame after the hero's, its
-  `<img>` sized with proper aspect ratio and srcset), its top level with the group
-  labels; the visit block across under the row at `margin-top: var(--s-7)`. Three groups: each on
-  `span-3` and `<figure class="pl-photo span-3" style="--pl-r: 1">` (1:1, 282x282). Two groups: each
-  on `span-3` and `<figure class="pl-photo span-6" style="--pl-r: 1.5">` (3:2, 588x392). Content
-  about 560px at 1440, the page 2,700. A 4:3 `span-6` beside the groups runs to 852px, past 828
-  (`section-height`). Every group holds the same number of rows and every name fits one line
-  beside its price on `span-3` (about 24 characters: "Rye chocolate cake, 10 slices" wraps,
-  245/270px, `row-lines`; shorten it, "Rye cake, 10 slices"). Under 640, `--hm: 2` on the section
-  (`style="--h: 1; --hm: 2"`) and the photograph after the groups at 16:9, a
-  second page-CSS rule: `@media (max-width: 639px) { #shop .pl-photo > img { aspect-ratio: 16 / 9;
-  } }` (at 1:1 the section runs 119px past its two screens).
-- **Nav and the main action:** three or four words, one per group, each pointing at an `id` on that
-  group (`#tableware`, `#classes`, `#visit`); the main action points at the group that does it
-  (section 1, One page). One section has no scroll-marked word: leave `aria-current` off.
-- **Re-dealt without pictures** (section 2): `nav-split` with no panel, the close as the head row
-  of `close-word` without the name. Either the brand band (the close on `colour-band`) or the name
-  set wide in the footer, not both.
-- **Its one interaction**: With a photograph in the section, apply a subtle entrance or hover reveal. With no photograph, add one statement section of one screen
-  (`--h: 1`) after the hero for a highlighted statement of 12 to 40 words from the brief.
-- **What the deal drops.** The page has no place section and no second offer:
-  of the printed deal build the nav, footer, rhythm (`space`), buttons, mark and the offer's
-  groups, and skip the place's composition, the type moment and the rooms layout (the `address`
-  moment is not built; the visit block's three columns are the address). Write "not used" beside
-  each skipped part on plan line 2.
-- **At the tablet (640 to 1023) the section stays one screen,** content 600 to 830px at 768x1024.
-  Stacked, the groups and the visit block run to about 1,600px: `section-height` and `one-section`
-  FAIL, and `--h: 2` on that stack leaves a `hole` (768) and a `section-air` WARN, 48% (820). So keep
-  the three groups and the three visit columns across, one page-CSS rule (use the ids as built):
-  `@media (min-width: 640px) and (max-width: 1023px) { #shop .grid { grid-template-columns:
-  repeat(3, minmax(0, 1fr)); } #shop .grid > .span-4 { grid-column: auto; } #shop .visit__cols {
-  grid-template-columns: repeat(3, minmax(0, 1fr)); } }`, which makes the content about 700px, and
-  `--hm` under 640. With a photograph in the section, `--h: 2` at the tablet, read as two screens:
-  screen 1 the h2 and the photograph full width down to the screen's bottom padding, screen 2 the
-  groups across and the three visit columns, `--padt` under its top (no `hole`; content 1,640 of
-  2,048 at 768). This rule replaces the one above (with two groups `repeat(2, minmax(0, 1fr))` on
-  `#shop .grid`): `@media (min-width: 640px) and (max-width: 1023px) { #shop { --h: 2; } #shop .grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr)); } #shop .grid > :not(.pl-photo) { grid-column:
-  auto; } #shop .grid > .pl-photo { grid-column: 1 / -1; order: -1; } #shop .pl-photo > img {
-  aspect-ratio: auto; height: calc(var(--pl-room) - 1.25 * var(--t-h2) - var(--head-gap));
-  margin-bottom: calc(var(--padt) + var(--padb) + var(--bar) - var(--card-gap)); } #shop .visit__cols
-  { grid-template-columns: repeat(3, minmax(0, 1fr)); } }` (the photograph's height leaves room for
-  an h2 of one line: keep the h2 to one line at the tablet). The page is 3
-  screens at 1440 and 3 or 4 at the tablet.
-
-No mood stock, code ground, drawing, empty box or note. The report lists the shots to take
-(`photos.md`). At 8 good photographs it grows to the compact page, at 12 to the full page. A place
-with no photographs of its own takes the draft path and a live search first (Plan and length); the
-short page is for a place whose frames, counted as in Plan and length, total under 8.
+When usable authentic photos total `< 8`: build a crisp **3-screen (`<= 2,700px` at `1440px`)** site: Hero (`100svh`), one combined Visit + Offer section (`100svh`), and Closing Footer (`100svh`). (Add a 4th screen only if zero photos exist, using a flat `brand-band` typographic `statement` hero + one brief-quote statement section + combined open-type Visit & Offer + Footer.)
+- **Combined section:** open typography directly on `--bg` (never a wide card/box): Offer as equal-row ruled text groups (`<= 24` chars per name so items never wrap awkwardly) in one top row beside 1 optional `1:1` (`3-col`, `282x282`) or `3:2` (`6-col`, `588x392`) photo (shifting to `16:9` stacked after groups on mobile under `200lvh`), with the 3-column Visit block (`address`, `hours`, `access`) cleanly below (`32px` top margin).
+- **Nav:** 3–4 links pointing directly to group `#ids` (`#tableware`, `#classes`, `#visit`).
+- **Tablet (`640–1023px`):** keep the 3 offer groups and 3 visit columns across in a 3-column grid (or 2 tablet screens if including a full-width photo above the groups) so content stays balanced without awkward gaps or fold slicing.
 
 ## 5. Visuals
 
-- **UI** (`cards.md`): build clean semantic HTML/CSS UI components into the card slots,
-  rewriting every name, number, subject and logo to match the client's actual product.
-  The product UI section shows the product's own subject, never a generic stand-in fragment. None on gaming.
-- **Diagram cards** (`diagrams.md`): when the point is how things connect; tech 0 to 2 with pulses,
-  product and service one held still, place none.
-- **Real icons** (`icons.md`): every tool, app or file type the page names, in its own colours; on
-  other pages only tools the client really uses.
-- **Shader grounds** (tech only): the one effect and the card group's still grounds
-  (`effects-usage.md`).
-- **Photographs** (`photos.md`): the client's own, else vetted licensed stand-ins; every `<img>` carries
-  an authentic `alt` description and explicit aspect ratio.
+- **Product UI (`cards.md`):** craft semantic live HTML/CSS UI components in panel slots tailored to the client's exact product names, data, and icons. Never show generic stand-in widgets or UI on gaming pages.
+- **Diagram cards (`diagrams.md`):** use when illustrating connections/flows (`0–2` subtle pulses on tech, `1` static on product/service, none on places).
+- **Official brand icons (`icons.md`):** local/inline official full-color SVGs for genuine client tools/integrations.
+- **Shader / CSS grounds (tech only):** at most one subtle effect + still panel grounds (`effects-usage.md`).
+- **Photographs (`photos.md`):** client photography first, else vetted licensed stand-ins with explicit `aspect-ratio`, `width`/`height`, `srcset`, and accurate `alt` text.

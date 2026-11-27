@@ -33,7 +33,7 @@ Always work through Part A before touching Part B.
 - **Backend Architecture & APIs:** Do NOT trigger for backend APIs, serverless handlers, or REST/GraphQL endpoint logic (use `backend-patterns` or `api-design`).
 - **Database Engineering:** Do NOT trigger for database schemas, ORM queries, migrations, or SQL optimization (use `database-patterns`).
 - **Authentication & Security:** Do NOT trigger for auth providers, SSO tokens, or JWT verification (use `security-review`).
-- **Full Website Viewport Geometry & Headless Chrome Audits:** For multi-screen 1440x900 viewport math, trade archetypes, and headless Chrome CDP finish gates, use `design-taste-frontend`.
+- **Full Website Viewport Geometry & Trade Design Systems:** For multi-screen 1440x900 viewport math, trade archetypes, and throttled native CDP visual verification, load `design-taste-frontend` only when explicitly invoked as a user workflow.
 - **Micro-Redline Remediation:** For quick 9-pass surgical UI de-slopping on existing code, use `unslop`.
 
 ---

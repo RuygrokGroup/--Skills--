@@ -6,7 +6,9 @@ complete.
 The final whole-branch review gets a package too: run
 `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` by its absolute path,
 from the working tree you're executing in (MERGE_BASE = the commit the
-branch started from, e.g. `git merge-base main HEAD`) and include the
+branch started from, e.g. `git merge-base main HEAD`, or `HEAD` / the
+initial task-start `BASE` when all edits remain uncommitted under Zero
+Auto-Commits) and include the
 printed path in the final review dispatch, so the final reviewer reads
 one file instead of re-deriving the branch diff with git commands. Dispatch
 on the most capable available model (see SKILL.md's Model Selection), using
@@ -20,7 +22,8 @@ Per-finding fixers each rebuild context and re-run suites; a real
 session's final-review fix wave cost more than all its tasks combined.
 Then run exactly one scoped re-review of the fix wave
 (`bash scripts/review-package PLAN_FILE FIX_BASE HEAD` by its absolute path,
-from the working tree you're executing in, over the fix range,
+from the working tree you're executing in, over the fix range — or the
+updated working tree vs `BASE` under Zero Auto-Commits,
 [re-review-prompt.md](../re-review-prompt.md)).
 Adjudicate any residual findings as in the fix loop's breaker
 (references/fix-loop.md): park with rulings, or rule on the load-bearing
@@ -40,9 +43,10 @@ took on your human partner's behalf reach them — they read it and rework
 whatever you got wrong. A ruling that dies with the workspace was a decision
 made in secret.
 
-When the final whole-branch review is clean and its fixes are merged,
-delete this plan's workspace (`rm -rf <workspace>`) — the git history is
-the record now. Sibling directories belong to other plans; leave them
-alone.
+When the final whole-branch review is clean, summarize the verified changes
+and suggested commit message for your human partner to review and commit
+manually (never auto-commit per README Rule 5), then delete this plan's
+workspace (`rm -rf <workspace>`). Sibling directories belong to other plans;
+leave them alone.
 
 Use finishing-a-development-branch.

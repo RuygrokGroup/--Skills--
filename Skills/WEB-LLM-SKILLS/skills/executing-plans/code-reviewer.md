@@ -4,7 +4,7 @@ Use this template when dispatching a code reviewer subagent.
 
 **Purpose:** Review completed work against requirements and code quality standards before it cascades into more work.
 
-```
+````
 Subagent (general-purpose):
   description: "Review code changes"
   prompt: |
@@ -26,8 +26,9 @@ Subagent (general-purpose):
     **Head:** [HEAD_SHA]
 
     ```bash
-    git diff --stat [BASE_SHA]..[HEAD_SHA]
-    git diff [BASE_SHA]..[HEAD_SHA]
+    git status --short
+    git diff --stat [BASE_SHA]   # or [BASE_SHA]..[HEAD_SHA] when commits exist
+    git diff [BASE_SHA]          # or [BASE_SHA]..[HEAD_SHA] when commits exist
     ```
 
     ## The spec is a vision document
@@ -149,7 +150,7 @@ Subagent (general-purpose):
     - Give feedback on code you didn't actually read
     - Be vague ("improve error handling")
     - Avoid giving a clear verdict
-```
+````
 
 **Placeholders:**
 - `[DESCRIPTION]` — brief summary of what was built

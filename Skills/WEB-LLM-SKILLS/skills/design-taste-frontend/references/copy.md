@@ -46,9 +46,9 @@ captions, the h1 names the category, buttons are a verb and an object.
    labels a page at most. The main action names the transaction (Book a room, Order a cake, Start a
    free trial; on a place the brief's order or booking, else Get directions, never a side event) and
    reads the same in the nav, the hero, the close and the phone bar, and nowhere else. One screen
-   shows it twice at most: the nav's button and the hero's on a desktop (the checker WARNs it, so
-   look that nothing else repeats it), the hero's on a phone (system.js keeps the phone bar away
-   from a screen that already shows its action); a third copy on one screen FAILs [action-repeat].
+   shows it twice at most: the nav's button and the hero's on a desktop (ensure nothing else repeats
+   it), and the hero's on mobile (keep the sticky mobile bottom bar hidden whenever a screen
+   already shows its action); a third copy on one screen is a strict failure.
 
 ## Plain versions
 
@@ -85,7 +85,7 @@ figure of speech.
   the footer aside. Long copy goes to sub-pages.
 - **The tech word budget** (software, gaming, hardware): 60 to 80 words a screen at 1440, counted
   outside UI mocks, diagrams and code (headings, lines, card titles and bodies, buttons, labels);
-  over 80 the checker WARNs (in testing: a fintech page at 117 words a screen read as wordy). Cut in
+  over 80 reads as wordy (in testing: a fintech page at 117 words a screen read as wordy). Cut in
   this order: a second sentence under a heading, card bodies to one sentence of 12 to 18 words, a
   fourth card, a list a fragment already shows. The UI says the rest.
 - **Numbers** sit in sentences with their unit ("4.5 hours a week"), uneven where real (212, 38%).
@@ -98,7 +98,7 @@ figure of speech.
   come"); the sent line names what was sent in the button's own words ("Your table request is in. We
   reply within a day."). The rest of the recipe: `system.md`, Forms.
 - **Self-check:** read each line aloud to a customer. Is it clear what the product does? If not,
-  rewrite it. Then the copy layer's checks (`copy-voice.md` section 6), copy-lint first.
+  rewrite it. Then run the copy layer's checks (`copy-voice.md` section 6).
 
 ## What may be assumed
 
@@ -106,10 +106,8 @@ figure of speech.
   two things may be assumed when the brief lacks them: a coined brand name (below), and on a place
   plausible hours and prices for the trade, uneven and in the local currency (3.60, not 4.00).
   Nothing else is invented: a product or service with no price in the brief says "Price on
-  request" or shows none. Each assumed price, hour, date or place carries `data-assumed` on its own
-  element (`<span class="rows__value" data-assumed>3.60 €</span>`, `<dl class="hours"
-  data-assumed>`); the checker lists every one for the report [assumed], and assumed hours never
-  drive an open-now line [open-now].
+  request" or shows none. Document every assumed price, hour, date, or location in the handoff
+  report, and never drive a live "open now" status indicator from assumed hours.
 - **No invented proof:** no invented reviews, ratings, review counts, quotes, testimonials,
   statistics, customer counts, customer names, portraits, clients, awards, press lines or products.
   Customer logos only for real customers the brief names and that may be shown; a real tool the
@@ -152,7 +150,8 @@ phone number still gets the address, email and imprint rules.
   `https://www.openstreetmap.org/search?query=<street>+<district>`, with no coordinates and no
   route; on the phone the address opens the same search. No street given: the link says "See the
   area" and opens `?query=<district>+<town>`; only a town: no map link and no directions button at
-  all, since a search for a whole city shows nobody the door [map-link]. A map is drawn only for a street the brief gives (`fx-map` baked still, the pin on the
+  all, since a search for a whole city shows nobody the door. A static OpenStreetMap vector/SVG map
+  is drawn only for a street the brief gives (`effects-usage.md`, with the pin on the
   street line, never a building); a builder's real street never gets a real map, since it pins a
   stranger's door. Never an iframe.
 - **Phone: none, unless the brief gives one.** No number, no `tel:` link, no Call button. A
@@ -163,14 +162,13 @@ phone number still gets the address, email and imprint rules.
 - **Email and web:** a form (`system.md`, Forms: it posts to the client's form address when the
   brief gives one, else its `mailto:` on `.example` stands in and the report lists it), or a button
   ("Email us") whose `mailto:` is on `.example` (`hello@brand.example`). Never print an email
-  address, a domain or a social handle, not even a `.example` one. `.socials` stays empty unless the brief gives the accounts.
+  address, a domain or a social handle, not even a `.example` one. Omit social links unless the brief gives the accounts.
 - **Names are coined,** not dictionary words and not a business that exists, unless the brief gives
   the name, and never one that models keep coining (Kestrel, Halcyon, Lumen, Nimbus, Fieldnote:
-  `copy-tells.md`; copy-lint FAILs one as the page's own name, in its title or h1, and WARNs one
-  anywhere else, a logo wall or a mock); person names come only from the brief. Search a coined name with its trade ("name
-  coffee") and as a domain; if a business of that trade or a famous person has that exact name in
-  the first 10 results, coin another. Write each query and result in `names.json` beside the page
-  (`"searched": false` with no search tool).
+  `copy-tells.md` — never use these as the page's brand, title, heading, or mock UI name); person
+  names come only from the brief. When web search is available, search a coined name with its trade
+  ("name coffee") and as a domain; if a business of that trade or a famous person has that exact name
+  in the first 10 results, coin another, and note the check in your handoff summary.
 - **Links** go where their label says: a part of the page (`#rooms`) or a page that exists; never
   "here", never two different labels to one target, never a link to a closed answer.
 - **Newsletter:** asked once, in or just above the footer, "Subscribe" or "Sign up", an email field
@@ -183,6 +181,6 @@ exclamation marks; all-caps labels; invented capitalised concepts ("the Proof La
 programme names; jokes or slang in labels; mood paragraphs; a literary quote as a full-screen band;
 filler (seamless, effortless, cutting-edge, unlock, elevate, supercharge, reimagine,
 next-generation, game-changing, powerful, robust, and the rest of `copy-tells.md`); virtue words about the client (honest, calm, quiet, actually, simply); a sign-off or a pun
-in the footer; the model's default voice (`copy-voice.md` section 2). copy-lint FAILs the old slop words,
-the stock phrases, left residue and a device used past twice its budget; it WARNs the rest it can
-count, and the rival's-name check and the read-aloud (`copy-voice.md` section 6) catch what it cannot.
+in the footer; the model's default voice (`copy-voice.md` section 2). Audit against `copy-tells.md`
+to eliminate banned slop words, stock phrases, left residue, and overused devices, then run the
+rival's-name check and read-aloud (`copy-voice.md` section 6) to catch subtler voice tells.

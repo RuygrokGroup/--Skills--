@@ -8,7 +8,7 @@ metadata:
 
 # Writing Plans
 
-Write implementation plans for an engineer who has not seen this codebase or spec. Assume they write idiomatic code once given exact file paths, signatures, interfaces, values, and verification steps. DRY. YAGNI. TDD. Atomic commits.
+Write implementation plans for an engineer who has not seen this codebase or spec. Assume they write idiomatic code once given exact file paths, signatures, interfaces, values, and verification steps. DRY. YAGNI. TDD. Zero auto-commits (leave verified working-tree diffs ready for human commit).
 
 ---
 
@@ -59,7 +59,7 @@ Before defining tasks, inspect codebase conventions to mirror:
   2. Run it and confirm expected failure
   3. Implement minimal passing code (GREEN)
   4. Run test suite and verify pass
-  5. Stage/prepare atomic commit (only commit when authorized)
+  5. Leave verified changes in working tree / stage cleanly and provide suggested commit message for human review (never auto-commit per README Rule 5)
 
 ---
 

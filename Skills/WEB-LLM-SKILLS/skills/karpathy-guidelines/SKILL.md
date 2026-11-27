@@ -1,8 +1,9 @@
 ---
 name: karpathy-guidelines
 description: Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to eliminate overcomplication, make surgical changes, surface unverified assumptions, and enforce goal-driven verification loops.
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: user-workflow
   origin: andrej-karpathy-skills / Forrest Chang
 ---
 
@@ -23,7 +24,7 @@ This skill enforces 4 non-negotiable pillars to prevent defect propagation:
 ## Triggering Guidelines & Context
 
 ### When to Activate
-Activate this skill continuously as a baseline operating posture whenever:
+When explicitly invoked as a user workflow (`coding-standards` already applies the baseline guardrails proactively), apply this skill whenever:
 - Receiving an ambiguous, broad, or underspecified programming request
 - Writing new functions, modules, components, or API endpoints
 - Fixing a reported bug, runtime error, or failing assertion

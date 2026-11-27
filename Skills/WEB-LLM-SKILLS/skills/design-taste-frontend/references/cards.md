@@ -1,305 +1,107 @@
 # Cards
 
-How a feature card is built so it looks like x.ai's and Figma's, not a template. Measured from
-the reference recording (x.ai Grok Bot 2x2, Figma's tile wall) and a study of 41 company sites.
-Nine core card layouts: 2x2, bento, split, stat, integrations, testimonial, pricing, tall cards, developer tools (light and dark).
+How feature cards are engineered so they look like `x.ai` and `figma.com` rather than a generic SaaS template. Measured across nine core card layouts: 2x2 grids, bento grids, split showcase cards, stat cards, integrations, testimonials, pricing, tall feature cards, and developer tool cards (light and dark).
 
-## Why theirs look expensive
+## Why great feature cards look crafted
 
-1. The card is barely there: one step off the page, a hairline, generous padding. The colour is
-   inside the panel.
-2. The panel holds a real, lit picture (a painted landscape, a grain field, a mesh, satin), never a
-   flat two-stop gradient and never a pattern of lines or dots. On a dark page it is the brightest
-   thing in the card: x.ai puts a daylight painting behind its dark UI.
-3. The UI on it is a real product at true size, cut by the panel's edge: a glimpse of something
-   bigger, not a toy floating in the middle.
-4. One thing moves per card group, inside a panel (tech pages). The card never moves by itself; a
-   card with a link lifts 2px on hover (`motion.md`).
-5. Everything lines up: panel edge with text edge, radii nested, titles level across a row.
+1. **Quiet card container:** barely one step off the page background with a hairline border and generous padding; color and visual interest live cleanly inside the inset panel.
+2. **Real visual depth in the panel:** on tech pages, the panel holds a calm lit surface (soft painterly field, subtle static grain, or mesh—never a flat two-stop CSS gradient or noisy line/dot grid behind UI). On dark pages, a brighter daylight-toned panel lifts the UI cleanly off the dark card.
+3. **True-scale UI cropped at the edge:** the product UI fragment inside the panel sits at authentic readable scale (`13px` text, crisp controls) and bleeds cleanly past the panel's bottom or right edge—reading as a window into real software, never a miniature toy centered in empty space.
+4. **Restrained motion:** at most one subtle UI demo moves per card group on technical pages. Cards themselves never float or wobble autonomously; linked cards lift `2px` on hover (`motion.md`).
+5. **Optical alignment:** panel edges align flush with card text edges, nested corner radii follow `inner = outer - padding`, and titles align horizontally across rows.
 
-## The card
+## Card container & typography
 
-- Fill `--card`, one clear step off the page (light: white on `#f3f3f1`; dark: `#151517` on
-  `#070708`, as x.ai's dark cards read against their page), or no border at all when the photograph
-  or flat fill is the card.
-- Border 1px, ink at 8 to 14%; inner top highlight 1px (white 5-7%, dark only). No blurred shadow at
-  rest (a hard zero-blur offset is allowed as the rest style); a card with a link may show a soft
-  shadow on hover only (`motion.md`). A card with a link lifts 2px on hover; a card without one
-  carries `.m-nolift`. Never tilted, never a carousel: rows show whole cards; press quotes stack.
-- Rows on the grid: two-up 6+6, three-up 4+4+4, four-up 3+3+3+3, the first card on the left line,
-  the last on the right, one height per row, every row full (`layout-v4.md` section 4). Mark every
-  frame that holds a visual or UI with `.frame` or `[data-visual]` so it never counts as a band.
-- Radius `--r-lg` (20 on `soft`; 18 on a phone). Padding 32 from 1024px, 28 below, 24 on a phone:
-  never under 24, and the text always inside it. A filled split panel pads 48.
-- Title one line at the card-title token (20/18), weight 500. 8px, then at most two lines at 16/24
-  in the ink (`--c-text`, 84% ink: never small grey text), at most 46ch. All running text in a card
-  is 16/24 in that ink: points, the line under a stat, plan lines and lists, a quote's name and role, a
-  result's bar labels. Muted small text is for labels only (a price's "/ month", a section tag).
-  `.card--row` holds the lines at 2 from 1024px so titles and panels line up across a row.
-- 32px from the last line to the panel. One `--p-h` per card group (page CSS), and a phone value beside it when
-  the group's tiles stack into a two-screen section (`@media (max-width: 639px) { #features .panel { --p-h: 180px } }`
-  holds four tiles of two lines each in two phone screens).
+- **Surface & Border:** `--surface` fill clearly separated from `--bg` (light: white `#fff` on `#f3f3f1`; dark: `#151517` on `#070708`), or borderless open cards where photography/panels carry the boundary. Border `1px` at `8–14%` ink opacity (plus subtle `1px` top inner highlight `rgba(255,255,255,0.06)` on dark surfaces). No blurred drop shadow at rest (optional subtle soft shadow only on hover for linked cards). Never tilt cards or put cards in carousels.
+- **Grid alignment:** place rows on the 12-column grid (`6+6`, `4+4+4`, `3+3+3+3`), anchored edge-to-edge across the container, equal heights per row, every row complete (`layout-v4.md` section 4).
+- **Corner radius & Padding:** card outer radius matches the chosen radius scale (`20px` default soft; `18px` mobile). Padding `32px` at `>= 1024px`, `28px` at tablet, `24px` on mobile (never under `24px`); filled split cards may use `48px` padding.
+- **Typography inside cards:** single-line card title (`20px` desktop / `18px` mobile, weight `500`), `8px` gap, then at most two lines of body copy (`16/24px` in primary `--ink` at `~84%` opacity, max `46ch`—never dim small `14–15px` grey body copy). Reserve muted `13px` small text strictly for metadata labels (like `"/ month"` or tags). Lock consistent 2-line title/summary block heights across a row so panels align horizontally.
+- Keep `32px` between the last text line and the visual panel; maintain one shared panel height across a card group (`264–340px` desktop, e.g., `180px` on stacked mobile tiles so 4 cards fit comfortably in two mobile screens).
 
-## Two levels, never three
+## Two levels deep, never three
 
-A card holds a picture, and the picture holds the product. That is all:
+A card holds a picture/panel, and the panel holds the product UI. Stop at two levels:
 
-- **card > panel (a lit picture) > fragment.** The panel must read as a picture, not as a box: a
-  soft field with no border lines, grid, ruling or dots of its own, so the fragment sits *on a
-  picture*, not in a frame in a frame.
-- Never card > patterned panel > white UI card (in testing, "card, grid-paper panel, white UI card"
-  read as three nested boxes). Never a fragment that is itself a card holding cards of text.
-- Never a card inside a card for text, never glass.
+- **Card -> Panel (lit picture/surface) -> UI Fragment:** the panel reads as an open backdrop, never an extra bordered box inside a card.
+- **Never** nest three boxes (`card -> gridded/bordered panel -> white card -> inner sub-cards`).
+- **Never** apply glassmorphism (`backdrop-filter`) on card panels or nested UI widgets.
 
 ## The panel
 
-- Default (x.ai): side edges on the text column, runs off the card's bottom edge, top radius 12,
-  the lower 60-65% of the card (`--p-h` 264-340px).
-- `.panel--inset`: even 8px margin; radius = card radius - margin (20 - 8 = 12), never under 6,
-  so the corners read as one family. Every panel in a row has one ratio (4:3 or 16:10) and one
-  inset. A smaller UI card on a panel is solid (never frosted), 40 to 60% of the panel's width,
-  offset so the panel's bottom or right edge cuts it.
-- `.panel--flush`: runs to the card's side and bottom edges (Figma's image band).
-- `.panel--top`: on top with an 8px margin, the card's lines below (tall cards).
-- `.panel--device`: a status row on the card itself (app, muted context, a quiet status with a
-  still dot), then the ground as its screen, radius 12, running off the bottom: x.ai's "Computer"
-  card. The row is not a frame of its own (a filled device frame made a fourth box).
-- A 1px inner edge (`::after`) sits over the ground and over any fragment it cuts.
-- The vignette (`::before`: `--vx`, `--vy`, `--calm-k`) calms the ground where the fragment sits.
-  On a lit ground set `--calm-k: 0%` and use the effect's own `calm` params.
+- **Standard inset-bottom panel (`x.ai` style):** aligns horizontally with the card's text edges, runs flush off the card's bottom edge, top corner radius `12px`, occupying the lower `60–65%` of the card (`264–340px` tall).
+- **Inset-all-sides panel:** equal `8px` margin on sides/bottom; `innerRadius = outerRadius - margin` (`20px - 8px = 12px`, minimum `6px`) so corners stay concentric. Keep one consistent aspect ratio (`4:3` or `16:10`) across a row. Smaller UI popovers sitting over a panel remain solid (never frosted), `40–60%` of panel width, offset so an edge clips cleanly.
+- **Flush panel:** runs edge-to-edge to the card's sides and bottom (`figma.com` band style).
+- **Top media panel:** sits at top of card with `8px` margin and text lines below (tall vertical cards).
+- **Device window panel:** a minimal header strip directly on the card (app name + quiet status dot) above a screen-toned panel running off the bottom—do not add a separate outer device bezel box that creates a fourth nested rectangle.
+- **Panel edge polish:** add a subtle `1px` inner edge (`rgba(0,0,0,0.06)` / `rgba(255,255,255,0.08)`) over cropped panels and calm the background under any bottom fade mask so faded UI transitions smoothly into the panel.
 
-## The fragment on it
+## The UI fragment inside the panel
 
-- **The product's own subject**: the fragment shows what this product works on, as its
-  users see it. A code-review tool shows a real diff, red and green, with the comment and its
-  Accept or Apply action (`diff-review`); an invoicing app an invoice; a booking app its calendar; a
-  CI product its pipeline (`pipeline-board`, `terminal-run`). Never a generic dashboard, chat or stat
-  card standing in for it; when no fragment shows the subject, build it from the client's screens.
-  Cards show parts; the product is shown whole once, big, in an `app-frame` (`sections-library.md`:
-  `window` as the list beside the open item, one window across the `.wrap`). A software page whose
-  product appears only as small fragments centred on coloured panels reads as fragments, not as
-  the product (in testing: about 3.5 points under Linear).
-  A gaming page takes no fragment at all: it shows the game (`sections.md`, Gaming). Its feature cards are open cards for what you do in it, one verb each (sail, salvage, rebuild), each holding an in-engine shot, else the still render of the object that verb uses (`data-product-place="card"`).
-- The product's real UI as live HTML at true size, complete and legible, never a flat picture:
-  13px text, 12px meta, never under 11px; weights 400 and 500. Real data (names, amounts, order
-  numbers, times) and real app marks (`icons.md`). Each fragment keeps its minimum width (chat
-  140, checklist 160, slider 215, toggles 230, search 240, terminal-run 280, calendar 280, stat 285,
-  cursor 290, files 300, diff-review 280, pipeline-board 280, notify 340, code 365, doc 400, window 456).
-  A phone mock or UI card runs past its panel
-  only where the panel clips it, never past `.wrap`.
-- Surface white on light, `#1c1d20` on dark (one step lighter than the `#151517` card; `--frag`
-  sets it); 1px border at 12%; radius 12; the layered shadow lives only inside the panel.
-- The primary button is the ink; switches that are on are ink; the product's own mark
-  (`.ui-agent`) is ink. **The accent appears once per fragment**: the row being worked on, the
-  marked date, the marked line's bar, the last bar, the slider being dragged. A range, keywords,
-  numbers, today's dot and status chips are ink tints. Never a row of green dots.
-- **Real icons in their own colours** (house rule: "more colour, more official"): a mark on a
-  tile (`.ui-logo`, `.ui-file__icon`, `.ui-field__tile`) sits on a light tile on every surface, in
-  its brand colours: official SVG files embedded inline or loaded locally (`references/icons.md`)
-  as `<img>`. Write each as the client's tool (`<img data-icon="<id>" src="/icons/<id>.svg" alt="">`);
-  never call a third-party CDN at runtime. One treatment per set: never colour marks beside ink marks.
-  A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
-  Glyph marks only; a wordmark (Zoom's) is illegible at tile size.
-- Placement (`.stage` holds them, absolute in the panel; each `meta.json` has its own `place`):
-  - `.at-corner`: 28-40px from the top-left, cut by the right and bottom (19 of 41 sites).
-  - `.at-rise`: starts 24-56px down and leaves through the bottom (chat, voice, a calendar).
-  - `.at-right`: anchored top-right; it narrows on a small panel rather than cut its text.
-  - A short stack (notify) sits low: `--ay` and `--ay-sm` `calc(100% - 180px)`, its last row cut.
-  - `.at-over`: a second fragment over the first one's lower-right edge. The `cursor` dialog only
-    ever sits here, over a window: never alone on a ground, never centred.
-  - `.at-center`: only a small control (at most about 250 x 130) on a focal tile: the compact
-    slider driving its ground (Figma's Texture tile). Never a window or a dialog. It never runs
-    past the panel (cards.css caps it at the panel less 24px a side, 16px on a phone).
-  - `.fit` + `--fit-max: <true width>`: keeps its width on a wide panel, centred between the
-    insets (even ground at both sides), and narrows on a small one, so 1024 never shows a 1-23px
-    sliver or cut. `window` lays itself out for the width it gets
-    (rows stack under 540px, the sidebar goes under 420px), so it may sit in a `.fit`.
-  - `.wide` + `--w`: a fluid grid (files) set wider than the panel, so it is cut by the right
-    edge like a window; it always runs 64px or more past it.
-  - `.to-edge`: the wrapper reaches 72px past the bottom, whatever the panel's height; `chat`,
-    `doc`, `stat` (`fill`) and `voice` grow into it, so they are always cut, never a few px short.
-  - Developer tools (tech and software pages only; all three lay themselves out for the width they
-    get, so none is ever sliced):
-    - `diff-review` (a code review on a diff): `.at-corner.fit` (or `.at-rise.fit` in a wide panel)
-      with `--fit-max: 480px` (up to 760px wide), 32-40px in, cut by the bottom with `.stage--fade-b`:
-      the reviewed line, its suggestion, the comment and the Apply button stay in the top 250px, and
-      the diff runs two context lines further, so a 352px panel at 36px down cuts it by 32px or more
-      at every width (never leave less than 24px of it past the edge). Never cut it by the right edge.
-      Under 440px it keeps one gutter and drops the function name from the hunk header; on a phone give
-      its panel 340px or more. The file's real mark (TypeScript) sits on a light tile in its header.
-      The accent is the short bar beside the comment's text, set in from the comment's edge.
-    - `terminal-run` (a test run in a terminal): `.at-rise.fit` with `--fit-max: 440px`, 32-40px in
-      and 32-40px down, always whole with 24px or more of ground under it (a 352px panel at 40px
-      down). Never cut or faded: the status line with its green check sits one row above the bottom.
-      In a wide panel or a split card `--fit-max` goes up to 560px (the path column stops at 28
-      characters). The counts go under 380px; the branch and the repo's parent folder under 300px.
-      The status check is the one green and the strongest mark; the meter's thin bar is the one
-      accent; the per-file ticks stay ink.
-    - `pipeline-board` (a CI run on a rail of steps) sits whole: `.at-rise.fit` with
-      `--fit-max: 420px`, 32-40px down, 24px or more of ground under it and no fade, since the
-      running step reaches the last row. In a large panel or a split card it goes `.at-corner.fit`
-      at its full width (680px or more), where it becomes a row of nodes with a log about 300px
-      tall, and the bottom-right corner stays clear for the pause button. Waiting steps say
-      "Queued" in the markup, so no node is an empty box. Each step names the real mark of its tool
-      (Git, npm, Node.js, Docker, Kubernetes) on a light tile, one treatment for all five. The cycle
-      starts and ends on the markup as written, so write the picture to rest on (the run part done).
-- Vary the placements across a group: a 2x2 shows at least three (rise, corner or device, a low
-  stack, right). Never one card layout four times.
+- **Show the product's own subject:** depict exactly what users work on inside this specific product. A code-review tool shows a real red/green diff with an inline comment and `Accept`/`Apply` action; an invoicing tool shows a line-item invoice; a booking app shows a real schedule; a CI product shows pipeline steps or terminal output. Never drop a generic dashboard, chat box, or random stat card in place of the real domain interface.
+- **Show the whole product once elsewhere:** feature cards show focused fragments; software sites also show the full two-pane application showcase once (`sections-library.md`). On gaming pages, omit UI fragments altogether—use open verb cards (`Sail`, `Salvage`, `Rebuild`) each framing an in-engine screenshot or setting photograph.
+- **True-scale live HTML:** render UI fragments as crisp HTML/CSS at real proportions (`13px` UI body, `12px` metadata, never under `11px`; weights `400` and `500`), populated with realistic domain names, amounts, order numbers, and timestamps—never lorem ipsum or flat screenshots. Maintain sensible minimum component widths (e.g., compact chat `>= 140px`, checklist `160px`, toggles `230px`, terminal/calendar/diff/pipeline `>= 280px`, code `365px`, doc `400px`, full list window `456px`) so controls never crush awkwardly, and ensure fragments never bleed past outer page container lines.
+- **Fragment surface & color:** white `#ffffff` on light panels, `#1c1d20` on dark panels (one step lighter than `#151517` card), `1px` border at `12%` opacity, `12px` radius, layered elevation shadow contained inside the panel. Use `--ink` for primary buttons, active switches, and product icons; use **`--accent` strictly once per fragment** (the active row, selected date, focal progress bar, or dragged slider thumb). Never create rows of bright green status dots.
+- **Official full-color brand icons:** tool tiles inside fragments (integrations, file icons) sit on clean neutral/light chips using **local/inline official brand SVGs** in their genuine brand colors (`icons.md`). Never call external CDNs at runtime, never mix monochrome and full-color logos in the same row, and avoid unreadable wordmarks inside tiny `20–24px` squares. Inline breadcrumbs keep `currentColor` ink.
+- **Vary fragment placement across a grid:** never repeat the exact same corner crop across four cards in a 2x2:
+  - **Top-left corner crop (`28–40px` inset):** clipped cleanly by right and bottom edges.
+  - **Bottom-rise crop (`24–56px` down):** centered horizontally, clipped cleanly at the bottom (chats, voice cards, calendars).
+  - **Right-anchored crop:** pinned to right edge, narrowing gracefully on tighter panels without slicing labels.
+  - **Low stack:** pushed low so the top rows read cleanly and the bottom row clips cleanly (`>= 24px` past panel edge).
+  - **Secondary overlap (`cursor` / `notify` popover):** anchored cleanly over the lower-right corner of a larger UI window—never floating alone on an empty panel.
+  - **Compact focal control (`<= 250x130px`):** centered only for tiny interactive controls (like a grain/contrast slider driving a texture preview)—never center full dialogs or multi-row windows.
+  - **Developer tool fragments (tech pages only):**
+    - *Code diff review:* centered or corner-aligned (`max 480px`), keeping the reviewed hunk, comment, and `Apply` action in the top `250px` with `>= 2` trailing context lines cropped cleanly under a `64px` bottom fade (`>= 340px` tall on mobile). Put the file's real language icon on a crisp light chip; mark the comment accent with a vertical accent bar.
+    - *Terminal test run:* keep the final summary status row (green checkmark + counts) intact `>= 24px` above the bottom edge (never clip or fade the status line); truncate long paths cleanly on narrow viewports.
+    - *Pipeline board:* fit complete nodes cleanly `>= 24px` above the bottom edge (no bottom fade over the active running step), label queued steps `"Queued"` (never blank boxes), use real tool icons (Git, npm, Node.js, Docker, Kubernetes), and leave the bottom-right corner clear for any pause button.
 
 ## Edges and fades
 
-- Every edge keeps 24px of ground or is cut by 24px or more (16px a side on a phone, by design).
-  A cut never slices text: `.stage--fade-b`, `--fade-r`, `--fade-br` dissolve the last
-  `--fade-h` (64px; 40px on a short panel such as the tall cards) into the ground.
-- **A fade never crops the point.** It only covers context: the row below the one that changes,
-  a chat's input, a page's later paragraphs, a list's last rows. The thing the card is about (the
-  row being worked on, the connecting app, the number, the button, the orb and its transcript line) sits
-  above `100% - --fade-h`. Put the moving row near the top (the integrations target third, not
-  last), or lower the fragment's start, or shorten the fade.
-- A fade only where an edge cuts: a fragment that keeps 24px of ground on a side has no fade on
-  that side (`--fade-br` on a window that ends inside the panel fades it for nothing).
-- Measure at 1440, 1024, 768 and 390; on a phone cards.css places the fragment 16px in on both
-  sides, cut only at the bottom.
+- Maintain either **`>= 24px` clear panel margin** around an intact side, OR **clip cleanly by `>= 24px`** (`16px` mobile margin)—never leave an awkward `1–23px` sliver of panel or half-sliced text at an edge.
+- Use a subtle linear fade mask (`40–64px` high into the panel background) **only** on clipped edges (`bottom`, `right`, or `bottom-right`), and **never** obscure the focal subject (active row, Apply button, primary stat, or transcript line). Never add fades on edges that aren't clipped.
+- Verify placement across `1440px`, `1024px`, `768px`, and `390px` viewports; on mobile (`390px`), keep `16px` side margins and clip only at the bottom edge.
 
-## Grounds
+## Panel backgrounds
 
-Shader grounds in panels are for tech pages (software and hardware; a gaming page has no feature
-cards of UI), one card group a page, still, from the family of the
-page's one effect (`effects-usage.md`). On a product or service page a panel holds the client's
-photograph (`<img class="frame__img">`, zooming 1.02 to 1.03 inside it when the card links), real
-icons or a still diagram on a flat `--g-alt` or `--g-main` panel; a place has no feature cards.
-Other tech card groups take a flat panel, the lit ground plain, a photograph or a diagram.
+Subtle shader/gradient panel fields belong strictly on **technical pages** (software and hardware; gaming uses real game photography/captures, not UI feature cards), used on at most one card group per page and rendered **still** (matching the aesthetic of the hero visual). On product and service pages, card panels hold clean photography (`1.02–1.03x` hover zoom on linked cards), official tool icons, or still diagrams on flat `--surface` or `--bg` grounds; place pages omit feature cards entirely.
 
-- One ground id for the card group, a new `data-fx-seed` per panel, never the id of the hero's
-  effect (one effect in hero, cards and close reads as a stock motif).
-- **Behind a fragment, a soft field**: `painterly-landscape`, `grain-gradient`, `gradient-mesh`,
-  `silk-folds` (and other mesh, grain and material families). Never a pattern that fights the UI:
-  no `grid-pulse`, `ruled-grounds`, `contour-lines`, `dot-terrain`, `ridgeline`, `halftone-screen`
-  or `bayer-dither` behind a window, list or card. Those are pictures on their own: a panel with
-  no fragment, an object's print, or the data cut out of the UI (below).
-- Lit behind UI, on both themes: give each panel that holds UI a light `data-fx-palette` of its
-  own, the same in light and dark. On the dark page it is clearly lighter than the card (3:1 or
-  more), so page, card, panel and UI are never four near-black layers; on the light page it is a
-  clear step darker than the white UI. The palettes in the showcase:
-  - painting: `{"bg":"#a3b0b6","accent":"#c49a6c"}` with params `"blur":1,"brush":0.35,"slope":0,
-    "hillY":0.3,"horizon":0.62` (a level mist over warm sand, fully soft). Never a blue sky over a
-    green hill with a diagonal crest: it reads as a stock desktop wallpaper, not a crafted ground.
-    At most one painted panel in a card group (one per page is better); the others take the sand, sky
-    or sage palette on grain, mesh or silk.
-  - sand: `{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}`
-  - sky: `{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}` (silk-folds
-    takes a softer accent, `#7f9fbd`, with `"tone":1`)
-  - sage: `{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}`
-- A calm hue of its own keeps the page's accent rare. Never violet or lavender.
-- Hold every ground still in a card: `speed` 0 or `drift` 0, and `grainMotion` 0 on
-  grain-gradient (its film grain moves otherwise). Where the bottom fade shows the ground, calm it
-  there (`calmY` near 1) so the fade meets a quiet field, not a bright highlight.
-- A ground shows something behind something. A strip of effect under a stat or a line of text, holding
-  nothing, is decoration: leave the card plain (Figma's "64%" is a number and one line).
+- **Soft fields behind UI fragments:** use calm painterly fields, soft multi-stop mesh gradients, subtle satin folds, or still low-contrast grain. Never place busy line grids, contour lines, dot terrains, ridgelines, halftones, or dithers directly behind text-heavy UI windows or lists (reserve those patterns only for standalone non-UI diagram/graphic panels).
+- **Maintain high contrast behind UI (both light and dark themes):** give UI-holding panels a distinct, calm daylight-toned palette (`sand`, `sky`, `sage`, or `mist`—e.g. `#d9ccb7`, `#c6d3df`, `#cdd6c6`, `#a3b0b6`), never stacking dark charcoal UI inside a dark charcoal panel on a dark card on a dark page. Keep hues muted so the page's `--accent` stays rare; never use violet or lavender.
+- **Hold card panel grounds still:** zero moving film grain or continuous shader drift inside panels (`1` still frame rendered once, or pure CSS static radial/mesh gradient) unless a single interactive slider explicitly drives one focal panel preview.
+- **Never decorate empty space:** a strip of decorative gradient sitting below a stat number with no UI content inside is visual clutter—keep plain stat cards flat on `--surface`.
 
-## Light on a laptop GPU
+## Laptop GPU discipline
 
-Every page must run on an integrated laptop GPU (2 GB shared), so:
+Pages must run smoothly on integrated laptop GPUs (`~2GB` shared memory):
 
-- system.js mounts card grounds through `ui.grounds(document, fx)` (a page without system.js calls
-  it itself, never `fx.mountAll`): each still ground is drawn once as it nears the screen, at up to
-  2 device pixels (sharp on a 1.25-2x laptop), kept as a plain picture, and its WebGL context freed,
-  one at a time, the panel on screen first (a scroll past a group never makes the one in view
-  wait). A ground a fragment drives (the slider) carries `data-fx-live`: it is live near the
-  screen only, at 1 device pixel, and draws only when it changes; under reduced motion it is baked
-  like the rest.
-- Live contexts: the page's one effect is the moving hero ground (system.js keeps it live) or one
-  of these: the driven ground, the voice orb (dark surfaces only; on light it is CSS), a hover
-  light (the featured plan's lap), an object (`effects-usage.md`). Never two of them on a page.
-  `ui.grounds` bakes the card grounds one at a time (one context while baking, none after:
-  `effects-creative.md`, Cost) and caps the `fx` library at 3 live contexts; the page's cap of 4
-  (`perf.md`) counts everything live at once, the effect, a scene and a moment's canvas included.
-  It leaves `fx.config.maxDpr` alone.
-- An object or any raymarched canvas mounts when its panel nears the screen and is destroyed when
-  it leaves (`_lab/object-card.html`); one per card group; never two objects and a moving ground in
-  one view. It renders at most 1 CSS px per pixel (0.75 when large), about 1.5 megapixels, and
-  stops off screen and in a hidden tab.
+- **Bake still panel visuals once:** render static shader/canvas backdrops once as static bitmap/image snapshots when nearing the viewport (one context at a time, freed immediately) or implement them in pure CSS gradients—never hold persistent idle WebGL contexts across a 4-card or 6-card grid.
+- **Total live WebGL context cap:** strictly **`<= 4` live contexts simultaneously** across the entire page (`perf.md`), ideally at most 1 active moving hero/focal canvas at a time.
+- **Hardware / 3D panels:** mount raymarched or 3D canvases lazily via `IntersectionObserver`, unmount when scrolled far away, render at `<= 1x` CSS pixel resolution (`<= 1.5MP`, `0.75x` on large frames), and pause offscreen or in background tabs.
 
-## Motion
+## Motion inside card visuals (tech only)
 
-Card loops are for tech pages; every number (cycle, restart, pause disc, life signs) is in
-`motion.md`. The same rule as system.js, in one line: **put `data-ui-loop` on the group's one loop;
-every other fragment holds its finished picture.**
+All timing constants (`2.5–4.0s` cycle, hover/focus replay, pause disc geometry, life signs) live in `motion.md`. Core rule: **at most one card in a card group loops autonomously (`<= 1` active loop on screen below the hero); every sibling card renders its completed UI picture at rest.**
 
-- With system.js nothing else is needed: it marks every other fragment `data-ui-still` before it
-  loads, and on a phone (under 640px) every fragment but `voice`.
-- Without system.js (`cards.html`), `ui.loadAll` / `ui.startAll` do the same as soon as the page
-  holds any `data-ui-loop`. A page with none (the kit's `index.html`) lets every fragment loop.
-- The group's loop is the one whose motion shows the point (the slider that drives the ground,
-  the chat answering). `voice` always runs (held, it loses its orb), so it is its group's loop.
-  `data-ui-still` holds a fragment by hand; `data-ui-cycles="2"` plays two cycles when first
-  seen, then rests on the finished picture, with no button.
-- Below the hero, two loops are never on one screen: a group next to a looping one holds still.
-- ui.js puts a pause button on every loop when it starts to move: a solid 32px disc in the page
-  colours. In a `.card` it sits beside the card's title, at the right of the text column (the
-  title keeps 44px clear for it), so it never covers a cropped panel's UI, which runs into every
-  corner. In `[data-ui-pause-host]`, or a `.panel`/`.frame` outside a card, it sits 12px in from
-  the bottom-right corner (keep that corner clear); a fragment with no panel gets it under its
-  bottom-right corner, in 44px kept free. A place that already holds a `.loop-pause` gets no
-  second one. Keyboard focus in a card plays a held fragment's cycle once; only a pointer resting
-  on the card repeats it (a held fragment has no button).
-- Anything else that moves on its own for more than 5 s (an object, a moving ground) gets the
-  same button: `ui.pausable(panel, ctrl)`, where `ctrl` has `pause()` and `resume()`.
-- Loops start on the finished picture and never show an empty window or greyed text: the chat
-  writes only its answer's last sentence again, and the voice its transcript line, each in under 0.8 s
-  with no word below 72% ink (4.5:1 on white), then hold the finished text for the rest of the cycle. The files
-  status line shows only the page's words (`data-reading="Reading {n} of {total}"` on the root,
-  in the page's language; without it only the line's number counts). A tile the panel cuts
-  hides its name, never half a word. They stop off screen and hold still under
-  reduced motion (no buttons then). Nothing moves because the page scrolled.
-- **Cadence and hover** (house rule 5): one cycle of 2.5 to 4 s that repeats and restarts when the
-  pointer or focus enters the card; every number is in `motion.md`, Loops inside a card's visual. A
-  card whose fragments are all held plays its top fragment while the pointer stays. The card itself
-  never moves by itself.
-- **From the page**: `ui.restart(el)` restarts every fragment in `el` (a tab or panel shown
-  again); a held one plays once. Every fragment root fires a bubbling `ui-cycle` event as each
-  cycle starts, for a page that keeps a second piece in step.
-- **The page's words, never the kit's**: a fragment's script shows only text from the markup. Its
-  finished picture is the markup as written (the doc's note, the slider's value, the stat's number,
-  the voice transcript and timer); its other states are written beside the text they change
-  (`data-done`, `data-busy`, `data-note`, `data-msg`, `data-work`) or passed as opts. A count
-  keeps its words and only its figure follows ("4 of 5 on" reads "3 of 5 on").
+- **Pick the most expressive card to loop** (e.g., an interactive slider preview, chat reply, or live voice orb); all other cards hold their completed state and play a single cycle only when hovered or keyboard-focused.
+- **WCAG 2.2.2 Pause Control:** mount a `32px` solid circular pause/play button on every loop running `> 5s`—positioned cleanly next to the card title in the text header (keeping `44px` clear right margin so it never overlaps cropped UI corners) or `12px` from bottom-right in standalone visual frames.
+- **Always start on completed data:** animate only the active incremental transition (streaming the final reply sentence, ticking an item, sliding a switch) over `<= 0.8s` at `>= 72%` ink contrast (`>= 4.5:1`), then hold the finished state rather than blanking the window. Keep clipped item labels hidden rather than half-sliced horizontally.
+- **Stop cleanly under `prefers-reduced-motion` and on mobile (`< 640px`):** hold completed frames still and hide pause discs; never trigger card loops from page scroll.
 
-## Effects that are not backgrounds
+## Specialized card visuals
 
-- **The control drives the ground**: `slider` with `{"drive":{"param":"grain"}}` changes the
-  panel effect as the thumb moves. Make it the group's loop. `{"compact":true}` keeps the name and
-  the one slider, small enough for `.at-center` on a focal tile.
-- **Data cut out of the UI**: `stat` with `{"window":true}` cuts its bars out, so the ground shows
-  through them.
-- **A number filled with an effect**: `.knock`, a still canvas under white text with
-  `mix-blend-mode: darken` on dark (black text, `lighten`, on light); the card fill must be exactly
-  `--card`.
-- **A live object in the UI**: on a dark surface `voice` mounts `orb-sphere` as the call's orb, a
-  pale nebula with specks of light (x.ai's voice orb); on a light surface it is a pearl drawn in
-  CSS with clouds of the accent and the ink turning slowly inside it and a few specks of light, never
-  a plain white disc. The accent is only the thin ring round it. Never a dark glass ball on a light card.
-- **A real object, no photograph** (tech only): an authentic 3D hardware render or product cutaway is the whole
-  picture of a `.panel--top` on one of the lit palettes above, centred because it is the subject. It turns slowly or stays still, never tilting the card.
-- **A lit border** on the one featured object: `data-glow="edge-glow"` and
-  `data-glow-params='{"fill":1,"wash":0,"speed":400,...}'` on the featured plan (never `data-fx`).
-  It rests on a quiet accent hairline; on hover or keyboard focus one light runs round the edge
-  (about 4.6 s, mounted for that lap only), then fades. Never on scroll or on view. The hairline is
-  the plan's one accent, so its badge is quiet ink.
+- **Interactive slider driving panel texture:** keep compact (`<= 250x130px`) centered in a single focal tile (`Figma` texture card style), updating only when interacted with or during its single group loop.
+- **Knockout / Cutout data bars:** cut stat bars cleanly into the underlying calm panel field, or use `mix-blend-mode` carefully over exact `--surface` tones—never shiny/glass/metallic textures on small pills or bars (`effects-usage.md`).
+- **Voice call orb:** on dark panels, a subtle glowing orb with gentle particle specks (`x.ai` style); on light panels, a soft CSS-rendered translucent pearl gradient tinted with `--accent` and `--ink`, bordered by a `1px` accent ring—never an opaque black sphere on a white card.
+- **3D hardware render (tech only, when brief requests 3D):** centered whole subject inside a top-panel card on a calm neutral ground, slowly rotating (`with pause control`) or static, never tilting the card frame.
+- **Featured pricing plan highlight:** at most one subtle lit hairline (`1.5px`) around the recommended pricing card on hover/focus (completing one quiet perimeter lap, never pulsing on scroll); keep its badge muted ink so the border stays the single highlight.
 
 ## Never
 
-- A big fragment dead centre with even ground all round; a dialog alone on a ground.
-- Three levels of boxes: a card, a patterned panel, a white card on it.
-- A pattern (grid, ruling, contours, dots) behind a window or a list.
-- A fade over the point of a fragment; a sliver of 1-23px at any edge.
-- A dark ground behind dark UI on a dark page.
-- The accent on every chip, date and keyword; brand colours mixed with ink marks; glossy 3D blobs.
-- A loop over 5 s with no pause button; a spinner, caret or pulse running on in a still picture.
-- A card or panel that moves with scroll or lights up when it scrolls into view.
-- One WebGL context per panel, or a still ground left running its frame loop.
-- A "sample", "example" or "to follow" note anywhere, even one line in the footer (in testing:
-  "Names and figures on this page are examples" read as an apology), a caption under a visual
-  that explains or apologises, and a placeholder (`[Name]`, `Example Street 1`, a `.example`
-  address, lorem ipsum). Licence credits go in one footer line.
-- Small grey card text (15px muted): card text is 16px in the ink.
+- Large UI windows centered with wide empty borders on all four sides, or lonely dialogs floating over empty gradients.
+- Three nested borders (`card -> gridded panel -> inner UI card -> tiny sub-cards`).
+- Busy grids, ruled lines, contours, or dots behind readable UI windows or text lists.
+- Bottom fades that obscure the focal button, changed row, or main stat; `1–23px` edge slivers.
+- Dark UI placed inside a dark panel on a dark card on a dark page.
+- Highlighting every row, date, or keyword in `--accent`; mixing monochrome and full-color logos in one group; glossy 3D pill textures.
+- Autonomous loops `> 5s` without a WCAG pause button; spinners/carets pulsing endlessly in static cards.
+- Cards tilting, scaling, or fading in on scroll; multiple live WebGL contexts held open across still card panels.
+- `"Sample"`, `"Example"`, or apology notes anywhere (`"Names are examples"`), captions under visuals, `[Placeholder]` tokens, or `14–15px` dim grey card body text.

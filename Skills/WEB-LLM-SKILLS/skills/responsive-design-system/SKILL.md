@@ -1,6 +1,6 @@
 ---
 name: responsive-design-system
-description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces standard responsive breakpoint geometry (Mobile <768px, Tablet md:768px, Laptop lg:1024px, Desktop xl:1280px+), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs, database schemas, systems services, or CLI tools."
+description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces standard responsive breakpoint geometry (Mobile under 768px, Tablet md:768px, Laptop lg:1024px, Desktop xl:1280px+), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs, database schemas, systems services, or CLI tools."
 metadata:
   invocation: proactive-model
   origin: Frontend-Extra-Skills
@@ -101,7 +101,6 @@ In Tailwind CSS projects (e.g., Next.js, Vite), use standard Tailwind screen tok
   <Card />
 </div>
 ```
-```
 
 ---
 
@@ -192,8 +191,8 @@ Every mobile UI must respect physical touch ergonomics:
 
 ## 9. Harmonization with `design-taste-frontend`
 
-- `design-taste-frontend` establishes the **Desktop 1440x900 viewport geometry** (`--h: 1` single-screen sections, equal edge wrapping, and craft finish gates).
-- `responsive-design-system` establishes the **cross-viewport responsive continuum** (ensuring the 1440px desktop design gracefully reflows to 390px mobile, 820px tablet, and scales up safely beyond 1920px).
+- `design-taste-frontend` establishes the **Desktop 1440x900 viewport geometry** (one- or two-screen section framing, symmetric container edges, trade-calibrated palettes/type, and throttled native CDP visual verification).
+- `responsive-design-system` establishes the **cross-viewport responsive continuum** (ensuring the 1440px desktop design gracefully reflows across `390px` mobile, `768px` tablet, `1024px` laptop, and scales up safely beyond `1920px`).
 
 ---
 

@@ -145,7 +145,7 @@ None of these is banned; each works once. The problem is using them by default. 
 | Pun on the name or its metaphor | 1, never the h1 | it is the page's one brand line (`copy.md` rule 3) |
 | Sign-off line in the footer | 0 | the footer holds facts (`copy.md`) |
 | Strip of figures | facts from the brief only | never invented KPIs |
-| Virtue words about ourselves | 0 | the lint skips literal ones (a quiet room, calm water, genuine parts) and allows 2 |
+| Virtue words about ourselves | 0 | literal domain adjectives (a quiet room, calm water, genuine parts) are acceptable up to 2 |
 | Lists of three | when there are three things | never in consecutive sentences |
 | Step numbers on cards | only where the order is the content (a booking's steps) | none on features that read in any order |
 | Eyebrow labels | 1 or 2 a page | a heading that names the thing needs none |
@@ -155,7 +155,7 @@ None of these is banned; each works once. The problem is using them by default. 
 
 ## 6. Check
 
-At step 6, before the gate (which runs the lint again):
+At step 6, before final visual and copy verification:
 
 1. **Copy Audit:** Audit against the budget table and banned tells in `copy-tells.md`. Fix every
    slop violation.

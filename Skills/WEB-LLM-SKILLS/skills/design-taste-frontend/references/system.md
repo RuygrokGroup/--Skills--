@@ -1,230 +1,113 @@
 # System
 
-One cohesive design system for the whole page. Use its design tokens and standard classes;
-never add a second grid, spacing scale, type scale, radius, button, card, hairline, fade or link
-style. One strict system per page: one button shape, one radius family, one card recipe, one
-hairline, one corner-control size, one link look, one block template repeated. Section heights,
-the hero frame, edges, splits and type sizes: `layout-v4.md`. Grounds: `backgrounds.md`. Every hover
-and loop number: `motion.md`.
+One cohesive design system for the whole page. Use one set of design tokens (`--bg`, `--surface`, `--ink`, `--muted`, `--accent`) and consistent component classes; never add a second grid, spacing scale, type scale, radius family, button style, card recipe, hairline, fade, or link style. One strict system per page: one button shape, one radius family, one card recipe, one hairline weight, one corner-control size, one link style, and one repeated block template. Section heights, hero frames, edges, splits, and type sizes are defined in `layout-v4.md`; backgrounds in `backgrounds.md`; hover and loop timings in `motion.md`.
 
 ## Base
 
-- `*{box-sizing:border-box}`, `html,body{margin:0}` and `<meta name="viewport" content="width=device-width,
-  initial-scale=1, viewport-fit=cover">` (without the reset the hero ends at 908 and `.wrap` at x 88).
-- Spacing scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`--s-1` to `--s-10`) for every margin, gap
-  and padding you write. Heading to content 48px (32 on a phone); cards 24px apart (12).
-- One height per card row and per tile kind, page-wide; sections at H or 2H.
-- The skip link is the first child of the header's `.wrap`, as `starter.html` has it:
-  `<a class="skip-link" href="#top">Skip to content</a>` (`main id="top"`), in the page's language.
-  `.skip-link` keeps it out of the layout until the first Tab, then shows it over the logo, so it
-  never pushes the logo off the left line [skip-link].
-- `<html lang>` is the language the page is written in, from the brief, or its market when the
-  brief does not say ("de" for a German page). Screen readers read in it and the headings hyphenate
-  by it (`hyphens: auto` for words of 10 letters or more) [lang].
+- Reset box-sizing and margin cleanly: `*, *::before, *::after { box-sizing: border-box }`, `html, body { margin: 0 }`, and `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
+- **Modular spacing scale:** `4, 8, 12, 16, 24, 32, 48, 64, 96, 128px` for every margin, gap, and padding. Heading-to-content gap is `48px` (`32px` on mobile); cards sit `24px` apart (`12px` on mobile).
+- Keep one consistent height per card row and per tile kind page-wide; keep sections at one or two viewport screens (`100svh` or `200svh`).
+- **Skip link:** First focusable child inside `<header>` pointing to `<main id="top">`: `<a class="skip-link" href="#top">Skip to content</a>` in the page's language. Visually hidden until `:focus`, then rendered cleanly over the header corner without shifting layout alignment.
+- **`<html lang>`:** Always set to the language of the brief (e.g. `"en"`, `"de"`). Screen readers rely on it, and long headings can use `hyphens: auto` for words of 10+ characters where appropriate.
 
-## Rhythm tokens
+## Rhythm Dimensions
 
-On `:root`, used everywhere (desktop / under 640px):
+Standard layout spacing across desktop (`>= 1024px`) and mobile (`< 640px`):
 
-| Token | Value | Use |
+| Dimension | Desktop / Mobile | Use |
 |---|---|---|
-| `--nav` | 72 / 56 | the fixed header |
-| `--padt` | 120 / 96 | a section's top padding: the h2 sits here |
-| `--padb` | 72 / 48 | a section's bottom padding (plus `--bar`) |
-| `--gut` | 80 / 24 (place 120 from 1024) | the `.wrap`'s side margin: 1280 wide, 1200 on a place |
-| `--hgap` | 48 / 40 (place 40 / 24) | the header to the hero's words, under `--photo` on a place |
-| `--hpadb` | 64 / 24 | the hero's bottom padding (plus `--bar`) |
-| `--bar` | 0, or `calc(64px + env(safe-area-inset-bottom))` with `nav.actionbar` under 640 | added to every bottom padding (the hero's only without script: the bar is never on the first screen); content is never cut to hide behind the bar |
+| Header height | `72px` / `56px` | Fixed opaque top navigation bar |
+| Section top padding | `120px` / `96px` | Where the section `<h2>` begins |
+| Section bottom padding | `72px` / `48px` (+ mobile bar) | Bottom clearance above section boundary |
+| Container side gutter | `80px` / `24px` (`120px` on place sites `>= 1024px`) | Symmetric page container (`1280px` content max, `1200px` on place pages) |
+| Hero top-to-copy gap | `48px` / `40px` (`40px` / `24px` below place photo) | Breathing room between header/photo and hero text |
+| Hero bottom padding | `64px` / `24px` (+ mobile bar) | Guarantees hero CTA sits cleanly above the fold |
+| Mobile bottom action bar | `64px + env(safe-area-inset-bottom)` (under `640px`) | Fixed footer bar when active; never obscures labels or links |
 
-Grid: `.grid` is 12 columns with a 24px gap (12 under 640); the column numbers are in
-`layout-v4.md` section 4. A picture wall is its own grid with a gap of 0 or 2px (page CSS
-`.wall`), so the base grid keeps its gap.
+**Grid:** 12 columns with a `24px` gutter (`12px` under `640px`); exact column coordinates are in `layout-v4.md` section 4. A tight photograph wall may use its own grid (`0px` or `2px` gap) while keeping the base layout grid untouched.
 
 ## Type
 
-The dealt pairing (`layout-v4.md` section 5) at the tokens `--t-h1`, `--t-h2`, `--t-h3`,
-`--t-lead`, `--t-card`, `--t-body` 16, `--t-small` 14, `--t-label` 13, `--t-stat` (38/28,
-under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
+Select the typography pairing from `library/type.json` and apply a strict hierarchy (`h1`, `h2`, `h3`, lead, card title, `16px` body, `14px` small, `13px` label, `38px/28px` stat). On hospitality/place pages, keep `<h2>` compact (`clamp(24px, 0.762vw + 21px, 32px)`).
 
-- Headline and text weights: `layout-v4.md` section 5 (the one place they are set); tight tracking.
-- Text people read (sub-lines, card lines, list items, answers) is 16px or more, line height 1.5 to
-  1.8, in `--ink` at 7:1 or more. `--muted` (4.5:1 or more) only for labels, dates, meta and a
-  heading's grey run-on: `<h2>Send invoices in minutes. <span class="muted">Clients pay by
-  card.</span></h2>`. Large text (24px+) in a muted half or an inactive row 3:1 at least. On a place
-  every text is 4.5:1 or more, and every word on the brand band 7:1. Never 14px paragraphs or 15px grey card text.
-- The hero has one quieter level of small text at most (a grey fact line, or a pill above the h1).
-- Highlight by contrast, never by colour: no marker highlights or coloured bars behind words; colour
-  inside a word once a page at most, never on a place.
-- Sentence case everywhere; labels 13px at 500, never tracked capitals or small caps; italic only
-  for quotes, attributions and contact lines. Curly quotes; a number never breaks from its unit
-  (never "250 / W"); lines at most 62 characters (`.measure`). Nothing under 13px: notes, the legal
-  line, dropdown heads, image text.
-- One size per kind of element across the page (every card title, address, figure). A figure never
-  outgrows the h2 or the h1, at 390 too. Every word is live text, never baked into a picture; text
-  never shrinks to fit.
+- Headline and text weights follow `layout-v4.md` section 5 with tight display tracking.
+- Body text (`sub-lines`, card descriptions, list items, FAQ answers) is `16px` or larger, line-height `1.5` to `1.8`, in `--ink` at `>= 7:1` contrast. `--muted` (`>= 4.5:1` contrast) is strictly for labels, dates, metadata, and a muted heading continuation (`<h2>Send invoices in minutes. <span class="muted">Clients pay by card.</span></h2>`). Large muted text (`24px+`) maintains at least `3:1` contrast. On place pages, all text stays `>= 4.5:1` (`>= 7:1` on any brand-colored band). Never use `14px` paragraphs or `15px` grey card copy.
+- Keep at most one quieter small-text tier in the hero (a muted fact line or a subtle eyebrow pill above `<h1>`).
+- Highlight by ink contrast, never marker-style highlights or colored text badges; accent-colored words appear at most once per page (never on place pages).
+- Use sentence case everywhere; labels at `13px` weight `500` (never all-caps tracked eyebrows or small caps); italics only for quotes, attributions, and contact notes. Use curly quotes, non-breaking spaces before units (never break `"250"` from `"W"`), and cap prose lines at `62ch`. Nothing on the page is smaller than `13px` (notes, legal row, dropdown headings, or UI diagram text).
+- Keep one consistent size per element role across the page. A stat figure never outgrows `<h2>` or `<h1>`, even at `390px`. Every visible word is live DOM text, never baked into an image, and text never shrinks automatically to cram a box.
 
 ## Colour
 
-- **The interface stays 90 to 95% neutral;** colour comes from the photographs, the product, the
-  work and real logos. One near-black ink, often warm, never #000, for text, hairlines (12 to 15% of
-  it), button borders, interface glyphs and a designed mark.
-- **Real logos keep their own full colours** (house rule): a client's logo or a known product's icon (the
-  Google Docs icon) from official brand SVGs or the brand's press kit, never redrawn or tinted
-  (`icons.md`). A fictional client's own mark is designed, not borrowed.
-- **One accent at most,** from the client (its product, shopfront paint, tiles, a bag label): the
-  primary button (the only filled accent), the focus ring, links, state in visuals, small marks and
-  the one brand band; under 3% of a screen elsewhere; its label 4.5:1 on it and it 3:1 on the
-  ground. `--action` drives buttons, links and focus.
-- **Grounds:** three tokens (`--g-main`, `--g-alt`, `--g-dark`), a brand band on product and place,
-  and the tech CSS grounds: `backgrounds.md`. Dark pages and dark heroes are for tech only.
-- **The grade** (light or evening) is chosen once on load or by a click, never by scrolling; the dark
-  evening grade is tech only.
-- **Words on a photograph** only in the hero and one closing band, on tech, product and service, on
-  a crop whose calm part is dark and empty at the phone crop too, or on a solid box; no scrim or
-  gradient over a photograph; never on a place.
-- **Never violet or lavender:** a token whose OKLCH hue falls between about 270 and 330 degrees is
-  turned to 255 (blue) or 345 (rose), whichever is nearer; a deal that returns violet is dealt again.
+- **The interface stays 90 to 95% neutral;** colour comes from photographs, real product UI, and authentic logos. Choose one near-black ink (never pure `#000`) for copy, hairlines (`12–15%` ink opacity), button outlines, UI icons, and a designed brand mark.
+- **Real logos keep their authentic colours:** a client's mark or a third-party integration icon uses official SVGs (`icons.md`), never redrawn or arbitrarily tinted. A newly coined fictional client gets a simple geometric brand mark rather than a borrowed logo.
+- **One accent at most,** drawn from the client's product, storefront, or `library/palettes.json`: used for the primary button (the single filled accent button per view), focus rings, interactive links, active state in UI previews, and an optional brand band. Keep accent coverage under `3%` of viewport area elsewhere; ensure label text on accent passes `>= 4.5:1` and the accent passes `>= 3:1` against the page ground.
+- **Grounds:** use the three ground roles (`--bg`, `--surface`, and dark inverse/brand band) plus subtle CSS grounds on technical pages (`backgrounds.md`). Full dark pages and dark heroes belong strictly to tech/software/gaming.
+- **Grade consistency:** light or dark theme is chosen once at design time or via explicit user toggle, never switched on scroll.
+- **Copy over photography:** allowed only in the hero and one closing band on tech, product, or service pages—strictly over a calm, naturally dark crop area (verified on mobile crop too) or inside an opaque surface container. Never add artificial dark scrims or gradient overlays over photos; never place copy on photos on place pages.
+- **Never violet or lavender:** keep OKLCH hues outside `270°–330°` for all site backgrounds, accents, and gradients (shift toward `255°` blue or `345°` rose; third-party trademarks like Stripe retain their official colors).
 
-## Radius and buttons
+## Radius and Buttons
 
-- `<html data-radius>`: `sharp` 4/6/8, `soft` 8/12/20 (default), `round` 10/16/24. `--r-lg` cards
-  and frames, `--r-md` panels, `--r-sm` controls, `--r-btn` buttons; software windows one radius
-  (12 to 20) with a 1px line. A place: `--r-lg: 0; --r-md: 0; --r-sm: 2px; --r-btn: 2px` (square
-  photographs and cards, 2px buttons).
-- `.btn.btn--primary` and `.btn.btn--secondary`, 44px high (48 on a place, with
-  `data-buttons="block"` and in the phone bar; the nav's button is the same `--btn-h`, never
-  smaller), label 16px, 24px side padding, at most two in a `.btn-row`, full width on a phone.
-  The look is dealt once on `<html data-buttons="solid|pill|tonal|arrow|block">`; the markup never
-  changes. Exactly one filled button marks the main action in any view; every secondary takes one
-  style; text links use `.link`. `.btn--xl` once, in the type close. Never a slanted, gradient,
-  ghost or shadowed button, or a third style. Their hover and press: `motion.md`.
-- The primary carries the drawn arrow `svg.m-arrow` as its last child where the look shows one; one
-  arrow style a page, only on the actions that need one.
+- Pick one corner-radius scale per site: `sharp` (`4px / 6px / 8px`), `soft` (`8px / 12px / 20px`, default), or `round` (`10px / 16px / 24px`) for controls, panels, and outer cards/frames. Software UI windows use one consistent radius (`12–20px`) with a `1px` border. Place/hospitality pages keep square photographs and cards (`0px` radius) with subtle `2px` button corners.
+- Primary and secondary buttons share one consistent height (`44px` standard, `48px` on place pages and mobile bottom bars, including the header CTA), `16px` label text, `24px` horizontal padding, at most two buttons in a row, and full-width stacking on mobile. Keep one consistent visual family (`solid`, `pill`, `tonal`, `arrow`, or `block`) across the page. Exactly one filled button marks the primary action per view; secondary buttons share one outline/tonal style; inline links use `.link`. The closing section may feature one oversized primary button on software/product/service pages. Never mix slanted, gradient, ghost, or shadowed buttons, or introduce a third button style. Hover and press behaviour: `motion.md`.
+- Where the chosen button style includes a directional arrow SVG, keep one consistent arrow icon style and apply it only to action links/buttons that navigate or trigger flow.
 
 ## Nav
 
-- `header.nav`: `position: fixed`, full width, `--nav` tall, opaque ground, a 1px hairline under it
-  from the first paint, `z-index: 10`, the same at every scroll depth: no blur, transparency,
-  shrink, hide, shadow, colour flip or floating pill, and nothing else on the page is sticky. Its
-  `.wrap` is the page's: the logo on the left line, the main button ending on the right one.
-- The dealt type is a class (`sections.md`): `nav` (nav-mega, nav-cards), `nav nav--centre`,
-  `nav nav--split`; `nav--tone` puts the bar on the inverse ground (tech).
-- The logo: the client's SVG; else the dealt mark and the name at 20px in the display face
-  (each kind deals from its own list in `sections.md`: `<span class="mark"
-  data-mark="arc|ring|stack|dots|petal|leaf">`, `<span class="mark mark--initial">K</span>`, or the
-  name alone for `wordmark`). The footer repeats it.
-- Four to six plain one-word nouns (ST-09; a place: Menu, Rooms, Workshop, Visit, About) at
-  15px/500 that never wrap, each with its own anchor; a second action as a plain word only when the client has one
-  (Sign in for an app with accounts, Gift cards for a shop that sells them); the main action as the
-  one button. One word opens a full-width flat panel on hover after 150ms (link columns and a
-  picture card, or picture cards; a place: its photographs with the name and the price from); a click
-  on the word goes to its section. On other the panel has no shadow, only its ground and a 1px line.
-  The current page: `aria-current="page"` on one word at most, a 2px bar under it.
-- 640 to 1023: the bar keeps the primary button beside the 44x44 menu button, never a bar of only
-  the logo and the menu. The menu button takes the secondary button's look.
-- Under 640: the menu opens a full-screen sheet (56px rows, closes on any tap; a place adds the
-  street and the week's hours at its foot). `nav.actionbar` (required on a place, optional
-  elsewhere) is fixed at the foot, on the ground with a 1px top hairline: one 342x48 main action or
-  two 165x48 buttons; `--bar` is then its height. It never covers a label or link. With the bar
-  the nav's button moves into the sheet (system.css). system.js shows the bar only once the hero's
-  main button has scrolled off the top, and hides it again while that button, or a link or button
-  that does what one of the bar's does (the same address or the same words, such as the close's
-  booking button or the footer's directions), is on the screen: one screen never shows an action
-  twice [action-repeat]. Hidden, it is off the screen and inert, so nothing in it takes the focus;
-  it never hides while the focus is in it. The hero does not pad for it then. Without script the
-  bar is simply always at the foot and every section, the hero too, pads for it, so it covers
-  nothing. Write it as the starter does, a child of `body` after the footer, and add no script of your own.
+- **`<header>`:** `position: fixed`, full viewport width, `72px` height (`56px` mobile), opaque background matching `--bg` (or dark inverse on dark tech navs), crisp `1px` bottom hairline from first paint, `z-index: 10`, invariant across all scroll depths (never translucent blur, shrinking, hiding on scroll, shadow-on-scroll, color flip, or floating detached pill). Nothing else on the page is sticky (except intentional multi-step sticky showcases inside their own section). The header inner container matches the exact page container width and edge lines.
+- Pick one navigation layout suited to the client (`sections.md`): standard bar with mega-menu or product cards, centered links (`nav-centre`), or split left-links / centered-brand / right-action (`nav-split` for hospitality/place sites).
+- **Logo:** client's official SVG, or a minimal geometric SVG mark beside the brand name at `20px` in the display font. Repeat the exact lockup in the footer.
+- **Links:** four to six plain one-word nouns (`Menu`, `Rooms`, `Workshop`, `Visit`, `About`) at `15px` weight `500` that never wrap, each pointing to an on-page `#id` or existing route; at most one secondary text link when genuinely supported (e.g., `Sign in` for an app with accounts, `Gift cards` for a shop), plus the primary CTA button. Dropdown panels open cleanly after `150ms` hover intent (flat solid surface with `1px` border—no drop shadows on product/service/place pages); clicking the parent word navigates directly to its section. Mark the active page with `aria-current="page"` and a crisp `2px` underline bar.
+- **Tablet (`640px–1023px`):** retain the primary CTA button beside a `44x44px` menu toggle button (styled like the secondary button), never collapsing to logo + hamburger alone.
+- **Mobile (`< 640px`):** the menu toggle opens a full-screen navigation sheet (`56px` tap rows, closing on any link tap; place sites append the street address and weekly hours at the bottom). Include a fixed bottom action bar (`nav.actionbar`, required on place pages, optional elsewhere) on `--bg` with a `1px` top hairline holding one full-width (`342x48px`) primary button or two equal `48px` buttons. Keep it hidden on initial load until the hero's primary button scrolls out of view, and hide it whenever an equivalent primary CTA (or footer directions link) is visible on screen so duplicate primary actions never appear simultaneously. Mark hidden bars `inert` so focus never enters off-screen controls.
 
 ## Footer
 
-`footer.closing` is the page's last section (`layout-v4.md`): row 1 the dealt close, row 2 the
-directory on one ground (link columns, the legal row). Types: `footer-columns`, `footer--dark` (the
-name large, columns right; on a dark page a step darker), `footer--statement` (the lit ground; tech),
-`footer--visit` (the address set large with the way there and the hours beside it). The legal row:
-the brand, the current year, Privacy, Terms (Imprint only with the company's own details from the
-brief) and the one credits line (`<details class="credits">`, `copy.md`). `.socials` stays empty
-unless the brief gives the accounts.
+The closing CTA and directory footer share a single final viewport-height `<footer class="closing">` (`layout-v4.md`): row 1 holds the closing action, row 2 holds the directory on one unified ground. Variants: multi-column directory (`footer-columns`), dark inverse closing footer (`footer-dark` — one step darker than dark pages with a top hairline), lit neutral statement slab (`footer-statement`, tech only), or large-address hospitality footer (`footer-visit`).
 
-## Cards, lists and forms
+The legal row contains: brand copyright with current year, `Privacy`, `Terms` (`Imprint` only when the brief supplies real company registration details), and a single concise credits line (`<details class="credits">` or compact credits link per `copy.md`). Keep social links omitted unless real account URLs are provided in the brief.
 
-- `.card` as `cards.md` builds it; one height per row; never text in a box in a box. Open tiles
-  (`.tile`) for rooms, models and people; `.rows` for menus, prices and specs (a 1px rule closing
-  each row); FAQs open in full (`.faq`, no accordion).
-- Opening hours: `<dl class="hours">` of `dt`/`dd` pairs with `data-days="tue-sun"` or `data-days="sat,sun"` on each `dt` (the row's label; the `dd` takes none) and
-  `data-tz="Europe/Berlin"` on the `dl.hours` itself (the venue's zone; system.js reads it only there): system.js marks today's row (weight 500) and
-  fills `[data-open-now]` ("Open now, until 16:00"; "Closed, opens Tuesday at 7:30"); never
-  `.is-today` by hand. Without `data-tz` the rows read as plain text, and the panel must read right
-  without the script. Hours the brief does not give carry `data-assumed` on the `dl` and get no
-  open-now line: system.js never fills it from them [open-now].
-- Forms: the recipe below.
-- A `[bracketed placeholder]` or "(sample)" tag left in visible text is outlined in red by
-  system.js, as is a visual that fails to draw: fix both.
+## Cards, Lists and Forms
+
+- Cards follow `cards.md`; one consistent height per row; never text in a box inside a box. Use borderless tiles for rooms, models, and team portraits; ruled `.rows` (`1px` bottom border per row) for menus, pricing tables, and technical specs; open un-collapsed FAQs (never accordions).
+- **Opening hours:** structure cleanly as a `<dl class="hours">` of `<dt>`/`<dd>` pairs. Only highlight today's row dynamically when real hours and a real venue timezone are provided in the brief; never show a live "Open now" indicator derived from assumed placeholder hours. Ensure hours read cleanly as static HTML without JavaScript.
+- **Visible placeholders:** never leave `[bracketed placeholders]`, `"(sample)"`, or broken/empty visual containers in rendered markup.
 
 ## Forms
 
-One recipe for every form (booking, enquiry, call request, newsletter); `starter.html` has it as
-`booking-form`, system.js runs it. A booking system the brief names replaces the form with its link.
+Use one consistent form pattern for booking, enquiry, callback, and newsletter requests. If the brief specifies an external booking system URL, link directly to it instead of building a form.
 
-- **Where it sends:** `data-endpoint` holds the address of the client's form service when the
-  brief gives one; system.js posts to it. Without one the form's `action` is a `mailto:` on
-  `.example` (`hello@brand.example`, `copy.md`): a stand-in, listed in the report as the address
-  the client must supply. Never `action="#"`, an empty action or a submit a page script swallows.
-- **Size:** fields 48px with labels at 14px and 16px text (on the phone too, so the browser never
-  enlarges the page), tap targets 44px, six fields at most, one column under 640.
-- **Labels you can see:** every field has a `<label for>` above it, in words that say what goes in
-  ("Arrival", "Guests"). A placeholder is never the label, and an `aria-label` alone is not one
-  [field-label].
-- **The right field:** `type="email"` with `autocomplete="email"`, `type="tel"` only for a phone
-  the brief asks to collect, `autocomplete="name"`, `inputmode="numeric"` for a count, text fields
-  for dates on a page not in English. A visitor may paste into any field, and the button stays live
-  until it is pressed [form-fields].
-- **Errors under their fields:** checked on submit, never while typing. Each field that fails gets
-  `aria-invalid="true"` and its reason in the `.field__error` under it, named by
-  `aria-describedby`; the reason names the field and what to type ("Write an email address with an
-  @"). The first field that failed takes the focus, and the status line says how many there are.
-- **One status line:** `<p class="form__status" role="status" data-form-status>` under the button,
-  read out as it changes: "Sending" after 300ms, then the confirmation or the failure. A failure
-  keeps everything typed.
-- **Success only after a real send:** `data-sent` shows only once `data-endpoint` answered. A
-  mailto stand-in shows no success line, and no page script writes "Thank you" on submit
-  [form-send]. Never a modal.
-- **The button names the action:** the button is the main action word for word ("Request a
-  table"), the sent line names what was sent in the button's own words ("Your table request is in.
-  We reply within a day."), and a line under the form says when the reply comes.
+- **Submission target:** wire to the client's endpoint if provided; otherwise set `action="mailto:hello@brand.example"` as an unsubmitted stand-in and list it in the handoff report for the client to wire up. Never use `action="#"`, empty `action`, or silent JavaScript `preventDefault()` stubs that fake success.
+- **Sizing:** inputs `48px` tall with `14px` visible labels and `16px` input text (prevents iOS Safari auto-zoom on mobile), `44x44px` minimum tap targets, max 6 fields, stacked single-column under `640px`.
+- **Visible labels:** every control has an explicit `<label for="...">` positioned above it (`"Arrival"`, `"Guests"`). Never rely on `placeholder` or `aria-label` alone.
+- **Input semantics:** `type="email"` with `autocomplete="email"`, `type="tel"` only when collecting a phone number, `autocomplete="name"`, `inputmode="numeric"` for guest counts, and text inputs (rather than browser-localized `type="date"`) on non-English pages. Never block paste or disable the submit button prematurely before click.
+- **Inline validation on submit:** validate on submit (never aggressively mid-typing). Mark invalid fields with `aria-invalid="true"`, bind a specific `.field__error` via `aria-describedby` explaining what to enter (`"Enter an email address with an @"`), focus the first invalid field, and announce the error count in the live status line.
+- **Accessible status line:** `<p class="form__status" role="status">` directly below the submit button announcing `"Sending..."` then confirmation or error while preserving typed inputs on failure.
+- **Honest confirmation:** show a sent confirmation only after a real endpoint response; a `mailto:` stand-in never displays a fake `"Thank you"` message.
+- **Button & reply copy:** the submit button uses the primary CTA wording verbatim (`"Request a table"`), paired with a plain reply-time note (`"We reply within a day."`).
 
-## Access
+## Accessibility
 
-The page works by keyboard and screen reader as it ships; accessibility audits fail each of these:
+Every page works seamlessly via keyboard and screen reader out of the box:
 
-- **Every control has a name:** a link, a button, a field, a tab, a toggle; an icon-only button gets
-  `aria-label` in the page's language [a11y-name].
-- **Pictures:** a content photograph has `alt` saying what it shows; a decorative one `alt=""`;
-  a drawn mock `role="img"` with an `aria-label` [img-alt].
-- **Headings step down one level at a time** in `main` (h1, h2, h3); a footer's column heads are
-  `h3` [heading-order].
-- **Tab order is the reading order:** no `tabindex` above 0 [tabindex].
-- **Focus shows at once:** the kit's ring (`:focus-visible`, 2px in `--action`, 3:1 on the
-  ground) never animates; a page that removes it puts a change of the same strength in its place.
-  A focused control is never hidden under the fixed header [focus-visible, focus-hidden].
-- **The menu button says its state:** `aria-expanded` on `.nav__toggle`, which system.js flips
-  [menu-toggle].
+- **Accessible names:** every link, button, input, tab, and toggle has a clear text label or `aria-label` in the page's language (essential for icon-only buttons).
+- **Images:** informative photographs carry descriptive `alt` text; purely decorative images use `alt=""`; composite live-HTML product UI mocks carry `role="img"` and a descriptive `aria-label` (or clear semantic landmarks).
+- **Heading hierarchy:** step strictly one level at a time inside `<main>` (`h1` -> `h2` -> `h3`); footer column headings use `<h3>` (or `<h2>` where structurally appropriate without skipping levels).
+- **Logical tab order:** natural DOM order only—never use positive `tabindex` (`> 0`).
+- **Immediate focus visibility:** crisp `2px` `:focus-visible` outline in `--accent` (`>= 3:1` contrast against background), `2px` offset, with zero animation delay. Ensure `scroll-margin-top` keeps anchor-targeted or focused elements clear of the fixed `72px` header.
+- **Menu toggle state:** toggle `aria-expanded` accurately on the mobile navigation button when opening/closing the drawer.
 
-## Head
+## Head Metadata
 
-Every page's `<head>` holds, as `starter.html` has it:
+Every page's `<head>` includes:
 
-- `<title>` "Name: what it is for whom or where" and a `meta description` of one sentence; never
-  the same words [page-meta].
-- `og:title`, `og:description`, `og:type` and `og:image`, with `twitter:card`
-  `summary_large_image`. The picture is a still of the page's own hero: save a clean
-  desktop capture of the page hero beside the page as `share.jpg`.
-- `link rel="icon"`: the client's logo, else the dealt mark as `favicon.svg` (the mark's 24x24 path
-  from `system.css` `.mark[data-mark]`, filled with `--p-ink`; for `initial` the letter on a
-  rounded square in `--p-ink`).
-- `meta name="theme-color"`: the page ground, `--p-bg` as `start.mjs` prints it.
-- `link rel="canonical"` only with the client's domain; until then it stays a comment and the
-  report lists it [share-meta].
+- `<title>` formatted `"Brand: what it is for whom or where"` paired with a distinct one-sentence `<meta name="description">`.
+- Open Graph & Twitter metadata (`og:title`, `og:description`, `og:type`, `og:image`, and `twitter:card="summary_large_image"`), backed by a clean `share.jpg` hero capture.
+- `<link rel="icon">` pointing to the client's mark or generated `favicon.svg` rendered in `--ink`.
+- `<meta name="theme-color">` matching `--bg`.
+- `<link rel="canonical">` included only when the client's real production domain is known (leave commented out and document in the handoff report otherwise).
 
 ## Motion
 
-`motion.md`.
+See `motion.md`.

@@ -1,7 +1,5 @@
 # Diagrams
 
-# Diagrams
-
 Draw clean node-and-line architecture visuals for card panels (about 560 by 340) or sections (1200 by 560) using semantic SVG or structured HTML/CSS with design tokens.
 
 ## When a diagram, when a UI fragment

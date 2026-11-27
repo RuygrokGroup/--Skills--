@@ -80,7 +80,7 @@ digraph process {
         "Work the steps in order: TDD, run every verification, read every output" [shape=box];
         "Step output matches plan's Expected?" [shape=diamond];
         "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [shape=box];
-        "Commit as the plan's commit steps say" [shape=box];
+        "Leave verified changes staged/unstaged in working tree (never auto-commit)" [shape=box];
         "Completion contract met?" [shape=diamond];
         "task-done: run tests, ledger the result; mark todo complete" [shape=box];
     }
@@ -89,7 +89,7 @@ digraph process {
     "More tasks remain?" [shape=diamond];
     "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
+    "Final review clean: present diff & suggested commit to human; delete workspace" [shape=box];
     "Use finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
     "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
@@ -97,16 +97,16 @@ digraph process {
     "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
     "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
     "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Step output matches plan's Expected?" -> "Commit as the plan's commit steps say" [label="yes, last step"];
-    "Commit as the plan's commit steps say" -> "Completion contract met?";
+    "Step output matches plan's Expected?" -> "Leave verified changes staged/unstaged in working tree (never auto-commit)" [label="yes, last step"];
+    "Leave verified changes staged/unstaged in working tree (never auto-commit)" -> "Completion contract met?";
     "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
     "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
     "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
     "More tasks remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
     "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use finishing-a-development-branch";
+    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: present diff & suggested commit to human; delete workspace";
+    "Final review clean: present diff & suggested commit to human; delete workspace" -> "Use finishing-a-development-branch";
 }
 ```
 
@@ -118,7 +118,7 @@ Never start implementation on a main/master branch without your human
 partner's explicit consent.
 
 Conversation memory does not survive compaction. An inline executor that
-loses its place re-implements tasks whose commits already exist — the same
+loses its place re-implements tasks whose edits already exist — the same
 failure as a controller re-dispatching them, paid for in your own context.
 Track progress in a ledger file, not only in todos. Harness todos are a
 live view; the ledger is the record.
@@ -137,14 +137,15 @@ and the new one resumes from the same ledger.
 - Check for this plan's ledger at `<workspace>/progress.md`. If its first
   line names your plan file, tasks with a `Task <N>: complete` line are
   DONE — do not redo them; resume at the first task without one. Their
-  commits exist in git even when your context no longer remembers making
-  them: after compaction, trust the ledger and `git log` over your own
-  recollection. A ledger whose first line names a different plan file is
+  changes exist in the working tree (and `git log` if manually committed)
+  even when your context no longer remembers making them: after compaction,
+  trust the ledger and `git status` / `git diff` over your own recollection.
+  A ledger whose first line names a different plan file is
   another plan's progress: leave it and start your own, fresh.
 - Create the ledger with its identity as the first line:
   `# SDD ledger — plan: <plan file path>`.
-- `git clean -fdx` will destroy the workspace (it's git-ignored scratch);
-  if that happens, recover from `git log`.
+- `git clean -fdx` will destroy the workspace (it's git-ignored scratch), so
+  never run destructive cleans across an active plan workspace.
 
 Read the plan once, note its context and Global Constraints, and create a
 todo per task. If the plan names a Spec, read that too: the spec is the
@@ -184,8 +185,8 @@ in the workspace and read its tail; read a brief, not the whole plan.
 - Mark the task's todo in_progress.
 
 Every tool call is a turn that re-reads your whole context. Bookkeeping
-rides along with work — a ledger append in the same call as the commit,
-never in a call of its own.
+rides along with work — `task-done` appends the ledger line automatically
+when the task's tests pass, never in a stray turn of its own.
 
 ### 2. Work the steps
 
@@ -208,8 +209,11 @@ read its output, and compare. Three outcomes:
   continue. The ruling is carried, not remembered: later tasks that touch
   the same interface read it from the ledger.
 
-Commit as the plan's commit steps say. A task that spans several commits
-is fine; BASE is what the review range is cut from, never `HEAD~1`.
+**Zero Auto-Commits (README Rule 5):** Do NOT run `git commit` automatically,
+even if a plan mentions commit checkpoints. Leave verified changes staged or
+unstaged in the working tree for human review and manual commit. `BASE` is the
+baseline commit `review-package` and `task-done` compare working-tree changes
+(and any manual commits if present) against (`git diff BASE`), never `HEAD~1`.
 
 ### 3. The completion contract
 
@@ -233,7 +237,7 @@ by its absolute path, from the working tree you're executing in, with the test c
 tests, keeps the full output in the workspace, prints the tail, and — only
 if they pass — appends the completion line to the ledger:
 
-`Task <N>: complete (commits <base7>..<head7>, tests: <command> → <result>)`
+`Task <N>: complete (working tree vs <base7> [or commits <base7>..<head7>], tests: <command> → <result>)`
 
 A failing run records nothing; the task is not complete. When it records,
 mark the todo complete and take the next task.
@@ -241,8 +245,7 @@ mark the todo complete and take the next task.
 ## Final Review
 
 Run `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`
-by its absolute path, from the working tree you're executing in (MERGE_BASE = the commit the branch started from, e.g.
-`git merge-base main HEAD`) and review from the file it prints.
+by its absolute path, from the working tree you're executing in (`MERGE_BASE` = the baseline commit work started from, e.g. `git merge-base main HEAD`, or `HEAD` when all edits are uncommitted in the working tree; `review-package` diffs working-tree/staged changes + untracked files against `MERGE_BASE` cleanly even with zero new commits) and review from the file it prints.
 
 **With a subagent tool:** dispatch the reviewer on the most capable
 available model — the whole-branch review is a judgment task — using
@@ -303,8 +306,9 @@ line under "Deferred minors". Both lists are exhaustive. Your final
 message is the only place the decisions you took on your human partner's
 behalf — and the findings you chose not to act on — reach them.
 
-When the final review is clean and its fixes are committed, delete this
-plan's workspace directory — the git history is the record now. Sibling
+When the final review is clean, summarize the verified changes and suggested
+commit message for your human partner to review and commit manually (never
+auto-commit), then delete this plan's workspace directory. Sibling
 directories belong to other plans; leave them alone.
 
 Use finishing-a-development-branch.
@@ -317,7 +321,7 @@ Use finishing-a-development-branch.
 | "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
 | "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
 | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
-| "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
+| "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. Record each task cleanly upon passing `task-done`. |
 | "Let me check in before the next task" | They chose inline to spend less. Progress prompts spend their time instead. Only the four stops stop you. |
 | "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The reviewer is the only fresh context this run buys. |
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |

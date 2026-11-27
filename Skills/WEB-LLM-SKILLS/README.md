@@ -15,7 +15,7 @@ Modeled on the minimalist, single-directory architecture of [`obra/superpowers`]
 ```text
 WEB-LLM-SKILLS/
 ├── README.md       # Master catalog (all 61 skills), usage guides & intake governance
-├── LICENSE         # MIT license
+├── LICENSE         # MIT License (with third-party Apache-2.0 & CC-BY-4.0 notices)
 └── skills/         # Single source of truth for all capabilities (61 skills)
     ├── using-skills/           # Master meta-skill (universal AI bootstrapper)
     ├── coding-standards/       # Universal language-agnostic engineering & quality floor guards
@@ -66,7 +66,7 @@ WEB-LLM-SKILLS/
 * **[surgical-patch](skills/surgical-patch/SKILL.md)** `[Proactive Standard]` — Minimal-diff defect remediation at the narrowest responsible layer with zero drive-by cleanup.
 
 ### 3. Behavioral Discipline & Quality Helpers (4)
-* **[karpathy-guidelines](skills/karpathy-guidelines/SKILL.md)** `[Proactive Standard]` — Think before coding, simplicity first, surgical changes, and goal-driven execution.
+* **[karpathy-guidelines](skills/karpathy-guidelines/SKILL.md)** `[User Workflow]` — Think before coding, simplicity first, surgical changes, and goal-driven execution.
 * **[e2e-testing](skills/e2e-testing/SKILL.md)** `[User Workflow]` — End-to-end Playwright & Agent Browser journeys, Page Object Model, flake quarantine, and trace management.
 * **[build-error-resolver](skills/build-error-resolver/SKILL.md)** `[User Workflow]` — Polyglot incremental compiler/type-error resolution (TS, Go, Rust, Python, JVM) without masking warnings.
 * **[deprecation-and-migration](skills/deprecation-and-migration/SKILL.md)** `[Proactive Standard]` — Systematic zero-downtime API deprecation and schema migration workflows.
@@ -80,7 +80,7 @@ WEB-LLM-SKILLS/
 
 ### 5. Frontend, Design Systems, UX & SEO (10)
 * **[frontend-architecture](skills/frontend-architecture/SKILL.md)** `[Proactive Standard]` — SSR/SSG/ISR (websites) vs. CSR/SPA (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and mobile ergonomics.
-* **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[Proactive Standard]` — Production design kit, typography/palette dealing, layout geometry, and native prebuilt CDP visual verification.
+* **[design-taste-frontend](skills/design-taste-frontend/SKILL.md)** `[User Workflow]` — Trade-calibrated brand websites and webapps with 1440x900 single-screen geometry, palette/type libraries, anti-slop copy standards, and throttled native CDP visual verification.
 * **[figma-designer](skills/figma-designer/SKILL.md)** `[User Workflow]` — Figma MCP design system rules: two-layer tokens, auto-layout variables, and component variant matrices.
 * **[landing-page-design](skills/landing-page-design/SKILL.md)** `[Proactive Standard]` — Conversion-focused landing page structure, 1:1:1 intent law, proof, and objection handling.
 * **[responsive-design-system](skills/responsive-design-system/SKILL.md)** `[Proactive Standard]` — Standard responsive breakpoint geometry, mobile-first enhancement, container queries, and 44x44px touch floors.
@@ -144,5 +144,5 @@ This repository is licensed under the [MIT License](LICENSE).
 
 Individual skills include design heuristics, engineering protocols, and reference specifications inspired by or adapted under permissive open-source licenses:
 - **MIT License:** Skills derived from `obra/superpowers`, `taste-skill`, and community standards.
-- **Apache License 2.0:** Tooling and validation utilities derived from Anthropic's official skills repository.
-- **CC-BY-4.0:** Open architectural documentation and evaluation rubrics.
+- **Apache License 2.0:** Skills and utilities derived from Anthropic's official skills repository (`skill-creator`, `mcp-builder`, `theme-factory`).
+- **CC-BY-4.0:** Open design-craft specifications and evaluation rubrics (including `unslop`).

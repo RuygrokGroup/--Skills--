@@ -35,7 +35,7 @@ unendorsed partnership. The footer carries: *"Product names and logos are tradem
 
 ## Icon Containers & Sizing
 
-- **Tile Container (`.ic-tile`):** A soft, neutral tile behind a logo (e.g. `bg-surface` or `bg-white/5` with a subtle border) so every brand mark reads clearly.
-- **Chips & Rows:** Compact integration chips (`.ic-chip`) or list rows with icons at `20px` to `24px`.
+- **Icon Tiles:** A soft, neutral tile behind a logo (e.g. `bg-surface` or `bg-white/5` with a subtle border) so every brand mark reads clearly.
+- **Chips & Rows:** Compact integration chips or list rows with icons at `20px` to `24px`.
 - **Sizing Standards:** Snap strictly to standard scale: `16px`, `20px`, `24px`, `32px`, `40px`, `48px`.
 - **Motion:** Icons do not spin, bounce, or cycle automatically. Hover interactions are limited to quiet tile lifts or subtle opacity shifts.

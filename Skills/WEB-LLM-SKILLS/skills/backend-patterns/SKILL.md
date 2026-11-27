@@ -1,6 +1,6 @@
 ---
 name: backend-patterns
-description: Stack-agnostic backend architecture patterns: controller/service/repository layering, atomic transactions, caching/TTL/lock hygiene, durable queues, distributed rate limiting, container security, and structured logging.
+description: "Stack-agnostic backend architecture patterns: controller/service/repository layering, atomic transactions, caching/TTL/lock hygiene, durable queues, distributed rate limiting, container security, and structured logging."
 disable-model-invocation: true
 metadata:
   invocation: user-workflow

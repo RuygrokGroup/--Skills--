@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then strips AI tells across spacing, color, icons, copy, type, layout, details, visuals, and motion in 9 sequential passes. Use when the user asks to unslop, polish, redesign, or remove purple gradients, glows, emoji labels, sparkle badges, or uniform SaaS card slop in React, Tailwind, HTML, or CSS. Defer marketing conversion strategy/copy to landing-page-design and 1440px headless CDP finish gating to design-taste-frontend.
+description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then strips AI tells across spacing, color, icons, copy, type, layout, details, visuals, and motion in 9 sequential passes. Use when the user asks to unslop, polish, redesign, or remove purple gradients, glows, emoji labels, sparkle badges, or uniform SaaS card slop in React, Tailwind, HTML, or CSS. Defer marketing conversion strategy/copy to landing-page-design and full-site 1440x900 trade archetypes/CDP visual inspection to design-taste-frontend (user workflow).
 license: CC-BY-4.0
 metadata:
   invocation: proactive-model
@@ -22,7 +22,7 @@ Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, 
 
 - **Aesthetic Refactor, Dashboard/App Craft & UI Polish (This Skill):** Surgical 9-pass redline cleanup, stripping AI tells, neutral ramps, chart/stat-card hierarchy, and bespoke product character.
 - **Marketing Conversion Strategy & Copy:** Defer landing page intake, copywriting formulas, and AEO structure to `landing-page-design`.
-- **Full Website Geometry & Headless CDP Gate:** Defer 1440x900 multi-screen archetypes and headless Chrome CI verification to `design-taste-frontend`.
+- **Full Website Geometry & Trade Design Systems:** Defer 1440x900 multi-screen archetypes, trade palettes, and throttled native CDP visual verification to `design-taste-frontend` (user workflow).
 - **Responsive Grids & A11y:** Defer fluid breakpoints/`clamp()` to `responsive-design-system` and WCAG 2.2 audits to `a11y-architect`.
 
 ---

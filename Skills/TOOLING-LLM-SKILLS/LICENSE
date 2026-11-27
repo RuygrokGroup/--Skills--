@@ -24,5 +24,5 @@ SOFTWARE.
 
 ### Third-Party Notices & Attribution
 
-Components under `skills/docx`, `skills/pptx`, `skills/xlsx`, and `skills/pdf` include tools and reference materials derived from Anthropic's official skills repository, licensed under the Apache License, Version 2.0.
+Components under `skills/docx`, `skills/pptx`, `skills/xlsx`, `skills/pdf`, and `skills/claude-api` include tools and reference materials derived from Anthropic's official skills repository, licensed under the Apache License, Version 2.0.
 Individual licenses are preserved in respective skill directories (`LICENSE.txt`).

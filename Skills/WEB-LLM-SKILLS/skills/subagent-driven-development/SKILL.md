@@ -74,7 +74,7 @@ digraph process {
         "Dispatch implementer subagent (./implementer-prompt.md)" [shape=box];
         "Implementer asks questions?" [shape=diamond];
         "Answer questions, provide context" [shape=box];
-        "Implementer implements, tests, commits, self-reviews" [shape=box];
+        "Implementer implements, tests, leaves changes in working tree (no auto-commit), self-reviews" [shape=box];
         "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" [shape=box];
         "Spec [PASS] and quality approved?" [shape=diamond];
         "Fix loop: read references/fix-loop.md before every round" [shape=box];
@@ -84,15 +84,15 @@ digraph process {
     "Setup: worktree, ledger check, read plan, pre-flight review" [shape=box];
     "More tasks remain?" [shape=diamond];
     "Final review and finish: read references/final-review.md" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
+    "Final review clean: present diff & suggested commit to human; delete workspace" [shape=box];
     "Use finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
     "Setup: worktree, ledger check, read plan, pre-flight review" -> "Dispatch implementer subagent (./implementer-prompt.md)";
     "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer asks questions?";
     "Implementer asks questions?" -> "Answer questions, provide context" [label="yes"];
-    "Answer questions, provide context" -> "Implementer implements, tests, commits, self-reviews";
-    "Implementer asks questions?" -> "Implementer implements, tests, commits, self-reviews" [label="no"];
-    "Implementer implements, tests, commits, self-reviews" -> "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)";
+    "Answer questions, provide context" -> "Implementer implements, tests, leaves changes in working tree (no auto-commit), self-reviews";
+    "Implementer asks questions?" -> "Implementer implements, tests, leaves changes in working tree (no auto-commit), self-reviews" [label="no"];
+    "Implementer implements, tests, leaves changes in working tree (no auto-commit), self-reviews" -> "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)";
     "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" -> "Spec [PASS] and quality approved?";
     "Spec [PASS] and quality approved?" -> "Append completion to ledger, mark todo complete" [label="yes"];
     "Spec [PASS] and quality approved?" -> "Fix loop: read references/fix-loop.md before every round" [label="no"];
@@ -100,8 +100,8 @@ digraph process {
     "Append completion to ledger, mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "Dispatch implementer subagent (./implementer-prompt.md)" [label="yes"];
     "More tasks remain?" -> "Final review and finish: read references/final-review.md" [label="no"];
-    "Final review and finish: read references/final-review.md" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use finishing-a-development-branch";
+    "Final review and finish: read references/final-review.md" -> "Final review clean: present diff & suggested commit to human; delete workspace";
+    "Final review clean: present diff & suggested commit to human; delete workspace" -> "Use finishing-a-development-branch";
 }
 ```
 
@@ -128,11 +128,12 @@ a ledger file, not only in todos.
   else: it says whose ledger it is and where to resume.
 - Create the ledger with its identity as the first line:
   `# SDD ledger — plan: <plan file path>`.
-- The ledger is your recovery map: the commits it names exist in git even
-  when your context no longer remembers creating them. After compaction,
-  trust the ledger and `git log` over your own recollection.
-- `git clean -fdx` will destroy the workspace (it's git-ignored scratch); if
-  that happens, recover from `git log`.
+- The ledger is your recovery map: completed tasks and their working-tree
+  diffs (or manual human commits in `git log`) exist on disk even when your
+  context no longer remembers creating them. After compaction, trust the
+  ledger and `git status` / `git diff` over your own recollection.
+- `git clean -fdx` will destroy the workspace (it's git-ignored scratch), so
+  never run destructive cleanups on an active plan workspace.
 
 Read the plan once, note its context and Global Constraints, and create a
 todo per task. If the plan names a Spec, read that too: the spec is the
@@ -223,7 +224,8 @@ and fix-round diffs need it.
 - **Report file:** name the implementer's report file after the brief
   (brief `…/task-N-brief.md` → report `…/task-N-report.md`) and put it in
   the dispatch prompt. The implementer writes the full report there and
-  returns only status, commits, a one-line test summary, and concerns.
+  returns only status, changed files summary (never auto-commit), a one-line
+  test summary, and concerns.
 - A dispatch prompt describes one task, not the session's history. Do not
   paste accumulated prior-task summaries ("state after Tasks 1-3") into
   later dispatches — a real session's dispatch hit 42k chars of which 99%
@@ -247,7 +249,7 @@ Template: [implementer-prompt.md](implementer-prompt.md)
 
 Implementer subagents report one of four statuses. Handle each appropriately:
 
-**DONE:** Generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path, from the working tree you're executing in — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching the implementer — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
+**DONE:** Generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path, from the working tree you're executing in — it diffs uncommitted working-tree/staged changes + untracked files against `BASE` under Zero Auto-Commits, and also supports commit ranges if commits exist, printing the unique file path it wrote; `BASE` is the baseline commit you recorded before dispatching the implementer — never `HEAD~1`), then dispatch the task reviewer with the printed path.
 
 **Any other status** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): read
 [references/handling-reports.md](references/handling-reports.md) and follow
@@ -268,13 +270,13 @@ needed.
 - Hand the reviewer its diff as a file: run this skill's
   `bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path, from
   the working tree you're executing in, and pass the reviewer the file path
-  it prints (or, without bash: `git log --oneline`, `git diff --stat`,
-  and `git diff -U10` for the range, redirected to one uniquely named
-  file). The output never enters your own context, and the reviewer sees
-  the commit list, stat summary, and full diff with context in one Read
-  call. Use the BASE you recorded before dispatching the implementer —
-  never `HEAD~1`, which silently truncates multi-commit tasks. Never
-  dispatch a task reviewer without a diff file.
+  it prints (or, without bash: `git status --short`, `git diff --stat BASE`,
+  and `git diff -U10 BASE` — plus untracked file diffs — redirected to one
+  uniquely named file). The output never enters your own context, and the
+  reviewer sees the commit status, stat summary, and full working-tree/commit
+  diff with context in one Read call. Use the `BASE` you recorded before
+  dispatching the implementer — never `HEAD~1`. Never dispatch a task reviewer
+  without a diff file.
 - **Reviewer inputs:** the task reviewer gets three paths — the same brief
   file, the report file, and the review package — plus the global
   constraints that bind the task.
@@ -317,8 +319,8 @@ When the review comes back clean — or every open finding is parked with a
 ruling at the cap — append the completion line to the ledger in the same
 message as your other bookkeeping:
 
-- `Task <N>: complete (commits <base7>..<head7>, review clean)`
-- `Task <N>: complete (commits <base7>..<head7>, <K> parked)` after a
+- `Task <N>: complete (working tree vs <base7> [or commits <base7>..<head7>], review clean)`
+- `Task <N>: complete (working tree vs <base7> [or commits <base7>..<head7>], <K> parked)` after a
   tripped breaker
 
 Then mark the todo complete and move on. Never move to the next task while

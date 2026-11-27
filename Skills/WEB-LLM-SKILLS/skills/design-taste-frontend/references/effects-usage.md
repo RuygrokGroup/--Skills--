@@ -1,7 +1,7 @@
 # Effects usage
 
 Rules for visual effects, budgets, and placement across trade archetypes. An effect encompasses anything a shader,
-canvas, WebGL context, or complex visual treatment creates: subtle background washes, creative components (`effects-creative.md`), 3D product renders, and interactive sections. `cards.md` governs card details; `motion.md` governs timing.
+canvas, WebGL context, or complex visual treatment creates: subtle background washes, interactive visual components, 3D product renders, and interactive sections. `cards.md` governs card details; `motion.md` governs timing.
 
 ## The Gate (House Rule 8: Trade-Calibrated Visual Budgeting)
 
@@ -38,12 +38,14 @@ Allowed:
 - **Context Limit:** At most 4 live WebGL contexts simultaneously (DevTools audit will flag performance degradation above 4).
 - **Graceful Degradation:** Every live effect must render an immediate still poster on load, hold still under `prefers-reduced-motion`, and degrade gracefully to a clean SVG/static visual if WebGL is unavailable or on small mobile devices (<640px).
 - **Resolution Cap:** Render at 1 sample per CSS pixel or less (0.75 when large), capped at ~1.5 megapixels regardless of device pixel ratio. Particle counts and ray marching should run at half resolution and <=30fps.
-- **Automatic Pause:** Off-screen canvases and background tabs must pause their animation loop (`requestAnimationFrame` gated via `IntersectionObserver`).
+- **Automatic Pause & WCAG 2.2.2 Control:** Off-screen canvases and background tabs must pause their animation loop (`requestAnimationFrame` gated via `IntersectionObserver`). Any autonomous loop or moving visual running longer than **5 seconds** must include a visible, accessible circular pause/play toggle button in a non-occluding corner (never overlapping copy or clipped UI). Hide the pause control and hold a still frame under `prefers-reduced-motion`.
 
-## Placement Standards
+## Placement & Component Craft Standards
 
-- **The Effect:** Placed strictly in the hero or inside a single dedicated visual container (`[data-visual]`) under a section heading.
-- **Card Panels:** Feature cards remain legible on flat `--surface` or subtle `--g-alt` fills. UI fragments and product diffs sit on solid containers, never on vibrating animated grounds.
+- **The Effect:** Placed strictly in the hero or inside a single dedicated visual showcase frame under a section heading.
+- **Card Panels & Realistic Product UI:** Feature cards remain legible on flat `--surface` fills. Feature card inset panels must show **realistic, domain-authentic product UI** with real labels, states, and data (e.g., an actual code diff, invoice, payout list, or booking flow)—never empty placeholder frames or centered floating toy dialogs.
+- **Restraint on Micro-Surfaces:** Never apply shiny, glass, silk, metallic, or moving textures inside small UI pills, chips, badges, or chart bars. Keep micro-surfaces crisp, flat, or low-contrast using solid tokens (`--surface` / `--accent`).
+- **Authentic Maps vs. Fake Contours:** For visit or contact sections where the brief provides a street address, render genuine **OpenStreetMap** vector/SVG street, water, and park data (static, never animated on non-tech pages, with attribution in the footer credits line) or show a real exterior photograph of the location. Never use abstract contour lines or dot patterns to fake a map.
 - **Contrast:** Every piece of text must maintain >= 7:1 contrast against its background (headings >= 4.5:1).
 
 ## Strict Invariants ("Never")

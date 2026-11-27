@@ -8,8 +8,9 @@ description: >-
   Trigger ONLY for frontend web design, landing pages, web applications (React, Next.js, HTML), UI styling,
   and layout verification. DO NOT trigger for backend APIs, database schemas,
   DevOps/CI pipelines, or video editing.
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: user-workflow
   origin: taste-skill-main (Leonxlnx)
 ---
 
@@ -43,8 +44,8 @@ These nine rules take precedence over everything else in this skill:
 
 1. **No Captions or Descriptions Under Visuals:** Never place an explanatory caption or apology note under any photograph, render, or visual. Photo credits go into a single discreet footer line if legally required.
 2. **Every Visual Draws:** Every visual must render fully at `1440`, `1024`, `768`, and `390` viewport widths—never an empty canvas or broken placeholder.
-3. **One Section Per Screen:** At desktop (`1440x900`), the hero stands alone on the first screen. Every subsequent section is exactly one or two screens tall (`--h: 1` or `2`). No secondary section heading may peek over the fold.
-4. **Equal Left and Right Content Edges:** All content blocks anchor strictly to container `.wrap` boundary lines or the grid columns. Sideways horizontal scrolling or asymmetrical margins are strict failures.
+3. **One Section Per Screen:** At desktop (`1440x900`), the hero stands alone on the first screen. Every subsequent section is exactly one or two viewport screens tall (`100svh` or `200svh`). No secondary section heading may peek over the fold.
+4. **Equal Left and Right Content Edges:** All content blocks anchor strictly to symmetric page container boundaries (`max-w-[1440px] px-8 mx-auto`, or `1280px` / `1200px` content columns) or the 12-column grid lines. Sideways horizontal scrolling or asymmetrical margins are strict failures.
 5. **Quiet Micro-Interactions & Motion Discipline:**
    - Linked cards lift 2px, photos zoom 1.02–1.03 within their frames, buttons step on hover and press on click (`transform: scale(0.97)` on `:active`), underlines draw smoothly.
    - **The Raycast Principle:** Never animate keyboard shortcuts or command palettes (`animation: none`).
@@ -64,7 +65,7 @@ Before drafting code or markup, classify the project into one of 6 archetypes:
 
 | Trade Archetype | Page Type | Site Kind | Key Characteristics & Allowed Visuals |
 | :--- | :--- | :--- | :--- |
-| **Software** | `software` | `software` | SaaS, AI, dev tools, fintech. Product UI leads at true size in `app-frame`. Card fragments, subtle architecture diagrams, real tool icons. |
+| **Software** | `software` | `software` | SaaS, AI, dev tools, fintech. Product UI leads at true size in a full-width two-pane application showcase window. Card fragments, subtle architecture diagrams, real tool icons. |
 | **Gaming** | `software` | `gaming` | Game launches, game studios. Title in `<h1>`, full-bleed world key art, dark aesthetic. |
 | **Tech Hardware** | `product` | `tech` | Robots, drones, specialized hardware devices. Real hardware photos or 3D cutaways/renders (if requested). Bench diagrams and component closeups. |
 | **Physical Product** | `product` | `other` | Consumer goods, furniture, apparel. Product whole in 3 sections maximum; new angles each screen. Clean flat grounds, swatches. |
@@ -86,7 +87,7 @@ Design variables and typography pairings are defined in `library/palettes.json` 
 ## 5. Deterministic 6-Step Execution Protocol
 
 ### Step 0: Stack & Project Setup
-- **Static Site:** Structure layout with semantic `<header>`, `<main>`, `<section>`, and `<footer>` elements wrapped in `.wrap` boundaries.
+- **Static Site:** Structure layout with semantic `<header>`, `<main>`, `<section>`, and `<footer>` elements sharing one symmetric page container boundary (`max-w-[1440px] px-8 mx-auto`).
 - **Next.js / React Project:** Configure tokens in `app/globals.css` or Tailwind `@theme`, mapping CSS variables to background, surface, text, and border utilities.
 
 ### Step 1: Draft Anti-Slop Copy First
@@ -97,13 +98,13 @@ Write all copy prior to assembling components. Enforce [copy.md](references/copy
 - Zero empty marketing filler ("seamless", "revolutionize", "elevate", "cutting-edge").
 
 ### Step 2: Plan Viewports Screen by Screen
-Define the layout as distinct 1440x900 screens (`--h: 1` or `--h: 2`). Never allow ambiguous in-between heights that cause awkward cutoffs on load.
+Define the layout as distinct 1440x900 screens (each section one or two viewport screens tall, `100svh` or `200svh`). Never allow ambiguous in-between heights that cause awkward cutoffs on load.
 
 ### Step 3: Select Calibrated Palette & Fonts
 Select typography and color tokens from `library/type.json` and `library/palettes.json` matching the trade archetype.
 
 ### Step 4: Build Component by Component
-- Apply structured layout with `.wrap` boundaries (`max-w-[1440px] px-8 mx-auto`).
+- Apply one unified page container (`max-w-[1440px] px-8 mx-auto`, 12-column grid with `24px` gutters) across header, sections, and footer.
 - Build sections inside `<main>` with consistent container padding.
 - Embed authentic UI representations with real data rather than lorem ipsum.
 - Use official SVG brand icons for integrations.
@@ -182,4 +183,4 @@ All reference files reside in `skills/design-taste-frontend/references/`:
 - **Anti-Slop Copywriting:** [copy.md](references/copy.md), [copy-voice.md](references/copy-voice.md), [copy-tells.md](references/copy-tells.md), [copy-moves.md](references/copy-moves.md), [copy-registers.md](references/copy-registers.md)
 - **Motion & Micro-Interactions:** [motion.md](references/motion.md)
 - **Visuals, Photos & Icons:** [photos.md](references/photos.md), [icons.md](references/icons.md), [diagrams.md](references/diagrams.md)
-- **Effects & Performance:** [effects-usage.md](references/effects-usage.md), [effects-creative.md](references/effects-creative.md), [perf.md](references/perf.md)
+- **Effects & Performance:** [effects-usage.md](references/effects-usage.md), [perf.md](references/perf.md)

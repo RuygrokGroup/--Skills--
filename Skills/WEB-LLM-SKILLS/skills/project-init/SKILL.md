@@ -36,10 +36,11 @@ Present only the relevant subset from `skills/`:
 | Detected Signal | Recommended Canonical Skills |
 | :--- | :--- |
 | **Any Repository (Universal Core)** | `coding-standards`, `writing-plans`, `tdd-workflow`, `verification-loop`, `code-review`, `security-review` |
-| **Frontend / Web UI** | `frontend-architecture`, `responsive-design-system`, `design-taste-frontend`, `website-seo-system`, `e2e-testing` |
+| **Frontend / Web UI** | `frontend-architecture`, `responsive-design-system`, `design-taste-frontend` *(user workflow)*, `website-seo-system`, `e2e-testing` |
 | **Backend Services & REST APIs** | `backend-patterns`, `api-design`, `docs-lookup` |
 | **Relational Databases & SQL** | `database-patterns`, `docs-lookup` |
-| **MCP Servers / Office Docs** | `mcp-builder`, `docx`, `xlsx`, `pptx`, `pdf` |
+| **MCP Servers** | `mcp-builder` |
+| **Office Docs & PDF (Standalone Collection)** | `docx`, `xlsx`, `pptx`, `pdf` (reside in `TOOLING-LLM-SKILLS/skills/`, not `WEB-LLM-SKILLS/skills/`) |
 
 ---
 
