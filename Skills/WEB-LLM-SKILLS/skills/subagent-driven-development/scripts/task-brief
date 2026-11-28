@@ -101,6 +101,7 @@ if [ "$rc" -ne 0 ]; then
 fi
 
 if [ ! -s "$out" ]; then
+  rm -f "$out"
   echo "task ${n} not found in ${plan} (no heading matching 'Task ${n}')" >&2
   exit 3
 fi

@@ -12,5 +12,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### Third-Party Notices & Attribution
 
-- **Apache License, Version 2.0:** Components under `skills/skill-creator`, `skills/mcp-builder`, and `skills/theme-factory` include tools, templates, and reference materials derived from Anthropic's official skills repository, licensed under the Apache License, Version 2.0. Individual licenses are preserved in respective skill directories (`LICENSE.txt`).
+- **Apache License, Version 2.0:** Components under `skills/theme-factory` include templates and reference materials derived from Anthropic's official skills repository, licensed under the Apache License, Version 2.0. Individual license terms are preserved in the skill directory (`LICENSE.txt`).
 - **Creative Commons Attribution 4.0 International (CC-BY-4.0):** `skills/unslop` is adapted from Damir Sokolovsky's `unslop` specification, licensed under CC-BY-4.0 (attribution preserved in `skills/unslop/SKILL.md`).

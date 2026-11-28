@@ -157,6 +157,14 @@ if is_windows_like_shell; then
 fi
 
 # Run server in foreground (honoring README Rule 0: zero background daemons)
+cleanup() {
+  if [[ -n "${SERVER_PID:-}" ]] && kill -0 "$SERVER_PID" 2>/dev/null; then
+    kill "$SERVER_PID" 2>/dev/null || true
+  fi
+  rm -f "$PID_FILE"
+}
+trap cleanup INT TERM EXIT
+
 env BRAINSTORM_DIR="$SESSION_DIR" BRAINSTORM_HOST="$BIND_HOST" BRAINSTORM_URL_HOST="$URL_HOST" BRAINSTORM_OWNER_PID="$OWNER_PID" node server.cjs "--brainstorm-server-id=$SERVER_ID" &
 SERVER_PID=$!
 echo "$SERVER_PID" > "$PID_FILE"

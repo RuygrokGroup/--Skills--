@@ -77,7 +77,7 @@ Once on initial load, the hero settles smoothly and stops:
 - **Hover / Focus Restart:** hovering or focusing a static card inside a tech group can play its single demo cycle once while hovered; a paused loop stays paused. Never zoom, tilt, or pan the UI window frame itself.
 - **One Loop Per Card Group:** at most **one** feature card (or diagram) in a grid loops autonomously (`<= 1` active loop visible per screen below the hero); all sibling cards hold their completed state cleanly.
 - **Micro Life Signs (inside active tech visuals only):** crisp `1s` spinner (`12–16px` resolving to check), subtle `2.4s` live ring pulse around a still dot, `1s` hard-stepped input caret inside a field, or `0.6s` subtle audio/activity level bars. Never place unmotivated pulsing dots elsewhere or blinking cursors after headlines.
-- **Mobile & Reduced Motion:** on small screens (`< 640px`) and under `prefers-reduced-motion`, card loops (except an essential voice call visual if present) hold their crisp completed still state with pause buttons hidden.
+- **Mobile & Reduced Motion:** on small screens (`< 768px`) and under `prefers-reduced-motion`, card loops (except an essential voice call visual if present) hold their crisp completed still state with pause buttons hidden.
 
 ## Tech visual budget
 
@@ -93,7 +93,7 @@ Once on initial load, the hero settles smoothly and stops:
 
 ## Reduced motion, no script, phones
 
-Under `prefers-reduced-motion: reduce`, colors and hover states still respond, menus fade gently, presses shift tone rather than moving, tab/switch controls snap cleanly, underlines appear without travel, heroes stand settled immediately, all loops/effects/diagrams render their completed frame, and pause buttons stay hidden. On mobile (`< 640px`), heavy canvases degrade to static high-DPI posters with zero simulated pointer animations, while preserving the clean hero entrance.
+Under `prefers-reduced-motion: reduce`, colors and hover states still respond, menus fade gently, presses shift tone rather than moving, tab/switch controls snap cleanly, underlines appear without travel, heroes stand settled immediately, all loops/effects/diagrams render their completed frame, and pause buttons stay hidden. On mobile (`< 768px`), heavy canvases degrade to static high-DPI posters with zero simulated pointer animations, while preserving the clean hero entrance.
 
 ## Never
 

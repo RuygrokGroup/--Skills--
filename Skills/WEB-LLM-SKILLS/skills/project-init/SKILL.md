@@ -39,8 +39,6 @@ Present only the relevant subset from `skills/`:
 | **Frontend / Web UI** | `frontend-architecture`, `responsive-design-system`, `design-taste-frontend` *(user workflow)*, `website-seo-system`, `e2e-testing` |
 | **Backend Services & REST APIs** | `backend-patterns`, `api-design`, `docs-lookup` |
 | **Relational Databases & SQL** | `database-patterns`, `docs-lookup` |
-| **MCP Servers** | `mcp-builder` |
-| **Office Docs & PDF (Standalone Collection)** | `docx`, `xlsx`, `pptx`, `pdf` (reside in `TOOLING-LLM-SKILLS/skills/`, not `WEB-LLM-SKILLS/skills/`) |
 
 ---
 

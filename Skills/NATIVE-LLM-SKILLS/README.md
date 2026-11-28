@@ -9,9 +9,7 @@
 
 ## 1. Overview
 
-`NATIVE-LLM-SKILLS` is the dedicated repository for all native device, mobile, and client-side operating system engineering within **Ruygrok Group**. 
-
-It is completely decoupled from `WEB-LLM-SKILLS`, ensuring that device-specific rules, APIs, and patterns (touch targets, gesture handlers, native bridges, Apple Intelligence, Android lifecycle) never pollute web applications.
+`NATIVE-LLM-SKILLS` is a dedicated, standalone repository for all native device, mobile, and client-side operating system engineering within **Ruygrok Group**, keeping device-specific rules, APIs, and patterns (touch targets, gesture handlers, native bridges, Apple Intelligence, Android lifecycle) cleanly focused.
 
 ---
 
@@ -58,6 +56,4 @@ NATIVE-LLM-SKILLS/
 
 ## 4. Usage Instructions
 
-Open or upload this repository to your IDE or AI assistant workspace **only when working on native device or mobile applications**.
-
-For web applications, cloud APIs, and platform websites, open `WEB-LLM-SKILLS` instead.
+Open or upload this repository to your IDE or AI assistant workspace when working on native device or mobile applications.

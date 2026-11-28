@@ -68,7 +68,7 @@ Before defining tasks, inspect codebase conventions to mirror:
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **Execution:** Use `subagent-driven-development` (parallel/fresh-subagent per task) or `executing-plans` (single-session inline) to execute task-by-task. Track checkboxes (`- [ ]`).
+> **Execution:** Use `subagent-driven-development` (sequential fresh subagent per task on the shared working tree) or `executing-plans` (single-session inline) to execute task-by-task. Track checkboxes (`- [ ]`).
 
 **Goal:** [One sentence describing what this builds]
 **Architecture:** [2–3 sentences describing approach and boundaries]
@@ -103,7 +103,7 @@ Before defining tasks, inspect codebase conventions to mirror:
 | :--- | :---: | :--- |
 
 ## Recommended Implementation Mode
-- **Mode:** [Build (Single Agent Sequential) / Build in Parallel (MultiTask / Independent Subagents)]
+- **Mode:** [Build (Single Agent Sequential) / Subagent-Driven Sequential (Fresh Subagent Per Task) / Parallel (Isolated Git Worktrees Only)]
 - **Reasoning:** [Complexity, dependencies, file overlap justification]
 ```
 

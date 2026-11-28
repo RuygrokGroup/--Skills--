@@ -36,7 +36,7 @@ Build diagrams with inline SVG or styled DOM nodes with SVG connectors:
 
 - A diagram card's pulse is a gentle, restrained loop (single pulse of 2.5 to 4 s).
 - Below the hero, two loops never share a screen.
-- It pauses or holds still under `prefers-reduced-motion` and on small mobile viewports (<640px).
+- It pauses or holds still under `prefers-reduced-motion` and on small mobile viewports (<768px).
 - The accent color highlights the active flow or pulse head; lines remain subtle hairlines.
 - Never trigger motion on scroll; keep motion self-contained within the diagram panel.
 

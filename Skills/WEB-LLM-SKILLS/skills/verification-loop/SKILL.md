@@ -86,9 +86,10 @@ grep -rn "console.log" --include="*.ts" --include="*.tsx" src/ 2>/dev/null | hea
 
 ### Phase 6: Diff Review
 ```bash
-# Show what changed
-git diff --stat
-git diff HEAD~1 --name-only
+# Show what changed (working tree + staged + commits vs HEAD)
+git status --short
+git diff --stat HEAD
+git diff --name-only HEAD
 ```
 
 Review each changed file for:

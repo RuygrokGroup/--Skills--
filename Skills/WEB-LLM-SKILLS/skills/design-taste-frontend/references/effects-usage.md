@@ -36,7 +36,7 @@ Allowed:
 
 - **One Live Effect:** At most one live canvas effect on the entire page (in the hero or one featured visual frame). Never behind body copy, and never a full-page scroll canvas.
 - **Context Limit:** At most 4 live WebGL contexts simultaneously (DevTools audit will flag performance degradation above 4).
-- **Graceful Degradation:** Every live effect must render an immediate still poster on load, hold still under `prefers-reduced-motion`, and degrade gracefully to a clean SVG/static visual if WebGL is unavailable or on small mobile devices (<640px).
+- **Graceful Degradation:** Every live effect must render an immediate still poster on load, hold still under `prefers-reduced-motion`, and degrade gracefully to a clean SVG/static visual if WebGL is unavailable or on small mobile devices (<768px).
 - **Resolution Cap:** Render at 1 sample per CSS pixel or less (0.75 when large), capped at ~1.5 megapixels regardless of device pixel ratio. Particle counts and ray marching should run at half resolution and <=30fps.
 - **Automatic Pause & WCAG 2.2.2 Control:** Off-screen canvases and background tabs must pause their animation loop (`requestAnimationFrame` gated via `IntersectionObserver`). Any autonomous loop or moving visual running longer than **5 seconds** must include a visible, accessible circular pause/play toggle button in a non-occluding corner (never overlapping copy or clipped UI). Hide the pause control and hold a still frame under `prefers-reduced-motion`.
 

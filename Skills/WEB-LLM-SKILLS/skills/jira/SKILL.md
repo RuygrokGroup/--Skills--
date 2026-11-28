@@ -84,7 +84,7 @@ Recommended Next Steps:
 This command requires Jira credentials. Choose one:
 
 **Option A — MCP Server (recommended):**
-Add `jira` to your `mcpServers` config (see `skills/mcp-builder/references/mcp-servers.json` for the template).
+Configure your Jira MCP server in your AI client's `mcpServers` config.
 
 **Option B — Environment variables:**
 ```bash
@@ -106,6 +106,5 @@ After analyzing a ticket:
 
 ## Related
 
-- **MCP templates:** `skills/mcp-builder/references/mcp-servers.json`
 - **Planning & TDD:** `writing-plans`, `tdd-workflow`, `code-review`
 

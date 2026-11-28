@@ -14,7 +14,7 @@ The layout specification for every page (House Rules 3, 4, and 6). Symmetric out
 
 **Clean document shell.** `<body>` contains only the fixed `<header>`, `<main>`, `<footer class="closing">`, and on mobile `<nav class="actionbar">` (plus styles/scripts). Never inject newsletter popups, floating chat bubbles, help pills, back-to-top squares, award strips, or modal gates.
 
-**Section box geometry.** Top-level `<main> > section` elements and `<footer class="closing">` use exact viewport-screen heights: `height: 100svh` for single-screen sections and `height: 200svh` for two-screen sections (using `min-height` or responsive expansion under `1024px` where stacked content grows taller, and `100lvh` / `200lvh` under `640px` when mobile browser chrome shifts). Keep one shared inner page container (`max-w-[1280px]` inside symmetric `80px` gutters at `1440px`, or `1200px` on place pages) as the section's in-flow layout boundary (`z-index: 1`); full-bleed background layers sit behind it (`position: absolute; inset: 0; z-index: 0`). Never use `dvh` (causes scroll jitter), never create three-screen sections, and never size section heights dynamically in JavaScript.
+**Section box geometry.** Top-level `<main> > section` elements and `<footer class="closing">` use exact viewport-screen heights: `height: 100svh` for single-screen marketing sections and `height: 200svh` for two-screen sections (using `min-height` or responsive expansion under `1024px` where stacked content grows taller, and `100lvh` / `200lvh` under `768px` when mobile browser chrome shifts; interactive full-height SPA shells under `frontend-architecture` may use `100dvh` / `min-h-dvh`). Keep one shared inner page container (`max-w-[1280px]` inside symmetric `80px` gutters at `1440px`, or `1200px` on place pages) as the section's in-flow layout boundary (`z-index: 1`); full-bleed background layers sit behind it (`position: absolute; inset: 0; z-index: 0`). Never use `dvh` on multi-screen marketing bands (causes scroll jitter), never create three-screen sections, and never size section heights dynamically in JavaScript.
 
 **Content windows** (measured content height `c` from `<h2>` top to last content bottom; one `1440x900` screen holds up to `708px` inside `y = 120..828`):
 
@@ -29,13 +29,13 @@ The layout specification for every page (House Rules 3, 4, and 6). Symmetric out
 
 At `390x844` (`96px` top padding, `48px` bottom padding + mobile bar height): one screen fits `464px` to `700px - bar`; two screens fit `1,268px` to `1,544px - bar`. When stacking makes a section slightly too tall for one mobile screen, either expand cleanly to two mobile screens (`min-height: 200lvh` in a two-row grid) or trim verbose mobile copy/cards—never shrink fonts below `16px`.
 
-**Tablet (`640px` to `1023px`, verified at `768x1024`).** Stacked layouts grow taller than on desktop, so inspect tablet height explicitly rather than letting cards slice across fold edges:
+**Tablet (`768px` to `1023px`, verified at `768x1024`).** Stacked layouts grow taller than on desktop, so inspect tablet height explicitly rather than letting cards slice across fold edges:
 
 | Stacked content `c` at `768x1024` | Action |
 |---|---|
 | Up to `832px` | Keep at one tablet screen (`100svh`) |
 | `832px` to `1,130px` | Trim to fit one screen: reduce card panel height slightly at tablet, let split frames fill remaining height, or tighten optional third-line copy |
-| `1,130px` to `1,856px` | Explicitly allow two screens at tablet (`@media (min-width: 640px) and (max-width: 1023px)`) so no card row gets sliced mid-viewport |
+| `1,130px` to `1,856px` | Explicitly allow two screens at tablet (`@media (min-width: 768px) and (max-width: 1023px)`) so no card row gets sliced mid-viewport |
 
 Verify layout rhythm across `1440x900`, `1024x768`, `768x1024`, and `390x844` via native CDP inspection: confirm sections align cleanly to 1 or 2 screens without awkward fold cutoffs or cramped gutters (`48px` tablet side gutter works cleanly).
 
@@ -87,7 +87,7 @@ For hospitality and local brick-and-mortar businesses (cafés, bakeries, guestho
 
 - **`1440px`:** full-bleed `480px`-tall photograph (`y = 72..552`, focal subject centered in middle `640px`), `40px` gap below. Underneath on the `1200px` container: `<h1>` at `48/53px` on columns `1–6` (`max 3` lines); from the center split line (`x = 732`), sub-line at `20/30px` (what it is, where it is, today's hours, `<= 80` chars) and one `48px`-tall filled primary CTA `24px` underneath. Ends around `y = 760` (`<= 836`).
 - Bookshops/retail shops may optionally use a `1200x504px` letterboxed photo inside container lines (`24px` under header).
-- **`640–1023px`:** photo `<= 56vw` tall, words stacked below, ending `>= 24px` above bottom edge. **`390px`:** at least `390x292px` (or `4:5` portrait crop filling remaining screen height up to `390x488px` so the screen ends cleanly on the button), `24px` gap, `<h1>` at `32/37px` (`<= 3` lines), sub-line `18/28px`, one `342x48px` primary CTA.
+- **`768–1023px`:** photo `<= 56vw` tall, words stacked below, ending `>= 24px` above bottom edge. **`390px`:** at least `390x292px` (or `4:5` portrait crop filling remaining screen height up to `390x488px` so the screen ends cleanly on the button), `24px` gap, `<h1>` at `32/37px` (`<= 3` lines), sub-line `18/28px`, one `342x48px` primary CTA.
 - **Subject rule:** always a real daylight shot of the venue itself (room from the doorway, counter with espresso machine/oven, shopfront with real customers)—never moody coffee foam closeups or generic scenery. Put the visit/hours section on screen 2, never inside screen 1.
 
 ## 4. Equal edges and the 12-column grid
@@ -103,7 +103,7 @@ For hospitality and local brick-and-mortar businesses (cafés, bakeries, guestho
 - **Image framing:** either a `0..100vw` full-bleed background layer (`aria-hidden`) OR snapped cleanly to grid column widths (`628`, `410`, `302px`; place `588`, `384`, `282px`), sharing one aspect ratio per row (`4:5`, `4:3`, `3:2`, or `1:1`), and max `708px` tall outside the hero.
 - **Zero asymmetrical bleeds:** full-bleed images always span edge-to-edge (`100%` viewport); cropped product UI windows bleed strictly inside their framed container boundary, never protruding out to just one side of the viewport.
 - **Zero clipping or peeking:** no text ellipsis truncation, no vertical overlaps, no sideways scrollbars (`scrollWidth === clientWidth`) at `1440`, `1280`, `1024`, `768`, and `390px`.
-- **Responsive grid steps:** `1024–1279px` shifts 3-up UI panel cards (`span-4`) to 2-up (`2+1` or 2x2) so UI fragments never squish below readable widths; `640–1023px` stacks splits text-first and gives panel cards full width.
+- **Responsive grid steps:** `1024–1279px` shifts 3-up UI panel cards (`span-4`) to 2-up (`2+1` or 2x2) so UI fragments never squish below readable widths; `768–1023px` stacks splits text-first and gives panel cards full width.
 
 ## 5. Typography
 
@@ -113,12 +113,12 @@ For hospitality and local brick-and-mortar businesses (cafés, bakeries, guestho
 - **Type scale (`1440px / 390px`):**
   - Standard / Tech: `h1: 72 / 38px`, `h2: 48 / 30px`, `h3 & quotes: 28 / 24px`, `lead & card title: 20 / 18px`, `body: 16 / 26px` line-height, `small: 14px`, `labels: 13px / 500` sentence case, `stat: 38 / 28px` (strictly smaller than `h2`).
   - Place (Hospitality / Local): `h1: 48/53px` (`32/37px` mobile), `h2: 32/40px` (`24/30px` mobile), `room/offer names: 20/28px` (`18/26px`), `sub-line: 20/30px` (`18/28px`), `body: 16/26px`, `small: 14/20px`, `labels: 13/16px`.
-  - Maintain `>= 1.3x` scale step between heading levels on desktop (`>= 1.2x` mobile), minimum `13px` everywhere, and `<= 62ch` line width.
+  - Maintain `>= 1.3x` scale step between heading levels on desktop (`>= 1.2x` mobile), `13px` labels (`11px` absolute floor strictly for non-interactive compact badges/UI metadata), and `<= 62ch` line width.
 - Never style non-heading body text at `>= 40px` outside an intentional oversized hero wordmark/footer display brand mark.
 
 ## 6. Native CDP Visual Verification Checklist
 
-When performing visual verification (`SKILL.md` Step 5) via Chrome DevTools MCP or Playwright at `1440x900`, `1024x768`, `768x1024`, and `390x844`, assert and visually inspect every invariant below:
+When performing visual verification (`SKILL.md` Step 5) via the environment's prebuilt CDP instance at `1440x900`, `1024x768`, `768x1024`, and `390x844`, assert and visually inspect every invariant below:
 
 | Audit Check | Failure Condition |
 |---|---|

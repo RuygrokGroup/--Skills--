@@ -135,6 +135,13 @@ else
     echo
     echo "## Files changed (tracked/staged vs ${base7})"
     git -C "$repo" diff --stat "$base_sha"
+    staged_diff_needed=false
+    if ! git -C "$repo" diff --quiet -- 2>/dev/null && ! git -C "$repo" diff --cached --quiet "$base_sha" -- 2>/dev/null; then
+      staged_diff_needed=true
+      echo
+      echo "## Files changed (staged index vs ${base7} — differs from working tree)"
+      git -C "$repo" diff --cached --stat "$base_sha"
+    fi
     if [ "$has_untracked" = true ]; then
       echo
       echo "## Untracked files"
@@ -143,6 +150,11 @@ else
     echo
     echo "## Diff (tracked/staged vs ${base7})"
     git -C "$repo" diff -U10 "$base_sha"
+    if [ "$staged_diff_needed" = true ]; then
+      echo
+      echo "## Diff (staged index vs ${base7} — differs from working tree)"
+      git -C "$repo" diff --cached -U10 "$base_sha"
+    fi
     if [ "$has_untracked" = true ]; then
       echo
       echo "## Untracked file diffs"

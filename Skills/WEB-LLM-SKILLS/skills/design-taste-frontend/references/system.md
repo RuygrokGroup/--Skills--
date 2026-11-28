@@ -12,7 +12,7 @@ One cohesive design system for the whole page. Use one set of design tokens (`--
 
 ## Rhythm Dimensions
 
-Standard layout spacing across desktop (`>= 1024px`) and mobile (`< 640px`):
+Standard layout spacing across desktop (`>= 1024px`) and mobile (`< 768px`):
 
 | Dimension | Desktop / Mobile | Use |
 |---|---|---|
@@ -22,9 +22,9 @@ Standard layout spacing across desktop (`>= 1024px`) and mobile (`< 640px`):
 | Container side gutter | `80px` / `24px` (`120px` on place sites `>= 1024px`) | Symmetric page container (`1280px` content max, `1200px` on place pages) |
 | Hero top-to-copy gap | `48px` / `40px` (`40px` / `24px` below place photo) | Breathing room between header/photo and hero text |
 | Hero bottom padding | `64px` / `24px` (+ mobile bar) | Guarantees hero CTA sits cleanly above the fold |
-| Mobile bottom action bar | `64px + env(safe-area-inset-bottom)` (under `640px`) | Fixed footer bar when active; never obscures labels or links |
+| Mobile bottom action bar | `64px + env(safe-area-inset-bottom)` (under `768px`) | Fixed footer bar when active; never obscures labels or links |
 
-**Grid:** 12 columns with a `24px` gutter (`12px` under `640px`); exact column coordinates are in `layout-v4.md` section 4. A tight photograph wall may use its own grid (`0px` or `2px` gap) while keeping the base layout grid untouched.
+**Grid:** 12 columns with a `24px` gutter (`12px` under `768px`); exact column coordinates are in `layout-v4.md` section 4. A tight photograph wall may use its own grid (`0px` or `2px` gap) while keeping the base layout grid untouched.
 
 ## Type
 
@@ -34,7 +34,7 @@ Select the typography pairing from `library/type.json` and apply a strict hierar
 - Body text (`sub-lines`, card descriptions, list items, FAQ answers) is `16px` or larger, line-height `1.5` to `1.8`, in `--ink` at `>= 7:1` contrast. `--muted` (`>= 4.5:1` contrast) is strictly for labels, dates, metadata, and a muted heading continuation (`<h2>Send invoices in minutes. <span class="muted">Clients pay by card.</span></h2>`). Large muted text (`24px+`) maintains at least `3:1` contrast. On place pages, all text stays `>= 4.5:1` (`>= 7:1` on any brand-colored band). Never use `14px` paragraphs or `15px` grey card copy.
 - Keep at most one quieter small-text tier in the hero (a muted fact line or a subtle eyebrow pill above `<h1>`).
 - Highlight by ink contrast, never marker-style highlights or colored text badges; accent-colored words appear at most once per page (never on place pages).
-- Use sentence case everywhere; labels at `13px` weight `500` (never all-caps tracked eyebrows or small caps); italics only for quotes, attributions, and contact notes. Use curly quotes, non-breaking spaces before units (never break `"250"` from `"W"`), and cap prose lines at `62ch`. Nothing on the page is smaller than `13px` (notes, legal row, dropdown headings, or UI diagram text).
+- Use sentence case everywhere; labels at `13px` weight `500` (never all-caps tracked eyebrows or small caps); italics only for quotes, attributions, and contact notes. Use curly quotes, non-breaking spaces before units (never break `"250"` from `"W"`), and cap prose lines at `62ch`. Keep page labels/notes at `13px+` (never render any compact read-only micro-badge/UI preview below the `11px` absolute floor).
 - Keep one consistent size per element role across the page. A stat figure never outgrows `<h2>` or `<h1>`, even at `390px`. Every visible word is live DOM text, never baked into an image, and text never shrinks automatically to cram a box.
 
 ## Colour
@@ -59,8 +59,8 @@ Select the typography pairing from `library/type.json` and apply a strict hierar
 - Pick one navigation layout suited to the client (`sections.md`): standard bar with mega-menu or product cards, centered links (`nav-centre`), or split left-links / centered-brand / right-action (`nav-split` for hospitality/place sites).
 - **Logo:** client's official SVG, or a minimal geometric SVG mark beside the brand name at `20px` in the display font. Repeat the exact lockup in the footer.
 - **Links:** four to six plain one-word nouns (`Menu`, `Rooms`, `Workshop`, `Visit`, `About`) at `15px` weight `500` that never wrap, each pointing to an on-page `#id` or existing route; at most one secondary text link when genuinely supported (e.g., `Sign in` for an app with accounts, `Gift cards` for a shop), plus the primary CTA button. Dropdown panels open cleanly after `150ms` hover intent (flat solid surface with `1px` border—no drop shadows on product/service/place pages); clicking the parent word navigates directly to its section. Mark the active page with `aria-current="page"` and a crisp `2px` underline bar.
-- **Tablet (`640px–1023px`):** retain the primary CTA button beside a `44x44px` menu toggle button (styled like the secondary button), never collapsing to logo + hamburger alone.
-- **Mobile (`< 640px`):** the menu toggle opens a full-screen navigation sheet (`56px` tap rows, closing on any link tap; place sites append the street address and weekly hours at the bottom). Include a fixed bottom action bar (`nav.actionbar`, required on place pages, optional elsewhere) on `--bg` with a `1px` top hairline holding one full-width (`342x48px`) primary button or two equal `48px` buttons. Keep it hidden on initial load until the hero's primary button scrolls out of view, and hide it whenever an equivalent primary CTA (or footer directions link) is visible on screen so duplicate primary actions never appear simultaneously. Mark hidden bars `inert` so focus never enters off-screen controls.
+- **Tablet (`768px–1023px`):** retain the primary CTA button beside a `44x44px` menu toggle button (styled like the secondary button), never collapsing to logo + hamburger alone.
+- **Mobile (`< 768px`):** the menu toggle opens a full-screen navigation sheet (`56px` tap rows, closing on any link tap; place sites append the street address and weekly hours at the bottom). Include a fixed bottom action bar (`nav.actionbar`, required on place pages, optional elsewhere) on `--bg` with a `1px` top hairline holding one full-width (`342x48px`) primary button or two equal `48px` buttons. Keep it hidden on initial load until the hero's primary button scrolls out of view, and hide it whenever an equivalent primary CTA (or footer directions link) is visible on screen so duplicate primary actions never appear simultaneously. Mark hidden bars `inert` so focus never enters off-screen controls.
 
 ## Footer
 
@@ -79,7 +79,7 @@ The legal row contains: brand copyright with current year, `Privacy`, `Terms` (`
 Use one consistent form pattern for booking, enquiry, callback, and newsletter requests. If the brief specifies an external booking system URL, link directly to it instead of building a form.
 
 - **Submission target:** wire to the client's endpoint if provided; otherwise set `action="mailto:hello@brand.example"` as an unsubmitted stand-in and list it in the handoff report for the client to wire up. Never use `action="#"`, empty `action`, or silent JavaScript `preventDefault()` stubs that fake success.
-- **Sizing:** inputs `48px` tall with `14px` visible labels and `16px` input text (prevents iOS Safari auto-zoom on mobile), `44x44px` minimum tap targets, max 6 fields, stacked single-column under `640px`.
+- **Sizing:** inputs `48px` tall with `14px` visible labels and `16px` input text (prevents iOS Safari auto-zoom on mobile), `44x44px` minimum tap targets, max 6 fields, stacked single-column under `768px`.
 - **Visible labels:** every control has an explicit `<label for="...">` positioned above it (`"Arrival"`, `"Guests"`). Never rely on `placeholder` or `aria-label` alone.
 - **Input semantics:** `type="email"` with `autocomplete="email"`, `type="tel"` only when collecting a phone number, `autocomplete="name"`, `inputmode="numeric"` for guest counts, and text inputs (rather than browser-localized `type="date"`) on non-English pages. Never block paste or disable the submit button prematurely before click.
 - **Inline validation on submit:** validate on submit (never aggressively mid-typing). Mark invalid fields with `aria-invalid="true"`, bind a specific `.field__error` via `aria-describedby` explaining what to enter (`"Enter an email address with an @"`), focus the first invalid field, and announce the error count in the live status line.

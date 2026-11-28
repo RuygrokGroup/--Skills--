@@ -7,7 +7,7 @@ heading has its noun, buttons are a verb and an object, nothing is invented.
 
 ## The hero
 
-Professional heroes are short (2 to 9 words), one clause, never two adjectives stacked. On a tasteskill
+Professional heroes are short (2 to 9 words), one clause, never two adjectives stacked. On a brand
 page the h1 names the category, so the form is chosen among the ones that do:
 
 | Form | Example | When |

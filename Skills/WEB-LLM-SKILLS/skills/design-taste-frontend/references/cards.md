@@ -84,7 +84,7 @@ All timing constants (`2.5–4.0s` cycle, hover/focus replay, pause disc geometr
 - **Pick the most expressive card to loop** (e.g., an interactive slider preview, chat reply, or live voice orb); all other cards hold their completed state and play a single cycle only when hovered or keyboard-focused.
 - **WCAG 2.2.2 Pause Control:** mount a `32px` solid circular pause/play button on every loop running `> 5s`—positioned cleanly next to the card title in the text header (keeping `44px` clear right margin so it never overlaps cropped UI corners) or `12px` from bottom-right in standalone visual frames.
 - **Always start on completed data:** animate only the active incremental transition (streaming the final reply sentence, ticking an item, sliding a switch) over `<= 0.8s` at `>= 72%` ink contrast (`>= 4.5:1`), then hold the finished state rather than blanking the window. Keep clipped item labels hidden rather than half-sliced horizontally.
-- **Stop cleanly under `prefers-reduced-motion` and on mobile (`< 640px`):** hold completed frames still and hide pause discs; never trigger card loops from page scroll.
+- **Stop cleanly under `prefers-reduced-motion` and on mobile (`< 768px`):** hold completed frames still and hide pause discs; never trigger card loops from page scroll.
 
 ## Specialized card visuals
 

@@ -13,9 +13,9 @@ This directory houses the unified, specialized LLM skill collections for **Ruygr
 ```text
 Skills/
 ├── README.md                      <-- Root directory architecture and workspace routing
-├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [61 skills]
+├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [59 skills]
 ├── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
-└── TOOLING-LLM-SKILLS/            <-- Document & Office Tools (docx, pptx, xlsx, pdf, claude-api)
+└── TOOLING-LLM-SKILLS/            <-- Document, Office & MCP/Skill Tooling (docx, pptx, xlsx, pdf, claude-api, mcp-builder, skill-creator)
 ```
 
 ---
@@ -29,17 +29,16 @@ Skills/
 | **Frontend Technologies** | Next.js 15+ App Router, React 19, Tailwind CSS, TypeScript | Swift, SwiftUI, Kotlin, Jetpack Compose, React Native, Expo | N/A |
 | **Backend & Cloud** | NestJS on Fastify (AWS Lambda), Neon Postgres, Drizzle, Rust, Python, Go | Local SQLite, Cloudflare R2 Presigned URLs, On-Device AI models | Python OpenXML, defusedxml, PyPDF2/pdfplumber, Anthropic SDK |
 | **Design Standards** | 1440x900 viewport math, trade palettes, 4px scale, Core Web Vitals | Platform Human Interface Guidelines (HIG), Material 3 | ECMA-376 / ISO-IEC 29500-4 schemas, corporate templates |
-| **Status** | **Curated Production Core** (61 skills) | **Device Staging & Skill Home** | **Deduplicated Tooling Suite** (5 skills, shared validator) |
+| **Status** | **Curated Production Core** (59 skills) | **Device Staging & Skill Home** | **Standalone Tooling Suite** (7 skills) |
 
 ---
 
 ## 3. Strict Operating Invariant (Workspace Usage)
 
 > [!IMPORTANT]
-> **Strict Isolation Law:**
+> **Strict Isolation Law (100% Separate Libraries):**
+> `WEB-LLM-SKILLS`, `NATIVE-LLM-SKILLS`, and `TOOLING-LLM-SKILLS` are **100% independent, unrelated libraries** with zero shared dependencies, zero shared tooling, and zero cross-references inside any library.
 > Load **only the single relevant collection** in your IDE or AI coding environment depending on your active task:
 > - Work on webapps, websites, cloud APIs, and full-stack software: open `WEB-LLM-SKILLS`.
 > - Work on mobile and native device apps: open `NATIVE-LLM-SKILLS`.
-> - Work on document generation, spreadsheet formulas, slide decks, PDFs, or Anthropic SDK: reference `TOOLING-LLM-SKILLS`.
->
-> All repositories are self-contained and share **zero cross-repo dependencies or parent imports**, guaranteeing zero rule collisions and maximum reasoning precision.
+> - Work on document generation, spreadsheet formulas, slide decks, PDFs, or Anthropic SDK/MCP tooling: reference `TOOLING-LLM-SKILLS`.

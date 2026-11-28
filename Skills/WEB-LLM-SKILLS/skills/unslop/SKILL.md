@@ -29,7 +29,7 @@ Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, 
 
 ## Execution Protocol
 
-1. **Inspect Visually:** Run or render the UI first. For a live URL or standalone HTML without source, capture with `node skills/unslop/scripts/snapshot.mjs <url> unslop/original.html [--dark|--light]`.
+1. **Inspect Visually (Throttled CDP):** Review the codebase or render locally first. Only spin up native Chrome DevTools (CDP) screenshots for a major redesign overhaul, when stuck on a stubborn visual layout defect, or when the user explicitly requests it—never on routine minor edits.
 2. **Audit Against AI Tells:** Record concrete issues via [references/signs.md](references/signs.md) (read [references/rtl.md](references/rtl.md) first for RTL locales — RTL rules win where different). Check visual craft against [references/refs.md](references/refs.md) and [references/visuals.md](references/visuals.md).
 3. **Scope the Intervention:**
    - **Heavy slop:** Run full Direction + 9 passes.

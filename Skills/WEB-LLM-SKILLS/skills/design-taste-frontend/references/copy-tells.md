@@ -79,7 +79,7 @@ These look like good copy, which is why they survive review.
 - **The origin template.** "In [year], [two first names] found [an old hardware store] and kept [one
   original detail]." Fix: the brief's real story; with none, no story section.
 - **Polished testimonials** [copy-quotes]. Always three, each a small story with a number and a
-  punchline. On a tasteskill page there are none unless the brief gives them, word for word.
+  punchline. On a brand page there are none unless the brief gives them, word for word.
 - **The default cast** [copy-cast, copy-cast-company]. People: Priya (Raman, Shah, Nair), Daniel or
   Amara Okafor, Marcus, Dana, Aisha, Lena M., Tomas, Nora, Maya, Mara and Theo, Isla, Ines, Jess, Sarah J.,
   Elara. Companies: Fieldnote, Kestrel, Halcyon, Brightloop, Acme, Northwind, Lumen, Nimbus, Apex, Zenith,

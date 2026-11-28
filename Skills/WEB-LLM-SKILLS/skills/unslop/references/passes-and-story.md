@@ -1,4 +1,4 @@
-# Unslop Detailed Passes, Visual Direction & Story Video
+# Unslop Detailed Passes & Visual Direction
 
 > **Attribution:** `unslop` was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) and is licensed under **CC BY 4.0**. Keep this attribution in any copy or adaptation. Incorporates design studio anti-template guardrails merged from `frontend-design`.
 
@@ -61,18 +61,3 @@ Approach every interface as a design studio giving the product a visual identity
 ### 9. Motion
 - Strip `animate-pulse`/`animate-ping` on static elements, breathing glows, shimmer headings, `transition-all`, bouncy springs, and `hover:scale` on cards.
 - Animate strictly `transform`, `opacity`, `color`, `background-color`, `border-color` (never `width`/`height`/`top`/`left`/margins). One easing curve, snappy hovers, micro-press (`scale`), max one calm load entrance.
-
----
-
-## Story Video Recording (`scripts/story.mjs`)
-
-Build `unslop-story/story.html` and render only when explicitly requested by the user:
-
-1. Keep base original styles untouched (step `0`); layer `.s1`, `.s2`, ... step classes changing CSS values (not DOM structure) so transitions morph smoothly (`unslop-steps` meta tag lists step titles).
-2. Fade hue gradients/glows cleanly on a separate opacity layer (`span.swap` max `8` per story; crossfade emoji-to-icon swaps without counting toward swap cap; `data-out` / `data-in` for appear/disappear beats).
-3. Tag `data-gap`, `data-radius`, and up to `5` `data-slop="..."` redline overlays; set `<meta name="unslop-frame" content="0 0 960">`.
-4. Render MP4 via:
-   ```bash
-   node skills/unslop/scripts/story.mjs unslop-story/story.html unslop-story.mp4 [--wide] [--play]
-   ```
-   Include small `unslop by @heydamir` attribution per CC-BY-4.0.

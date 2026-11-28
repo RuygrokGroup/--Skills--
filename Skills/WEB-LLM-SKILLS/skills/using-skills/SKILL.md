@@ -7,7 +7,7 @@ metadata:
 
 # Using Skills: Master AI Operating Directive
 
-You have access to a curated, stack-open pure-Markdown skill library in `skills/` covering **61** canonical engineering, design, verification, and workflow skills.
+You have access to a curated, stack-open pure-Markdown skill library in `skills/` covering **59** canonical engineering, design, verification, and workflow skills.
 
 ---
 
@@ -42,10 +42,10 @@ Load **only** the minimal skill set that directly matches the active task:
 
 ## 4. Canonical Development Lifecycle Routing
 
-1. **Discovery, Intent & Scoping:** `brainstorming`, `interview-me`, `idea-refine`, `spec-driven-development`, `spec-miner`, `source-driven-development`, `constraint-driven-development`
-2. **Architecture & Planning:** `architect`, `writing-plans`, `project-init`, `docs-lookup`
-3. **Execution Discipline:** `coding-standards`, `karpathy-guidelines` *(on-demand `user-workflow`)*, `tdd-workflow`, `executing-plans`, `subagent-driven-development`, `using-git-worktrees`, `autonomous-loops`
-4. **Debugging, Refactoring & Perf:** `systematic-debugging`, `surgical-patch`, `safe-refactor`, `build-error-resolver`, `performance-optimizer`, `deprecation-and-migration`
-5. **Review, Verification & Completion:** `verification-loop`, `code-review`, `receiving-code-review`, `output-evaluator`, `finishing-a-development-branch`, `create-pr`, `session-handoff`
-6. **Frontend, Design Systems & Accessibility:** `frontend-architecture`, `landing-page-design`, `design-taste-frontend` *(on-demand `user-workflow`)*, `unslop`, `responsive-design-system`, `website-seo-system`, `a11y-architect`, `break-ui`, `figma-designer`
-7. **Testing, AI Tooling, Docs & Comms:** `e2e-testing`, `code-explorer`, `docs-and-codemaps`, `mcp-builder`, `skill-creator`, `session-learning`, `harness-audit`, `opensource-manager`, `theme-factory`, `doc-coauthoring`, `internal-comms`, `marketing-campaign`, `jira`, `aside`, `discernment-nudge`, `token-compression`
+1. **Discovery, Intent & Scoping (`user-workflow` except `brainstorming`/`source-driven-development`):** `using-skills`, `brainstorming`, `interview-me` *(user-workflow)*, `idea-refine` *(user-workflow)*, `spec-driven-development` *(user-workflow)*, `spec-miner` *(user-workflow)*, `source-driven-development`, `constraint-driven-development` *(user-workflow)*
+2. **Architecture, APIs & Planning:** `architect`, `api-design` *(user-workflow)*, `backend-patterns` *(user-workflow)*, `database-patterns` *(user-workflow)*, `writing-plans` *(user-workflow)*, `project-init` *(user-workflow)*, `docs-lookup` *(user-workflow)*
+3. **Execution Discipline:** `coding-standards`, `karpathy-guidelines` *(user-workflow)*, `tdd-workflow`, `executing-plans` *(user-workflow)*, `subagent-driven-development` *(user-workflow)*, `using-git-worktrees` *(user-workflow)*, `autonomous-loops` *(user-workflow)*
+4. **Debugging, Refactoring & Perf:** `systematic-debugging`, `surgical-patch`, `safe-refactor`, `build-error-resolver` *(user-workflow)*, `performance-optimizer`, `deprecation-and-migration`
+5. **Review, Security & Completion:** `verification-loop`, `code-review`, `receiving-code-review`, `security-review`, `output-evaluator` *(user-workflow)*, `finishing-a-development-branch` *(user-workflow)*, `create-pr` *(user-workflow)*, `session-handoff` *(user-workflow)*
+6. **Frontend, Design Systems & Accessibility:** `frontend-architecture`, `landing-page-design`, `design-taste-frontend` *(user-workflow)*, `unslop`, `responsive-design-system`, `website-seo-system` *(user-workflow)*, `a11y-architect`, `break-ui` *(user-workflow)*, `figma-designer` *(user-workflow)*
+7. **Testing, Learning, Docs & Comms:** `e2e-testing` *(user-workflow)*, `code-explorer` *(user-workflow)*, `docs-and-codemaps` *(user-workflow)*, `session-learning` *(user-workflow)*, `harness-audit` *(user-workflow)*, `opensource-manager` *(user-workflow)*, `theme-factory` *(user-workflow)*, `doc-coauthoring` *(user-workflow)*, `internal-comms` *(user-workflow)*, `marketing-campaign` *(user-workflow)*, `jira` *(user-workflow)*, `aside` *(user-workflow)*, `discernment-nudge` *(user-workflow)*, `token-compression` *(user-workflow)*

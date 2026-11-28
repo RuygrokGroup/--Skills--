@@ -14,9 +14,9 @@ Modeled on the minimalist, single-directory architecture of [`obra/superpowers`]
 
 ```text
 WEB-LLM-SKILLS/
-├── README.md       # Master catalog (all 61 skills), usage guides & intake governance
+├── README.md       # Master catalog (all 59 skills), usage guides & intake governance
 ├── LICENSE         # MIT License (with third-party Apache-2.0 & CC-BY-4.0 notices)
-└── skills/         # Single source of truth for all capabilities (61 skills)
+└── skills/         # Single source of truth for all capabilities (59 skills)
     ├── using-skills/           # Master meta-skill (universal AI bootstrapper)
     ├── coding-standards/       # Universal language-agnostic engineering & quality floor guards
     ├── writing-plans/          # Unified gated planning & contract breakdown
@@ -42,7 +42,7 @@ WEB-LLM-SKILLS/
 
 ---
 
-## Master Skills Directory (61 Canonical Skills)
+## Master Skills Directory (59 Canonical Skills)
 
 ### 1. Meta, Discovery & Planning (9)
 * **[using-skills](skills/using-skills/SKILL.md)** `[Proactive Standard]` — Master governance directive (domain-scoped selective loading, trust boundary, mutually-exclusive SDLC routing).
@@ -53,7 +53,7 @@ WEB-LLM-SKILLS/
 * **[spec-driven-development](skills/spec-driven-development/SKILL.md)** `[User Workflow]` — Specification-first engineering with contract verification.
 * **[source-driven-development](skills/source-driven-development/SKILL.md)** `[Proactive Standard]` — Grounding architecture and implementation decisions strictly in verified sources and docs.
 * **[constraint-driven-development](skills/constraint-driven-development/SKILL.md)** `[User Workflow]` — Codifying project quality bars as measurable `CONSTRAINTS.md` contracts with de facto tooling.
-* **[subagent-driven-development](skills/subagent-driven-development/SKILL.md)** `[User Workflow]` — Parallel fresh subagents per plan task with two-stage spec & quality review.
+* **[subagent-driven-development](skills/subagent-driven-development/SKILL.md)** `[User Workflow]` — Sequential fresh subagents per plan task with two-stage spec & quality review.
 
 ### 2. Core Engineering Standards, Testing & Verification (8)
 * **[coding-standards](skills/coding-standards/SKILL.md)** `[Proactive Standard]` — Universal engineering invariants, Anti-Bar-Lowering Floor Guard, Anti-Sycophancy, security hygiene, and cross-stack examples.
@@ -104,9 +104,7 @@ WEB-LLM-SKILLS/
 * **[session-handoff](skills/session-handoff/SKILL.md)** `[User Workflow]` — Saving/resuming evidence-backed Markdown session handoffs and managing git checkpoints.
 * **[harness-audit](skills/harness-audit/SKILL.md)** `[User Workflow]` — Auditing agent harness setups across 7 reliability/context/security dimensions plus model-tier routing.
 
-### 7. Skills Engineering, Learning, Evaluation & Open Source (5)
-* **[mcp-builder](skills/mcp-builder/SKILL.md)** `[User Workflow]` — Designing, implementing, evaluating, and configuring Model Context Protocol servers (TS/Python + `references/mcp-servers.json`).
-* **[skill-creator](skills/skill-creator/SKILL.md)** `[User Workflow]` — Authoring, benchmarking, git-history extracting, auditing, and packaging high-leverage skills.
+### 7. Skills Learning, Evaluation & Open Source (3)
 * **[session-learning](skills/session-learning/SKILL.md)** `[User Workflow]` — Extracting, overlap-auditing, and formatting reusable session patterns & portable instincts.
 * **[output-evaluator](skills/output-evaluator/SKILL.md)** `[User Workflow]` — Scoring agent responses against a 5-axis rubric (accuracy, completeness, clarity, actionability, conciseness).
 * **[opensource-manager](skills/opensource-manager/SKILL.md)** `[User Workflow]` — Preparing private repositories for clean open-source release with secret sanitization and contributor docs.
@@ -144,5 +142,5 @@ This repository is licensed under the [MIT License](LICENSE).
 
 Individual skills include design heuristics, engineering protocols, and reference specifications inspired by or adapted under permissive open-source licenses:
 - **MIT License:** Skills derived from `obra/superpowers`, `taste-skill`, and community standards.
-- **Apache License 2.0:** Skills and utilities derived from Anthropic's official skills repository (`skill-creator`, `mcp-builder`, `theme-factory`).
+- **Apache License 2.0:** Skills and templates derived from Anthropic's official skills repository (`theme-factory`).
 - **CC-BY-4.0:** Open design-craft specifications and evaluation rubrics (including `unslop`).

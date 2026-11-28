@@ -88,6 +88,8 @@ is theirs.
 
 ## Step 5: Execute Choice
 
+**Preflight Guard (before Option 1 or Option 2):** Verify there are no uncommitted working-tree changes (`git status --porcelain`) and that the branch has commits ahead of `<base-branch>` (`git rev-list --count <base-branch>..HEAD`). If uncommitted work remains, list changed files + suggested commit message and pause for the human developer to commit manually before merging or pushing.
+
 ### Option 1: Merge Locally
 
 ```bash

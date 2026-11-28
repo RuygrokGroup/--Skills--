@@ -119,7 +119,7 @@ Select typography and color tokens from `library/type.json` and `library/palette
 > 2. You are stuck on a persistent layout defect and require visual ground truth.
 > 3. The user explicitly requests visual verification.
 
-When visual inspection is required, use the environment's prebuilt CDP instance (e.g., Chrome DevTools MCP, browser subagent, or Playwright):
+When visual inspection is required, use the environment's prebuilt CDP instance (e.g., Chrome DevTools MCP or browser subagent):
 
 1. **Serve the Preview:** Run the local dev server (e.g., `npm run dev` or local static server).
 2. **Navigate & Emulate Viewports:**
