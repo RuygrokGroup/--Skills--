@@ -21,165 +21,78 @@ Build the website or web application a world-class company would ship: plain cop
 
 ## 1. Triggering Guidelines & Context Boundaries
 
-### Positive Triggers (When to Use)
-- Building, designing, redesigning, restyling, polishing, or reviewing a marketing landing page, company website, SaaS platform, AI tool, developer tool, product storefront, cafe/hotel/studio showcase, or web application.
-- Implementing frontend UI as static HTML/CSS or within an existing **React, Next.js, Tailwind CSS, Vue, Svelte, or Astro** project.
-- A user reports that an interface looks "generic", "templated", "vibecoded", or "AI-made".
-- Selecting trade-calibrated color tokens and Google Fonts pairings (`library/palettes.json`, `library/type.json`).
-- Verifying responsive viewport geometry, alignment, and visual rhythm at `1440px`, `1024px`, `768px`, and `390px`.
-
-### Negative Triggers (When NOT to Use)
-- **Backend Architecture & APIs:** Do NOT trigger for backend controllers, serverless handlers, or REST/GraphQL endpoint logic (use `05-back--backend-service-patterns` or `05-back--rest-api-contracts`).
-- **Database Engineering:** Do NOT trigger for database schemas, ORM queries, migrations, or SQL optimization (use `05-back--relational-database-engineering`).
-- **DevOps, Cloud & CI/CD:** Do NOT trigger for container configs, GitHub Actions, or deployment pipelines (use `05-back--backend-service-patterns` or dedicated CI workflows).
-- **Video Editing & Media Direction:** Do NOT trigger for video production or audio editing.
-- **Micro-Redline Detail Fixes:** For quick surgical styling remediation without a full site build, consider `06-ui--ui-visual-polish`.
+- **Positive Triggers:** Full company websites, editorial brand experiences, storefront/hospitality/studio showcases, or complete site builds/redesigns in React, Next.js, Tailwind CSS, Vue, Svelte, Astro, or static HTML/CSS where visual craft looks generic or vibecoded.
+- **Negative Triggers:** Do NOT trigger for backend services/APIs (`05-back--backend-service-patterns`), DB schemas (`05-back--relational-database-engineering`), DevOps/CI, video/audio editing, SaaS app shells (`06-ui--webapp-frontend-architecture`), or minor surgical styling fixes (`06-ui--ui-visual-polish`).
 
 ---
 
 ## 2. The Nine House Rules
 
-These nine rules take precedence over everything else in this skill:
+These nine rules override everything else in this skill:
 
-1. **No Captions or Descriptions Under Visuals:** Never place an explanatory caption or apology note under any photograph, render, or visual. Photo credits go into a single discreet footer line if legally required.
-2. **Every Visual Draws:** Every visual must render fully at `1440`, `1024`, `768`, and `390` viewport widths—never an empty canvas or broken placeholder.
-3. **One Section Per Screen:** At desktop (`1440x900`), the hero stands alone on the first screen. Every subsequent section is exactly one or two viewport screens tall (`100svh` or `200svh`). No secondary section heading may peek over the fold.
-4. **Equal Left and Right Content Edges:** All content blocks anchor strictly to symmetric page container boundaries (`max-w-[1280px]` inside symmetric `80px` desktop gutters at `1440px`, or `max-w-[1200px]` on place pages; `24px` gutters on mobile) or the 12-column grid lines. Sideways horizontal scrolling or asymmetrical margins are strict failures.
-5. **Quiet Micro-Interactions & Motion Discipline:**
-   - Linked cards lift 2px, photos zoom 1.02–1.03 within their frames, buttons step on hover and press on click (`transform: scale(0.97)` on app/utility controls or `translateY(1px) scale(0.985)` on editorial CTAs), underlines draw smoothly.
-   - **The Raycast Principle:** Never animate keyboard shortcuts or command palettes (`animation: none`).
-   - **Physical Origin:** Tooltips, popovers, and floating menus scale from their trigger origin (`var(--transform-origin)`), entering from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
-   - **Stagger Restraint:** Stagger delays are 30–80ms non-uniform cascading; stagger is decorative and must never block user interaction.
-   - No gratuitous 3D tilting, carousel wheels, or auto-cycling timed tabs. Every hero enters once on load; scroll effects respect `prefers-reduced-motion` with instant fallbacks.
-6. **Real Photographs Over Stock:** Genuine photographs where they fit; licensed stand-in photographs when the client has none. Never use generic stock models passed off as real employees.
-7. **Authentic Product UI & Real Brand Icons:** Software and tech pages feature live, realistic UI fragments and crisp architecture diagrams. Brand icons use authentic, full-color SVGs—never hand-drawn lookalikes.
-8. **Trade-Calibrated Visual Budgeting:** Visual treatment matches domain reality. Tech and software pages feature crisp technical UI and subtle dark tones; cafes, bakeries, hotels, shops, and professional services receive natural lighting, rich typography, and authentic photography—zero gratuitous shaders.
-9. **Fictitious Address Privacy Guard:** Never invent real house numbers, postcodes, or real personal phone numbers. Use street and district only; sample contact addresses anchor to `.example` domains.
+1. **No Captions Under Visuals:** Never place explanatory captions or apologies under visuals; put legal credits in one discreet footer line.
+2. **Every Visual Draws:** Every visual renders completely at `1440`, `1024`, `768`, and `390`px—zero empty canvases or broken placeholders.
+3. **One Section Per Screen:** At `1440x900`, the hero stands alone on screen 1; each section fills `100svh` or `200svh` without heading peeks over the fold ([layout-v4.md](references/layout-v4.md)).
+4. **Equal Content Edges:** Anchor all blocks strictly to symmetric page container gutters (`max-w-[1280px]` inside `80px` desktop gutters / `max-w-[1200px]` for places; `24px` mobile gutters) with zero horizontal scroll.
+5. **Quiet Micro-Interactions:** Cards lift `2px`, photos zoom `1.02–1.03`, buttons press (`scale(0.97)` utility / `translateY(1px) scale(0.985)` CTA). **Raycast Principle:** zero animation on shortcuts/palettes (`animation: none`). Popovers scale from `--transform-origin` (`scale(0.95)`, never `scale(0)`), stagger `30–80ms`, respect `prefers-reduced-motion` ([motion.md](references/motion.md)).
+6. **Real Photographs Over Stock:** Authentic client or licensed stand-in photography only; never pose stock models as staff.
+7. **Authentic Product UI & Brand Icons:** Feature realistic live UI fragments and official full-color brand SVGs—no hand-drawn lookalikes.
+8. **Trade-Calibrated Visual Budgeting:** Match domain lighting and palette; keep WebGL/dark chrome for tech/software and natural flat grounds for cafes, clinics, and services.
+9. **Fictitious Address Privacy Guard:** Use street/district only (no real house numbers/postcodes/phones) and `.example` contact domains.
 
 ---
 
 ## 3. Industry & Trade Planning Archetypes
 
-Before drafting code or markup, classify the project into one of 6 archetypes:
+Classify the site before drafting markup:
 
-| Trade Archetype | Page Type | Site Kind | Key Characteristics & Allowed Visuals |
+| Trade Archetype | Page Type | Site Kind | Visual & Structural Direction |
 | :--- | :--- | :--- | :--- |
-| **Software** | `software` | `software` | SaaS, AI, dev tools, fintech. Product UI leads at true size in a full-width two-pane application showcase window. Card fragments, subtle architecture diagrams, real tool icons. |
-| **Gaming** | `software` | `gaming` | Game launches, game studios. Title in `<h1>`, full-bleed world key art, dark aesthetic. |
-| **Tech Hardware** | `product` | `tech` | Robots, drones, specialized hardware devices. Real hardware photos or 3D cutaways/renders (if requested). Bench diagrams and component closeups. |
-| **Physical Product** | `product` | `other` | Consumer goods, furniture, apparel. Product whole in 3 sections maximum; new angles each screen. Clean flat grounds, swatches. |
-| **Service** | `service` | `other` | Law firms, medical clinics, creative agencies. Human photography leads (staff, rooms, craftsmanship). Real partner logos, flat grounds. |
-| **Place** | `place` | `other` | Cafes, bakeries, restaurants, boutique hotels, shops. 12–20 photographs lead the page; visit block on screen 2; trade-matched palette; flat grounds. |
+| **Software** | `software` | `software` | SaaS, AI, dev tools, fintech: lead with true-size two-pane product UI, card fragments, clean architecture diagrams, real icons. |
+| **Gaming** | `software` | `gaming` | Studios/launches: title in `<h1>`, full-bleed world key art, dark palette. |
+| **Tech Hardware** | `product` | `tech` | Robotics/devices: real hardware photos or cutaways, bench diagrams, closeups. |
+| **Physical Product** | `product` | `other` | Consumer goods/apparel: product whole in <=3 sections, varied angles, flat grounds. |
+| **Service** | `service` | `other` | Law/clinics/agencies: human photography (staff, rooms, craft), partner logos, flat grounds. |
+| **Place** | `place` | `other` | Cafes/hotels/shops: 12–20 photos lead, visit block on screen 2, trade palette, flat grounds. |
 
 ---
 
 ## 4. Design Standards & Token Library
 
-Design variables and typography pairings are defined in `library/palettes.json` and `library/type.json`:
+Calibrated variables and font pairings live in `library/palettes.json` and `library/type.json`:
 
-- **Typography Pairings (`library/type.json`):** Select deliberate pairings matching the trade archetype (e.g., `Geist` + `Geist Mono` for developer tools; `Manrope` + `Instrument Sans` for modern SaaS; editorial serifs like `Fraunces` or `Newsreader` for literary/hospitality).
-- **Color Palettes (`library/palettes.json`):** Pick calibrated contrast ramps with explicit `--bg`, `--surface`, `--ink`, `--muted`, and single-accent tokens. Avoid generic pure purple/violet gradients.
-- **Spacing Scale:** Standard 4px/8px modular scale (`4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px`, `96px`).
+- **Typography (`library/type.json`):** Trade-matched pairings (`Geist` + `Geist Mono` for dev tools; `Manrope` + `Instrument Sans` for SaaS; `Fraunces`/`Newsreader` for literary/hospitality).
+- **Color (`library/palettes.json`):** Calibrated contrast ramps (`--bg`, `--surface`, `--ink`, `--muted`, single accent); zero generic purple/violet gradients.
+- **Spacing:** Modular 4px/8px scale (`4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `64px`, `96px`).
 
 ---
 
 ## 5. Deterministic 6-Step Execution Protocol
 
-### Step 0: Stack & Project Setup
-- **Static Site:** Structure layout with semantic `<header>`, `<main>`, `<section>`, and `<footer>` elements sharing one symmetric page container boundary (`max-w-[1280px] mx-auto` inside `px-6 md:px-12 lg:px-20`).
-- **Next.js / React Project:** Configure tokens in `app/globals.css` or Tailwind `@theme`, mapping CSS variables to background, surface, text, and border utilities.
-
-### Step 1: Draft Anti-Slop Copy First
-Write all copy prior to assembling components. Enforce [copy-rules.md](references/copy-rules.md) and [copy-registers-and-tells.md](references/copy-registers-and-tells.md):
-- `<h1>` states plainly what is sold and for whom.
-- 1 hard, measurable fact on the first screen.
-- Buttons use an active verb and concrete object (e.g. `Order a kettle`, `Start free trial`).
-- Zero empty marketing filler ("seamless", "revolutionize", "elevate", "cutting-edge").
-
-### Step 2: Plan Viewports Screen by Screen
-Define the layout as distinct 1440x900 screens (each section one or two viewport screens tall, `100svh` or `200svh`). Never allow ambiguous in-between heights that cause awkward cutoffs on load.
-
-### Step 3: Select Calibrated Palette & Fonts
-Select typography and color tokens from `library/type.json` and `library/palettes.json` matching the trade archetype.
-
-### Step 4: Build Component by Component
-- Apply one unified page container (`max-w-[1280px] mx-auto` inside symmetric `80px` desktop gutters, 12-column grid with `24px` gutters) across header, sections, and footer (`<header>` fixed opaque with `1px` hairline, zero scroll-triggered text reveals).
-- Build sections inside `<main>` with consistent container padding.
-- Embed authentic UI representations with real data rather than lorem ipsum.
-- Use official SVG brand icons for integrations.
-
-### Step 5: Visual Verification & Native CDP Protocol
-
-> [!IMPORTANT]
-> **Throttled CDP Execution Invariant:**
-> **Do NOT invoke CDP or capture screenshots on routine minor edits or incremental styling tweaks.**
-> Spin up CDP visual inspection **ONLY** when:
-> 1. An initial full-page build or major layout overhaul is completed.
-> 2. You are stuck on a persistent layout defect and require visual ground truth.
-> 3. The user explicitly requests visual verification.
-
-When visual inspection is required, use the environment's prebuilt CDP instance (e.g., Chrome DevTools MCP or browser subagent):
-
-1. **Serve the Preview:** Run the local dev server (e.g., `npm run dev` or local static server).
-2. **Navigate & Emulate Viewports:**
-   - Desktop: `1440x900` — verify hero stands alone on screen 1, no awkward fold cuts, equal container margins.
-   - Laptop / Small Desktop: `1024x768` — verify grid columns adjust gracefully without overlap.
-   - Tablet: `768x1024` — verify multi-column sections collapse to 2 columns or stacked layouts.
-   - Mobile: `390x844` — verify single-column flow, touch targets >= 44x44px, zero horizontal overflow (`scrollWidth === clientWidth`).
-3. **Capture & Review:** Take screenshots at each key breakpoint, inspect visual hierarchy, alignment lines, and contrast, and make targeted adjustments.
+- **Step 0 — Stack Setup:** Semantic `<header>`, `<main>`, `<section>`, `<footer>` inside one container (`max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20`). For React/Next.js CSS token & `HeroSection` integration templates, read [references/system.md](references/system.md).
+- **Step 1 — Anti-Slop Copy First:** Enforce [copy-rules.md](references/copy-rules.md) & [copy-registers-and-tells.md](references/copy-registers-and-tells.md): plain `<h1>` stating what is sold and for whom, 1 measurable fact above the fold, concrete verb CTAs (`Order a kettle`, `Start free trial`), zero filler ("seamless", "revolutionize", "elevate").
+- **Step 2 — Screen-by-Screen Viewports:** Plan explicit `1440x900` screens (`100svh`/`200svh`) with zero awkward fold cutoffs.
+- **Step 3 — Palette & Fonts:** Apply trade tokens from `library/type.json` and `library/palettes.json`.
+- **Step 4 — Component Assembly:** Fixed opaque `<header>` with `1px` hairline, zero scroll-triggered text reveals, authentic data instead of lorem ipsum, official SVGs.
+- **Step 5 — Throttled Visual Verification (Native CDP):**
+  > **Do NOT run CDP/screenshots on routine CSS tweaks or minor edits.** Run browser verification **only** on initial full-page builds, persistent layout bugs, or explicit requests. Test `1440x900`, `1024x768`, `768x1024`, and `390x844` (`scrollWidth === clientWidth`, `>= 44x44px` touch targets).
 
 ---
 
-## 6. Framework Integration Example (e.g., Next.js / React)
+## 6. What Never to Do
 
-When integrating into a modern component framework (such as Next.js App Router + Tailwind):
-
-1. **Token Integration (`app/globals.css`):**
-   ```css
-   :root {
-     --bg: #0c0d0e;
-     --ink: #f4f5f6;
-     --accent: #ff4d00;
-     --surface: #141618;
-     --muted: #8a8f98;
-     --font-display: 'Geist', sans-serif;
-     --font-text: 'Geist', sans-serif;
-   }
-   ```
-
-2. **Viewport Container Geometry:**
-   ```tsx
-   export function HeroSection({ children }: { children: React.ReactNode }) {
-     return (
-       <section className="relative w-full min-h-[900px] h-[100svh] max-h-[1080px] flex items-center justify-center overflow-hidden">
-         <div className="w-full max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
-           {children}
-         </div>
-       </section>
-     );
-   }
-   ```
+- **NEVER** add scroll-jacking, text parallax, or unthrottled scroll-reveal fades.
+- **NEVER** deploy violet/purple gradients unless rendering an authentic third-party brand mark (e.g., Stripe).
+- **NEVER** exceed 4 live WebGL contexts or put WebGL shaders on non-technical pages.
+- **NEVER** trigger CDP screenshot loops on trivial styling edits.
 
 ---
 
-## 7. What Never to Do
+## 7. Reference Specifications Index
 
-- **NEVER** add scroll-jacking, text parallax, or cards that fade in on unthrottled scroll listeners.
-- **NEVER** pass off generic stock photography as the client's actual team or products.
-- **NEVER** use violet or purple gradients in page design (accent, ground, or tint) unless rendering an authentic third-party trademark (e.g. Stripe logo).
-- **NEVER** introduce hand-drawn lookalikes of real software brand logos; use authentic SVGs.
-- **NEVER** exceed 4 live WebGL contexts, and never deploy WebGL shaders on non-technical pages (cafes, clinics, shops).
-- **NEVER** spin up CDP screenshot loops on minor copy or CSS tweaks.
-
----
-
-## 8. Reference Specifications Index
-
-All reference files reside in `references/`:
-
+All specs live in `references/`:
 - **Layout & Viewports:** [layout-v4.md](references/layout-v4.md), [sections.md](references/sections.md)
-- **Design Tokens & Systems:** [system.md](references/system.md), [backgrounds.md](references/backgrounds.md), [cards.md](references/cards.md)
+- **Design Tokens & Framework Integration:** [system.md](references/system.md), [backgrounds.md](references/backgrounds.md), [cards.md](references/cards.md)
 - **Anti-Slop Copywriting:** [copy-rules.md](references/copy-rules.md), [copy-registers-and-tells.md](references/copy-registers-and-tells.md)
-- **Motion & Micro-Interactions:** [motion.md](references/motion.md)
-- **Visuals, Photos & Icons:** [photos.md](references/photos.md), [icons.md](references/icons.md), [diagrams.md](references/diagrams.md)
+- **Motion & Visuals:** [motion.md](references/motion.md), [photos.md](references/photos.md), [icons.md](references/icons.md), [diagrams.md](references/diagrams.md)
 - **Effects & Performance:** [effects-usage.md](references/effects-usage.md), [perf.md](references/perf.md)

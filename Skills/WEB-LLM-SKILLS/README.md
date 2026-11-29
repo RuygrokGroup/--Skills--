@@ -25,7 +25,9 @@ WEB-LLM-SKILLS/
 │   ├── task-done.sh
 │   ├── quality-gate.sh
 │   ├── floor-guard.sh
-│   └── find-test-polluter.sh
+│   ├── find-test-polluter.sh
+│   └── link-to-project.sh
+├── templates/      # Portable starter pointer files (.agents/AGENTS.md)
 └── skills/         # Single source of truth for all capabilities (51 skills, 1-level duty folders)
     ├── 01-gov--skill-router/
     ├── 02-disc--solution-design-discovery/
@@ -42,14 +44,20 @@ WEB-LLM-SKILLS/
 
 ## How to Use Across AI Tools
 
-### 1. In Cursor IDE
-* **Reference Any Skill in Chat/Composer:** Type `@skills/<skill-folder>/SKILL.md` (e.g. `@skills/04-eng--universal-engineering-standards/SKILL.md` or `@skills/03-plan--implementation-planning/SKILL.md`).
-* **Universal User Rule:** Add to Cursor User Rules:
-  > *"Before executing any non-trivial task, check `skills/` and follow `skills/01-gov--skill-router/SKILL.md`."*
+### 1. Dynamic Project Linking (Recommended — Zero Drift)
+Link all 51 skills into any target project under `.agents/skills` without copying files:
+```bash
+bash WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-project
+```
+This creates a live symlink `.agents/skills` pointing back to `WEB-LLM-SKILLS/skills` plus a compact `.agents/AGENTS.md` pointer so updates propagate automatically across Claude Code, Cursor, Antigravity, and Codex. Run with `--unlink` to detach cleanly.
 
-### 2. In Claude Code & Google Antigravity
-* Both tools natively scan `skills/` one level deep.
-* Direct the assistant: *"Use the `01-gov--skill-router` meta-skill to guide your task."*
+### 2. In Cursor IDE
+* **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
+* **Universal User Rule:** Add to Cursor User Rules:
+  > *"Before executing any non-trivial task, check `.agents/skills/` and follow `.agents/skills/01-gov--skill-router/SKILL.md`."*
+
+### 3. In Claude Code & Google Antigravity
+* Both tools natively scan `.agents/skills/` and `skills/` one level deep and auto-activate `01-gov--skill-router`.
 
 ---
 

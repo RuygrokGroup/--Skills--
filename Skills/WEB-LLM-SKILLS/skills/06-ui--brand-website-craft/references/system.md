@@ -111,3 +111,31 @@ Every page's `<head>` includes:
 ## Motion
 
 See `motion.md`.
+
+## Framework Integration Example (Next.js App Router + Tailwind)
+
+1. **Token Integration (`app/globals.css`):**
+   ```css
+   :root {
+     --bg: #0c0d0e;
+     --ink: #f4f5f6;
+     --accent: #ff4d00;
+     --surface: #141618;
+     --muted: #8a8f98;
+     --font-display: 'Geist', sans-serif;
+     --font-text: 'Geist', sans-serif;
+   }
+   ```
+
+2. **Viewport Container Geometry (`HeroSection`):**
+   ```tsx
+   export function HeroSection({ children }: { children: React.ReactNode }) {
+     return (
+       <section className="relative w-full min-h-[900px] h-[100svh] max-h-[1080px] flex items-center justify-center overflow-hidden">
+         <div className="w-full max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
+           {children}
+         </div>
+       </section>
+     );
+   }
+   ```

@@ -43,15 +43,25 @@ Users should **never** need to memorize skill folder names, `@skills/...` tags, 
 
 ---
 
-## 3. Autonomous Frontend & Domain Decision Matrix (Mutually Exclusive)
+## 3. Autonomous Decision Matrix (All 17 On-Demand Specialists, Mutually Exclusive)
 
 | If the user request involves... | Autonomously Read (Primary Driver) | Conditional Companion Skills (Read Only If Needed) | Do NOT Load |
 |---|---|---|---|
 | **SaaS Web App / Dashboard / SPA UI** | `skills/06-ui--webapp-frontend-architecture/SKILL.md` | `06-ui--ui-visual-polish`, `06-ui--responsive-layout-system`, `06-ui--wcag-accessibility-architecture` | `06-ui--conversion-landing-pages`, `06-ui--technical-seo-and-cwv` |
 | **Marketing Landing Page / Funnel** | `skills/06-ui--conversion-landing-pages/SKILL.md` | `06-ui--technical-seo-and-cwv`, `06-ui--responsive-layout-system` | `06-ui--webapp-frontend-architecture`, `06-ui--brand-website-craft` |
 | **Full Brand Website / Multi-Screen Editorial** | `skills/06-ui--brand-website-craft/SKILL.md` | `06-ui--responsive-layout-system`, `06-ui--wcag-accessibility-architecture`, `06-ui--technical-seo-and-cwv` | `06-ui--conversion-landing-pages`, `06-ui--webapp-frontend-architecture` |
-| **UI Polish / "Unslop" / Redesign** | `skills/06-ui--ui-visual-polish/SKILL.md` | `06-ui--adversarial-ui-edge-testing`, `06-ui--responsive-layout-system` | `06-ui--conversion-landing-pages` (unless marketing copy changes) |
-| **Backend API / Service / Auth / Data** | `skills/05-back--backend-service-patterns/SKILL.md` | `05-back--rest-api-contracts`, `05-back--relational-database-engineering`, `05-back--application-security-audit` | `06-ui--*` |
+| **UI Polish / "Unslop" / Layout / A11y / SEO** | `skills/06-ui--ui-visual-polish/SKILL.md` | `06-ui--responsive-layout-system`, `06-ui--wcag-accessibility-architecture`, `06-ui--technical-seo-and-cwv`, `06-ui--adversarial-ui-edge-testing` | `06-ui--conversion-landing-pages` (unless marketing copy changes) |
+| **Backend Service / Worker / Queue / Auth** | `skills/05-back--backend-service-patterns/SKILL.md` | `05-back--rest-api-contracts`, `05-back--application-security-audit` | `06-ui--*` |
+| **REST API Endpoints / Payloads / Envelopes** | `skills/05-back--rest-api-contracts/SKILL.md` | `05-back--backend-service-patterns`, `05-back--application-security-audit` | `06-ui--*` |
+| **SQL Schema / Indexing / Query Tuning / RLS** | `skills/05-back--relational-database-engineering/SKILL.md` | `05-back--zero-downtime-migrations`, `05-back--performance-and-profiling` | `06-ui--*` |
+| **Zero-Downtime DB / API Breaking Rollouts** | `skills/05-back--zero-downtime-migrations/SKILL.md` | `05-back--relational-database-engineering`, `05-back--rest-api-contracts` | `04-eng--minimal-defect-patching` |
+| **Security Audit / Auth Boundary / Threat Check** | `skills/05-back--application-security-audit/SKILL.md` | `05-back--rest-api-contracts`, `05-back--relational-database-engineering` | `06-ui--brand-website-craft` |
+| **System Architecture / Boundaries / ADRs** | `skills/05-back--system-architecture/SKILL.md` | `02-disc--solution-design-discovery`, `05-back--performance-and-profiling` | `04-eng--minimal-defect-patching` |
+| **Latency / Memory Profiling / Bottlenecks** | `skills/05-back--performance-and-profiling/SKILL.md` | `05-back--relational-database-engineering`, `06-ui--technical-seo-and-cwv` | `04-eng--behavior-preserving-refactoring` |
+| **Open-Ended Feature Design / Brainstorming** | `skills/02-disc--solution-design-discovery/SKILL.md` | `05-back--system-architecture`, `03-plan--implementation-planning` | `04-eng--minimal-defect-patching` |
+| **Urgent Hotfix / Narrow Surgical Bug Patch** | `skills/04-eng--minimal-defect-patching/SKILL.md` | `04-eng--root-cause-debugging`, `04-eng--pre-completion-verification` | `04-eng--behavior-preserving-refactoring`, `05-back--system-architecture` |
+| **Cleanup / Dead-Code Removal (No Behavior Diff)** | `skills/04-eng--behavior-preserving-refactoring/SKILL.md` | `04-eng--test-driven-development`, `04-eng--pre-completion-verification` | `04-eng--minimal-defect-patching`, `05-back--zero-downtime-migrations` |
+| **Triage / Verifying Incoming Review Comments** | `skills/04-eng--review-feedback-triage/SKILL.md` | `04-eng--minimal-defect-patching`, `04-eng--code-and-pr-review` | `02-disc--solution-design-discovery` |
 
 ---
 

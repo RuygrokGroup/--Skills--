@@ -118,8 +118,8 @@ for coll_path in targets:
         if coll_name == "WEB-LLM-SKILLS":
             if lines > 300:
                 coll_errors.append(f"{folder}/SKILL.md exceeds 300 lines ({lines})")
-            if words > 1800:
-                coll_errors.append(f"{folder}/SKILL.md exceeds 1800 words ({words})")
+            if words > 1650:
+                coll_errors.append(f"{folder}/SKILL.md exceeds 1650 words ({words})")
 
     # Specific checks for WEB-LLM-SKILLS governance
     if coll_name == "WEB-LLM-SKILLS":
@@ -147,6 +147,16 @@ for coll_path in targets:
             for folder in skill_dirs:
                 if folder not in router_text:
                     coll_errors.append(f"01-gov--skill-router/SKILL.md does not list {folder}")
+
+            # Verify 100% of router-on-demand skills appear in Section 3 Decision Matrix
+            sec3_match = re.search(r"## 3\..*?\n(.*?)\n## 4\.", router_text, flags=re.S)
+            if not sec3_match:
+                coll_errors.append("01-gov--skill-router/SKILL.md missing Section 3 -> Section 4 boundary")
+            else:
+                sec3_text = sec3_match.group(1)
+                for folder in router_on_demand:
+                    if folder not in sec3_text:
+                        coll_errors.append(f"01-gov--skill-router/SKILL.md Section 3 matrix omits router-on-demand skill: {folder}")
 
     # Verify all relative markdown links and forbid cross-skill ../ escapes
     md_files = sorted(glob.glob(os.path.join(coll_path, "**", "*.md"), recursive=True))

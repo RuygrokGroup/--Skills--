@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 # floor-guard.sh — diff-scoped enforcement of the CONSTRAINTS.md quality floor.
 # Pure Bash + git + awk (zero Node.js).
-# Usage: floor-guard.sh [--base <ref>]   (default auto-detects: origin/main, main, master, origin/master)
+# Usage: floor-guard.sh [-C DIR] [--base <ref>]   (default auto-detects: origin/main, main, master, origin/master)
 # Exit codes: 0 clean; 1 floor violation(s); 2 guard could not run.
 set -euo pipefail
 
+target_dir=""
 base=""
 explicit_base=false
 while [ $# -gt 0 ]; do
   case "$1" in
+    -C)
+      [ $# -ge 2 ] || { echo "floor-guard: -C requires a directory" >&2; exit 2; }
+      target_dir=$2
+      shift 2
+      ;;
     --base)
       [ $# -ge 2 ] || { echo "floor-guard: --base requires a ref" >&2; exit 2; }
       base=$2
@@ -22,7 +28,7 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     -h|--help)
-      echo "usage: floor-guard.sh [--base <ref>]" >&2
+      echo "usage: floor-guard.sh [-C DIR] [--base <ref>]" >&2
       exit 2
       ;;
     *)
@@ -36,6 +42,10 @@ bail() {
   echo "floor-guard: $1" >&2
   exit 2
 }
+
+if [ -n "$target_dir" ]; then
+  cd "$target_dir" 2>/dev/null || bail "cannot cd to $target_dir"
+fi
 
 top=$(git rev-parse --show-toplevel 2>/dev/null) || top=""
 [ -n "$top" ] || bail "not inside a git work tree"
@@ -95,6 +105,15 @@ function is_test(f) {
 
 function is_doc(f) {
   return (tolower(f) ~ /\.(md|mdx|txt|rst)$/)
+}
+
+function is_ignored_asset(f,   base) {
+  base = tolower(f)
+  sub(/^.*\//, "", base)
+  if (base == "package-lock.json" || base == "pnpm-lock.yaml" || base == "yarn.lock" || base == "bun.lock") {
+    return 1
+  }
+  return (base ~ /\.(min\.js|min\.css|map|svg)$/)
 }
 
 function is_constraints(f) {
@@ -223,7 +242,7 @@ END {
   for (i = 1; i <= add_cnt; i++) {
     f = add_file[i]
     t = add_text[i]
-    if (!is_doc(f)) {
+    if (!is_doc(f) && !is_ignored_asset(f)) {
       if (t ~ /(@ts-ignore|@ts-nocheck|eslint-disable|biome-ignore|#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore|istanbul ignore|nosemgrep|gitleaks:allow|Stryker disable|#\[allow\(|\/\/nolint|@SuppressWarnings|#[[:space:]]*rubocop:disable)/) {
         flag("silenced-checker", f, t)
       }

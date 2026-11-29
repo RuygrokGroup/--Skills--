@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 # find-test-polluter.sh — Binary bisection script (with --linear fallback) to find which test creates unwanted files/state.
-# Usage: find-test-polluter.sh [--runner "CMD"] [--linear] <file_or_dir_to_check> <test_pattern>
+# Usage: find-test-polluter.sh [-C DIR] [--runner "CMD"] [--linear] <file_or_dir_to_check> <test_pattern>
 # Example: find-test-polluter.sh '.tmp-pollute' 'src/**/*.test.ts'
 #          find-test-polluter.sh --runner "pytest" '.tmp-state' 'tests/**/test_*.py'
 set -euo pipefail
 
+target_dir=""
 runner="${TEST_RUNNER:-}"
 linear=false
 while [ $# -gt 0 ]; do
   case "$1" in
+    -C)
+      [ $# -ge 2 ] || { echo "find-test-polluter: -C requires a directory" >&2; exit 2; }
+      target_dir=$2
+      shift 2
+      ;;
     --runner)
       [ $# -ge 2 ] || { echo "find-test-polluter: --runner requires a command" >&2; exit 2; }
       runner=$2
@@ -23,7 +29,7 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     -h|--help)
-      echo "Usage: find-test-polluter.sh [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>" >&2
+      echo "Usage: find-test-polluter.sh [-C DIR] [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>" >&2
       exit 2
       ;;
     --)
@@ -41,9 +47,13 @@ while [ $# -gt 0 ]; do
 done
 
 if [ $# -ne 2 ]; then
-  echo "Usage: find-test-polluter.sh [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>" >&2
+  echo "Usage: find-test-polluter.sh [-C DIR] [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>" >&2
   echo "Example: find-test-polluter.sh '.tmp-pollute' 'src/**/*.test.ts'" >&2
   exit 2
+fi
+
+if [ -n "$target_dir" ]; then
+  cd "$target_dir" 2>/dev/null || { echo "find-test-polluter: cannot cd to $target_dir" >&2; exit 2; }
 fi
 
 POLLUTION_CHECK=$1
@@ -87,8 +97,9 @@ fi
 
 run_target_batch() {
   local args=()
-  local item pkg
-  case "$runner" in
+  local item pkg runner_bin
+  runner_bin=${runner%% *}
+  case "$runner_bin" in
     bash|sh|zsh|node|python|python3)
       for item in "$@"; do
         sh -c "$runner \"\$1\"" _ "$item" > /dev/null 2>&1 || true

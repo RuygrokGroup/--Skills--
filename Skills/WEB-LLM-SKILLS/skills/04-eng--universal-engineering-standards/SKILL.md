@@ -88,6 +88,6 @@ Load these focused references on demand when needed:
 * **Git Workflow, Context Modes & IDE Tooling Notes:** [references/development-and-git-workflow.md](references/development-and-git-workflow.md)
 * **Illustrative Examples by Stack (TS, React/Web, Python, Go, Rust):** [references/stack-example-notes.md](references/stack-example-notes.md)
 
-Pair with dedicated skills when working deeply in a domain:
+Pair with dedicated domain skills when working deeply in a specialty (loaded just-in-time via `01-gov--skill-router`):
 * **Process & Verification:** `04-eng--test-driven-development`, `04-eng--code-and-pr-review`, `05-back--application-security-audit`, `04-eng--behavior-preserving-refactoring`, `04-eng--pre-completion-verification`
 * **Architecture & Persistence:** `06-ui--webapp-frontend-architecture`, `05-back--backend-service-patterns`, `05-back--rest-api-contracts`, `05-back--relational-database-engineering`, `02-disc--official-docs-grounding`

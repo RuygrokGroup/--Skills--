@@ -51,14 +51,20 @@ EOF
 git -C "$repo" add .
 git -C "$repo" commit -m "init" >/dev/null
 
-# Clean main repo without origin/main should auto-detect main
-(cd "$repo" && bash "$scripts_dir/floor-guard.sh") >/dev/null || fail "floor-guard clean repo failed"
+# Clean main repo without origin/main should auto-detect main (and test -C DIR flag)
+bash "$scripts_dir/floor-guard.sh" -C "$repo" >/dev/null || fail "floor-guard -C clean repo failed"
 
-# Markdown docs mentioning TODO / eslint-disable must NOT trigger false positives
+# Markdown docs AND lockfiles/minified assets mentioning TODO / eslint-disable must NOT trigger false positives
 cat > "$repo/docs/notes.md" <<'EOF'
 TODO: document why eslint-disable is banned.
 EOF
-(cd "$repo" && bash "$scripts_dir/floor-guard.sh") >/dev/null || fail "floor-guard flagged prose in .md"
+cat > "$repo/package-lock.json" <<'EOF'
+{"name": "demo", "todo": "TODO: safe ignore in lockfile", "note": "@ts-ignore"}
+EOF
+cat > "$repo/src/bundle.min.js" <<'EOF'
+/* TODO: minified vendor artifact */
+EOF
+bash "$scripts_dir/floor-guard.sh" -C "$repo" >/dev/null || fail "floor-guard flagged prose in .md or lockfile/minified asset"
 
 # Code suppression, .only(, Rust #[allow, or lowered CONSTRAINTS.md must exit 1
 cat > "$repo/src/bad.ts" <<'EOF'
@@ -180,16 +186,41 @@ rc=0
 (cd "$poll_repo" && bash "$scripts_dir/find-test-polluter.sh" --runner "bash" '.git' 'tests/*.test.sh') >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 2 ] || fail "find-test-polluter accepted unsafe .git target (rc=$rc)"
 
-# Binary bisection finds tests/t4.test.sh
+# Binary bisection with -C DIR and interpreter flags (--runner "bash -e") finds tests/t4.test.sh
 rc=0
-out=$(cd "$poll_repo" && bash "$scripts_dir/find-test-polluter.sh" --runner "bash" '.tmp-state' 'tests/*.test.sh' 2>&1) || rc=$?
+out=$(bash "$scripts_dir/find-test-polluter.sh" -C "$poll_repo" --runner "bash -e" '.tmp-state' 'tests/*.test.sh' 2>&1) || rc=$?
 [ "$rc" -eq 1 ] || fail "find-test-polluter expected exit 1 on polluter (rc=$rc)"
-printf '%s\n' "$out" | grep -q "t4.test.sh" || fail "find-test-polluter failed to identify t4.test.sh: $out"
+printf '%s\n' "$out" | grep -q "t4.test.sh" || fail "find-test-polluter failed to identify t4.test.sh with bash -e: $out"
 
 # Pre-existing pollution target must exit 2
 rc=0
-(cd "$poll_repo" && bash "$scripts_dir/find-test-polluter.sh" --runner "bash" '.tmp-state' 'tests/*.test.sh') >/dev/null 2>&1 || rc=$?
+bash "$scripts_dir/find-test-polluter.sh" -C "$poll_repo" --runner "bash" '.tmp-state' 'tests/*.test.sh' >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 2 ] || fail "find-test-polluter did not fail fast on pre-existing artifact (rc=$rc)"
 echo "  find-test-polluter.sh: PASS"
+
+echo "=== 5. link-to-project.sh ==="
+link_proj="$tmp/linked-proj"
+mkdir -p "$link_proj"
+
+bash "$scripts_dir/link-to-project.sh" "$link_proj" >/dev/null || fail "link-to-project initial link failed"
+[ -L "$link_proj/.agents/skills" ] || fail ".agents/skills is not a symlink"
+[ -f "$link_proj/.agents/skills/01-gov--skill-router/SKILL.md" ] || fail "symlinked router SKILL.md not reachable"
+[ -f "$link_proj/.agents/AGENTS.md" ] || fail ".agents/AGENTS.md pointer missing"
+
+# Custom AGENTS.md should be preserved unless --force is passed
+echo "# Custom Project Notes" > "$link_proj/.agents/AGENTS.md"
+bash "$scripts_dir/link-to-project.sh" "$link_proj" >/dev/null || fail "link-to-project idempotent re-run failed"
+grep -q "# Custom Project Notes" "$link_proj/.agents/AGENTS.md" || fail "link-to-project overwrote custom AGENTS.md without --force"
+
+# --force overwrites AGENTS.md with template
+bash "$scripts_dir/link-to-project.sh" --force "$link_proj" >/dev/null || fail "link-to-project --force failed"
+grep -q "^# WEB-LLM-SKILLS Agent Pointer$" "$link_proj/.agents/AGENTS.md" || fail "link-to-project --force did not restore template"
+
+# --unlink cleanly removes symlink and generated pointer without affecting source skills
+bash "$scripts_dir/link-to-project.sh" --unlink "$link_proj" >/dev/null || fail "link-to-project --unlink failed"
+[ ! -e "$link_proj/.agents/skills" ] && [ ! -L "$link_proj/.agents/skills" ] || fail "symlink still present after --unlink"
+[ ! -e "$link_proj/.agents/AGENTS.md" ] || fail "generated AGENTS.md still present after --unlink"
+[ -f "$scripts_dir/../skills/01-gov--skill-router/SKILL.md" ] || fail "source router deleted by --unlink!"
+echo "  link-to-project.sh: PASS"
 
 echo "test-scripts: ALL PASSED"

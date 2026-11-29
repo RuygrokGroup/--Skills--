@@ -72,3 +72,24 @@ export function ZeroValueNumberInput({
   );
 }
 ```
+
+## Complete 5-State `DataContractState<T>` TypeScript Union
+
+```typescript
+// [GOOD] Discriminated union for complete Data Contract handling
+export type DataContractState<T> =
+  | { status: 'loading' }
+  | { status: 'empty'; message?: string; action?: { label: string; onClick: () => void } }
+  | { status: 'error'; message: string; recoverable: boolean; retry?: () => void }
+  | { status: 'ready'; data: T }
+  | { status: 'partial'; data: Partial<T>; missingFields: (keyof T)[] };
+```
+
+## Tactile Feedback Floor CSS
+
+```css
+button:active, [role="button"]:active {
+  transform: scale(0.97);
+  transition: transform 50ms var(--ease-out);
+}
+```
