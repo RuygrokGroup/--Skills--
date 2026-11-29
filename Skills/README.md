@@ -13,9 +13,9 @@ This directory houses the unified, specialized LLM skill collections for **Ruygr
 ```text
 Skills/
 ├── README.md                      <-- Root directory architecture and workspace routing
-├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [55 skills]
+├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [53 skills]
 ├── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
-└── TOOLING-LLM-SKILLS/            <-- Document, Office & MCP/Skill Tooling (docx, pptx, xlsx, pdf, claude-api, mcp-builder, skill-creator)
+└── TOOLING-LLM-SKILLS/            <-- Document, Office & Tooling Integrations (docx, pptx, xlsx, pdf, claude-api, mcp-builder, skill-creator, figma-mcp-design-system, jira-issue-workflow)
 ```
 
 ---
@@ -29,7 +29,7 @@ Skills/
 | **Frontend Technologies** | Next.js 15+ App Router, React 19, Tailwind CSS, TypeScript | Swift, SwiftUI, Kotlin, Jetpack Compose, React Native, Expo | N/A |
 | **Backend & Cloud** | NestJS on Fastify (AWS Lambda), Neon Postgres, Drizzle, Rust, Python, Go | Local SQLite, Cloudflare R2 Presigned URLs, On-Device AI models | Python OpenXML, defusedxml, PyPDF2/pdfplumber, Anthropic SDK |
 | **Design Standards** | 1440x900 viewport math, trade palettes, 4px scale, Core Web Vitals | Platform Human Interface Guidelines (HIG), Material 3 | ECMA-376 / ISO-IEC 29500-4 schemas, corporate templates |
-| **Status** | **Curated Production Core** (55 skills) | **Device Staging & Skill Home** | **Standalone Tooling Suite** (7 skills) |
+| **Status** | **Curated Production Core** (53 skills) | **Device Staging & Skill Home** | **Standalone Tooling Suite** (9 skills) |
 
 ---
 

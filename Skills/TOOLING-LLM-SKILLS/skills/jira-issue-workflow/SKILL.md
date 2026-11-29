@@ -1,5 +1,5 @@
 ---
-name: 08-work--jira-issue-workflow
+name: jira-issue-workflow
 description: "Retrieve a Jira ticket, analyze requirements, update status, or add comments via Jira MCP server or authenticated REST API."
 disable-model-invocation: true
 metadata:
@@ -58,8 +58,8 @@ Dependencies:
 - [linked issues, APIs, services]
 
 Recommended Next Steps:
-- Apply `03-plan--implementation-planning` to create an implementation plan
-- Apply `04-eng--test-driven-development` skill to implement with tests first
+- Create a technical implementation plan from the extracted requirements
+- Implement changes using test-driven development against the acceptance criteria
 ```
 
 ### 2. Add Progress Comment (`<TICKET-KEY>`)
@@ -95,16 +95,12 @@ export JIRA_API_TOKEN="your-api-token"
 
 If credentials are missing, stop and direct the user to set them up.
 
-## Integration with Other Skills
+## Post-Analysis Workflow
 
 After analyzing a ticket:
-- Use `03-plan--implementation-planning` to create an implementation plan from the requirements
-- Use `04-eng--test-driven-development` to implement with test-driven development
-- Use `04-eng--code-and-pr-review` after implementation
+- Break the requirements into a concrete implementation plan
+- Implement and verify with automated tests covering the acceptance criteria
+- Perform a final code review before merging
 - Post a summary comment back to the ticket when ready for review
 - Transition the ticket status when work is complete
-
-## Related
-
-- **Planning & TDD:** `03-plan--implementation-planning`, `04-eng--test-driven-development`, `04-eng--code-and-pr-review`
 

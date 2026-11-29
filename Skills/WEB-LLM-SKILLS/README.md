@@ -13,7 +13,7 @@
 
 ```text
 WEB-LLM-SKILLS/
-├── README.md       # Master catalog (all 55 skills), usage guides & intake governance
+├── README.md       # Master catalog (all 53 skills), usage guides & intake governance
 ├── LICENSE         # MIT License (with CC-BY-4.0 notice for 06-ui--ui-visual-polish)
 ├── scripts/        # Centralized pure Bash/POSIX utilities (zero JS, zero ../ fragility)
 │   ├── plan-repo.sh
@@ -25,7 +25,7 @@ WEB-LLM-SKILLS/
 │   ├── quality-gate.sh
 │   ├── floor-guard.sh
 │   └── find-test-polluter.sh
-└── skills/         # Single source of truth for all capabilities (55 skills, 1-level duty folders)
+└── skills/         # Single source of truth for all capabilities (53 skills, 1-level duty folders)
     ├── 01-gov--skill-router/
     ├── 02-disc--solution-design-discovery/
     ├── 03-plan--implementation-planning/
@@ -96,7 +96,7 @@ WEB-LLM-SKILLS/
 * **[05-back--application-security-audit](skills/05-back--application-security-audit/SKILL.md)** `[Proactive Standard]` — Stack-agnostic OWASP Top 10 checklist, secrets/SSRF/SQLi remediation, cloud infra security, and MCP/agent surface audits.
 * **[05-back--performance-and-profiling](skills/05-back--performance-and-profiling/SKILL.md)** `[Proactive Standard]` — Latency reduction, memory profiling, query tuning, bundle optimization, and caching analysis.
 
-### 06. Frontend, UI Craft, Accessibility & SEO (9)
+### 06. Frontend, UI Craft, Accessibility & SEO (8)
 * **[06-ui--webapp-frontend-architecture](skills/06-ui--webapp-frontend-architecture/SKILL.md)** `[Proactive Standard]` — SSR/SSG/ISR (websites) vs. CSR/SPA (webapps) split, 5-state Data Contract, Zero-LocalStorage law, and webapp shell ergonomics.
 * **[06-ui--brand-website-craft](skills/06-ui--brand-website-craft/SKILL.md)** `[User Workflow]` — Trade-calibrated brand websites and webapps with 1440x900 single-screen geometry, palette/type libraries, anti-slop copy standards, and throttled native CDP visual verification.
 * **[06-ui--conversion-landing-pages](skills/06-ui--conversion-landing-pages/SKILL.md)** `[Proactive Standard]` — Conversion-focused landing page structure, 1:1:1 intent law, proof, and objection handling.
@@ -105,7 +105,6 @@ WEB-LLM-SKILLS/
 * **[06-ui--technical-seo-and-cwv](skills/06-ui--technical-seo-and-cwv/SKILL.md)** `[Proactive Standard]` — Build-time SEO & crawlability (metadata, sitemaps, JSON-LD, CWV targets, `gtag.js` preservation — Next.js recommended for new public sites) and site audit checklist.
 * **[06-ui--ui-visual-polish](skills/06-ui--ui-visual-polish/SKILL.md)** `[Proactive Standard]` — Stripping generic AI tells, visual bloat, and template chrome across 9 ordered craft passes (CC-BY-4.0).
 * **[06-ui--adversarial-ui-edge-testing](skills/06-ui--adversarial-ui-edge-testing/SKILL.md)** `[User Workflow]` — Stress-testing UI layouts with adversarial edge-case data (long names, RTL, missing images, extreme overflows).
-* **[06-ui--figma-mcp-design-system](skills/06-ui--figma-mcp-design-system/SKILL.md)** `[User Workflow]` — Figma MCP design system rules: two-layer tokens, auto-layout variables, and component variant matrices.
 
 ### 07. Diagnostics, Git & Ops (7)
 * **[07-ops--codebase-execution-tracing](skills/07-ops--codebase-execution-tracing/SKILL.md)** `[User Workflow]` — Execution-path tracing, dependency mapping, and architecture discovery across existing repos.
@@ -116,9 +115,8 @@ WEB-LLM-SKILLS/
 * **[07-ops--session-state-handoff](skills/07-ops--session-state-handoff/SKILL.md)** `[User Workflow]` — Saving/resuming evidence-backed Markdown session handoffs and managing git checkpoints.
 * **[07-ops--open-source-release-audit](skills/07-ops--open-source-release-audit/SKILL.md)** `[User Workflow]` — Preparing private repositories for clean open-source release with secret sanitization and contributor docs.
 
-### 08. Communication & Productivity Workflows (7)
+### 08. Communication & Productivity Workflows (6)
 * **[08-work--read-only-side-question](skills/08-work--read-only-side-question/SKILL.md)** `[User Workflow]` — Answering mid-task side questions read-only without derailing or losing active workflow state.
-* **[08-work--jira-issue-workflow](skills/08-work--jira-issue-workflow/SKILL.md)** `[User Workflow]` — Fetching Jira tickets, deriving acceptance criteria/tests, commenting, and transitioning statuses via MCP/REST.
 * **[08-work--technical-doc-coauthoring](skills/08-work--technical-doc-coauthoring/SKILL.md)** `[User Workflow]` — Three-stage collaborative document drafting with blind-spot reader verification.
 * **[08-work--engineering-status-comms](skills/08-work--engineering-status-comms/SKILL.md)** `[User Workflow]` — 3P status updates, incident reports, engineering memos, and leadership briefings.
 * **[08-work--marketing-campaign-copy](skills/08-work--marketing-campaign-copy/SKILL.md)** `[User Workflow]` — End-to-end marketing positioning, landing copy, email sequences, social posts, ad variants, and calendars.
