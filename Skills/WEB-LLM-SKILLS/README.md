@@ -26,9 +26,6 @@ WEB-LLM-SKILLS/
 │   ├── quality-gate.sh
 │   ├── floor-guard.sh
 │   └── find-test-polluter.sh
-├── tests/          # Zero-dependency Bash integrity & script regression tests
-│   ├── verify-skills.sh
-│   └── test-scripts.sh
 └── skills/         # Single source of truth for all capabilities (51 skills, 1-level duty folders)
     ├── 01-gov--skill-router/
     ├── 02-disc--solution-design-discovery/

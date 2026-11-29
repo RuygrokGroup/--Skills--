@@ -1,10 +1,23 @@
 #!/usr/bin/env bash
-# test-scripts.sh — isolated fixture regression suite for WEB-LLM-SKILLS/scripts/*.sh.
+# test-scripts.sh — Isolated fixture regression suite for engineering scripts (*.sh).
 # Runs strictly inside a temporary /tmp directory and leaves no workspace artifacts behind.
+#
+# Usage:
+#   bash tests/test-scripts.sh                     # Runs tests against WEB-LLM-SKILLS/scripts
+#   bash tests/test-scripts.sh /path/to/scripts    # Runs tests against custom scripts directory
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-scripts_dir=$(cd "$here/../scripts" && pwd)
+root=$(cd "$here/.." && pwd)
+target="${1:-$root/WEB-LLM-SKILLS/scripts}"
+
+if [[ ! -d "$target" ]]; then
+  echo "test-scripts: Error: scripts directory not found: $target" >&2
+  exit 1
+fi
+
+scripts_dir=$(cd "$target" && pwd)
+echo "=== Running Script Regression Suite against: $scripts_dir ==="
 
 tmp=$(mktemp -d)
 cleanup() {
