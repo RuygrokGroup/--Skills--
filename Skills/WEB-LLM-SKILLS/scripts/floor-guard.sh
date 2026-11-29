@@ -1,0 +1,318 @@
+#!/usr/bin/env bash
+# floor-guard.sh — diff-scoped enforcement of the CONSTRAINTS.md quality floor.
+# Pure Bash + git + awk (zero Node.js).
+# Usage: floor-guard.sh [--base <ref>]   (default base: origin/main)
+# Exit codes: 0 clean; 1 floor violation(s); 2 guard could not run.
+set -euo pipefail
+
+base="origin/main"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --base)
+      [ $# -ge 2 ] || { echo "floor-guard: --base requires a ref" >&2; exit 2; }
+      base=$2
+      shift 2
+      ;;
+    --base=*)
+      base=${1#--base=}
+      [ -n "$base" ] || { echo "floor-guard: --base requires a ref" >&2; exit 2; }
+      shift
+      ;;
+    -h|--help)
+      echo "usage: floor-guard.sh [--base <ref>]" >&2
+      exit 2
+      ;;
+    *)
+      echo "floor-guard: unknown argument: $1" >&2
+      exit 2
+      ;;
+  esac
+done
+
+bail() {
+  echo "floor-guard: $1" >&2
+  exit 2
+}
+
+top=$(git rev-parse --show-toplevel 2>/dev/null) || top=""
+[ -n "$top" ] || bail "not inside a git work tree"
+cd "$top"
+
+merge_base=$(git merge-base "$base" HEAD 2>/dev/null) || merge_base=""
+[ -n "$merge_base" ] || bail "no merge base against $base"
+
+diff_file=$(mktemp)
+cleanup() {
+  rm -f "$diff_file"
+}
+trap cleanup EXIT
+
+if ! git -c core.quotePath=false diff --unified=0 "$merge_base" -- > "$diff_file"; then
+  bail "could not diff against $merge_base"
+fi
+
+while IFS= read -r -d '' f; do
+  [ -n "$f" ] || continue
+  if [ -d "$f" ] && [ ! -L "$f" ]; then
+    continue
+  fi
+  rc=0
+  git -c core.quotePath=false diff --no-index --no-ext-diff --unified=0 -- /dev/null "$f" >> "$diff_file" || rc=$?
+  if [ "$rc" -gt 1 ]; then
+    bail "could not diff untracked file $f"
+  fi
+done < <(git -c core.quotePath=false ls-files -z --others --exclude-standard)
+
+awk '
+function trim(s) {
+  sub(/^[[:space:]]+/, "", s)
+  sub(/[[:space:]]+$/, "", s)
+  return s
+}
+
+function path_of(s) {
+  sub(/^[ab]\//, "", s)
+  return s
+}
+
+function is_test(f) {
+  return (f ~ /\.(test|spec)\.|_test\.|test_/)
+}
+
+function is_constraints(f) {
+  return (f ~ /(^|\/)CONSTRAINTS\.md$/)
+}
+
+function is_exception(t, s) {
+  s = trim(t)
+  return (s ~ /^\|[[:space:]]*(W|E)[0-9]+[[:space:]]*\|/)
+}
+
+function rule_key(t, s, n, parts, i, cell) {
+  s = trim(t)
+  if (substr(s, 1, 1) == "|") {
+    if (s ~ /^\|([[:space:]]*:?-+:?[[:space:]]*\|)+$/) {
+      return "__NOT_RULE__"
+    }
+    n = split(s, parts, "|")
+    for (i = 1; i <= n; i++) {
+      cell = trim(parts[i])
+      if (cell != "") return cell
+    }
+    return ""
+  }
+  if (s ~ /^[-*] /) {
+    s = substr(s, 3)
+    sub(/:.*$/, "", s)
+    return trim(s)
+  }
+  return "__NOT_RULE__"
+}
+
+function flag(rule, f, text, t) {
+  t = trim(text)
+  if (length(t) > 120) t = substr(t, 1, 120)
+  f_count++
+  f_rule[f_count] = rule
+  f_file[f_count] = f
+  f_text[f_count] = t
+}
+
+function parse_thresholds(t, prefix,    rest, offset, num_start, num_len, num_val, b_start, before, after, dir) {
+  th_cnt[prefix, "min"] = 0
+  th_cnt[prefix, "max"] = 0
+  th_cnt[prefix, "none"] = 0
+  rest = t
+  offset = 0
+  while (match(rest, /[0-9]+(\.[0-9]+)?/)) {
+    num_start = offset + RSTART
+    num_len = RLENGTH
+    num_val = substr(t, num_start, num_len)
+
+    b_start = num_start - 24
+    if (b_start < 1) b_start = 1
+    before = tolower(substr(t, b_start, num_start - b_start))
+    after = tolower(substr(t, num_start + num_len, 40))
+
+    if (before ~ /(>=|>|≥|at least|minimum|(^|[^[:alnum:]_])min([^[:alnum:]_]|$)|no less than|not fall|not drop)[[:space:]]*$/ ||
+        after ~ /^[[:space:]]*[^[:space:]]*[[:space:]]*(\|[[:space:]]*)?(or more|or higher|must not fall|must not drop)/) {
+      dir = "min"
+    } else if (before ~ /(<=|<|≤|at most|maximum|(^|[^[:alnum:]_])max([^[:alnum:]_]|$)|no more than|under|below|not grow|not exceed)[[:space:]]*$/ ||
+               after ~ /^[[:space:]]*[^[:space:]]*[[:space:]]*(\|[[:space:]]*)?(or less|or lower|must not grow|must not exceed)/) {
+      dir = "max"
+    } else {
+      dir = "none"
+    }
+
+    th_cnt[prefix, dir]++
+    th_val[prefix, dir, th_cnt[prefix, dir]] = num_val + 0
+
+    offset = num_start + num_len - 1
+    rest = substr(t, offset + 1)
+  }
+}
+
+BEGIN {
+  in_header = 0
+  file = ""
+  old_file = ""
+  add_cnt = 0
+  rem_cnt = 0
+  f_count = 0
+}
+
+/^diff / {
+  in_header = 1
+  next
+}
+
+/^@@/ {
+  in_header = 0
+  next
+}
+
+in_header && /^--- / {
+  old_file = path_of(substr($0, 5))
+  next
+}
+
+in_header && /^\+\+\+ / {
+  new_file = path_of(substr($0, 5))
+  if (new_file == "/dev/null") {
+    file = old_file
+    deleted[file] = 1
+  } else {
+    file = new_file
+  }
+  next
+}
+
+!in_header && /^\+/ {
+  add_cnt++
+  add_file[add_cnt] = file
+  add_text[add_cnt] = substr($0, 2)
+  next
+}
+
+!in_header && /^-/ {
+  rem_cnt++
+  rem_file[rem_cnt] = file
+  rem_text[rem_cnt] = substr($0, 2)
+  next
+}
+
+END {
+  for (i = 1; i <= add_cnt; i++) {
+    f = add_file[i]
+    t = add_text[i]
+    if (t ~ /(@ts-ignore|@ts-nocheck|eslint-disable|biome-ignore|#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore|istanbul ignore|nosemgrep|gitleaks:allow|Stryker disable)/) {
+      flag("silenced-checker", f, t)
+    }
+    if (t ~ /(throw new (Error|NotImplemented).*[Nn]ot implemented|catch[[:space:]]*(\([[:alnum:]_]*\)[[:space:]]*)?\{[[:space:]]*\}|(^|[^[:alnum:]_])TODO([^[:alnum:]_]|$)|(^|[^[:alnum:]_])pass[[:space:]]*#[[:space:]]*stub)/) {
+      flag("unfinished-work", f, t)
+    }
+    if (t ~ /(\.(skip|todo)([^[:alnum:]_]|$)|(^|[^[:alnum:]_])(xit|xdescribe)\(|@pytest\.mark\.skip|t\.Skip\()/) {
+      flag("test-made-easier", f, t)
+    }
+    if (is_constraints(f) && is_exception(t)) {
+      flag("new-exception", f, t)
+    }
+  }
+
+  for (f in deleted) {
+    if (is_test(f)) {
+      flag("test-deleted", f, "file deleted")
+    }
+  }
+
+  for (i = 1; i <= rem_cnt; i++) {
+    f = rem_file[i]
+    t = rem_text[i]
+    if (is_test(f) && !(f in deleted) && t ~ /(^|[^[:alnum:]_])(expect|assert|should)([^[:alnum:]_]|$)/) {
+      flag("assertion-removed", f, t)
+    }
+  }
+
+  add_rule_cnt = 0
+  for (i = 1; i <= add_cnt; i++) {
+    if (is_constraints(add_file[i])) {
+      k = rule_key(add_text[i])
+      if (k != "__NOT_RULE__") {
+        add_rule_cnt++
+        ar_file[add_rule_cnt] = add_file[i]
+        ar_text[add_rule_cnt] = add_text[i]
+        ar_key[add_rule_cnt] = k
+      }
+    }
+  }
+
+  dirs[1] = "min"; dirs[2] = "max"; dirs[3] = "none"
+  for (i = 1; i <= rem_cnt; i++) {
+    if (!is_constraints(rem_file[i])) continue
+    rk = rule_key(rem_text[i])
+    if (rk == "__NOT_RULE__") continue
+
+    match_idx = 0
+    for (j = 1; j <= add_rule_cnt; j++) {
+      if (ar_file[j] == rem_file[i] && ar_key[j] == rk) {
+        match_idx = j
+        break
+      }
+    }
+
+    if (match_idx == 0) {
+      if (!is_exception(rem_text[i])) {
+        flag("rule-removed", rem_file[i], rem_text[i])
+      }
+      continue
+    }
+
+    parse_thresholds(rem_text[i], "b")
+    parse_thresholds(ar_text[match_idx], "n")
+    verdict = ""
+    for (d_i = 1; d_i <= 3 && verdict == ""; d_i++) {
+      dir = dirs[d_i]
+      bc = th_cnt["b", dir]
+      nc = th_cnt["n", dir]
+      for (k_i = 1; k_i <= bc; k_i++) {
+        if (k_i > nc) {
+          verdict = "threshold-removed"
+          break
+        }
+        bn = th_val["b", dir, k_i]
+        nn = th_val["n", dir, k_i]
+        if (nn == bn) continue
+        if ((dir == "min" && nn < bn) || (dir == "max" && nn > bn) || (dir == "none")) {
+          verdict = (dir == "none" ? "threshold-changed" : "threshold-loosened")
+          break
+        }
+      }
+    }
+    if (verdict != "") {
+      flag(verdict, rem_file[i], rem_text[i] "  ->  " ar_text[match_idx])
+    }
+  }
+
+  if (f_count == 0) {
+    print "floor-guard: clean"
+    exit 0
+  }
+
+  saw_rule_removed = 0
+  saw_thresh_removed = 0
+  print "floor-guard: " f_count " floor violation(s):" > "/dev/stderr"
+  for (i = 1; i <= f_count; i++) {
+    print "  [" f_rule[i] "] " f_file[i] ": " f_text[i] > "/dev/stderr"
+    if (f_rule[i] == "rule-removed") saw_rule_removed = 1
+    if (f_rule[i] == "threshold-removed") saw_thresh_removed = 1
+  }
+  if (saw_rule_removed) {
+    print "\nA rule-removed finding can also mean the rule\x27s label changed: rename a rule in one commit and change its thresholds in another." > "/dev/stderr"
+  }
+  if (saw_thresh_removed) {
+    print "\nA threshold-removed finding can also mean a number gained or lost its direction words (\">= 80%\" becoming \"80%\", or the reverse): compare the two lines before assuming a threshold was deleted." > "/dev/stderr"
+  }
+  print "\nEach is a move that lowers the bar. Fix the code, or route it through a tracked exception." > "/dev/stderr"
+  exit 1
+}
+' "$diff_file"
