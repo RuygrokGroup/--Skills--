@@ -1,8 +1,9 @@
 ---
 name: 04-eng--behavior-preserving-refactoring
 description: "Restructure or simplify code and remove dead code while strictly preserving observable runtime behavior. Enforces behavior-preservation boundaries, buildable intermediate states, and dual-proof test verification."
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: router-on-demand
 ---
 
 # Safe Refactor & Simplification

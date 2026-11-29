@@ -2,18 +2,22 @@
 # Begin one task of an inline plan execution in a single call: extract the
 # task's brief (via extract-task-brief.sh, so inline and subagent workflows
 # share one workspace) and record BASE, the baseline commit the task's
-# working-tree diff (or commit range) is measured from. One tool call instead
-# of two, because every call in an inline session is a turn that re-reads the
-# whole context.
+# working-tree diff (or commit range) is measured from.
 #
-# Usage: task-start.sh PLAN_FILE TASK_NUMBER
+# Usage: task-start.sh [-C DIR] PLAN_FILE TASK_NUMBER
 # Prints:
 #   brief: <path to the task's brief file>
 #   base:  <full SHA of HEAD>
 set -euo pipefail
 
+if [ "${1:-}" = "-C" ]; then
+  [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
+  cd "$2"
+  shift 2
+fi
+
 if [ $# -ne 2 ]; then
-  echo "usage: task-start.sh PLAN_FILE TASK_NUMBER" >&2
+  echo "usage: task-start.sh [-C DIR] PLAN_FILE TASK_NUMBER" >&2
   exit 2
 fi
 
@@ -21,8 +25,6 @@ plan=$1
 n=$2
 here=$(cd "$(dirname "$0")" && pwd)
 
-# BASE comes from the same repository the brief is written into (plan-repo.sh
-# also refuses one with no commit yet), not from the bare cwd.
 repo=$("${BASH:-bash}" "$here/plan-repo.sh" --with-commit)
 out=$("${BASH:-bash}" "$here/extract-task-brief.sh" "$plan" "$n")
 brief=$(printf '%s\n' "$out" | sed -n 's/^wrote \(.*\): [0-9][0-9]* lines$/\1/p')

@@ -37,7 +37,7 @@ Goal & Timeline: [launch / waitlist / signups + dates]
 
 1. **Audience & Competitor Research:** Profile target buyer pains, fears, and real phrasing; inspect 3+ competitors for positioning gaps.
 2. **Positioning & Campaign Angle:** Write a 1-sentence core benefit (no feature dump), complete `[Product] helps [audience] [achieve outcome] by [mechanism]`, and lock tone + single campaign angle before drafting any asset.
-3. **Landing Page Copy:** Hero (8–12 word headline, 1–2 sentence subhead, primary CTA) $\to$ Problem (3–4 pains) $\to$ Solution $\to$ Features (3–5 benefits) $\to$ 3-step How It Works $\to$ Social Proof $\to$ Closing CTA.
+3. **Landing Page Copy:** Follow `06-ui--conversion-landing-pages` for page geometry, proof placement, and visual/copy rules; focus this workflow on matching hero/headline messaging consistently across the funnel.
 4. **Email Sequence:** Arc of *problem $\to$ education $\to$ agitation $\to$ solution $\to$ proof $\to$ urgency $\to$ final CTA*. Each email includes Day/Purpose, Subject + A/B variant, preview text, 150–300 word body, and 1 CTA.
 5. **Social Posts (Platform-Native):** **LinkedIn** (3 posts: problem, proof/insight, invitation) and **X** (5–6 standalone posts + one 8–10 tweet thread). Tailor to native mechanics rather than copy-pasting.
 6. **Short-Form Video Scripts (30–60s):** Timestamped every 5–10s; earn attention in first 3s; balance VO/on-screen text; concrete CTA in final 5s.

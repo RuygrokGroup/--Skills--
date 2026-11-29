@@ -46,7 +46,7 @@ These nine rules take precedence over everything else in this skill:
 3. **One Section Per Screen:** At desktop (`1440x900`), the hero stands alone on the first screen. Every subsequent section is exactly one or two viewport screens tall (`100svh` or `200svh`). No secondary section heading may peek over the fold.
 4. **Equal Left and Right Content Edges:** All content blocks anchor strictly to symmetric page container boundaries (`max-w-[1280px]` inside symmetric `80px` desktop gutters at `1440px`, or `max-w-[1200px]` on place pages; `24px` gutters on mobile) or the 12-column grid lines. Sideways horizontal scrolling or asymmetrical margins are strict failures.
 5. **Quiet Micro-Interactions & Motion Discipline:**
-   - Linked cards lift 2px, photos zoom 1.02–1.03 within their frames, buttons step on hover and press on click (`transform: translateY(1px) scale(0.985)` on `:active`), underlines draw smoothly.
+   - Linked cards lift 2px, photos zoom 1.02–1.03 within their frames, buttons step on hover and press on click (`transform: scale(0.97)` on app/utility controls or `translateY(1px) scale(0.985)` on editorial CTAs), underlines draw smoothly.
    - **The Raycast Principle:** Never animate keyboard shortcuts or command palettes (`animation: none`).
    - **Physical Origin:** Tooltips, popovers, and floating menus scale from their trigger origin (`var(--transform-origin)`), entering from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
    - **Stagger Restraint:** Stagger delays are 30–80ms non-uniform cascading; stagger is decorative and must never block user interaction.
@@ -90,7 +90,7 @@ Design variables and typography pairings are defined in `library/palettes.json` 
 - **Next.js / React Project:** Configure tokens in `app/globals.css` or Tailwind `@theme`, mapping CSS variables to background, surface, text, and border utilities.
 
 ### Step 1: Draft Anti-Slop Copy First
-Write all copy prior to assembling components. Enforce [copy.md](references/copy.md) and [copy-voice.md](references/copy-voice.md):
+Write all copy prior to assembling components. Enforce [copy-rules.md](references/copy-rules.md) and [copy-registers-and-tells.md](references/copy-registers-and-tells.md):
 - `<h1>` states plainly what is sold and for whom.
 - 1 hard, measurable fact on the first screen.
 - Buttons use an active verb and concrete object (e.g. `Order a kettle`, `Start free trial`).
@@ -177,9 +177,9 @@ When integrating into a modern component framework (such as Next.js App Router +
 
 All reference files reside in `references/`:
 
-- **Layout & Viewports:** [layout-v4.md](references/layout-v4.md), [sections.md](references/sections.md), [sections-library.md](references/sections-library.md)
+- **Layout & Viewports:** [layout-v4.md](references/layout-v4.md), [sections.md](references/sections.md)
 - **Design Tokens & Systems:** [system.md](references/system.md), [backgrounds.md](references/backgrounds.md), [cards.md](references/cards.md)
-- **Anti-Slop Copywriting:** [copy.md](references/copy.md), [copy-voice.md](references/copy-voice.md), [copy-tells.md](references/copy-tells.md), [copy-moves.md](references/copy-moves.md), [copy-registers.md](references/copy-registers.md)
+- **Anti-Slop Copywriting:** [copy-rules.md](references/copy-rules.md), [copy-registers-and-tells.md](references/copy-registers-and-tells.md)
 - **Motion & Micro-Interactions:** [motion.md](references/motion.md)
 - **Visuals, Photos & Icons:** [photos.md](references/photos.md), [icons.md](references/icons.md), [diagrams.md](references/diagrams.md)
 - **Effects & Performance:** [effects-usage.md](references/effects-usage.md), [perf.md](references/perf.md)

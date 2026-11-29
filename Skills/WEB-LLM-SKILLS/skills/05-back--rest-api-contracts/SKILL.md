@@ -1,8 +1,9 @@
 ---
 name: 05-back--rest-api-contracts
 description: REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs.
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: router-on-demand
 ---
 
 # API Design Patterns

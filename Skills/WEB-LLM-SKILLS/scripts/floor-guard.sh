@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
 # floor-guard.sh — diff-scoped enforcement of the CONSTRAINTS.md quality floor.
 # Pure Bash + git + awk (zero Node.js).
-# Usage: floor-guard.sh [--base <ref>]   (default base: origin/main)
+# Usage: floor-guard.sh [--base <ref>]   (default auto-detects: origin/main, main, master, origin/master)
 # Exit codes: 0 clean; 1 floor violation(s); 2 guard could not run.
 set -euo pipefail
 
-base="origin/main"
+base=""
+explicit_base=false
 while [ $# -gt 0 ]; do
   case "$1" in
     --base)
       [ $# -ge 2 ] || { echo "floor-guard: --base requires a ref" >&2; exit 2; }
       base=$2
+      explicit_base=true
       shift 2
       ;;
     --base=*)
       base=${1#--base=}
       [ -n "$base" ] || { echo "floor-guard: --base requires a ref" >&2; exit 2; }
+      explicit_base=true
       shift
       ;;
     -h|--help)
@@ -38,8 +41,19 @@ top=$(git rev-parse --show-toplevel 2>/dev/null) || top=""
 [ -n "$top" ] || bail "not inside a git work tree"
 cd "$top"
 
-merge_base=$(git merge-base "$base" HEAD 2>/dev/null) || merge_base=""
-[ -n "$merge_base" ] || bail "no merge base against $base"
+merge_base=""
+if [ "$explicit_base" = true ]; then
+  merge_base=$(git merge-base "$base" HEAD 2>/dev/null) || merge_base=""
+  [ -n "$merge_base" ] || bail "no merge base against $base"
+else
+  for candidate in origin/main main master origin/master; do
+    if merge_base=$(git merge-base "$candidate" HEAD 2>/dev/null) && [ -n "$merge_base" ]; then
+      base=$candidate
+      break
+    fi
+  done
+  [ -n "$merge_base" ] || bail "no merge base against origin/main, main, master, or origin/master (pass --base <ref>)"
+fi
 
 diff_file=$(mktemp)
 cleanup() {
@@ -76,7 +90,11 @@ function path_of(s) {
 }
 
 function is_test(f) {
-  return (f ~ /\.(test|spec)\.|_test\.|test_/)
+  return (f ~ /\.(test|spec)\.|_test\.|test_|Tests?\.(java|cs)$|(^|\/)tests?\/.*\.(py|ts|tsx|js|jsx|go|rs)$/)
+}
+
+function is_doc(f) {
+  return (tolower(f) ~ /\.(md|mdx|txt|rst)$/)
 }
 
 function is_constraints(f) {
@@ -205,14 +223,16 @@ END {
   for (i = 1; i <= add_cnt; i++) {
     f = add_file[i]
     t = add_text[i]
-    if (t ~ /(@ts-ignore|@ts-nocheck|eslint-disable|biome-ignore|#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore|istanbul ignore|nosemgrep|gitleaks:allow|Stryker disable)/) {
-      flag("silenced-checker", f, t)
-    }
-    if (t ~ /(throw new (Error|NotImplemented).*[Nn]ot implemented|catch[[:space:]]*(\([[:alnum:]_]*\)[[:space:]]*)?\{[[:space:]]*\}|(^|[^[:alnum:]_])TODO([^[:alnum:]_]|$)|(^|[^[:alnum:]_])pass[[:space:]]*#[[:space:]]*stub)/) {
-      flag("unfinished-work", f, t)
-    }
-    if (t ~ /(\.(skip|todo)([^[:alnum:]_]|$)|(^|[^[:alnum:]_])(xit|xdescribe)\(|@pytest\.mark\.skip|t\.Skip\()/) {
-      flag("test-made-easier", f, t)
+    if (!is_doc(f)) {
+      if (t ~ /(@ts-ignore|@ts-nocheck|eslint-disable|biome-ignore|#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore|istanbul ignore|nosemgrep|gitleaks:allow|Stryker disable|#\[allow\(|\/\/nolint|@SuppressWarnings|#[[:space:]]*rubocop:disable)/) {
+        flag("silenced-checker", f, t)
+      }
+      if (t ~ /(throw new (Error|NotImplemented).*[Nn]ot implemented|catch[[:space:]]*(\([[:alnum:]_]*\)[[:space:]]*)?\{[[:space:]]*\}|(^|[^[:alnum:]_])TODO([^[:alnum:]_]|$)|(^|[^[:alnum:]_])pass[[:space:]]*#[[:space:]]*stub)/) {
+        flag("unfinished-work", f, t)
+      }
+      if (t ~ /(\.(skip|todo|only)([^[:alnum:]_]|$)|(^|[^[:alnum:]_])(xit|xdescribe|fit|fdescribe)\(|@pytest\.mark\.skip|@unittest\.skip|t\.Skip\(|#\[ignore|@Disabled|@Ignore)/) {
+        flag("test-made-easier", f, t)
+      }
     }
     if (is_constraints(f) && is_exception(t)) {
       flag("new-exception", f, t)

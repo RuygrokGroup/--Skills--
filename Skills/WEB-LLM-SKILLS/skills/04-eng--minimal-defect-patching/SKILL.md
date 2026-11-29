@@ -1,8 +1,9 @@
 ---
 name: 04-eng--minimal-defect-patching
 description: Fix bugs and small behavior defects at the narrowest responsible layer. Enforces strict zero-drift guardrails, minimal diffs, regression proof, and prohibits unrelated cleanups.
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: router-on-demand
 ---
 
 # Surgical Patch Skill

@@ -1,8 +1,9 @@
 ---
 name: 05-back--performance-and-profiling
-description: "Performance analysis and optimization specialist. Use PROACTIVELY for identifying bottlenecks, optimizing slow code, reducing bundle sizes, and improving runtime performance. Profiling, memory leaks, render optimization, and algorithmic improvements."
+description: "Performance analysis and optimization specialist. Router-invoked for identifying bottlenecks, optimizing slow code, reducing bundle sizes, and improving runtime performance (profiling, memory leaks, render optimization, algorithmic improvements)."
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: router-on-demand
 ---
 
 # Performance Optimizer

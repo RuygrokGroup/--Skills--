@@ -1,8 +1,9 @@
 ---
 name: 05-back--relational-database-engineering
 description: "Relational database engineering & SQL review patterns: indexing (B-tree/GIN/BRIN/partial/covering), query plan (EXPLAIN) diagnostics, keyset pagination, schema types, multi-tenant RLS isolation, connection pooling, and SKIP LOCKED queues. PostgreSQL shown as primary illustrative example."
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: router-on-demand
 ---
 
 # Relational Database Patterns & Schema Review

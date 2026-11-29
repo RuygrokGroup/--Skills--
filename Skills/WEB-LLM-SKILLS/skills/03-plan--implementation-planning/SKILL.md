@@ -119,7 +119,7 @@ Before presenting any plan, verify:
 3. **Interface Consistency:** Function signatures, types, and filenames match identically across all tasks.
 4. **Proportion:** Never dump full multi-hundred-line implementations into plans—use exact signatures, values, and assertions.
 
-**Confirmation Gate:** Present the completed plan and **wait for explicit user approval** before modifying any production code. Once approved, hand off to `03-plan--subagent-plan-execution` or `03-plan--inline-plan-execution`.
+**Confirmation Gate:** Present the completed plan and **wait for explicit user approval** before modifying any production code. When delivering major architectural plans or estimates, optionally append a concise 2–3 question check (*`A few things worth a second look:`*) targeting key unverified assumptions. Once approved, hand off to `03-plan--subagent-plan-execution` or `03-plan--inline-plan-execution`.
 
 ---
 

@@ -1,8 +1,9 @@
 ---
 name: 06-ui--webapp-frontend-architecture
 description: "Core stack-agnostic frontend architecture specification. Governs SSR/ISR public websites vs. CSR/SPA private webapps, Critical First Paint & prefetching (Option A/B), Zero-Value number inputs, inline vs. modal error recovery, 5-state Data Contracts, Zero-LocalStorage Auth Law, and mobile ergonomics (React/Next.js examples)."
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: router-on-demand
 ---
 
 # Frontend Architecture & UI/UX Standards
@@ -65,75 +66,8 @@ All projects adhere to a **Critical First Paint** model combined with background
 ### A. Zero-Value Number Input Interaction Cycle
 When an input expects a numeric value with a default of `0`:
 1. On **Focus**: If value is `0`, empty the input field so the user can type immediately without backspacing `0`.
-2. On **Blur**: If the user leaves the input field empty, automatically revert the value back to `0`.
-
-```tsx
-// [GOOD] Zero-Value Number Input Hook / Component Pattern
-import React, { useState } from 'react';
-
-interface ZeroValueInputProps {
-  value: number;
-  onChange: (val: number) => void;
-  className?: string;
-  min?: number;
-  max?: number;
-}
-
-export function ZeroValueNumberInput({
-  value,
-  onChange,
-  className = '',
-  min,
-  max,
-}: ZeroValueInputProps) {
-  const [displayValue, setDisplayValue] = useState<string>(value.toString());
-
-  const handleFocus = () => {
-    if (value === 0 || displayValue === '0') {
-      setDisplayValue('');
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
-    if (raw === '') {
-      setDisplayValue('');
-      onChange(0);
-      return;
-    }
-    const parsed = Number(raw);
-    if (!isNaN(parsed)) {
-      setDisplayValue(raw);
-      onChange(parsed);
-    }
-  };
-
-  const handleBlur = () => {
-    if (displayValue.trim() === '') {
-      setDisplayValue('0');
-      onChange(0);
-    } else {
-      let num = Number(displayValue);
-      if (min !== undefined && num < min) num = min;
-      if (max !== undefined && num > max) num = max;
-      setDisplayValue(num.toString());
-      onChange(num);
-    }
-  };
-
-  return (
-    <input
-      type="text"
-      inputMode="numeric"
-      value={displayValue}
-      onFocus={handleFocus}
-      onChange={handleChange}
-      onBlur={handleBlur}
-      className={`tabular-nums ${className}`}
-    />
-  );
-}
-```
+2. On **Blur**: If left empty, revert automatically to `0` and clamp to `min`/`max` using `tabular-nums` (`type="text" inputMode="numeric"`).
+*(Full React reference implementation: [references/patterns.md](references/patterns.md)).*
 
 ---
 

@@ -48,14 +48,15 @@ run_jq() {
     '
   else
     filter='
-      if (type == "array") and (length > 0)
-         and all(
+      (if type == "object" then [.] else . end) as $pages |
+      if ($pages | type == "array") and ($pages | length > 0)
+         and ($pages | all(
            (type == "object")
            and (.violations | type == "array")
            and (.url | type == "string" and test("^https?://[^/[:space:]]+"; "i"))
-         )
+         ))
       then
-        ([.[].violations[].impact // null]) as $levels |
+        ([$pages[].violations[].impact // null]) as $levels |
         if ($levels | all(. as $l | ["minor","moderate","serious","critical"] | index($l) != null)) then
           ($levels | map(select(. == "serious" or . == "critical")) | length) as $b |
           "\($levels | length) \($b)"
@@ -98,9 +99,10 @@ if tool == "semgrep":
     allowed = {"INFO", "WARNING", "ERROR", "LOW", "MEDIUM", "HIGH", "CRITICAL"}
     blocking = {"ERROR", "HIGH", "CRITICAL"}
 else:
-    if not isinstance(report, list) or len(report) == 0:
+    pages = [report] if isinstance(report, dict) else report
+    if not isinstance(pages, list) or len(pages) == 0:
         raise ValueError("Incomplete scan")
-    for page in report:
+    for page in pages:
         if not isinstance(page, dict) or not isinstance(page.get("violations"), list):
             raise ValueError("Incomplete scan")
         url = page.get("url")
@@ -111,7 +113,7 @@ else:
             raise ValueError("Incomplete scan")
     levels = [
         v.get("impact") if isinstance(v, dict) else None
-        for page in report
+        for page in pages
         for v in page["violations"]
     ]
     allowed = {"minor", "moderate", "serious", "critical"}

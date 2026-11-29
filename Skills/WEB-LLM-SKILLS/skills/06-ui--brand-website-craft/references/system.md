@@ -66,7 +66,7 @@ Select the typography pairing from `library/type.json` and apply a strict hierar
 
 The closing CTA and directory footer share a single final viewport-height `<footer class="closing">` (`layout-v4.md`): row 1 holds the closing action, row 2 holds the directory on one unified ground. Variants: multi-column directory (`footer-columns`), dark inverse closing footer (`footer-dark` — one step darker than dark pages with a top hairline), lit neutral statement slab (`footer-statement`, tech only), or large-address hospitality footer (`footer-visit`).
 
-The legal row contains: brand copyright with current year, `Privacy`, `Terms` (`Imprint` only when the brief supplies real company registration details), and a single concise credits line (`<details class="credits">` or compact credits link per `copy.md`). Keep social links omitted unless real account URLs are provided in the brief.
+The legal row contains: brand copyright with current year, `Privacy`, `Terms` (`Imprint` only when the brief supplies real company registration details), and a single concise credits line (`<details class="credits">` or compact credits link per `copy-rules.md`). Keep social links omitted unless real account URLs are provided in the brief.
 
 ## Cards, Lists and Forms
 

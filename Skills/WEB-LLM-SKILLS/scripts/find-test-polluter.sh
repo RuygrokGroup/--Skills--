@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# find-test-polluter.sh — Bisection script to find which test creates unwanted files/state.
-# Usage: find-test-polluter.sh [--runner "CMD"] <file_or_dir_to_check> <test_pattern>
-# Example: find-test-polluter.sh '.git' 'src/**/*.test.ts'
+# find-test-polluter.sh — Binary bisection script (with --linear fallback) to find which test creates unwanted files/state.
+# Usage: find-test-polluter.sh [--runner "CMD"] [--linear] <file_or_dir_to_check> <test_pattern>
+# Example: find-test-polluter.sh '.tmp-pollute' 'src/**/*.test.ts'
 #          find-test-polluter.sh --runner "pytest" '.tmp-state' 'tests/**/test_*.py'
 set -euo pipefail
 
 runner="${TEST_RUNNER:-}"
+linear=false
 while [ $# -gt 0 ]; do
   case "$1" in
     --runner)
@@ -17,8 +18,12 @@ while [ $# -gt 0 ]; do
       runner=${1#--runner=}
       shift
       ;;
+    --linear)
+      linear=true
+      shift
+      ;;
     -h|--help)
-      echo "Usage: find-test-polluter.sh [--runner \"CMD\"] <file_or_dir_to_check> <test_pattern>" >&2
+      echo "Usage: find-test-polluter.sh [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>" >&2
       exit 2
       ;;
     --)
@@ -36,13 +41,25 @@ while [ $# -gt 0 ]; do
 done
 
 if [ $# -ne 2 ]; then
-  echo "Usage: find-test-polluter.sh [--runner \"CMD\"] <file_or_dir_to_check> <test_pattern>" >&2
-  echo "Example: find-test-polluter.sh '.git' 'src/**/*.test.ts'" >&2
+  echo "Usage: find-test-polluter.sh [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>" >&2
+  echo "Example: find-test-polluter.sh '.tmp-pollute' 'src/**/*.test.ts'" >&2
   exit 2
 fi
 
 POLLUTION_CHECK=$1
 TEST_PATTERN=${2#./}
+
+case "$POLLUTION_CHECK" in
+  ""|"/"|"."|".."|".git"|*/.git)
+    echo "find-test-polluter: refusing unsafe pollution target '$POLLUTION_CHECK'" >&2
+    exit 2
+    ;;
+esac
+
+if [ -e "$POLLUTION_CHECK" ]; then
+  echo "find-test-polluter: '$POLLUTION_CHECK' already exists before running tests; clean it up first" >&2
+  exit 2
+fi
 
 detect_runner() {
   if [ -f "pnpm-lock.yaml" ]; then
@@ -68,18 +85,54 @@ if [ -z "$runner" ]; then
   runner=$(detect_runner)
 fi
 
+run_target_batch() {
+  local args=()
+  local item pkg
+  case "$runner" in
+    bash|sh|zsh|node|python|python3)
+      for item in "$@"; do
+        sh -c "$runner \"\$1\"" _ "$item" > /dev/null 2>&1 || true
+        if [ -e "$POLLUTION_CHECK" ]; then
+          return 0
+        fi
+      done
+      return 0
+      ;;
+  esac
+  for item in "$@"; do
+    case "$runner" in
+      "go test"|go\ test\ *)
+        pkg=$(dirname "$item")
+        case " ${args[*]-} " in
+          *" $pkg "*) ;;
+          *) args+=("$pkg") ;;
+        esac
+        ;;
+      *)
+        args+=("$item")
+        ;;
+    esac
+  done
+  sh -c "$runner \"\$@\"" _ "${args[@]}" > /dev/null 2>&1 || true
+}
+
 echo "[SEARCH] Searching for test that creates: $POLLUTION_CHECK"
 echo "Test pattern: $TEST_PATTERN"
 echo "Test runner:  $runner"
+echo "Mode:         $([ "$linear" = true ] && echo "linear" || echo "binary-bisection")"
 echo ""
 
-# find -path can't match '**/' against zero directory levels, so collapse
-# '**/' as an alternate branch to cover top-level files under the base dir.
 COLLAPSED_PATTERN=${TEST_PATTERN//\*\*\//}
 TEST_FILES=()
-while IFS= read -r -d '' f; do
-  TEST_FILES+=("$f")
-done < <(find . -type f \( -path "./$TEST_PATTERN" -o -path "./$COLLAPSED_PATTERN" \) -print0 | sort -zu)
+if sort -zu </dev/null >/dev/null 2>&1; then
+  while IFS= read -r -d '' f; do
+    TEST_FILES+=("$f")
+  done < <(find . -type f \( -path "./$TEST_PATTERN" -o -path "./$COLLAPSED_PATTERN" \) -print0 | sort -zu)
+else
+  while IFS= read -r f; do
+    [ -n "$f" ] && TEST_FILES+=("$f")
+  done < <(find . -type f \( -path "./$TEST_PATTERN" -o -path "./$COLLAPSED_PATTERN" \) | sort -u)
+fi
 
 TOTAL=${#TEST_FILES[@]}
 echo "Found $TOTAL test files"
@@ -90,36 +143,80 @@ if [ "$TOTAL" -eq 0 ]; then
   exit 0
 fi
 
-COUNT=0
-for TEST_FILE in "${TEST_FILES[@]}"; do
-  COUNT=$((COUNT + 1))
+report_polluter() {
+  local culprit=$1
+  echo ""
+  echo "[TARGET] FOUND POLLUTER!"
+  echo "   Test: $culprit"
+  echo "   Created: $POLLUTION_CHECK"
+  echo ""
+  echo "Pollution details:"
+  ls -la "$POLLUTION_CHECK"
+  echo ""
+  echo "To investigate:"
+  echo "  $runner \"$culprit\"    # Run just this test"
+  echo "  cat \"$culprit\"        # Review test code"
+  exit 1
+}
 
+if [ "$linear" = true ]; then
+  COUNT=0
+  for TEST_FILE in "${TEST_FILES[@]}"; do
+    COUNT=$((COUNT + 1))
+    echo "[$COUNT/$TOTAL] Testing: $TEST_FILE"
+    run_target_batch "$TEST_FILE"
+    if [ -e "$POLLUTION_CHECK" ]; then
+      report_polluter "$TEST_FILE"
+    fi
+  done
+  echo ""
+  echo "[PASS] No polluter found - all tests clean!"
+  exit 0
+fi
+
+low=0
+high=$((TOTAL - 1))
+
+# Initial whole-set check avoids wasted bisection steps if clean.
+run_target_batch "${TEST_FILES[@]}"
+if [ ! -e "$POLLUTION_CHECK" ]; then
+  echo ""
+  echo "[PASS] No polluter found - all tests clean!"
+  exit 0
+fi
+
+if [ "$TOTAL" -eq 1 ]; then
+  report_polluter "${TEST_FILES[0]}"
+fi
+
+rm -rf "$POLLUTION_CHECK"
+
+while [ "$low" -lt "$high" ]; do
+  mid=$(( (low + high) / 2 ))
+  len=$((mid - low + 1))
+  batch=("${TEST_FILES[@]:low:len}")
+  echo "[BISECT] Testing indices $low..$mid ($len files)"
+  run_target_batch "${batch[@]}"
   if [ -e "$POLLUTION_CHECK" ]; then
-    echo "[WARNING] Pollution already exists before test $COUNT/$TOTAL"
-    echo "   Skipping: $TEST_FILE"
-    continue
-  fi
-
-  echo "[$COUNT/$TOTAL] Testing: $TEST_FILE"
-
-  sh -c "$runner \"\$1\"" _ "$TEST_FILE" > /dev/null 2>&1 || true
-
-  if [ -e "$POLLUTION_CHECK" ]; then
-    echo ""
-    echo "[TARGET] FOUND POLLUTER!"
-    echo "   Test: $TEST_FILE"
-    echo "   Created: $POLLUTION_CHECK"
-    echo ""
-    echo "Pollution details:"
-    ls -la "$POLLUTION_CHECK"
-    echo ""
-    echo "To investigate:"
-    echo "  $runner \"$TEST_FILE\"    # Run just this test"
-    echo "  cat \"$TEST_FILE\"        # Review test code"
-    exit 1
+    high=$mid
+    if [ "$low" -lt "$high" ]; then
+      rm -rf "$POLLUTION_CHECK"
+    fi
+  else
+    low=$((mid + 1))
+    if [ "$low" -eq "$high" ]; then
+      run_target_batch "${TEST_FILES[$low]}"
+      if [ -e "$POLLUTION_CHECK" ]; then
+        report_polluter "${TEST_FILES[$low]}"
+      fi
+    fi
   fi
 done
 
+if [ -e "$POLLUTION_CHECK" ]; then
+  report_polluter "${TEST_FILES[$low]}"
+fi
+
 echo ""
-echo "[PASS] No polluter found - all tests clean!"
+echo "[PASS] No single-file polluter isolated."
 exit 0

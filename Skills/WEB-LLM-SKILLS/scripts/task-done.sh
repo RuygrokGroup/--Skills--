@@ -2,16 +2,19 @@
 # Close one task of an inline plan execution in a single call: run the task's
 # test command, keep its full output in the workspace, print the tail, and —
 # only if the command succeeded — append the completion line to the ledger.
-# A failing command records nothing: the task is not complete.
 #
-# Usage: task-done.sh PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]
-#   BASE is the SHA task-start.sh printed; records working-tree state vs BASE
-#   (and any commit range BASE..HEAD if commits exist).
+# Usage: task-done.sh [-C DIR] PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]
 # Exit: the test command's exit status.
 set -euo pipefail
 
+if [ "${1:-}" = "-C" ]; then
+  [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
+  cd "$2"
+  shift 2
+fi
+
 if [ $# -lt 5 ] || [ "$4" != "--" ]; then
-  echo "usage: task-done.sh PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]" >&2
+  echo "usage: task-done.sh [-C DIR] PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]" >&2
   exit 2
 fi
 
@@ -21,8 +24,6 @@ base=$3
 shift 4
 here=$(cd "$(dirname "$0")" && pwd)
 
-# The repository the workspace and ledger belong to (see plan-repo.sh); BASE
-# and HEAD are read there, not in the bare cwd.
 repo=$("${BASH:-bash}" "$here/plan-repo.sh" --with-commit)
 base_sha=$(git -C "$repo" rev-parse --verify --quiet "$base" 2>/dev/null) || { echo "bad BASE: $base" >&2; exit 2; }
 
@@ -30,7 +31,6 @@ dir=$("${BASH:-bash}" "$here/plan-workspace.sh" "$plan")
 log="$dir/task-${n}-tests.log"
 ledger="$dir/progress.md"
 
-# Render the command the way a person would type it, for the ledger line.
 cmd=""
 for a in "$@"; do
   case "$a" in

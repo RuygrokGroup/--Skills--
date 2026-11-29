@@ -2,8 +2,9 @@
 name: 06-ui--ui-visual-polish
 description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then strips AI tells across spacing, color, icons, copy, type, layout, details, visuals, and motion in 9 sequential passes. Use when the user asks to unslop, polish, redesign, or remove purple gradients, glows, emoji labels, sparkle badges, or uniform SaaS card slop in React, Tailwind, HTML, or CSS. Defer marketing conversion strategy/copy to 06-ui--conversion-landing-pages and full-site 1440x900 trade archetypes/CDP visual inspection to 06-ui--brand-website-craft (user workflow).
 license: CC-BY-4.0
+disable-model-invocation: true
 metadata:
-  invocation: proactive-model
+  invocation: router-on-demand
   origin: unslop by Damir Sokolovsky
   author: Damir Sokolovsky
   x: https://x.com/heydamir
