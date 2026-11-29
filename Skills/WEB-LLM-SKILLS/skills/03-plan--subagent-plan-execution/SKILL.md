@@ -55,7 +55,7 @@ Use `03-plan--subagent-plan-execution` when:
 2. **Extract brief & record `BASE`:** Run `scripts/extract-task-brief.sh PLAN_FILE N` and record `git rev-parse HEAD` as `BASE`.
 3. **Dispatch implementer:** Use [implementer-prompt.md](implementer-prompt.md) (answer any questions before coding; worker leaves verified working-tree edits, never auto-commits).
 4. **Package diff & review task:** Handle non-`DONE` statuses via [references/handling-reports.md](references/handling-reports.md); on `DONE`, run `scripts/build-review-diff.sh PLAN_FILE BASE HEAD` and dispatch [task-reviewer-prompt.md](task-reviewer-prompt.md).
-5. **Fix loop (if needed):** For Spec `[FAIL]`, Critical/Important findings, or confirmed `[WARNING]` gaps, follow [references/fix-loop.md](references/fix-loop.md) before every round.
+5. **Fix loop (if needed):** For Spec `[FAIL]`, Critical/Important findings, or confirmed `[WARNING]` gaps, follow [references/fix-loop.md](references/fix-loop.md) and dispatch [re-review-prompt.md](re-review-prompt.md) before every round.
 6. **Complete task:** Append `Task <N>: complete ...` to `<workspace>/progress.md`, mark todo complete, and repeat for remaining tasks.
 7. **Final review & finish:** Follow [references/final-review.md](references/final-review.md), present verified diff + suggested commit, clean workspace, and invoke `07-ops--branch-integration-closeout`.
 
