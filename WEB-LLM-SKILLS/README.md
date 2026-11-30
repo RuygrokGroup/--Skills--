@@ -15,7 +15,7 @@
 To integrate this skill collection into any project with zero file duplication and automatic updates, run:
 
 ```bash
-bash /path/to/WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-target-project
+bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-target-project
 ```
 
 ### What this sets up:
