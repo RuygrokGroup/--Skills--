@@ -206,6 +206,7 @@ bash "$scripts_dir/link-to-project.sh" "$link_proj" >/dev/null || fail "link-to-
 [ -L "$link_proj/.agents/skills" ] || fail ".agents/skills is not a symlink"
 [ -f "$link_proj/.agents/skills/01-gov-skill-router/SKILL.md" ] || fail "symlinked router SKILL.md not reachable"
 [ -f "$link_proj/.agents/AGENTS.md" ] || fail ".agents/AGENTS.md pointer missing"
+grep -q "Tier 1 Core Baselines Always Active" "$link_proj/.agents/AGENTS.md" || fail ".agents/AGENTS.md missing Tier 1 Core Baselines directive"
 
 # Custom AGENTS.md should be preserved unless --force is passed
 echo "# Custom Project Notes" > "$link_proj/.agents/AGENTS.md"

@@ -21,7 +21,7 @@ bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-to
 ### What this sets up:
 1. **`.agents/skills/`** $\to$ Symlinked to `WEB-LLM-SKILLS/skills/` (live updates propagate with zero drift).
 2. **`.agents/scripts/`** $\to$ Symlinked to `WEB-LLM-SKILLS/scripts/` (enforces floor guards, diff builders, and quality gates).
-3. **`.agents/AGENTS.md`** $\to$ Copied into the target project so Cursor, Claude Code, and Google Antigravity automatically route tasks through `01-gov-skill-router`.
+3. **`.agents/AGENTS.md`** $\to$ Copied into the target project so Cursor, Claude Code, and Google Antigravity automatically enforce the 7 Tier 1 core baselines and route tasks through `01-gov-skill-router`.
 
 *To detach cleanly later, run: `bash /path/to/WEB-LLM-SKILLS/scripts/link-to-project.sh --unlink /path/to/your-target-project`*
 

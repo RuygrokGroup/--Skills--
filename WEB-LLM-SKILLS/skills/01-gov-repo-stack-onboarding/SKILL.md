@@ -35,10 +35,10 @@ Present only the relevant subset from `skills/`:
 
 | Detected Signal | Recommended Canonical Skills |
 | :--- | :--- |
-| **Any Repository (Universal Core)** | `04-eng-universal-engineering-standards`, `03-plan-implementation-planning`, `04-eng-test-driven-development`, `04-eng-pre-completion-verification`, `04-eng-code-and-pr-review`, `05-back-application-security-audit` |
+| **Any Repository (Tier 1 Core Baselines)** | `01-gov-skill-router`, `04-eng-universal-engineering-standards`, `04-eng-test-driven-development`, `04-eng-root-cause-debugging`, `04-eng-pre-completion-verification`, `04-eng-code-and-pr-review`, `02-disc-official-docs-grounding` |
 | **Frontend / Web UI** | `06-ui-webapp-frontend-architecture` & `06-ui-ui-visual-polish` *(for webapps)*, `06-ui-responsive-layout-system`, `06-ui-brand-website-craft` *(full brand/editorial sites only)*, `06-ui-technical-seo-and-cwv`, `04-eng-browser-e2e-testing` |
-| **Backend Services & REST APIs** | `05-back-backend-service-patterns`, `05-back-rest-api-contracts`, `02-disc-official-docs-grounding` |
-| **Relational Databases & SQL** | `05-back-relational-database-engineering`, `02-disc-official-docs-grounding` |
+| **Backend Services & REST APIs** | `05-back-backend-service-patterns`, `05-back-rest-api-contracts`, `05-back-application-security-audit` |
+| **Relational Databases & SQL** | `05-back-relational-database-engineering`, `05-back-zero-downtime-migrations`, `05-back-performance-and-profiling` |
 
 ---
 
