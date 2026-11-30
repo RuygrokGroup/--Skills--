@@ -41,7 +41,7 @@ output; dispatch the re-review once all three are present. Name the
 covering test files in the fix message — a one-line fix does not need the
 whole suite.
 
-**The re-review is scoped.** Run `bash scripts/build-review-diff.sh PLAN_FILE FIX_BASE HEAD` (from `WEB-LLM-SKILLS/scripts/`)
+**The re-review is scoped.** Run `bash scripts/build-review-diff.sh PLAN_FILE FIX_BASE HEAD` (or `.agents/scripts/` in linked projects)
 by its absolute path, from the working tree you're executing in, where FIX_BASE is
 the head/BASE the previous review saw (under Zero Auto-Commits this equals `BASE`,
 and `build-review-diff.sh` emits a distinct `review-...working-N.diff` over the updated

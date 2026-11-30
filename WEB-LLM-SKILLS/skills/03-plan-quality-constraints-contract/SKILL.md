@@ -48,7 +48,7 @@ Follow `02-disc-intent-elicitation`'s one-question-at-a-time rule; stop at four 
 ### Step 3: Write `CONSTRAINTS.md` & Wire Tools
 1. Create `CONSTRAINTS.md` at the repository root using the canonical template in [references/constraints-catalog.md](references/constraints-catalog.md). Every row must name the exact command that enforces it (`Checked by`) and where it runs (`Runs at`).
 2. Add `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.` to the project's primary agent instruction file (if present).
-3. Wire de facto tools (`tsc`, `mypy`, `eslint`/`biome`/`ruff`, `vitest`/`pytest-cov`, `semgrep`, `gitleaks --redact`, `osv-scanner`, `lighthouse`, `axe-core`) and copy `WEB-LLM-SKILLS/scripts/quality-gate.sh` + `WEB-LLM-SKILLS/scripts/floor-guard.sh` into project checks (`check:fast`, `check:task`, `check:security`, `check:a11y`, `check:full`).
+3. Wire de facto tools (`tsc`, `mypy`, `eslint`/`biome`/`ruff`, `vitest`/`pytest-cov`, `semgrep`, `gitleaks --redact`, `osv-scanner`, `lighthouse`, `axe-core`) and copy `scripts/quality-gate.sh` + `scripts/floor-guard.sh` into project checks (`check:fast`, `check:task`, `check:security`, `check:a11y`, `check:full`).
 4. Test every enforced command against a deliberate violation, a clean control, and a scanner error before calling it active.
 
 ### Step 4: Guard the Bar & Escalate Incrementally

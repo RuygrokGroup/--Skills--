@@ -14,7 +14,7 @@ Companion reference for `03-plan-inline-plan-execution`. Contains pre-flight int
 
 ## 2. Final Review Triage & Single Fix Wave
 
-After all tasks pass `task-done.sh`, package the whole branch diff via `bash WEB-LLM-SKILLS/scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD` and dispatch one fresh reviewer on the most capable model using [code-reviewer.md](../code-reviewer.md) (passing the diff path, plan/spec paths, `Review Focus`, and ledger `Ruling:` lines).
+After all tasks pass `task-done.sh`, package the whole branch diff via `bash scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD` and dispatch one fresh reviewer on the most capable model using [code-reviewer.md](../code-reviewer.md) (passing the diff path, plan/spec paths, `Review Focus`, and ledger `Ruling:` lines).
 - **No subagent tool available:** Perform a separate self-review pass against the diff package using `../code-reviewer.md`, write `Final review: self-review (no subagent tool)` to `progress.md`, and explicitly disclose this limitation in your final summary.
 - **Triage via `04-eng-code-and-pr-review`:**
   - **Critical / Important:** Fix in ONE TDD-verified pass (reproducing failing test $\to$ minimal fix $\to$ full green suite). Record `Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`. Do **not** dispatch a second reviewer.

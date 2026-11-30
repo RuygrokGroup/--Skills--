@@ -29,7 +29,7 @@ Execute a plan by dispatching a fresh implementer subagent per task, a two-stage
 ## Setup
 
 1. Verify an isolated branch/worktree via `07-ops-git-worktree-isolation` (never start on `main`/`master` without explicit consent).
-2. Run `bash WEB-LLM-SKILLS/scripts/plan-workspace.sh PLAN_FILE` from the active working tree to resolve `<workspace>` under `<repo-root>/.agent-plans/<slug>/` (never run `git clean -fdx` while active).
+2. Run `bash scripts/plan-workspace.sh PLAN_FILE` from the active working tree to resolve `<workspace>` under `<repo-root>/.agent-plans/<slug>/` (never run `git clean -fdx` while active).
 3. If `<workspace>/progress.md` exists, check Section 1 of [references/controller-edge-cases.md](references/controller-edge-cases.md) before resuming; otherwise initialize it with `# Plan ledger — plan: <plan file path>`.
 4. Read the plan and referenced Spec (spec wins on conflict; note provisional status if no spec exists), create todos per task, and run [references/preflight.md](references/preflight.md).
 
@@ -41,13 +41,13 @@ Execute a plan by dispatching a fresh implementer subagent per task, a two-stage
 
 ### 1. Extract Brief & Dispatch Implementer
 1. Record `BASE=$(git rev-parse HEAD)`.
-2. Run `bash WEB-LLM-SKILLS/scripts/extract-task-brief.sh PLAN_FILE N` from the working tree to write `<workspace>/task-N-brief.md`.
+2. Run `bash scripts/extract-task-brief.sh PLAN_FILE N` from the working tree to write `<workspace>/task-N-brief.md`.
 3. Dispatch one implementer (never parallel implementers on one working tree) using [implementer-prompt.md](implementer-prompt.md) containing only: (1) 1-line project fit, (2) brief path (*read first*), (3) prior interfaces/rulings needed, (4) ambiguity resolutions, and (5) report path (`task-N-report.md`). Keep exact magic strings/values inside the brief, and enforce the no-subagents rule for implementers.
 4. Record the implementer's agent ID for rounds 1–3 of any fix loop.
 
 ### 2. Handle Report & Package Review Diff
 - If status is `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`: follow Section 3 of [references/controller-edge-cases.md](references/controller-edge-cases.md).
-- On `DONE`: run `bash WEB-LLM-SKILLS/scripts/build-review-diff.sh PLAN_FILE BASE HEAD` from the working tree to package working-tree + untracked diffs (and any manual commits vs `BASE`) into one file.
+- On `DONE`: run `bash scripts/build-review-diff.sh PLAN_FILE BASE HEAD` from the working tree to package working-tree + untracked diffs (and any manual commits vs `BASE`) into one file.
 
 ### 3. Review the Task (Spec Compliance + Code Quality)
 Dispatch the task reviewer using [task-reviewer-prompt.md](task-reviewer-prompt.md) with 3 paths (brief, report, review diff package) plus verbatim `Global Constraints` from the plan/spec.

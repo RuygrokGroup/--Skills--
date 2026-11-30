@@ -57,6 +57,7 @@ fi
 here=$(cd "$(dirname "$0")" && pwd)
 repo_root=$(cd "$here/.." && pwd)
 skills_src="$repo_root/skills"
+scripts_src="$repo_root/scripts"
 template_agents_md="$repo_root/templates/.agents/AGENTS.md"
 
 if [[ ! -d "$skills_src" ]]; then
@@ -67,6 +68,7 @@ fi
 target_abs=$(cd "$target_dir" && pwd)
 agents_dir="$target_abs/.agents"
 skills_link="$agents_dir/skills"
+scripts_link="$agents_dir/scripts"
 agents_md="$agents_dir/AGENTS.md"
 
 if [[ "$unlink_mode" -eq 1 ]]; then
@@ -78,6 +80,14 @@ if [[ "$unlink_mode" -eq 1 ]]; then
     exit 1
   else
     echo "link-to-project: no symlink found at $skills_link"
+  fi
+
+  if [[ -L "$scripts_link" ]]; then
+    rm "$scripts_link"
+    echo "link-to-project: removed symlink $scripts_link"
+  elif [[ -e "$scripts_link" ]]; then
+    echo "link-to-project: refusing to remove non-symlink $scripts_link" >&2
+    exit 1
   fi
 
   if [[ -f "$agents_md" ]] && grep -q "^# WEB-LLM-SKILLS Agent Pointer$" "$agents_md" 2>/dev/null; then
@@ -103,6 +113,19 @@ fi
 
 ln -s "$skills_src" "$skills_link"
 echo "link-to-project: linked $skills_link -> $skills_src"
+
+if [[ ! -d "$scripts_src" ]]; then
+  echo "link-to-project: warning: source scripts/ directory not found at $scripts_src" >&2
+else
+  if [[ -L "$scripts_link" ]]; then
+    rm "$scripts_link"
+  elif [[ -e "$scripts_link" ]]; then
+    echo "link-to-project: error: $scripts_link exists and is not a symlink; refusing to overwrite." >&2
+    exit 1
+  fi
+  ln -s "$scripts_src" "$scripts_link"
+  echo "link-to-project: linked $scripts_link -> $scripts_src"
+fi
 
 if [[ "$copy_agents_md" -eq 1 ]]; then
   if [[ ! -f "$template_agents_md" ]]; then

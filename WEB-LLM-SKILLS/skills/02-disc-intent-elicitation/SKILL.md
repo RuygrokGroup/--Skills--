@@ -20,6 +20,7 @@ People often ask for a convention (*"build a dashboard"*, *"make it faster"*) ra
 
 **Apply when:** the ask lacks *who*, *why*, *success*, or *binding constraints*; uses vague conventions; forces silent assumptions; or the user asks (*"interview me"*, *"grill me"*).
 **Skip when:** unambiguous small fixes, pure read-only info queries, or confidence is already `>= 95%`.
+**Fast-path rule:** For routine tasks (bug fixes, adding an endpoint, a database column, a UI component with clear specs), skip the full discovery chain and proceed directly to the relevant `04-eng-*` or `05-back-*` skill. Reserve the full elicitation → discovery → spec → plan chain for greenfield features, ambiguous requirements, or multi-day projects.
 **Live-user constraint:** Do **not** run in CI, scheduled runs, or `03-plan-bounded-autonomous-loops` — flag underspecified asks as blockers instead of guessing.
 
 ---

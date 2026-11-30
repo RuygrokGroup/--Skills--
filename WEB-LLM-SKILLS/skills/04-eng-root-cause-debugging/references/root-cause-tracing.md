@@ -99,12 +99,12 @@ async function gitInit(directory: string) {
 
 If something appears during tests but you don't know which test:
 
-Use the bisection script `WEB-LLM-SKILLS/scripts/find-test-polluter.sh`:
+Use the bisection script `scripts/find-test-polluter.sh` (`.agents/scripts/find-test-polluter.sh` in linked projects):
 
 ```bash
-bash WEB-LLM-SKILLS/scripts/find-test-polluter.sh '.tmp-state' 'src/**/*.test.ts'
+bash scripts/find-test-polluter.sh '.tmp-state' 'src/**/*.test.ts'
 # Or pass an explicit runner:
-bash WEB-LLM-SKILLS/scripts/find-test-polluter.sh --runner "pytest" '.tmp-state' 'tests/**/test_*.py'
+bash scripts/find-test-polluter.sh --runner "pytest" '.tmp-state' 'tests/**/test_*.py'
 ```
 
 Runs tests one-by-one, stops at first polluter. See script for usage.

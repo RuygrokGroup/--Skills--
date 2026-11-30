@@ -31,7 +31,7 @@ Execute an approved implementation plan task-by-task in the current session (no 
 ## Setup
 
 1. Verify an isolated worktree via `07-ops-git-worktree-isolation` (never work directly on `main`/`master` without consent).
-2. Run `bash WEB-LLM-SKILLS/scripts/plan-workspace.sh PLAN_FILE` from the active working tree to resolve `<workspace>` (`<repo-root>/.agent-plans/<slug>/`).
+2. Run `bash scripts/plan-workspace.sh PLAN_FILE` from the active working tree to resolve `<workspace>` (`<repo-root>/.agent-plans/<slug>/`).
 3. Initialize `# Plan ledger — plan: <plan file path>` in `<workspace>/progress.md` (or resume safely per [references/execution-details.md](references/execution-details.md)).
 4. Load `04-eng-test-driven-development` before Task 1, read the Plan + Spec, create todos per task, and run the pre-flight interface scan (`Pre-flight: no shared interfaces` or per-seam rulings).
 
@@ -40,7 +40,7 @@ Execute an approved implementation plan task-by-task in the current session (no 
 ## The Task Loop
 
 ### 1. Start Task (`task-start.sh`)
-Run `bash WEB-LLM-SKILLS/scripts/task-start.sh PLAN_FILE N` from the working tree. It prints `brief:` and `base:` in one call. Always read `<workspace>/task-N-brief.md` before coding so exact values and test assertions are never paraphrased.
+Run `bash scripts/task-start.sh PLAN_FILE N` from the working tree. It prints `brief:` and `base:` in one call. Always read `<workspace>/task-N-brief.md` before coding so exact values and test assertions are never paraphrased.
 
 ### 2. Execute Steps in RED-GREEN Order
 Follow every step strictly under `04-eng-test-driven-development`:
@@ -52,7 +52,7 @@ Follow every step strictly under `04-eng-test-driven-development`:
 ### 3. Verify & Close Task (`task-done.sh`)
 Before closing a task, satisfy `04-eng-pre-completion-verification` (every brief test ran and passed, every `Expected:` matched, every deviation ledgered). Then run:
 ```bash
-bash WEB-LLM-SKILLS/scripts/task-done.sh PLAN_FILE N BASE -- <test command>
+bash scripts/task-done.sh PLAN_FILE N BASE -- <test command>
 ```
 `task-done.sh` logs full output to `<workspace>/task-N-tests.log`, prints the last 5 lines, and appends `Task <N>: complete (...)` to `progress.md` **only** if exit status is `0`. Mark the todo complete and advance.
 
@@ -62,7 +62,7 @@ bash WEB-LLM-SKILLS/scripts/task-done.sh PLAN_FILE N BASE -- <test command>
 
 1. Package the full working-tree/branch diff via:
    ```bash
-   bash WEB-LLM-SKILLS/scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD
+   bash scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD
    ```
 2. Dispatch one fresh reviewer on the most capable model using [code-reviewer.md](code-reviewer.md) (or perform a separate self-review pass if no subagent tool exists, noting it in the ledger and summary).
 3. Triage findings and execute ONE TDD-verified fix wave for Critical/Important issues per [references/execution-details.md](references/execution-details.md).

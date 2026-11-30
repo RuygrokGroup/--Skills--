@@ -59,8 +59,10 @@ ruff check . 2>&1 | head -30   # or golangci-lint run / cargo clippy -- -D warni
 
 ### Phase 4: Test Suite
 ```bash
-# Run tests with coverage (match detected runner: pnpm/bun/yarn/npm/pytest/go/cargo)
-<pm> test --coverage 2>&1 | tail -50
+# Run tests with coverage (detect runner: pnpm/bun/yarn pass --coverage directly; npm requires --)
+# JS: pnpm test --coverage | bun test --coverage | yarn test --coverage | npm test -- --coverage
+# Python: pytest --cov=. | Go: go test -cover ./... | Rust: cargo tarpaulin
+<pm> test --coverage 2>&1 | tail -50  # (npm: npm test -- --coverage)
 # Target: >= 80% coverage on new/changed code
 ```
 
@@ -72,12 +74,19 @@ Report:
 
 ### Phase 5: Security Scan
 ```bash
-# Check for secrets
-grep -rn "sk-" --include="*.ts" --include="*.js" . 2>/dev/null | head -10
-grep -rn "api_key" --include="*.ts" --include="*.js" . 2>/dev/null | head -10
+# Check for secret tokens across code files (excluding vendor/build dirs)
+grep -rn --exclude-dir={node_modules,.git,dist,build,.next,target,__pycache__,vendor} \
+  -E "(sk-[a-zA-Z0-9]{20,}|api[_-]?key\s*[:=])" \
+  --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" \
+  --include="*.py" --include="*.go" --include="*.rs" --include="*.java" \
+  . 2>/dev/null | head -10
 
-# Check for console.log
-grep -rn "console.log" --include="*.ts" --include="*.tsx" src/ 2>/dev/null | head -10
+# Check for leftover debug statements
+grep -rn --exclude-dir={node_modules,.git,dist,build,.next,target,__pycache__,vendor} \
+  -E "(console\.(log|debug)|debugger;|print\(|fmt\.Print|println!)" \
+  --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" \
+  --include="*.py" --include="*.go" --include="*.rs" \
+  src/ app/ lib/ 2>/dev/null | head -10
 ```
 
 ### Phase 6: Diff Review

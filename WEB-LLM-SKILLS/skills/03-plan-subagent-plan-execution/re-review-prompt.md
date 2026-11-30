@@ -109,7 +109,7 @@ Subagent (general-purpose):
 - `[REPORT_FILE]` — the implementer's report file (fix reports appended)
 - `[FIX_BASE_SHA]` — the head/BASE the previous review saw (equals `BASE` under Zero Auto-Commits)
 - `[HEAD_SHA]` — current commit
-- `[DIFF_FILE]` — the path `bash scripts/build-review-diff.sh PLAN_FILE FIX_BASE HEAD` (from `WEB-LLM-SKILLS/scripts/`) printed
+- `[DIFF_FILE]` — the path `bash scripts/build-review-diff.sh PLAN_FILE FIX_BASE HEAD` (or `.agents/scripts/` in linked projects) printed
   (run by its absolute path, from the working tree you're executing in)
 
 **Re-reviewer returns:** per-finding verdicts (ADDRESSED / NOT ADDRESSED),

@@ -4,7 +4,7 @@ Part of `03-plan-subagent-plan-execution`. Every task in the plan is
 complete.
 
 The final whole-branch review gets a package too: run
-`bash scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD` (from `WEB-LLM-SKILLS/scripts/`) by its absolute path,
+`bash scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD` (or `.agents/scripts/` in linked projects) by its absolute path,
 from the working tree you're executing in (MERGE_BASE = the commit the
 branch started from, e.g. `git merge-base main HEAD`, or `HEAD` / the
 initial task-start `BASE` when all edits remain uncommitted under Zero

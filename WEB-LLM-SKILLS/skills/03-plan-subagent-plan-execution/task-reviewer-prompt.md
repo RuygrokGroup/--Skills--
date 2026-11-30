@@ -191,7 +191,7 @@ Subagent (general-purpose):
 
 **Placeholders:**
 - `[MODEL]` — REQUIRED: reviewer model per SKILL.md Model Selection
-- `[BRIEF_FILE]` — REQUIRED: the task brief file (`bash scripts/extract-task-brief.sh PLAN N` from `WEB-LLM-SKILLS/scripts/`,
+- `[BRIEF_FILE]` — REQUIRED: the task brief file (`bash scripts/extract-task-brief.sh PLAN N`, or `.agents/scripts/` in linked projects,
   run by its absolute path, from the working tree you're executing in,
   prints the path; same file the implementer worked from)
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from
@@ -203,7 +203,7 @@ Subagent (general-purpose):
 - `[BASE_SHA]` — commit before this task
 - `[HEAD_SHA]` — current commit
 - `[DIFF_FILE]` — REQUIRED: the path the controller wrote the review
-  package to (`bash scripts/build-review-diff.sh PLAN_FILE BASE HEAD` from `WEB-LLM-SKILLS/scripts/`, run by its
+  package to (`bash scripts/build-review-diff.sh PLAN_FILE BASE HEAD`, or `.agents/scripts/` in linked projects, run by its
   absolute path, from the working tree you're executing in, prints the unique
   path it wrote; the package never enters the controller's context)
 

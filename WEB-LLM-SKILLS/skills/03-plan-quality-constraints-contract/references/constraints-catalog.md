@@ -79,7 +79,7 @@ Add one line to the repository's primary agent instruction file (if used):
 5. **Check Semgrep registry license** before redistributing rules (`opengrep` shares the format).
 
 ### Reproducible Script Wiring (`package.json` Example)
-Copy `WEB-LLM-SKILLS/scripts/quality-gate.sh` (pure Bash + `jq`/`python3` fallback) into `scripts/`:
+Copy `scripts/quality-gate.sh` (pure Bash + `jq`/`python3` fallback) into your project's `scripts/` (or use `.agents/scripts/` when linked):
 
 ```json
 {
@@ -106,7 +106,7 @@ Test every command against a deliberate violation, a clean control, and a scanne
 | REVIEW | `04-eng-code-and-pr-review` + `<pm> run check:full` | Full suite + `scripts/floor-guard.sh` | minutes |
 | SHIP | `04-eng-pre-completion-verification` + CI | Direction checks, no regressions | CI |
 
-Watch diffs for five bar-lowering moves (enforced by `WEB-LLM-SKILLS/scripts/floor-guard.sh` & [floor-guard.md](floor-guard.md)):
+Watch diffs for five bar-lowering moves (enforced by `scripts/floor-guard.sh` & [floor-guard.md](floor-guard.md)):
 1. **Threshold moved** downward or rule deleted in `CONSTRAINTS.md`.
 2. **Test made easier** (`.skip()`, `.only()`, deleted test files, stripped `expect`/`assert`).
 3. **Checker silenced** (`@ts-ignore`, `eslint-disable`, `istanbul ignore`, `Stryker disable`, `nosemgrep`, `gitleaks:allow`, `#[allow]`, `//nolint`).

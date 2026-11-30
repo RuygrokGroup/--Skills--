@@ -7,13 +7,15 @@ metadata:
 
 # Autonomous Skill Router: Two-Tier Operating Directive
 
-You have access to a curated, stack-open pure-Markdown skill library in `skills/` covering **51** canonical skills, backed by pure POSIX/Bash utilities in `WEB-LLM-SKILLS/scripts/` (zero Node.js dependencies).
+You have access to a curated, stack-open pure-Markdown skill library in `skills/` covering **50** canonical skills, backed by pure POSIX/Bash utilities in `scripts/` (zero Node.js dependencies).
 
 Users should **never** need to memorize skill folder names, `@skills/...` tags, or slash commands. You are responsible for autonomously identifying and loading the right specialist skill before acting.
 
 ---
 
 ## 1. Two-Tier Autonomous Loading (Zero Overlap, Zero Memorization)
+
+> **Note on paths:** If operating within an external project linked via `.agents/`, skills and scripts reside under `.agents/skills/` and `.agents/scripts/`. Within the library repository itself, they reside under `skills/` and `scripts/`.
 
 1. **Tier 1 — Always-Active Core Baselines (7 Proactive Skills):**
    - `01-gov-skill-router` (this router + Output Density Baseline below)
@@ -45,12 +47,16 @@ Users should **never** need to memorize skill folder names, `@skills/...` tags, 
 
 ## 3. Autonomous Decision Matrix (All 17 On-Demand Specialists, Mutually Exclusive)
 
+> **Task Sizing:** For small, well-scoped tasks (bug fixes, single-endpoint additions, config changes), route directly to the matching specialist skill. Reserve `02-disc-intent-elicitation` and the full `03-plan-*` planning chain for multi-file features, greenfield projects, or ambiguous requirements.
+
 | If the user request involves... | Autonomously Read (Primary Driver) | Conditional Companion Skills (Read Only If Needed) | Do NOT Load |
 |---|---|---|---|
 | **SaaS Web App / Dashboard / SPA UI** | `skills/06-ui-webapp-frontend-architecture/SKILL.md` | `06-ui-ui-visual-polish`, `06-ui-responsive-layout-system`, `06-ui-wcag-accessibility-architecture` | `06-ui-conversion-landing-pages`, `06-ui-technical-seo-and-cwv` |
 | **Marketing Landing Page / Funnel** | `skills/06-ui-conversion-landing-pages/SKILL.md` | `06-ui-technical-seo-and-cwv`, `06-ui-responsive-layout-system` | `06-ui-webapp-frontend-architecture`, `06-ui-brand-website-craft` |
 | **Full Brand Website / Multi-Screen Editorial** | `skills/06-ui-brand-website-craft/SKILL.md` | `06-ui-responsive-layout-system`, `06-ui-wcag-accessibility-architecture`, `06-ui-technical-seo-and-cwv` | `06-ui-conversion-landing-pages`, `06-ui-webapp-frontend-architecture` |
 | **UI Polish / "Unslop" / Layout / A11y / SEO** | `skills/06-ui-ui-visual-polish/SKILL.md` | `06-ui-responsive-layout-system`, `06-ui-wcag-accessibility-architecture`, `06-ui-technical-seo-and-cwv`, `06-ui-adversarial-ui-edge-testing` | `06-ui-conversion-landing-pages` (unless marketing copy changes) |
+| **Responsive Breakpoints / Mobile Touch / Container Queries** | `skills/06-ui-responsive-layout-system/SKILL.md` | `06-ui-wcag-accessibility-architecture`, `06-ui-ui-visual-polish` | `05-back-*` |
+| **Technical SEO / Core Web Vitals / JSON-LD / Crawlability** | `skills/06-ui-technical-seo-and-cwv/SKILL.md` | `06-ui-conversion-landing-pages`, `06-ui-responsive-layout-system` | `06-ui-webapp-frontend-architecture` |
 | **Backend Service / Worker / Queue / Auth** | `skills/05-back-backend-service-patterns/SKILL.md` | `05-back-rest-api-contracts`, `05-back-application-security-audit` | `06-ui-*` |
 | **REST API Endpoints / Payloads / Envelopes** | `skills/05-back-rest-api-contracts/SKILL.md` | `05-back-backend-service-patterns`, `05-back-application-security-audit` | `06-ui-*` |
 | **SQL Schema / Indexing / Query Tuning / RLS** | `skills/05-back-relational-database-engineering/SKILL.md` | `05-back-zero-downtime-migrations`, `05-back-performance-and-profiling` | `06-ui-*` |
@@ -65,7 +71,7 @@ Users should **never** need to memorize skill folder names, `@skills/...` tags, 
 
 ---
 
-## 4. Full Lifecycle Autonomous Trigger Catalog (51 Canonical Skills)
+## 4. Full Lifecycle Autonomous Trigger Catalog (50 Canonical Skills)
 
 Read the matching `skills/<folder>/SKILL.md` autonomously whenever the task calls for it:
 
@@ -127,4 +133,3 @@ Read the matching `skills/<folder>/SKILL.md` autonomously whenever the task call
    - `08-work-read-only-side-question` — Answering side questions read-only without losing workflow state
    - `08-work-technical-doc-coauthoring` — Structured 3-stage collaborative documentation drafting
    - `08-work-engineering-status-comms` — 3P status updates, incident reports, engineering memos
-   - `08-work-marketing-campaign-copy` — Multi-channel emails, social, ad variants, launch calendars

@@ -16,7 +16,7 @@ Run, monitor, and safely halt long-running autonomous execution loops. Every loo
 
 Do not start an autonomous loop until all four checks pass:
 1. **Isolated Workspace:** Confirm clean git state on a dedicated branch/worktree (`07-ops-git-worktree-isolation`). Never target `main` or `master`.
-2. **Baseline Green:** Run the project's full test/build suite (`04-eng-pre-completion-verification`) and `bash WEB-LLM-SKILLS/scripts/floor-guard.sh` — refuse to start on a dirty or failing baseline.
+2. **Baseline Green:** Run the project's full test/build suite (`04-eng-pre-completion-verification`) and `bash scripts/floor-guard.sh` (`.agents/scripts/floor-guard.sh` in linked projects) — refuse to start on a dirty or failing baseline.
 3. **Quality Contract Active:** Ensure `CONSTRAINTS.md` exists (`03-plan-quality-constraints-contract`); if absent, enforce the Floor (`floor-guard.sh`) automatically.
 4. **Explicit Stop Caps:** Lock `maxIterations`, `maxConsecutiveFailures` (default `2`), `tokenOrTimeBudget`, and rollback target before iteration 1.
 
@@ -57,7 +57,7 @@ Persist loop progress outside conversation memory inside the plan workspace (`sc
 ### Per-Iteration Cycle
 1. Check `iteration < maxIterations` and `consecutiveNoProgress < maxConsecutiveNoProgress`.
 2. Run `scripts/task-start.sh PLAN_FILE N` (for plan tasks) and execute via TDD (`04-eng-test-driven-development`).
-3. Run `scripts/task-done.sh PLAN_FILE N BASE -- <test command>` and `bash WEB-LLM-SKILLS/scripts/floor-guard.sh --base BASE`.
+3. Run `scripts/task-done.sh PLAN_FILE N BASE -- <test command>` and `bash scripts/floor-guard.sh --base BASE`.
 4. Update `loop-state.json`: reset `consecutiveNoProgress` to `0` on net progress; increment on zero progress or repeated failure.
 
 ---

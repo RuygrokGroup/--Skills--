@@ -14,7 +14,7 @@
 
 ```text
 WEB-LLM-SKILLS/
-├── README.md       # Master catalog (all 51 skills), usage guides & intake governance
+├── README.md       # Master catalog (all 50 skills), usage guides & intake governance
 ├── LICENSE         # MIT License (with CC-BY-4.0 notice for 06-ui-ui-visual-polish)
 ├── scripts/        # Centralized pure Bash/POSIX utilities (zero JS)
 │   ├── plan-repo.sh
@@ -28,7 +28,7 @@ WEB-LLM-SKILLS/
 │   ├── find-test-polluter.sh
 │   └── link-to-project.sh
 ├── templates/      # Portable starter pointer files (.agents/AGENTS.md)
-└── skills/         # Single source of truth for all capabilities (51 skills, 1-level duty folders)
+└── skills/         # Single source of truth for all capabilities (50 skills, 1-level duty folders)
     ├── 01-gov-skill-router/
     ├── 02-disc-solution-design-discovery/
     ├── 03-plan-implementation-planning/
@@ -45,11 +45,11 @@ WEB-LLM-SKILLS/
 ## How to Use Across AI Tools
 
 ### 1. Dynamic Project Linking (Recommended — Zero Drift)
-Link all 51 skills into any target project under `.agents/skills` without copying files:
+Link all 50 skills and utility scripts into any target project under `.agents/` without copying files:
 ```bash
 bash WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-project
 ```
-This creates a live symlink `.agents/skills` pointing back to `WEB-LLM-SKILLS/skills` plus a compact `.agents/AGENTS.md` pointer so updates propagate automatically across Claude Code, Cursor, Antigravity, and Codex. Run with `--unlink` to detach cleanly.
+This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.agents/scripts` -> `WEB-LLM-SKILLS/scripts` plus a compact `.agents/AGENTS.md` pointer so updates propagate automatically across Claude Code, Cursor, Antigravity, and Codex. Run with `--unlink` to detach cleanly.
 
 ### 2. In Cursor IDE
 * **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
@@ -61,7 +61,7 @@ This creates a live symlink `.agents/skills` pointing back to `WEB-LLM-SKILLS/sk
 
 ---
 
-## Master Skills Directory (51 Canonical Skills)
+## Master Skills Directory (50 Canonical Skills)
 
 ### 01. Governance & Harness Ops (5)
 * **[01-gov-skill-router](skills/01-gov-skill-router/SKILL.md)** `[Proactive Standard]` — Master autonomous router (two-tier decision matrix, trust boundary, floor guard, and output density baseline).
@@ -124,11 +124,10 @@ This creates a live symlink `.agents/skills` pointing back to `WEB-LLM-SKILLS/sk
 * **[07-ops-session-state-handoff](skills/07-ops-session-state-handoff/SKILL.md)** `[User Workflow]` — Saving/resuming evidence-backed Markdown session handoffs and managing git checkpoints.
 * **[07-ops-open-source-release-audit](skills/07-ops-open-source-release-audit/SKILL.md)** `[User Workflow]` — Preparing private repositories for clean open-source release with secret sanitization and contributor docs.
 
-### 08. Communication & Productivity Workflows (4)
+### 08. Communication & Productivity Workflows (3)
 * **[08-work-read-only-side-question](skills/08-work-read-only-side-question/SKILL.md)** `[User Workflow]` — Answering mid-task side questions read-only without derailing or losing active workflow state.
 * **[08-work-technical-doc-coauthoring](skills/08-work-technical-doc-coauthoring/SKILL.md)** `[User Workflow]` — Three-stage collaborative document drafting with blind-spot reader verification.
 * **[08-work-engineering-status-comms](skills/08-work-engineering-status-comms/SKILL.md)** `[User Workflow]` — 3P status updates, incident reports, engineering memos, and leadership briefings.
-* **[08-work-marketing-campaign-copy](skills/08-work-marketing-campaign-copy/SKILL.md)** `[User Workflow]` — End-to-end marketing positioning, landing copy, email sequences, social posts, ad variants, and calendars.
 
 ---
 

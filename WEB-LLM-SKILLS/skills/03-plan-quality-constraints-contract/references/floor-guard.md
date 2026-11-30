@@ -2,7 +2,7 @@
 
 Every numbered dimension in `CONSTRAINTS.md` maps to a de facto tool (Step 4). The **floor** does not: it is a diff-scoped check for the five moves in Step 6, and without a shipped reference every agent invents its own, so two runs (or a Python repo and a Go one) produce two different guards. That is the exact non-determinism this skill exists to remove.
 
-The canonical implementation lives in `WEB-LLM-SKILLS/scripts/floor-guard.sh` (`scripts/floor-guard.sh`) — pure Bash + `git` + `awk` with zero Node.js or external runtime dependencies.
+The canonical implementation lives in `scripts/floor-guard.sh` (`.agents/scripts/floor-guard.sh` in linked projects) — pure Bash + `git` + `awk` with zero Node.js or external runtime dependencies.
 
 ## Contract
 
@@ -20,10 +20,10 @@ The canonical implementation lives in `WEB-LLM-SKILLS/scripts/floor-guard.sh` (`
 ## Usage
 
 ```bash
-bash WEB-LLM-SKILLS/scripts/floor-guard.sh [--base <ref>]
+bash scripts/floor-guard.sh [--base <ref>]
 ```
 
-Or copy `WEB-LLM-SKILLS/scripts/floor-guard.sh` into your project's `scripts/` directory and invoke `bash scripts/floor-guard.sh --base origin/main` in `check:fast` / CI.
+Or copy `scripts/floor-guard.sh` into your project's `scripts/` directory (or invoke `bash .agents/scripts/floor-guard.sh --base origin/main` in linked projects) in `check:fast` / CI.
 
 ## Adapting it
 
