@@ -3,14 +3,14 @@
 # Runs structural/link verification and script regression tests.
 #
 # Usage:
-#   bash tests/run-all.sh                    # Test all collections + scripts
-#   bash tests/run-all.sh WEB-LLM-SKILLS     # Test only WEB-LLM-SKILLS + its scripts
-#   bash tests/run-all.sh NATIVE-LLM-SKILLS  # Test only NATIVE-LLM-SKILLS
-#   bash tests/run-all.sh TOOLING-LLM-SKILLS # Test only TOOLING-LLM-SKILLS
+#   bash ./--resources--/tests/run-all.sh                    # Test all collections + scripts
+#   bash ./--resources--/tests/run-all.sh WEB-LLM-SKILLS     # Test only WEB-LLM-SKILLS + its scripts
+#   bash ./--resources--/tests/run-all.sh NATIVE-LLM-SKILLS  # Test only NATIVE-LLM-SKILLS
+#   bash ./--resources--/tests/run-all.sh TOOLING-LLM-SKILLS # Test only TOOLING-LLM-SKILLS
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/.." && pwd)
+root=$(cd "$here/../.." && pwd)
 target="${1:-all}"
 
 echo "=================================================="

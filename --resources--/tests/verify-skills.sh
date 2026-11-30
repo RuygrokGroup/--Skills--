@@ -4,16 +4,16 @@
 # Zero external dependencies (pure Bash + python3 stdlib).
 #
 # Usage:
-#   bash tests/verify-skills.sh              # Validates all skill collections at root
-#   bash tests/verify-skills.sh all          # Validates all skill collections at root
-#   bash tests/verify-skills.sh WEB-LLM-SKILLS       # Validates only WEB-LLM-SKILLS
-#   bash tests/verify-skills.sh NATIVE-LLM-SKILLS    # Validates only NATIVE-LLM-SKILLS
-#   bash tests/verify-skills.sh TOOLING-LLM-SKILLS   # Validates only TOOLING-LLM-SKILLS
-#   bash tests/verify-skills.sh /path/to/collection  # Validates custom target directory
+#   bash ./--resources--/tests/verify-skills.sh              # Validates all skill collections at root
+#   bash ./--resources--/tests/verify-skills.sh all          # Validates all skill collections at root
+#   bash ./--resources--/tests/verify-skills.sh WEB-LLM-SKILLS       # Validates only WEB-LLM-SKILLS
+#   bash ./--resources--/tests/verify-skills.sh NATIVE-LLM-SKILLS    # Validates only NATIVE-LLM-SKILLS
+#   bash ./--resources--/tests/verify-skills.sh TOOLING-LLM-SKILLS   # Validates only TOOLING-LLM-SKILLS
+#   bash ./--resources--/tests/verify-skills.sh /path/to/collection  # Validates custom target directory
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/.." && pwd)
+root=$(cd "$here/../.." && pwd)
 target="${1:-all}"
 
 python3 - "$root" "$target" <<'PY'
@@ -30,6 +30,9 @@ known_collections = ["WEB-LLM-SKILLS", "NATIVE-LLM-SKILLS", "TOOLING-LLM-SKILLS"
 
 if target_arg in ("all", "", "."):
     targets = [os.path.join(skills_root, c) for c in known_collections if os.path.isdir(os.path.join(skills_root, c))]
+    if not targets:
+        print(f"verify-skills: ERROR: No skill collections found under {skills_root}", file=sys.stderr)
+        sys.exit(1)
 else:
     # Target can be a named folder or a path
     if os.path.isabs(target_arg):

@@ -3,12 +3,12 @@
 # Runs strictly inside a temporary /tmp directory and leaves no workspace artifacts behind.
 #
 # Usage:
-#   bash tests/test-scripts.sh                     # Runs tests against WEB-LLM-SKILLS/scripts
-#   bash tests/test-scripts.sh /path/to/scripts    # Runs tests against custom scripts directory
+#   bash ./--resources--/tests/test-scripts.sh                     # Runs tests against WEB-LLM-SKILLS/scripts
+#   bash ./--resources--/tests/test-scripts.sh /path/to/scripts    # Runs tests against custom scripts directory
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/.." && pwd)
+root=$(cd "$here/../.." && pwd)
 target="${1:-$root/WEB-LLM-SKILLS/scripts}"
 
 if [[ ! -d "$target" ]]; then

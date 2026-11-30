@@ -1,6 +1,6 @@
 # Ruygrok Group — LLM Skill Repositories
 
-> **Root Workspace Directory:** `Skills/`  
+> **Root Workspace Directory:** `--Skills--/`  
 > **Target Harnesses:** **Google Antigravity**, **Cursor IDE**, and **Claude Code**  
 > **Architecture:** Zero-Dependency, Domain-Isolated Skill Collections
 
@@ -11,12 +11,20 @@
 This directory houses the unified, specialized LLM skill collections for **Ruygrok Group** software engineering. To eliminate prompt pollution, avoid rule collisions, and optimize context window budgets, capabilities are divided into completely decoupled, self-contained repositories:
 
 ```text
-Skills/
+--Skills--/
 ├── README.md                      <-- Root directory architecture and workspace routing
-├── tests/                         <-- Universal QA & verification suite (verify-skills, test-scripts)
+├── --resources--/                 <-- Workspace QA tests, git hook utilities, and audit notes
+│   ├── tests/                     <-- Universal QA & verification suite (run-all, verify-skills, test-scripts)
+│   ├── check-git-freshness.sh     <-- Hook utility to warn if local branch is behind upstream
+│   └── Skill-Audit.rtf            <-- Reference audit prompt
 ├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [51 skills]
 ├── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
 └── TOOLING-LLM-SKILLS/            <-- Document, Office & Tooling Integrations (docx, pptx, xlsx, pdf, claude-api, mcp-builder, skill-creator, figma-mcp-design-system, jira-issue-workflow)
+```
+
+Run the workspace verification suite from the repository root (prefix `--resources--` with `./` so shells do not interpret `--` as a CLI option):
+```bash
+bash ./--resources--/tests/run-all.sh
 ```
 
 ---

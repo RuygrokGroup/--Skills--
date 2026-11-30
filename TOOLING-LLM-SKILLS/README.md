@@ -20,6 +20,8 @@ TOOLING-LLM-SKILLS/
     ├── xlsx/               # Excel (.xlsx) financial modeling, formulas & recalc
     ├── pdf/                # PDF form filling, table extraction & coordinate mapping
     ├── claude-api/         # Anthropic Claude SDK patterns, caching & migrations
+    ├── mcp-builder/        # MCP server design & implementation (FastMCP / TypeScript SDK)
+    ├── skill-creator/      # Authoring, evaluating, and optimizing agent skills
     ├── figma-mcp-design-system/ # Figma MCP canvas tokens, auto-layout & component matrices
     └── jira-issue-workflow/     # Jira ticket analysis, commenting & status transitions
 ```
@@ -35,6 +37,8 @@ TOOLING-LLM-SKILLS/
 | **[xlsx](skills/xlsx/SKILL.md)** | `[User Workflow]` | Excel spreadsheet modeling, dynamic formulas, LibreOffice recalculation, and format conversions. |
 | **[pdf](skills/pdf/SKILL.md)** | `[User Workflow]` | PDF text/table extraction, form inspection, fillable annotations, and visual coordinate bounding. |
 | **[claude-api](skills/claude-api/SKILL.md)** | `[User Workflow]` | Anthropic Claude SDK usage: model IDs, adaptive thinking, streaming, tool input streaming, and migrations. |
+| **[mcp-builder](skills/mcp-builder/SKILL.md)** | `[User Workflow]` | Creating high-quality MCP servers for external API/service integration in Python (FastMCP) or Node/TypeScript (MCP SDK). |
+| **[skill-creator](skills/skill-creator/SKILL.md)** | `[User Workflow]` | Creating new skills, editing/optimizing existing skills, running evals, and tuning description trigger accuracy. |
 | **[figma-mcp-design-system](skills/figma-mcp-design-system/SKILL.md)** | `[User Workflow]` | Design inside Figma via Figma MCP: two-layer color tokens, auto-layout variables, and 25-variant state matrices. |
 | **[jira-issue-workflow](skills/jira-issue-workflow/SKILL.md)** | `[User Workflow]` | Retrieve Jira tickets, extract acceptance criteria, post comments, and transition statuses via MCP or REST API. |
 
