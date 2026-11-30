@@ -94,6 +94,8 @@ for coll_path in targets:
         m_name = re.search(r"^name:\s*(.+)$", fm, re.M)
         if not m_name or m_name.group(1).strip().strip("\"'") != folder:
             coll_errors.append(f"Frontmatter name mismatch in skills/{folder}/SKILL.md")
+        if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", folder) or len(folder) > 64:
+            coll_errors.append(f"Invalid skill folder name '{folder}' (must be <=64 lowercase alphanumeric chars joined by single hyphens)")
 
         # Invocation metadata checking (required on WEB-LLM-SKILLS, checked if present elsewhere)
         m_inv = re.search(r"^\s+invocation:\s*(.+)$", fm, re.M)
@@ -141,25 +143,25 @@ for coll_path in targets:
                 if f"({os.path.join('skills', folder, 'SKILL.md')})" not in readme_text:
                     coll_errors.append(f"README.md missing directory link for {folder}")
 
-        router_path = os.path.join(skills_dir, "01-gov--skill-router", "SKILL.md")
+        router_path = os.path.join(skills_dir, "01-gov-skill-router", "SKILL.md")
         if os.path.isfile(router_path):
             with open(router_path, "r", encoding="utf-8") as fh:
                 router_text = fh.read()
             if f"**{count}**" not in router_text or f"({count} Canonical Skills)" not in router_text:
-                coll_errors.append(f"01-gov--skill-router/SKILL.md count does not match {count}")
+                coll_errors.append(f"01-gov-skill-router/SKILL.md count does not match {count}")
             for folder in skill_dirs:
                 if folder not in router_text:
-                    coll_errors.append(f"01-gov--skill-router/SKILL.md does not list {folder}")
+                    coll_errors.append(f"01-gov-skill-router/SKILL.md does not list {folder}")
 
             # Verify 100% of router-on-demand skills appear in Section 3 Decision Matrix
             sec3_match = re.search(r"## 3\..*?\n(.*?)\n## 4\.", router_text, flags=re.S)
             if not sec3_match:
-                coll_errors.append("01-gov--skill-router/SKILL.md missing Section 3 -> Section 4 boundary")
+                coll_errors.append("01-gov-skill-router/SKILL.md missing Section 3 -> Section 4 boundary")
             else:
                 sec3_text = sec3_match.group(1)
                 for folder in router_on_demand:
                     if folder not in sec3_text:
-                        coll_errors.append(f"01-gov--skill-router/SKILL.md Section 3 matrix omits router-on-demand skill: {folder}")
+                        coll_errors.append(f"01-gov-skill-router/SKILL.md Section 3 matrix omits router-on-demand skill: {folder}")
 
     # Verify all relative markdown links and forbid cross-skill ../ escapes
     md_files = sorted(glob.glob(os.path.join(coll_path, "**", "*.md"), recursive=True))

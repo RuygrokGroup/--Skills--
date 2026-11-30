@@ -204,7 +204,7 @@ mkdir -p "$link_proj"
 
 bash "$scripts_dir/link-to-project.sh" "$link_proj" >/dev/null || fail "link-to-project initial link failed"
 [ -L "$link_proj/.agents/skills" ] || fail ".agents/skills is not a symlink"
-[ -f "$link_proj/.agents/skills/01-gov--skill-router/SKILL.md" ] || fail "symlinked router SKILL.md not reachable"
+[ -f "$link_proj/.agents/skills/01-gov-skill-router/SKILL.md" ] || fail "symlinked router SKILL.md not reachable"
 [ -f "$link_proj/.agents/AGENTS.md" ] || fail ".agents/AGENTS.md pointer missing"
 
 # Custom AGENTS.md should be preserved unless --force is passed
@@ -220,7 +220,7 @@ grep -q "^# WEB-LLM-SKILLS Agent Pointer$" "$link_proj/.agents/AGENTS.md" || fai
 bash "$scripts_dir/link-to-project.sh" --unlink "$link_proj" >/dev/null || fail "link-to-project --unlink failed"
 [ ! -e "$link_proj/.agents/skills" ] && [ ! -L "$link_proj/.agents/skills" ] || fail "symlink still present after --unlink"
 [ ! -e "$link_proj/.agents/AGENTS.md" ] || fail "generated AGENTS.md still present after --unlink"
-[ -f "$scripts_dir/../skills/01-gov--skill-router/SKILL.md" ] || fail "source router deleted by --unlink!"
+[ -f "$scripts_dir/../skills/01-gov-skill-router/SKILL.md" ] || fail "source router deleted by --unlink!"
 echo "  link-to-project.sh: PASS"
 
 echo "test-scripts: ALL PASSED"
