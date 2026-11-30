@@ -10,6 +10,23 @@
 
 ---
 
+## Quick Integration (Link to Any Project)
+
+To integrate this skill collection into any project with zero file duplication and automatic updates, run:
+
+```bash
+bash /path/to/WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-target-project
+```
+
+### What this sets up:
+1. **`.agents/skills/`** $\to$ Symlinked to `WEB-LLM-SKILLS/skills/` (live updates propagate with zero drift).
+2. **`.agents/scripts/`** $\to$ Symlinked to `WEB-LLM-SKILLS/scripts/` (enforces floor guards, diff builders, and quality gates).
+3. **`.agents/AGENTS.md`** $\to$ Copied into the target project so Cursor, Claude Code, and Google Antigravity automatically route tasks through `01-gov-skill-router`.
+
+*To detach cleanly later, run: `bash /path/to/WEB-LLM-SKILLS/scripts/link-to-project.sh --unlink /path/to/your-target-project`*
+
+---
+
 ## Quick Navigation & Structure
 
 ```text
