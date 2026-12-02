@@ -89,7 +89,7 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 
 ### 03. Planning & Execution Orchestration (5)
 * **[03-plan-execution](skills/03-plan-execution/SKILL.md)** `[User Workflow]` — Single-session plan execution with shared `.agent-plans/` progress ledger and completion contract.
-* **[03-plan-quality-constraints-contract](skills/03-plan-quality-constraints-contract/SKILL.md)** `[User Workflow]` — Codifying project quality bars as `CONSTRAINTS.md` contracts enforced by `scripts/quality-gate.sh` and `scripts/floor-guard.sh`.
+* **[04-eng-quality-constraints-contract](skills/04-eng-quality-constraints-contract/SKILL.md)** `[User Workflow]` — Codifying project quality bars as `CONSTRAINTS.md` contracts enforced by `scripts/quality-gate.sh` and `scripts/floor-guard.sh`.
 
 ### 04. Core Engineering, Testing & Verification (10)
 * **[04-eng-universal-engineering-standards](skills/04-eng-universal-engineering-standards/SKILL.md)** `[Proactive Standard]` — Universal engineering invariants, multi-interpretation surfacing, Senior Engineer Simplicity Test, Anti-Bar-Lowering Floor Guard, and Anti-Sycophancy.

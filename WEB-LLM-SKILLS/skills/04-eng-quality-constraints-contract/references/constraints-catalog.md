@@ -1,6 +1,6 @@
 # Quality Constraints Catalog & Tooling Reference
 
-Companion reference for `03-plan-quality-constraints-contract`. Contains the `CONSTRAINTS.md` template, de facto tool matrix, lifecycle placement, bar-guard rules, sane defaults, and anti-rationalization tables.
+Companion reference for `04-eng-quality-constraints-contract`. Contains the `CONSTRAINTS.md` template, de facto tool matrix, lifecycle placement, bar-guard rules, sane defaults, and anti-rationalization tables.
 
 ---
 

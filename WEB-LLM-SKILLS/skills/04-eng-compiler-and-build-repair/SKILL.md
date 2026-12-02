@@ -40,7 +40,7 @@ Rapidly get failing builds and typechecks passing using minimal, targeted fixesâ
 
 ### Core Invariants
 - **Minimal Diff Principle:** Change only lines directly needed to fix the compiler/type error.
-- **Never Mask Errors (`04-eng-universal-engineering-standards` Floor Guard):** Strictly prohibit inserting `@ts-ignore`, `@ts-nocheck`, `eslint-disable`, `biome-ignore`, `#[allow(warnings)]`, `// nolint`, `# type: ignore`, or `# noqa`. Fix the underlying type contract or write a typed boundary adapter instead; any rare external-boundary exemption must be recorded as an explicit tracked `Exceptions` row in `CONSTRAINTS.md` (`03-plan-quality-constraints-contract`).
+- **Never Mask Errors (`04-eng-universal-engineering-standards` Floor Guard):** Strictly prohibit inserting `@ts-ignore`, `@ts-nocheck`, `eslint-disable`, `biome-ignore`, `#[allow(warnings)]`, `// nolint`, `# type: ignore`, or `# noqa`. Fix the underlying type contract or write a typed boundary adapter instead; any rare external-boundary exemption must be recorded as an explicit tracked `Exceptions` row in `CONSTRAINTS.md` (`04-eng-quality-constraints-contract`).
 - **Stop & Escalate After 3 Attempts:** Stop and consult the user if an edit introduces more errors than it fixes, the same error persists after 3 attempts, architectural redesign is required, or missing dependencies need installation.
 
 ### Recovery Strategies
