@@ -66,7 +66,7 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 ### 2. In Cursor IDE
 * **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
 * **Universal User Rule (Skills + Auto-Clarity Chat Mode):** Add to Cursor / Claude Code / Antigravity User Rules:
-  > *"Before executing any non-trivial task, check `.agents/skills/` and load the matching specialist `SKILL.md`. Default chat replies to terse, high-signal bullets/fragments with zero filler (keeping exact paths, symbols, commands, and errors), but expand to full clear prose for plans, specs, security/irreversible warnings, required structured reports, and whenever the user asks for an explanation."*
+  > *"Before executing any non-trivial task, check `.agents/skills/` and load the matching specialist `SKILL.md`. Default chat replies to terse, high-signal bullets/fragments with zero filler (keeping exact paths, symbols, commands, and errors), but expand to full clear prose for plans, specs, `SKILL.md`/docs authoring, security/irreversible warnings, technical dissent, required structured reports/menus, and whenever the user asks to explain or requests `normal mode`."*
 
 ### 3. In Claude Code & Google Antigravity
 * Both tools natively scan `.agents/skills/` and `skills/` one level deep and auto-activate matching skills from their `name` and `description`.
@@ -94,7 +94,7 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 ### 04. Core Engineering, Testing & Verification (11)
 * **[04-eng-universal-engineering-standards](skills/04-eng-universal-engineering-standards/SKILL.md)** `[Proactive Standard]` -- Universal engineering invariants, multi-interpretation surfacing, Senior Engineer Simplicity Test, Anti-Bar-Lowering Floor Guard, and Anti-Sycophancy.
 * **[04-eng-test-driven-development](skills/04-eng-test-driven-development/SKILL.md)** `[Proactive Standard]` -- RED-GREEN-REFACTOR discipline, native runner/PM detection, coverage-gap closure (>=80%), and TDD evidence reporting.
-* **[04-eng-browser-e2e-testing](skills/04-eng-browser-e2e-testing/SKILL.md)** `[User Workflow]` -- End-to-end Playwright & Agent Browser journeys, Page Object Model, flake quarantine, and trace management.
+* **[04-eng-browser-e2e-testing](skills/04-eng-browser-e2e-testing/SKILL.md)** `[User Workflow]` -- End-to-end Obscura (Tier-1 CLI/CDP) and Playwright (Tier-2 Chromium) journeys, Page Object Model, flake quarantine, and trace management.
 * **[04-eng-pre-completion-verification](skills/04-eng-pre-completion-verification/SKILL.md)** `[Proactive Standard]` -- Pre-completion gate across build, typecheck, lint, test coverage, secret scans, and git diffs.
 * **[04-eng-code-and-pr-review](skills/04-eng-code-and-pr-review/SKILL.md)** `[Proactive Standard]` -- Read-only polyglot code & PR review (>=80% confidence gate, HIGH/CRITICAL proof, simplicity check, formatter check, silent-failure hunting).
 * **[04-eng-review-feedback-triage](skills/04-eng-review-feedback-triage/SKILL.md)** `[On-Demand]` -- Objective, non-defensive technical verification of code review feedback.

@@ -40,9 +40,9 @@ At the **start of a new session** before editing repository files:
 
 ### Conventional Commits & Pull Requests
 ```text
-<type>: <short imperative description>
+<type>: <short imperative description (<=50 chars preferred, hard cap <=72)>
 
-<optional concise body explaining WHY>
+<optional body explaining WHY -- omit if self-explanatory; required for breaking, security, migration, or revert>
 ```
 Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 

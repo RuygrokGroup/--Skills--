@@ -88,7 +88,7 @@ Pair with domain references when reviewing specialized code: `04-eng-universal-e
 
 ## 6. Output & Verdict Format
 
-For each finding (or use compact one-line mode for fast reviews: `path:line: [SEVERITY] <failure mode>. Fix: <remediation>.`):
+For each finding (optional compact one-line mode for `MEDIUM`/`LOW` non-security nits only: `path:line: [MEDIUM|LOW] <issue>. Fix: <remediation>.`; `CRITICAL`/`HIGH`, security/architecture findings, and `03-plan-execution` final reviews must use the full proof block):
 ```text
 [CRITICAL|HIGH|MEDIUM|LOW] Concise Issue Title
 File: path/to/file.ts:42

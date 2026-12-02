@@ -47,8 +47,8 @@ If Context7 MCP tools are exposed in your environment (e.g. `resolve-library-id`
 When Context7 is unavailable or lacks the specific page, fetch the exact relevant documentation page (never a generic homepage or full site crawl):
 
 **Retrieval tool priority (when Context7 lacks coverage):**
-1. **Obscura CLI (`$PATH`, if installed):** `obscura fetch <official-url> --dump markdown` (preferred for JS-rendered docs; **never** pass `--allow-private-network` on external doc URLs).
-2. **Built-in web fetch / `curl` fallback:** When `obscura` is unavailable (`command -v obscura` missing) or the doc page is static HTML.
+1. **Obscura CLI (`$PATH`, if installed & network available):** `obscura fetch <official-url> --dump markdown` (add `--selector` or `--wait-until networkidle2` for SPA docs; **never** pass `--allow-private-network` on external doc URLs).
+2. **Built-in web fetch / `curl` fallback:** Use immediately when `obscura` is missing, shell networking is sandboxed, or the page is static HTML.
 
 | Priority | Source | Example |
 |---|---|---|

@@ -109,4 +109,4 @@ import { describe, it, expect, mock } from 'bun:test'
 - [ ] >= 80% coverage verified with `<coverage>`
 - [ ] Zero skipped/disabled tests (`04-eng-universal-engineering-standards`)
 
-**Verify & Stop:** Once `GREEN`, `REFACTOR`, and `>= 80%` coverage pass, emit the concise TDD evidence summary and stop without scope expansion.
+**Verify & Stop:** Once `GREEN`, `REFACTOR`, and `>= 80%` coverage pass, emit the concise TDD evidence summary and stop editing product code (proceed only to active plan-execution steps such as `task-done.sh`, next task, final review, or `07-ops-branch-integration-closeout`).

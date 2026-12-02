@@ -13,46 +13,60 @@ command -v obscura >/dev/null 2>&1
 
 Common `obscura fetch` flags:
 ```bash
-# Extract LLM-ready Markdown from a JS-rendered page
+# Extract LLM-ready Markdown from a JS-rendered external page (NO --allow-private-network)
 obscura fetch https://example.com/docs --dump markdown
 
-# Compare raw SSR HTML vs. post-hydration DOM
+# Compare raw SSR HTML vs. post-hydration DOM on local dev server
 obscura fetch http://localhost:3000 --allow-private-network --dump original
 obscura fetch http://localhost:3000 --allow-private-network --dump html
 
-# Wait for a selector or skip settle delay for fast checks
+# Wait for a SPA selector or collect hydrated assets (keep adaptive settle enabled)
 obscura fetch http://localhost:3000 --allow-private-network --selector "[data-testid='app']"
-obscura fetch http://localhost:3000 --allow-private-network --wait 0 --dump assets
+obscura fetch http://localhost:3000 --allow-private-network --dump assets
+
+# Persistent auth cookies/storage directory for authenticated local journeys
+obscura fetch http://localhost:3000/dashboard --allow-private-network --storage-dir /tmp/obscura-auth --dump html
 ```
 
 ---
 
-## 2. Local CDP Server (`obscura serve` + `playwright-core`)
+## 2. Local CDP Server (`obscura serve` + Playwright)
 
-Start Obscura as a lightweight local CDP target for `playwright-core` (`connectOverCDP`):
+Start Obscura as a local CDP target (track PID for cleanup, use a free port if `9222` is occupied):
 ```bash
-obscura serve --port 9222 --allow-private-network
+PORT="${OBSCURA_PORT:-9222}"
+obscura serve --port "$PORT" --allow-private-network &
+OBSCURA_PID=$!
+trap 'kill "$OBSCURA_PID" 2>/dev/null || true' EXIT
 ```
 
+Import `{ chromium }` from `'@playwright/test'` or `'playwright'` (avoid direct `'playwright-core'` imports under strict `pnpm` workspaces), and always close the CDP connection in `finally`:
 ```typescript
-import { chromium } from 'playwright-core';
+import { chromium } from '@playwright/test'; // or 'playwright'
 
-const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
-const context = browser.contexts()[0] ?? await browser.newContext();
-const page = await context.newPage();
-await page.goto('http://localhost:3000');
+const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.OBSCURA_PORT || '9222'}`);
+try {
+  const context = browser.contexts()[0] ?? await browser.newContext();
+  await context.addCookies([{ name: 'session', value: 'test-token', url: 'http://localhost:3000' }]);
+  const page = await context.newPage();
+  await page.goto('http://localhost:3000');
+} finally {
+  await browser.close();
+}
 ```
 
-*(If `obscura mcp` is optionally configured in your IDE/CLI, `browser_navigate`, `browser_snapshot`, `browser_markdown`, `browser_click`, `browser_fill`, and `browser_evaluate` expose the same engine over local `stdio`.)*
+- **`@playwright/test` Fixture Wiring:** Playwright's `use.connectOptions` speaks Playwright RPC rather than raw CDP. To run `@playwright/test` specs against Obscura, override the `browser` worker fixture to return `await chromium.connectOverCDP(cdpUrl)` instead of using `connectOptions`.
+- **Optional `obscura mcp` (`stdio`):** Exposes `browser_navigate`, `browser_snapshot`, `browser_markdown`, `browser_click`, `browser_fill`, and `browser_evaluate` (plus `browser_screenshot`/`browser_pdf` on render-enabled builds; `LP.getMarkdown` is the underlying CDP method).
 
 ---
 
 ## 3. Guardrails & Known Limitations
 
-- **SSRF Boundary (`--allow-private-network`):** Obscura blocks loopback/RFC1918 addresses by default. Pass `--allow-private-network` **only** for explicit local dev/staging servers; **never** pass it when fetching external or untrusted URLs.
-- **V8 `--eval` `const` Gotcha:** Multi-statement `--eval` snippets starting with `const` can return `null` in V8. Always wrap multi-statement expressions in an IIFE:
+- **Session-Wide SSRF Boundary (`--allow-private-network`):** Obscura blocks loopback/RFC1918/metadata addresses by default. Pass `--allow-private-network` **only** against trusted local dev/staging servers; **never** navigate untrusted external URLs inside an `--allow-private-network` `obscura serve` session, and **never** set `OBSCURA_ALLOW_PRIVATE_NETWORK=1` globally in persistent IDE `obscura mcp` config.
+- **Playwright Parity Limits:** Playwright `trace`, `page.video()`, cross-browser WebKit/Firefox, and origin-scoped `storageState()` `localStorage` fidelity are limited/unsupported on Obscura CDP--use `--storage-dir` or `context.addCookies()` for auth, and escalate to Tier-2 Chromium when those features are needed.
+- **V8 `--eval` `const` Gotcha:** Multi-statement `--eval` snippets starting with `const` can return `null` in V8. Wrap multi-statement expressions in an IIFE:
   ```bash
   obscura fetch http://localhost:3000 --allow-private-network --eval "(function(){ const h = document.querySelector('h1'); return h ? h.textContent : null; })()"
   ```
-- **Custom Fonts:** Pass `--font-dir <path>` when testing custom local font rendering.
-- **When to Escalate to Tier-2 (Real Chromium):** Always use real Chromium + Playwright / Lighthouse / `axe-core` for visual CSS/layout sign-off, WebGL/Canvas shaders, Service Workers, Core Web Vitals timings, and WCAG accessibility audits.
+- **Render-Only Flags:** `--font-dir <path>` and `browser_screenshot`/`browser_pdf` require a render-enabled Obscura build (`--features render`, default on `obscura-cli`).
+- **When to Escalate to Tier-2 (Real Chromium):** Always use real Chromium + Playwright / Lighthouse / `axe-core` for visual CSS/layout sign-off (`scrollWidth === clientWidth`, layout parity), WebGL/Canvas shaders, Service Workers, Core Web Vitals timings, and WCAG accessibility audits.

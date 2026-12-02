@@ -153,7 +153,7 @@ export function JsonLd({ schema }: { schema: Record<string, unknown> }) {
   - `404` / `410`: Deleted content. **Never return soft-404s** (rendering a visual "not found" page with a `200` HTTP response).
 - **Self-Referencing Canonicals:** Every genuinely indexable page should declare its preferred self-referencing canonical URL.
 - **LCP Image Priority:** The primary above-the-fold/hero image must have `priority` set on Next.js `<Image>`. **NEVER lazy-load the LCP hero image**; lazy loading hero images degrades Core Web Vitals.
-- **SSR vs. Hydrated Diff (Obscura Tier-1, optional):** Compare `obscura fetch <local-url> --allow-private-network --dump original` (raw HTTP) vs. `--dump html` (hydrated DOM) and `--dump assets` to confirm `<title>`, canonicals, JSON-LD, and `<a href>` links exist before JS hydration. Keep CWV/Lighthouse profiling in Chromium.
+- **SSR vs. Hydrated Diff (Obscura Tier-1, optional):** Compare `obscura fetch http://localhost:<port> --allow-private-network --dump original` vs. `--dump html` / `--dump assets` (or `curl`) to verify pre-JS `<title>`, canonicals, JSON-LD, and `<a href>` links; verify `301`/`308`/`404` statuses via `curl -ILs`/Playwright and CWV via Chromium.
 
 ---
 

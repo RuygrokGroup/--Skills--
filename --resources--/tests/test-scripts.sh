@@ -426,6 +426,16 @@ bash "$scripts_dir/link-to-project.sh" --unlink "$link_proj" >/dev/null || fail 
 [ ! -e "$link_proj/.agents/skills" ] && [ ! -L "$link_proj/.agents/skills" ] || fail "skills symlink still present after --unlink"
 [ ! -e "$link_proj/.agents/scripts" ] && [ ! -L "$link_proj/.agents/scripts" ] || fail "scripts symlink still present after --unlink"
 [ -f "$scripts_dir/../skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "source skill deleted by --unlink!"
+
+# Test obscura-absent vs. obscura-present PATH detection (must remain non-blocking exit 0)
+out_absent=$(PATH="/usr/bin:/bin" bash "$scripts_dir/link-to-project.sh" "$link_proj") || fail "link-to-project failed when obscura absent"
+printf '%s\n' "$out_absent" | grep -q 'not found on \$PATH' || fail "missing obscura notice when absent: $out_absent"
+mkdir -p "$tmp/bin"
+printf '#!/usr/bin/env bash\nexit 0\n' > "$tmp/bin/obscura"
+chmod +x "$tmp/bin/obscura"
+out_present=$(PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/link-to-project.sh" "$link_proj") || fail "link-to-project failed when obscura present"
+printf '%s\n' "$out_present" | grep -q 'obscura detected at' || fail "missing obscura detected message when present: $out_present"
+bash "$scripts_dir/link-to-project.sh" --unlink "$link_proj" >/dev/null || fail "link-to-project cleanup --unlink failed"
 echo "  link-to-project.sh: PASS"
 
 echo "test-scripts: ALL PASSED"
