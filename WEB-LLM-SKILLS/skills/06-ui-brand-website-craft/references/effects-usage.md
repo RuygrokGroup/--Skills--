@@ -43,7 +43,7 @@ Allowed:
 ## Placement & Component Craft Standards
 
 - **The Effect:** Placed strictly in the hero or inside a single dedicated visual showcase frame under a section heading.
-- **Card Panels & Realistic Product UI:** Feature cards remain legible on flat `--surface` fills. Feature card inset panels must show **realistic, domain-authentic product UI** with real labels, states, and data (e.g., an actual code diff, invoice, payout list, or booking flow)—never empty placeholder frames or centered floating toy dialogs.
+- **Card Panels & Realistic Product UI:** Feature cards remain legible on flat `--surface` fills. Feature card inset panels must show **realistic, domain-authentic product UI** with real labels, states, and data (e.g., an actual code diff, invoice, payout list, or booking flow)--never empty placeholder frames or centered floating toy dialogs.
 - **Restraint on Micro-Surfaces:** Never apply shiny, glass, silk, metallic, or moving textures inside small UI pills, chips, badges, or chart bars. Keep micro-surfaces crisp, flat, or low-contrast using solid tokens (`--surface` / `--accent`).
 - **Authentic Maps vs. Fake Contours:** For visit or contact sections where the brief provides a street address, render genuine **OpenStreetMap** vector/SVG street, water, and park data (static, never animated on non-tech pages, with attribution in the footer credits line) or show a real exterior photograph of the location. Never use abstract contour lines or dot patterns to fake a map.
 - **Contrast:** Every piece of text must maintain >= 7:1 contrast against its background (headings >= 4.5:1).

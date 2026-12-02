@@ -1,16 +1,26 @@
 #!/usr/bin/env bash
-# Close one task of an inline plan execution in a single call: run the task's
-# test command, keep its full output in the workspace, print the tail, and —
-# only if the command succeeded — append the completion line to the ledger.
+# Close one task of a plan execution in a single call: run the task's
+# test command, keep its full output in the workspace, print the tail, and --
+# only if the command succeeded -- append the completion line to the ledger.
 #
 # Usage: task-done.sh [-C DIR] PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]
 # Exit: the test command's exit status.
 set -euo pipefail
 
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: task-done.sh [-C DIR] PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]"
+  exit 0
+fi
+
 if [ "${1:-}" = "-C" ]; then
   [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
   cd "$2"
   shift 2
+fi
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: task-done.sh [-C DIR] PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]"
+  exit 0
 fi
 
 if [ $# -lt 5 ] || [ "$4" != "--" ]; then
@@ -32,10 +42,17 @@ log="$dir/task-${n}-tests.log"
 ledger="$dir/progress.md"
 
 cmd=""
+q="'"
+rep="'\\''"
 for a in "$@"; do
   case "$a" in
-    *[[:space:]\"\;\|\&]*) cmd="$cmd '$a'" ;;
-    *) cmd="$cmd $a" ;;
+    ""|*[[:space:]\"\'\\\;\|\&\$\(\)\*\?\<\>\`\~]*)
+      esc=${a//$q/$rep}
+      cmd="$cmd '$esc'"
+      ;;
+    *)
+      cmd="$cmd $a"
+      ;;
   esac
 done
 cmd=${cmd# }
@@ -70,7 +87,7 @@ else
 fi
 
 last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1) || last="(no output)"
-[ -f "$ledger" ] || printf '# Plan ledger — plan: %s\n' "$plan" > "$ledger"
-line="Task $n: complete (${state_desc}, tests: $cmd → $last)"
+[ -f "$ledger" ] || printf '# Plan ledger -- plan: %s\n' "$plan" > "$ledger"
+line="Task $n: complete (${state_desc}, tests: $cmd -> $last)"
 printf '%s\n' "$line" >> "$ledger"
 echo "ledger: $line"

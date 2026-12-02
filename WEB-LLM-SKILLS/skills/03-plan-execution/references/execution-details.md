@@ -1,4 +1,4 @@
-# Inline Plan Execution Details & Anti-Rationalization Reference
+# Plan Execution Details & Anti-Rationalization Reference
 
 Companion reference for `03-plan-execution`. Contains pre-flight interface scan rules, compaction recovery details, final-review triage protocol, and common rationalizations.
 
@@ -6,19 +6,19 @@ Companion reference for `03-plan-execution`. Contains pre-flight interface scan 
 
 ## 1. Setup, Ledger Recovery & Pre-Flight Scan
 
-- **Shared Workspace:** `03-plan-execution` and `03-plan-execution` share the exact `.agent-plans/<slug>/` workspace and `progress.md` format so executors can swap mid-flight.
-- **Compaction Recovery:** If `progress.md` already exists and its first line names your plan (`# Plan ledger — plan: <plan file path>`), any task with `Task <N>: complete` is done—verify on disk (`git status` / `git diff`) and resume at the next incomplete task. Leave ledgers belonging to other plans untouched. Never run `git clean -fdx` while `.agent-plans/` is active.
-- **Pre-Flight Interface Scan:** Before Task 1, inspect every `Interfaces:` block across tasks. For every producer $\to$ consumer link, log one ledger row comparing what Task A produces against what Task B consumes (or log `Pre-flight: no shared interfaces`). Resolve conflicts against the Spec immediately via a `Ruling:` line.
+- **Shared Workspace:** Single-session execution and delegated task runs share the exact `.agent-plans/<slug>/` workspace and `progress.md` format so work can resume seamlessly across sessions or handoffs.
+- **Compaction Recovery:** If `progress.md` already exists and its first line names your plan (`# Plan ledger -- plan: <plan file path>`), any task with `Task <N>: complete` is done -- verify on disk (`git status` / `git diff`) and resume at the next incomplete task. Leave ledgers belonging to other plans untouched. Never run `git clean -fdx` while `.agent-plans/` is active.
+- **Pre-Flight Interface Scan:** Before Task 1, inspect every `Interfaces:` block across tasks. For every producer -> consumer link, log one ledger row comparing what Task A produces against what Task B consumes (or log `Pre-flight: no shared interfaces`). Resolve conflicts against the Spec immediately via a `Ruling:` line.
 
 ---
 
 ## 2. Final Review Triage & Single Fix Wave
 
-After all tasks pass `task-done.sh`, package the whole branch diff via `bash scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD` and dispatch one fresh reviewer on the most capable model using [code-reviewer.md](../code-reviewer.md) (passing the diff path, plan/spec paths, `Review Focus`, and ledger `Ruling:` lines).
-- **No subagent tool available:** Perform a separate self-review pass against the diff package using `../code-reviewer.md`, write `Final review: self-review (no subagent tool)` to `progress.md`, and explicitly disclose this limitation in your final summary.
+After all tasks pass `task-done.sh`, package the whole branch diff via `bash scripts/build-review-diff.sh PLAN_FILE MERGE_BASE HEAD` (or `.agents/scripts/build-review-diff.sh` in linked projects) and dispatch one fresh reviewer using [code-reviewer.md](code-reviewer.md) (passing the diff path, plan/spec paths, `Review Focus`, and ledger `Ruling:` lines; rely on the harness's native `Auto` or cost-appropriate tier).
+- **No subagent tool available:** Perform a separate self-review pass against the diff package using [code-reviewer.md](code-reviewer.md), write `Final review: self-review (no subagent tool)` to `progress.md`, and explicitly disclose this limitation in your final summary.
 - **Triage via `04-eng-code-and-pr-review`:**
-  - **Critical / Important:** Fix in ONE TDD-verified pass (reproducing failing test $\to$ minimal fix $\to$ full green suite). Record `Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`. Do **not** dispatch a second reviewer.
-  - **Declined to fix:** Record `Final: Ruling: <finding> — <why code stands> — <cost if wrong>`.
+  - **Critical / Important:** Fix in ONE TDD-verified pass (reproducing failing test -> minimal fix -> full green suite). Record `Final: fixed <finding> -- <test name> RED->GREEN, suite <N>/<N>`. Do **not** dispatch a second reviewer.
+  - **Declined to fix:** Record `Final: Ruling: <finding> -- <why code stands> -- <cost if wrong>`.
   - **Minor:** Record `Final: minor (deferred): <one-liner>` (do not fix in the pass) and list exhaustively under **"Deferred minors"** at handoff.
 
 ---

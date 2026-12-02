@@ -11,10 +11,10 @@ How to replace decorative filler with a visual that belongs to this product, and
 
 These examples only show the shape of a good sentence. Do not reuse them, derive yours from the product in front of you.
 
-- A tool that protects backups → a small lighthouse on a dark rocky coast with its beam reaching into fog
-- A meditation app → a single cup of tea steaming on a windowsill at first light
-- A logistics API → one container ship seen from straight above on a calm grey sea
-- A language learning app → a stack of handwritten flashcards on a café table in afternoon sun
+- A tool that protects backups -> a small lighthouse on a dark rocky coast with its beam reaching into fog
+- A meditation app -> a single cup of tea steaming on a windowsill at first light
+- A logistics API -> one container ship seen from straight above on a calm grey sea
+- A language learning app -> a stack of handwritten flashcards on a cafe table in afternoon sun
 
 Avoid the AI defaults, unless the product is literally about them. No glossy blobs, orbs, nebulas, chrome liquid, floating cubes, neon circuits, holograms, glowing brains, robots, rockets or crystal shapes.
 
@@ -57,7 +57,7 @@ Look for an image generation tool among the tools you have, for example an MCP s
 - Run once. Judge the result against the one sentence and the palette before trying again, and change the prompt rather than rerolling the same one.
 - Save the result into the project's assets, not a temporary URL.
 
-If there is no tool and the screen needs a scene or an object, say so before the Visuals pass and offer to connect one, like an MCP server for fal, Replicate, OpenAI images or Higgsfield, then go on once it is connected. If the user skips it, leave the slot empty and put the prompt in your report, not on the page. The empty slot is a plain surface step of the exact size with the radius of the layout and no text inside, so nothing unfinished can ship by accident. Tell the user which kind of service can generate it and the file name to save it under.
+If there is no tool and the screen needs a scene or an object, say so before the Visuals pass and offer to connect one, like an MCP server for fal, Replicate, OpenAI images or Higgsfield, then go on once it is connected. If the user skips it, leave the slot as a clean plain surface placeholder strictly for local draft handoff (never ship empty visual placeholders to production UI -- see `06-ui-brand-website-craft` House Rule 2) and put the prompt in your report, not on the page. The draft placeholder is a plain surface step of the exact size with the radius of the layout and no text inside. Tell the user which kind of service can generate it and the file name to save it under.
 
 ## Prompt recipe
 

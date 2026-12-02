@@ -20,11 +20,11 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 DIAGNOSIS DOES NOT AUTHORIZE UNVERIFIED SPECULATIVE EDITS
 ```
 
-If you haven't completed Phase 1 with observable evidence (read-only logs, traces, reproduction scripts — never trial-and-error edits), you cannot propose product-code fixes. Distinguish observable **symptoms** from underlying **mechanisms**.
+If you haven't completed Phase 1 with observable evidence (read-only logs, traces, reproduction scripts -- never trial-and-error edits), you cannot propose product-code fixes. Distinguish observable **symptoms** from underlying **mechanisms**.
 
 ### Falsification-Value Ranking (When Multiple Causes Are Plausible)
 Before changing code, list candidate mechanisms and rank them by how rapidly and decisively a **read-only check** can prove each false:
-1. Check `Hypothesis` $\to$ `Expected signature` $\to$ `Fastest read-only check to falsify`.
+1. Check `Hypothesis` -> `Expected signature` -> `Fastest read-only check to falsify`.
 2. Eliminate false causes first; isolate the single broken layer cleanly before Phase 3.
 
 ## When to Use
@@ -67,7 +67,7 @@ You MUST complete each phase before proceeding to the next.
    - Can you trigger it reliably?
    - What are the exact steps?
    - Does it happen every time?
-   - If not reproducible → gather more data, don't guess
+   - If not reproducible -> gather more data, don't guess
 
 3. **Check Recent Changes**
    - What changed that could cause this?
@@ -77,7 +77,7 @@ You MUST complete each phase before proceeding to the next.
 
 4. **Gather Evidence in Multi-Component Systems**
 
-   **WHEN system has multiple components (CI → build → container/runtime, API → service → database):**
+   **WHEN system has multiple components (CI -> build -> container/runtime, API -> service -> database):**
 
    **BEFORE proposing fixes, add diagnostic instrumentation:**
    ```
@@ -107,7 +107,7 @@ You MUST complete each phase before proceeding to the next.
    curl -fsS http://localhost:3000/health/ready || echo "Readiness probe failed"
    ```
 
-   **This reveals:** Which layer fails (CI → container `[PASS]`, container → readiness `[FAIL]`)
+   **This reveals:** Which layer fails (CI -> container `[PASS]`, container -> readiness `[FAIL]`)
 
 5. **Trace Data Flow**
 
@@ -159,7 +159,7 @@ You MUST complete each phase before proceeding to the next.
    - Don't fix multiple things at once
 
 3. **Verify Before Continuing**
-   - Did it work? Yes → Phase 4
+   - Did it work? Yes -> Phase 4
    - Didn't work? Form NEW hypothesis
    - DON'T add more fixes on top
 
@@ -174,35 +174,18 @@ You MUST complete each phase before proceeding to the next.
 **Fix the root cause, not the symptom:**
 
 1. **Create Failing Test Case**
-   - Simplest possible reproduction
-   - Automated test if possible
-   - One-off test script if no framework
-   - MUST have before fixing
-   - Write proper failing test reproducing the exact defect
-
-2. **Delegate Patch Execution to `04-eng-minimal-defect-patching`**
-   - Apply the fix strictly at the narrowest responsible layer under the `04-eng-minimal-defect-patching` invariants (no upstream symptom masking, preserve signatures, zero drive-by cleanup, focused regression proof, minimal diffs).
-
-3. **Implement Single Minimal Fix**
-   - Address the root cause identified
-   - ONE change at a time at the narrowest responsible layer
-   - No "while I'm here" improvements
-   - No bundled refactoring
-
-4. **Verify Fix & Stop Immediately**
-   - Test passes now?
-   - No other tests broken?
-   - Issue actually resolved?
-   - Scope-locked validation: stop immediately upon satisfying acceptance criteria without expanding scope.
-
-5. **If Fix Doesn't Work**
+   - Simplest possible reproduction (automated test if possible, or one-off reproduction script)
+   - MUST exist and fail before fixing
+2. **Delegate Patch & Verification to `04-eng-minimal-defect-patching`**
+   - Apply ONE minimal fix strictly at the narrowest responsible layer under `04-eng-minimal-defect-patching` (no upstream symptom masking, preserve signatures, zero drive-by cleanup, focused regression proof, scope-locked stop once tests pass).
+3. **If Fix Doesn't Work**
    - STOP
    - Count: How many fixes have you tried?
    - If < 3: Return to Phase 1, re-analyze with new information
-   - **If ≥ 3: STOP and question the architecture (step 6 below)**
+   - **If >= 3: STOP and question the architecture (step 4 below)**
    - DON'T attempt Fix #4 without architectural discussion
 
-6. **If 3+ Fixes Failed: Question Architecture**
+4. **If 3+ Fixes Failed: Question Architecture**
 
    **Pattern indicating architectural problem:**
    - Each fix reveals new shared state/coupling/problem in different place
@@ -235,7 +218,7 @@ If you catch yourself thinking:
 
 **ALL of these mean: STOP. Return to Phase 1.**
 
-**If 3+ fixes failed:** Question the architecture (see Phase 4, Step 6)
+**If 3+ fixes failed:** Question the architecture (see Phase 4, Step 4)
 
 ## User Signals You're Doing It Wrong
 
@@ -258,7 +241,7 @@ If you catch yourself thinking:
 | "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. |
 | "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
 | "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
-| "I see the problem, let me fix it" | Seeing symptoms ≠ understanding root cause. |
+| "I see the problem, let me fix it" | Seeing symptoms != understanding root cause. |
 | "One more fix attempt" (after 2+ failures) | 3+ failures = architectural problem. Question pattern, don't fix again. |
 
 ## Quick Reference

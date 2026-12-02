@@ -19,11 +19,11 @@ Analyze repository topology (`apps/*`, `packages/*`, `src/`, entry points) and b
 | :--- | :--- |
 | `docs/CODEMAPS/INDEX.md` | Overview across subsystems, entry points, and cross-links |
 | `docs/CODEMAPS/architecture.md` | Service boundaries, ASCII data-flow diagrams, runtime topology |
-| `docs/CODEMAPS/backend.md` | Routes $\to$ controller $\to$ service $\to$ repository mappings + key file line counts |
+| `docs/CODEMAPS/backend.md` | Routes -> controller -> service -> repository mappings + key file line counts |
 | `docs/CODEMAPS/frontend.md` | Page/route tree, component hierarchy, state boundaries |
 | `docs/CODEMAPS/data.md` | Database schema tables, relationships, external integrations & workers |
 
-Include freshness metadata (`<!-- Last Updated: YYYY-MM-DD | Files scanned: N -->`). If updating existing codemaps changes $>30\%$ of content, display the diff and request approval before overwriting.
+Include freshness metadata (`<!-- Last Updated: YYYY-MM-DD | Files scanned: N -->`). If updating existing codemaps changes >30% of content, display the diff and request approval before overwriting.
 
 ---
 

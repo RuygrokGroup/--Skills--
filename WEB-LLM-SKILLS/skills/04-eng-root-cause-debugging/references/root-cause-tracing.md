@@ -45,9 +45,9 @@ await execFileAsync('git', ['init'], { cwd: projectDir });
 ### 3. Ask: What Called This?
 ```typescript
 WorktreeManager.createSessionWorktree(projectDir, sessionId)
-  → called by Session.initializeWorkspace()
-  → called by Session.create()
-  → called by test at Project.create()
+  -> called by Session.initializeWorkspace()
+  -> called by Session.create()
+  -> called by test at Project.create()
 ```
 
 ### 4. Keep Tracing Up
@@ -107,14 +107,14 @@ bash scripts/find-test-polluter.sh '.tmp-state' 'src/**/*.test.ts'
 bash scripts/find-test-polluter.sh --runner "pytest" '.tmp-state' 'tests/**/test_*.py'
 ```
 
-Runs tests one-by-one, stops at first polluter. See script for usage.
+Uses binary bisection by default (with `--linear` fallback) to isolate the polluter and stops with exit `1`. See script for usage.
 
 ## Real Example: Empty projectDir
 
 **Symptom:** `.git` created in `packages/core/` (source code)
 
 **Trace chain:**
-1. `git init` runs in `process.cwd()` ← empty cwd parameter
+1. `git init` runs in `process.cwd()` <- empty cwd parameter
 2. WorktreeManager called with empty projectDir
 3. Session.create() passed empty string
 4. Test accessed `context.tempDir` before beforeEach

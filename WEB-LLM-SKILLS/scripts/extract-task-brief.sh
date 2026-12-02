@@ -10,10 +10,20 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: extract-task-brief.sh [-C DIR] PLAN_FILE TASK_NUMBER [OUTFILE]"
+  exit 0
+fi
+
 if [ "${1:-}" = "-C" ]; then
   [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
   cd "$2"
   shift 2
+fi
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: extract-task-brief.sh [-C DIR] PLAN_FILE TASK_NUMBER [OUTFILE]"
+  exit 0
 fi
 
 if [ $# -lt 2 ] || [ $# -gt 3 ]; then
@@ -43,10 +53,9 @@ fi
 # its brief (### Task 7 keeps #### Task 7a), as it always has.
 # Depth alone is not enough: plans drift from "## Task 1" to "### Task 2".
 #
-# The word stays the English literal "Task", whatever language the rest of
-# the plan is in. A plan with no Task headings at all usually translated it
-# ("## Tarea 1"), so list the headings shaped like tasks before the
-# not-found error instead of implying the plan has no task 1.
+# Non-Task headings at or above the active task's heading level (such as
+# "## Testing Strategy" or "## Verification") stop capturing so trailing plan
+# sections do not leak into the last task's brief.
 #
 # A fence that never closes hides every Task heading after it. When it hides
 # one while the requested task is being captured, that task's end can't be
@@ -59,7 +68,26 @@ fi
 # backslashes of a Windows path.
 rc=0
 TASK_BRIEF_PLAN="$plan" awk -v n="$n" '
-  /^```/ { infence = !infence; if (infence) { fence_line = NR; hidden = 0 } }
+  !infence && /^[ \t]*(```+|~~~+)/ {
+    if (match($0, /(```+|~~~+)/)) {
+      infence = 1
+      fchar = substr($0, RSTART, 1)
+      flen = RLENGTH
+      fence_line = NR
+      hidden = 0
+      if (intask) print
+      next
+    }
+  }
+  infence && /^[ \t]*(```+|~~~+)[ \t]*$/ {
+    if (match($0, /(```+|~~~+)/)) {
+      if (substr($0, RSTART, 1) == fchar && RLENGTH >= flen) {
+        infence = 0
+        if (intask) print
+        next
+      }
+    }
+  }
   infence && /^#+[ \t]+Task[ \t]/ { hidden = 1 }
   !infence && /^#+[ \t]+Task[ \t]/ {
     id = $0
@@ -74,6 +102,14 @@ TASK_BRIEF_PLAN="$plan" awk -v n="$n" '
         intask = (id == n)
         level = RLENGTH
       }
+      if (intask) { print; found = 1 }
+      next
+    }
+  }
+  !infence && /^#+[ \t]+/ {
+    match($0, /^#+/)
+    if (intask && RLENGTH <= level) {
+      intask = 0
     }
   }
   !infence && /^#+[ \t]+[^ \t]+[ \t]+[A-Za-z0-9.]*[0-9]/ && shaped < 5 { shaped_heading[++shaped] = $0 }

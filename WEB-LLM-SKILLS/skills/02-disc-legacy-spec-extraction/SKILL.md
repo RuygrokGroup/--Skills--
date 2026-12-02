@@ -15,7 +15,7 @@ metadata:
 
 Extract behavioral specifications from existing codebases lacking formal specs so downstream delta specs (`02-disc-specification-authoring`) have verified baseline truth.
 
-**Core philosophy:** A spec is a flat list of behavioral assertions—never chapters organized by type. Every behavior is either a **Requirement** (triggered: `WHEN → THEN`) or an **Invariant** (always true). Machine-readable anchors live in HTML comments ([references/output-format.md](references/output-format.md)).
+**Core philosophy:** A spec is a flat list of behavioral assertions--never chapters organized by type. Every behavior is either a **Requirement** (triggered: `WHEN -> THEN`) or an **Invariant** (always true). Machine-readable anchors live in HTML comments ([references/output-format.md](references/output-format.md)).
 
 ## When Activated
 
@@ -30,7 +30,7 @@ Extract behavioral specifications from existing codebases lacking formal specs s
 3. **Confirm scope:** Present the capability list and ask which to mine first.
 
 ### Phase 2: Sample-and-Expand Mining
-1. **Sample:** Read entry surfaces first (routers, controllers, service facades — ~70% of assertions).
+1. **Sample:** Read entry surfaces first (routers, controllers, service facades -- ~70% of assertions).
 2. **Expand:** Trace synchronous call chains one level down until reaching an external boundary (DB/HTTP/queue), 3 consecutive files with no new assertions, or **15 files max** per capability. List unread files in `<!-- deferred: ... -->`.
 3. **Sources to mine:** Public signatures/errors, service guard clauses, status transitions, domain validations, pure calculations, auth/ownership/rate checks, DB constraints/assertions, events, and compensating sagas. Cross-validate docstrings against actual callers.
 4. **Extract metadata (never guess):** `id` (`FileName.methodName` at upstream check), `entities`, `enforced`, `test`, and same-capability synchronous `depends_on` / `triggers`.

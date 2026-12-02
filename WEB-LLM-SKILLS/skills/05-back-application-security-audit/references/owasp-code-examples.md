@@ -38,8 +38,12 @@ export function validateUpload(file: File, maxBytes = 5 * 1024 * 1024) {
 ## 2. Parameterized Queries (ORM & Raw SQL) & Tenant RLS
 
 ```typescript
-// PASS: Parameterized query builder / bound SQL
-const [user] = await db.select().from(users).where(eq(users.email, userEmail)).limit(1);
+// PASS: Parameterized query builder / bound SQL with explicit column projection
+const [user] = await db
+  .select({ id: users.id, email: users.email })
+  .from(users)
+  .where(eq(users.email, userEmail))
+  .limit(1);
 // Or raw pg/neon parameterized:
 await sql`SELECT id, email FROM users WHERE email = ${userEmail}`;
 ```
@@ -58,7 +62,7 @@ CREATE POLICY tenant_isolation_select ON records
 ## 3. Auth Cookies, XSS Sanitization, CSP & CSRF
 
 ```typescript
-// PASS: Session token strictly in httpOnly cookie — NEVER localStorage
+// PASS: Session token strictly in httpOnly cookie -- NEVER localStorage
 res.setHeader(
   'Set-Cookie',
   `session=${sealedSession}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600`
@@ -78,17 +82,19 @@ export function SafeHtml({ html }: { html: string }) {
 ```
 
 ```typescript
-// Strict Next.js CSP starter (avoid 'unsafe-inline' / 'unsafe-eval' in script-src)
-export const cspHeader = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'none'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "img-src 'self' data: https:",
-  "font-src 'self'",
-].join('; ');
+// Strict per-request nonce CSP starter (avoid 'unsafe-inline' / 'unsafe-eval' in script-src)
+export function buildCspHeader(nonce: string): string {
+  return [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
+    `style-src 'self' 'nonce-${nonce}'`,
+    "img-src 'self' data: https:",
+    "font-src 'self'",
+  ].join('; ');
+}
 ```
 
 ---

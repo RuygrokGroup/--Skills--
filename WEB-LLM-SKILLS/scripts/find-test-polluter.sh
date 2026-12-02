@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# find-test-polluter.sh — Binary bisection script (with --linear fallback) to find which test creates unwanted files/state.
+# find-test-polluter.sh -- Binary bisection script (with --linear fallback) to find which test creates unwanted files/state.
 # Usage: find-test-polluter.sh [-C DIR] [--runner "CMD"] [--linear] <file_or_dir_to_check> <test_pattern>
 # Example: find-test-polluter.sh '.tmp-pollute' 'src/**/*.test.ts'
 #          find-test-polluter.sh --runner "pytest" '.tmp-state' 'tests/**/test_*.py'
@@ -29,8 +29,8 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     -h|--help)
-      echo "Usage: find-test-polluter.sh [-C DIR] [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>" >&2
-      exit 2
+      echo "Usage: find-test-polluter.sh [-C DIR] [--runner \"CMD\"] [--linear] <file_or_dir_to_check> <test_pattern>"
+      exit 0
       ;;
     --)
       shift
@@ -97,12 +97,12 @@ fi
 
 run_target_batch() {
   local args=()
-  local item pkg runner_bin
+  local item pkg existing seen runner_bin
   runner_bin=${runner%% *}
   case "$runner_bin" in
     bash|sh|zsh|node|python|python3)
       for item in "$@"; do
-        sh -c "$runner \"\$1\"" _ "$item" > /dev/null 2>&1 || true
+        sh -c "$runner \"\$1\"" _ "$item" < /dev/null > /dev/null 2>&1 || true
         if [ -e "$POLLUTION_CHECK" ]; then
           return 0
         fi
@@ -114,17 +114,23 @@ run_target_batch() {
     case "$runner" in
       "go test"|go\ test\ *)
         pkg=$(dirname "$item")
-        case " ${args[*]-} " in
-          *" $pkg "*) ;;
-          *) args+=("$pkg") ;;
-        esac
+        seen=false
+        for existing in "${args[@]+"${args[@]}"}"; do
+          if [ "$existing" = "$pkg" ]; then
+            seen=true
+            break
+          fi
+        done
+        if [ "$seen" = false ]; then
+          args+=("$pkg")
+        fi
         ;;
       *)
         args+=("$item")
         ;;
     esac
   done
-  sh -c "$runner \"\$@\"" _ "${args[@]}" > /dev/null 2>&1 || true
+  sh -c "$runner \"\$@\"" _ "${args[@]}" < /dev/null > /dev/null 2>&1 || true
 }
 
 echo "[SEARCH] Searching for test that creates: $POLLUTION_CHECK"
@@ -228,6 +234,6 @@ if [ -e "$POLLUTION_CHECK" ]; then
   report_polluter "${TEST_FILES[$low]}"
 fi
 
-echo ""
-echo "[PASS] No single-file polluter isolated."
-exit 0
+echo "" >&2
+echo "[FAIL] Pollution occurred during the full-suite run, but binary bisection could not isolate a single-file polluter (likely multi-file interaction or flaky/self-cleaning pollution). Try --linear or inspect recent test additions." >&2
+exit 1

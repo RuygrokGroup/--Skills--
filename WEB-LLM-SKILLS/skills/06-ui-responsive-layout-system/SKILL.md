@@ -216,7 +216,7 @@ Every mobile UI must respect physical touch ergonomics before the first componen
 
 ## Adversarial UI Edge Testing (Worst-Case Data)
 
-When stress-testing responsive layouts against realistic worst-case data (*"Aleksandra Wiśniewska-Kowalczyk"*, `"Jo"`, missing avatars, `0` items, `1` item, `1,000+` rows, `320px` width, `200%` text zoom, `dir="rtl"`):
+When stress-testing responsive layouts against realistic worst-case data (*"Aleksandra Wisniewska-Kowalczyk"*, `"Jo"`, missing avatars, `0` items, `1` item, `1,000+` rows, `320px` width, `200%` text zoom, `dir="rtl"`):
 1. **Use plausible or schema-backed values** (never `"aaaa..."`); pull real `maxLength` limits from Zod/Valibot/DB/API types.
 2. **Test behind a dev-only toggle** (`?data=worst` with Demo / Worst case / Empty / One / 1,000 rows) at the mock/API boundary rather than hardcoding into components.
 3. **Report breaks before fixing** unless explicitly asked to fix, and re-verify all toggle states after any fix.

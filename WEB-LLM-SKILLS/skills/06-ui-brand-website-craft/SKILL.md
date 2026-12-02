@@ -14,7 +14,7 @@ metadata:
 
 # Brand Website Craft
 
-Build the website or web application a world-class company would ship: plain copy in a distinctive voice, the real product or domain subject shown on every screen, and an interface that looks crafted specifically for the client—not assembled from a generic template or vibecoded as an art piece. `figma.com` and `x.ai` represent the quality benchmark.
+Build the website or web application a world-class company would ship: plain copy in a distinctive voice, the real product or domain subject shown on every screen, and an interface that looks crafted specifically for the client--not assembled from a generic template or vibecoded as an art piece. `figma.com` and `x.ai` represent the quality benchmark.
 
 ---
 
@@ -30,14 +30,14 @@ Build the website or web application a world-class company would ship: plain cop
 These nine rules override everything else in this skill:
 
 1. **No Captions Under Visuals:** Never place explanatory captions or apologies under visuals; put legal credits in one discreet footer line.
-2. **Every Visual Draws:** Every visual renders completely at `1440`, `1024`, `768`, and `390`px—zero empty canvases or broken placeholders.
+2. **Every Visual Draws:** Every visual renders completely at `1440`, `1024`, `768`, and `390`px--zero empty canvases or broken placeholders.
 3. **One Section Per Screen:** At `1440x900`, the hero stands alone on screen 1; each section fills `100svh` or `200svh` without heading peeks over the fold ([layout-v4.md](references/layout-v4.md)).
-4. **Equal Content Edges:** Anchor all blocks strictly to symmetric page container gutters (`max-w-[1280px]` inside `80px` desktop gutters / `max-w-[1200px]` for places; `24px` mobile gutters) with zero horizontal scroll.
-5. **Quiet Micro-Interactions:** Cards lift `2px`, photos zoom `1.02–1.03`, buttons press (`scale(0.97)` utility / `translateY(1px) scale(0.985)` CTA). **Raycast Principle:** zero animation on shortcuts/palettes (`animation: none`). Popovers scale from `--transform-origin` (`scale(0.95)`, never `scale(0)`), stagger `30–80ms`, respect `prefers-reduced-motion` ([motion.md](references/motion.md)).
+4. **Equal Content Edges:** Anchor all blocks strictly to symmetric page container gutters (`max-w-[1440px]` outer frame with `80px` desktop gutters yielding `1280px` content width / `1200px` content width for places; `24px` mobile gutters) with zero horizontal scroll.
+5. **Quiet Micro-Interactions:** Cards lift `2px`, photos zoom `1.02-1.03`, buttons press (`scale(0.97)` utility / `translateY(1px) scale(0.985)` CTA). **Raycast Principle:** zero animation on shortcuts/palettes (`animation: none`). Popovers scale from `--transform-origin` (`scale(0.95)`, never `scale(0)`), stagger `30-80ms`, respect `prefers-reduced-motion` ([motion.md](references/motion.md)).
 6. **Real Photographs Over Stock:** Authentic client or licensed stand-in photography only; never pose stock models as staff.
-7. **Authentic Product UI & Brand Icons:** Feature realistic live UI fragments and official full-color brand SVGs—no hand-drawn lookalikes.
+7. **Authentic Product UI & Brand Icons:** Feature realistic live UI fragments and official full-color brand SVGs -- no hand-drawn lookalikes.
 8. **Trade-Calibrated Visual Budgeting:** Match domain lighting and palette; keep WebGL/dark chrome for tech/software and natural flat grounds for cafes, clinics, and services.
-9. **Fictitious Address Privacy Guard:** Use street/district only (no real house numbers/postcodes/phones) and `.example` contact domains.
+9. **Fictitious Address Privacy Guard:** Render real brief-provided contact details cleanly; when omitted from the brief, use street/district only (no invented house numbers/postcodes/phones) and non-visible `.example` form stand-ins (`copy-rules.md`).
 
 ---
 
@@ -52,7 +52,7 @@ Classify the site before drafting markup:
 | **Tech Hardware** | `product` | `tech` | Robotics/devices: real hardware photos or cutaways, bench diagrams, closeups. |
 | **Physical Product** | `product` | `other` | Consumer goods/apparel: product whole in <=3 sections, varied angles, flat grounds. |
 | **Service** | `service` | `other` | Law/clinics/agencies: human photography (staff, rooms, craft), partner logos, flat grounds. |
-| **Place** | `place` | `other` | Cafes/hotels/shops: 12–20 photos lead, visit block on screen 2, trade palette, flat grounds. |
+| **Place** | `place` | `other` | Cafes/hotels/shops: 12-20 photos lead, visit block on screen 2, trade palette, flat grounds. |
 
 ---
 
@@ -68,12 +68,12 @@ Calibrated variables and font pairings live in `library/palettes.json` and `libr
 
 ## 5. Deterministic 6-Step Execution Protocol
 
-- **Step 0 — Stack Setup:** Semantic `<header>`, `<main>`, `<section>`, `<footer>` inside one container (`max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20`). For React/Next.js CSS token & `HeroSection` integration templates, read [references/system.md](references/system.md).
-- **Step 1 — Anti-Slop Copy First:** Enforce [copy-rules.md](references/copy-rules.md) & [copy-registers-and-tells.md](references/copy-registers-and-tells.md): plain `<h1>` stating what is sold and for whom, 1 measurable fact above the fold, concrete verb CTAs (`Order a kettle`, `Start free trial`), zero filler ("seamless", "revolutionize", "elevate").
-- **Step 2 — Screen-by-Screen Viewports:** Plan explicit `1440x900` screens (`100svh`/`200svh`) with zero awkward fold cutoffs.
-- **Step 3 — Palette & Fonts:** Apply trade tokens from `library/type.json` and `library/palettes.json`.
-- **Step 4 — Component Assembly:** Fixed opaque `<header>` with `1px` hairline, zero scroll-triggered text reveals, authentic data instead of lorem ipsum, official SVGs.
-- **Step 5 — Throttled Visual Verification (Native CDP):**
+- **Step 0 -- Stack Setup:** Semantic `<header>`, `<main>`, `<section>`, `<footer>` inside one container (`max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20`, yielding `1280px` content width at `lg:`). For React/Next.js CSS token & `HeroSection` integration templates, read [references/system.md](references/system.md).
+- **Step 1 -- Anti-Slop Copy First:** Enforce [copy-rules.md](references/copy-rules.md) & [copy-registers-and-tells.md](references/copy-registers-and-tells.md): plain `<h1>` stating what is sold and for whom, 1 measurable fact above the fold, concrete verb CTAs (`Order a kettle`, `Start free trial`), zero filler ("seamless", "revolutionize", "elevate").
+- **Step 2 -- Screen-by-Screen Viewports:** Plan explicit `1440x900` screens (`100svh`/`200svh`) with zero awkward fold cutoffs.
+- **Step 3 -- Palette & Fonts:** Apply trade tokens from `library/type.json` and `library/palettes.json`.
+- **Step 4 -- Component Assembly:** Fixed opaque `<header>` with `1px` hairline, zero scroll-triggered text reveals, authentic data instead of lorem ipsum, official SVGs.
+- **Step 5 -- Throttled Visual Verification (Native CDP):**
   > **Do NOT run CDP/screenshots on routine CSS tweaks or minor edits.** Run browser verification **only** on initial full-page builds, persistent layout bugs, or explicit requests. Test `1440x900`, `1024x768`, `768x1024`, and `390x844` (`scrollWidth === clientWidth`, `>= 44x44px` touch targets).
 
 ---

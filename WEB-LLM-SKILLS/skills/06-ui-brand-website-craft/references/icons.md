@@ -30,7 +30,7 @@ unendorsed partnership. The footer carries: *"Product names and logos are tradem
 
 "Never violet or lavender" is an invariant for the page's own design and gradients. A third-party logo is its owner's mark and must NOT be arbitrarily recoloured. However:
 - A tool the product genuinely works with keeps its authentic colours (Stripe, Twitch, Datadog, etc.).
-- The violet ban strictly governs the site's own palette, accents, and surfaces—never a third-party brand mark.
+- The violet ban strictly governs the site's own palette, accents, and surfaces--never a third-party brand mark.
 - For a dense row of customer logos, use monochrome ink (`opacity-60 hover:opacity-100`) to maintain visual harmony.
 
 ## Icon Containers & Sizing

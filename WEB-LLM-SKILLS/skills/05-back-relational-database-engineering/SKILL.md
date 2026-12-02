@@ -7,7 +7,7 @@ metadata:
 
 # Relational Database Patterns & Schema Review
 
-Stack-agnostic relational database engineering, query optimization, schema design, multi-tenant Row Level Security (RLS), concurrency safety, and pre-merge SQL review — with PostgreSQL shown as the primary illustrative example. Adapt SQL syntax for your specific RDBMS (MySQL, SQLite, SQL Server, etc.) as needed.
+Stack-agnostic relational database engineering, query optimization, schema design, multi-tenant Row Level Security (RLS), concurrency safety, and pre-merge SQL review -- with PostgreSQL shown as the primary illustrative example. Adapt SQL syntax for your specific RDBMS (MySQL, SQLite, SQL Server, etc.) as needed.
 
 ## When to Activate
 - Designing relational schemas, migrations, or ORM models (Drizzle, Prisma, SQLAlchemy, raw SQL)
@@ -18,7 +18,7 @@ Stack-agnostic relational database engineering, query optimization, schema desig
 
 1. **Query Performance (`CRITICAL`):**
    - Index every `WHERE`, `JOIN`, and foreign key column (verify composite order: equality first, then range).
-   - Inspect hot queries with `EXPLAIN ANALYZE`—eliminate sequential scans on large tables and N+1 loops.
+   - Inspect hot queries with `EXPLAIN ANALYZE`--eliminate sequential scans on large tables and N+1 loops.
    - Prefer cursor pagination (`WHERE id > $last ORDER BY id LIMIT N`) over `OFFSET`.
 2. **Schema & Types (`HIGH`):**
    - Use `bigint` / UUIDv7 (or `IDENTITY`) for PKs, `text` over arbitrary `varchar(255)`, `timestamptz` over bare `timestamp`, `numeric` for money, `boolean` for flags, `lowercase_snake_case` identifiers.
@@ -29,7 +29,7 @@ Stack-agnostic relational database engineering, query optimization, schema desig
    - Keep transactions short (never hold row locks across network/API calls); lock rows deterministically (`ORDER BY id FOR UPDATE`) and use multi-row batch `INSERT` / `COPY`.
 
 ```bash
-# Live diagnostics (PostgreSQL example — adapt for your RDBMS)
+# Live diagnostics (PostgreSQL example -- adapt for your RDBMS)
 psql -c "SELECT query, mean_exec_time, calls FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;"
 psql -c "SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) FROM pg_stat_user_tables ORDER BY pg_total_relation_size(relid) DESC;"
 ```
@@ -94,7 +94,7 @@ DO UPDATE SET value = EXCLUDED.value;
 
 **Cursor Pagination:**
 ```sql
-SELECT * FROM products WHERE id > $last_id ORDER BY id LIMIT 20;
+SELECT id, name, price_cents FROM products WHERE id > $last_id ORDER BY id LIMIT 20;
 -- O(1) vs OFFSET which is O(n)
 ```
 
@@ -105,7 +105,7 @@ WHERE id = (
   SELECT id FROM jobs WHERE status = 'pending'
   ORDER BY created_at LIMIT 1
   FOR UPDATE SKIP LOCKED
-) RETURNING *;
+) RETURNING id, status, updated_at;
 ```
 
 ### Anti-Pattern Detection (PostgreSQL)
@@ -155,7 +155,7 @@ SELECT pg_reload_conf();
 ```
 
 ## Related
-- `05-back-backend-service-patterns` — API layering, transactions, and caching integration
-- `04-eng-universal-engineering-standards` — Tenant scoping invariant and parameterized query enforcement
+- `05-back-backend-service-patterns` -- API layering, transactions, and caching integration
+- `04-eng-universal-engineering-standards` -- Tenant scoping invariant and parameterized query enforcement
 
 *Includes PostgreSQL optimizations adapted from Supabase Agent Skills (MIT License).*

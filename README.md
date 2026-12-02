@@ -16,8 +16,9 @@ This directory houses the unified, specialized LLM skill collections for **Ruygr
 ├── --resources--/                 <-- Workspace QA tests, git hook utilities, and audit notes
 │   ├── tests/                     <-- Universal QA & verification suite (run-all, verify-skills, test-scripts)
 │   ├── check-git-freshness.sh     <-- Hook utility to warn if local branch is behind upstream
+│   ├── Agent-Harness-Audit/       <-- Harness & model-routing audit skill
 │   └── Skill-Audit.rtf            <-- Reference audit prompt
-├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [51 skills]
+├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [37 skills]
 ├── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
 └── TOOLING-LLM-SKILLS/            <-- Document, Office & Tooling Integrations (docx, pptx, xlsx, pdf, claude-api, mcp-builder, skill-creator, figma-mcp-design-system, jira-issue-workflow)
 ```
@@ -38,7 +39,7 @@ bash ./--resources--/tests/run-all.sh
 | **Frontend Technologies** | Next.js 15+ App Router, React 19, Tailwind CSS, TypeScript | Swift, SwiftUI, Kotlin, Jetpack Compose, React Native, Expo | N/A |
 | **Backend & Cloud** | NestJS on Fastify (AWS Lambda), Neon Postgres, Drizzle, Rust, Python, Go | Local SQLite, Cloudflare R2 Presigned URLs, On-Device AI models | Python OpenXML, defusedxml, PyPDF2/pdfplumber, Anthropic SDK |
 | **Design Standards** | 1440x900 viewport math, trade palettes, 4px scale, Core Web Vitals | Platform Human Interface Guidelines (HIG), Material 3 | ECMA-376 / ISO-IEC 29500-4 schemas, corporate templates |
-| **Status** | **Curated Production Core** (51 skills) | **Device Staging & Skill Home** | **Standalone Tooling Suite** (9 skills) |
+| **Status** | **Curated Production Core** (37 skills) | **Device Staging & Skill Home** | **Standalone Tooling Suite** (9 skills) |
 
 ---
 

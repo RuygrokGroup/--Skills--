@@ -26,8 +26,8 @@ Companion reference for `02-disc-legacy-spec-extraction`. Contains the exact Mar
 
 #### Scenario: [scenario name]
 <!-- test: [optional: TestClass.testMethod()] -->
-- **WHEN** [precise condition — inputs, entity state, context]
-- **THEN** [observable outcome — return value, state change, side effect, error]
+- **WHEN** [precise condition -- inputs, entity state, context]
+- **THEN** [observable outcome -- return value, state change, side effect, error]
 
 ---
 
@@ -48,7 +48,7 @@ Companion reference for `02-disc-legacy-spec-extraction`. Contains the exact Mar
 1. **Only two `###` block types:** `### Requirement:` (triggered, must have `>= 1` `#### Scenario:` using 4 `#`s) and `### Invariant:` (always true, zero Scenarios, optional `<!-- verified_by: -->`). Never add `## Business Rules` or `## API Contracts` chapters.
 2. **Machine-parseable metadata (`<!-- key: value -->`):**
    - `id`: derived from upstream `enforced` (`FileName.methodName`); stable across heading renames for future delta matching. Omit if `enforced` is unknown.
-   - `entities`, `enforced`, `test`, `depends_on` / `triggers` (same-capability synchronous chains only—never cross-module async events).
+   - `entities`, `enforced`, `test`, `depends_on` / `triggers` (same-capability synchronous chains only--never cross-module async events).
    - Document-level tags: `<!-- deferred: file1, file2 -->` and `<!-- uncertainty: <reason> -->`.
 3. **Commit Anchor:** Every `Last verified` line records the exact git commit hash. Split capabilities exceeding ~500 lines.
 4. **Anti-Patterns:** Never copy docstrings verbatim without verifying callers; never describe folder structure instead of behavior; never mine generated/vendored code; never guess unclear behavior (`<!-- uncertainty: -->` instead); never omit `entities`/`enforced` when traceable.

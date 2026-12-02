@@ -7,7 +7,7 @@ metadata:
 
 # Security Review Skill
 
-Ensure application code, API boundaries, database access, and agent/cloud integrations maintain strict defense-in-depth before shipping — regardless of language or framework.
+Ensure application code, API boundaries, database access, and agent/cloud integrations maintain strict defense-in-depth before shipping -- regardless of language or framework.
 
 ## When to Activate
 
@@ -65,4 +65,4 @@ Ensure application code, API boundaries, database access, and agent/cloud integr
 - **OWASP Implementation Code Snippets:** [references/owasp-code-examples.md](references/owasp-code-examples.md)
 - **Cloud, IAM, R2/S3 & CI/CD Hardening:** [references/cloud-infrastructure-security.md](references/cloud-infrastructure-security.md)
 - **Agent Permissions & MCP Surface Audit:** [references/surface-scan.md](references/surface-scan.md)
-- **References:** [OWASP Top 10](https://owasp.org/www-project-top-ten/) · [Next.js Security](https://nextjs.org/docs/security)
+- **References:** [OWASP Top 10](https://owasp.org/www-project-top-ten/) | [Next.js Security](https://nextjs.org/docs/security)

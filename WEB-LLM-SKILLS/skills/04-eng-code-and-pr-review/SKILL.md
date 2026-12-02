@@ -20,9 +20,9 @@ Review execution is **read-only** on the working tree. Never mutate code, git in
 
 ---
 
-## 2. Confidence Filtering & Pre-Report Gate ($\ge 80\%$ Threshold)
+## 2. Confidence Filtering & Pre-Report Gate (>= 80% Threshold)
 
-Do not flood reviews with speculative noise. Only report issues where you are **$>80\%$ confident** of a real defect, security flaw, or maintainability risk.
+Do not flood reviews with speculative noise. Only report issues where you are **>= 80% confident** of a real defect, security flaw, or maintainability risk.
 
 ### Pre-Report Gate (All 4 Required)
 Before emitting any finding, verify:
@@ -34,7 +34,7 @@ Before emitting any finding, verify:
 ### Mandatory Proof for `HIGH` & `CRITICAL` Findings
 Every `HIGH` or `CRITICAL` finding **must** cite:
 1. Exact code snippet and `file:line`
-2. Specific failure scenario (trigger $\to$ state $\to$ impact)
+2. Specific failure scenario (trigger -> state -> impact)
 3. Why existing types, framework defaults, or upstream guards fail to block it
 
 *(If you cannot prove all three, demote to `MEDIUM` or drop.)*
@@ -55,7 +55,7 @@ Returning **zero findings** (`Verdict: APPROVE`) for clean, well-typed, well-tes
 
 ---
 
-## 4. Common False Positives — Skip These
+## 4. Common False Positives -- Skip These
 
 Skip unless you hold specific contrary proof in this codebase:
 - *"Add error handling"* when already caught by upstream error middleware, error boundaries, or `try/catch`
@@ -69,17 +69,17 @@ Skip unless you hold specific contrary proof in this codebase:
 
 ## 5. Core Review Checklists
 
-### CRITICAL — Security & Data Integrity
+### CRITICAL -- Security & Data Integrity
 - Hardcoded secrets, tokens, credentials, connection strings, or PII leaked in logs
 - Unparameterized SQL / injection vulnerabilities / unvalidated shell arguments
 - XSS (`dangerouslySetInnerHTML`, `innerHTML`, `javascript:` URLs), SSRF (`fetch(userUrl)`), path traversal
 - Missing auth/authz checks, missing tenant scoping, CSRF gaps, balance mutations without row locking (`FOR UPDATE`)
 
-### HIGH — Logic, Quality & Silent Failures
+### HIGH -- Logic, Quality & Silent Failures
 - **Silent Failures:** Empty `catch {}`, `.catch(() => [])`, swallowed errors, missing async timeouts/rollbacks (see [references/silent-failures.md](references/silent-failures.md))
 - **Quality & Boundaries:** Unvalidated boundary inputs, N+1 DB loops, unbounded `SELECT *`, missing error/loading UI states, React missing hook deps / server-client boundary leaks / index keys on reorderable lists, mutating caller arguments, stray `console.log`/`print`, missing tests for new paths, dead code
 
-### MEDIUM / LOW — Maintainability
+### MEDIUM / LOW -- Maintainability
 - Functions >50 lines, deep nesting (>4 levels), unextracted magic thresholds, formatting inconsistencies (check via formatter gate in [references/pr-review-and-gate.md](references/pr-review-and-gate.md))
 
 Pair with domain references when reviewing specialized code: `04-eng-universal-engineering-standards/references/stack-example-notes.md`, `06-ui-webapp-frontend-architecture`, `05-back-backend-service-patterns`, `05-back-relational-database-engineering`, `05-back-application-security-audit`.

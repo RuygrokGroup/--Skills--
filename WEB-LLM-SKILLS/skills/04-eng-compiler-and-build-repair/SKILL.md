@@ -7,7 +7,7 @@ metadata:
 
 # Compiler and Build Repair
 
-Rapidly get failing builds and typechecks passing using minimal, targeted fixes—no gratuitous refactoring, no architectural redesign, and zero warning suppression.
+Rapidly get failing builds and typechecks passing using minimal, targeted fixes--no gratuitous refactoring, no architectural redesign, and zero warning suppression.
 
 ---
 

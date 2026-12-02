@@ -11,7 +11,7 @@ Companion reference for `06-ui-conversion-landing-pages`.
 - **Proof & Assets:** Real logos, testimonials, brief figures, case studies, product screenshots/video, guarantees/refund terms.
 - **Constraints:** Brand voice (`casual` / `professional`), design direction, mobile priority.
 
-*(If unknown, state one-line reasonable assumptions and proceed—never stall.)*
+*(If unknown, state one-line reasonable assumptions and proceed--never stall.)*
 
 ---
 
@@ -26,12 +26,12 @@ Companion reference for `06-ui-conversion-landing-pages`.
 
 ## 3. Required Output Format (From-Scratch Builds)
 
-Return these before writing code, then build section-by-section (Hero $\to$ Benefits $\to$ How it works $\to$ Proof $\to$ FAQ $\to$ Final CTA):
+Return these before writing code, then build section-by-section (Hero -> Benefits -> How it works -> Proof -> FAQ -> Final CTA):
 1. **Page outline:** Section list and order.
 2. **Hero copy:** Headline, subheadline, primary CTA, proof line.
-3. **Benefits:** `3–5` outcome-driven bullets.
+3. **Benefits:** `3-5` outcome-driven bullets.
 4. **How it works:** `3` concrete steps.
-5. **FAQ:** `6–12` real objection Q&As.
+5. **FAQ:** `6-12` real objection Q&As.
 6. **SEO / AEO:** `index` vs `noindex` call, title, meta description, FAQ schema decision.
 7. **Layout archetype:** `A`, `B`, `C`, or `D` with rationale.
 

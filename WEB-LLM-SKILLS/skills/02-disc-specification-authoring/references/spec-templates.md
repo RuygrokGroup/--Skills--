@@ -7,7 +7,7 @@ Companion reference for `02-disc-specification-authoring`. Contains the full Spe
 ## 1. Full Specification Template (`docs/specs/YYYY-MM-DD-<topic>.md`)
 
 ```markdown
-# Spec: [Project/Feature Name] — V[N]
+# Spec: [Project/Feature Name] -- V[N]
 
 ## Objective
 [What we're building and why. User stories or acceptance criteria.]
@@ -16,7 +16,7 @@ Companion reference for `02-disc-specification-authoring`. Contains the full Spe
 [Framework, language, key dependencies with versions]
 
 ## Commands
-[Build, test, lint, dev — full executable commands with flags]
+[Build, test, lint, dev -- full executable commands with flags]
 
 ## Project Structure
 [Directory layout with descriptions]
@@ -33,7 +33,7 @@ Companion reference for `02-disc-specification-authoring`. Contains the full Spe
 - Never: [Commit secrets, edit vendor dirs, delete failing tests]
 
 ## Success Criteria
-[Specific, testable conditions — e.g. LCP < 2.5s, load < 500ms, CLS < 0.1]
+[Specific, testable conditions -- e.g. LCP < 2.5s, load < 500ms, CLS < 0.1]
 
 ## Out of Scope (Deferred)
 [V2 backlog items explicitly excluded from V1: what, and why deferred]
@@ -61,7 +61,7 @@ Status: proposed
 [What will be true after the change.]
 
 ## Success Criteria
-[Specific, testable conditions — including what must NOT change.]
+[Specific, testable conditions -- including what must NOT change.]
 
 ## Boundaries
 [Only deltas from the original spec's boundaries; everything else inherits.]

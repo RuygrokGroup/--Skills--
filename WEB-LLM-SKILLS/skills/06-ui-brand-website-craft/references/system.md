@@ -4,7 +4,7 @@ One cohesive design system for the whole page. Use one set of design tokens (`--
 
 ## Base
 
-- Reset box-sizing and margin cleanly: `*, *::before, *::after { box-sizing: border-box }`, `html, body { margin: 0 }`, and `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
+- Reset box-sizing and margin cleanly: `*, *::before, *::after { box-sizing: border-box }`, `html, body { margin: 0 }`, and `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">`.
 - **Modular spacing scale:** `4, 8, 12, 16, 24, 32, 48, 64, 96, 128px` for every margin, gap, and padding. Heading-to-content gap is `48px` (`32px` on mobile); cards sit `24px` apart (`12px` on mobile).
 - Keep one consistent height per card row and per tile kind page-wide; keep sections at one or two viewport screens (`100svh` or `200svh`).
 - **Skip link:** First focusable child inside `<header>` pointing to `<main id="top">`: `<a class="skip-link" href="#top">Skip to content</a>` in the page's language. Visually hidden until `:focus`, then rendered cleanly over the header corner without shifting layout alignment.
@@ -28,7 +28,7 @@ Standard layout spacing across desktop (`>= 1024px`) and mobile (`< 768px`):
 
 ## Type
 
-Select the typography pairing from `library/type.json` and apply a strict hierarchy (`h1`, `h2`, `h3`, lead, card title, `16px` body, `14px` small, `13px` label, `38px/28px` stat). On hospitality/place pages, keep `<h2>` compact (`clamp(24px, 0.762vw + 21px, 32px)`).
+Select the typography pairing from `library/type.json` (`"w"` indicates a variable `[min, max]` weight range; `"s"` indicates discrete static font weights `[400, 500, ...]`) and apply a strict hierarchy (`h1`, `h2`, `h3`, lead, card title, `16px` body, `14px` small, `13px` label, `38px/28px` stat). On hospitality/place pages, keep `<h2>` compact (`clamp(24px, 0.762vw + 21px, 32px)`).
 
 - Headline and text weights follow `layout-v4.md` section 5 with tight display tracking.
 - Body text (`sub-lines`, card descriptions, list items, FAQ answers) is `16px` or larger, line-height `1.5` to `1.8`, in `--ink` at `>= 7:1` contrast. `--muted` (`>= 4.5:1` contrast) is strictly for labels, dates, metadata, and a muted heading continuation (`<h2>Send invoices in minutes. <span class="muted">Clients pay by card.</span></h2>`). Large muted text (`24px+`) maintains at least `3:1` contrast. On place pages, all text stays `>= 4.5:1` (`>= 7:1` on any brand-colored band). Never use `14px` paragraphs or `15px` grey card copy.
@@ -39,17 +39,17 @@ Select the typography pairing from `library/type.json` and apply a strict hierar
 
 ## Colour
 
-- **The interface stays 90 to 95% neutral;** colour comes from photographs, real product UI, and authentic logos. Choose one near-black ink (never pure `#000`) for copy, hairlines (`12–15%` ink opacity), button outlines, UI icons, and a designed brand mark.
+- **The interface stays 90 to 95% neutral;** colour comes from photographs, real product UI, and authentic logos. Choose one near-black ink (never pure `#000`) for copy, hairlines (`12-15%` ink opacity), button outlines, UI icons, and a designed brand mark.
 - **Real logos keep their authentic colours:** a client's mark or a third-party integration icon uses official SVGs (`icons.md`), never redrawn or arbitrarily tinted. A newly coined fictional client gets a simple geometric brand mark rather than a borrowed logo.
 - **One accent at most,** drawn from the client's product, storefront, or `library/palettes.json`: used for the primary button (the single filled accent button per view), focus rings, interactive links, active state in UI previews, and an optional brand band. Keep accent coverage under `3%` of viewport area elsewhere; ensure label text on accent passes `>= 4.5:1` and the accent passes `>= 3:1` against the page ground.
 - **Grounds:** use the three ground roles (`--bg`, `--surface`, and dark inverse/brand band) plus subtle CSS grounds on technical pages (`backgrounds.md`). Full dark pages and dark heroes belong strictly to tech/software/gaming.
 - **Grade consistency:** light or dark theme is chosen once at design time or via explicit user toggle, never switched on scroll.
-- **Copy over photography:** allowed only in the hero and one closing band on tech, product, or service pages—strictly over a calm, naturally dark crop area (verified on mobile crop too) or inside an opaque surface container. Never add artificial dark scrims or gradient overlays over photos; never place copy on photos on place pages.
-- **Never violet or lavender:** keep OKLCH hues outside `270°–330°` for all site backgrounds, accents, and gradients (shift toward `255°` blue or `345°` rose; third-party trademarks like Stripe retain their official colors).
+- **Copy over photography:** allowed only in the hero and one closing band on tech, product, or service pages--strictly over a calm, naturally dark crop area (verified on mobile crop too) or inside an opaque surface container. Never add artificial dark scrims or gradient overlays over photos; never place copy on photos on place pages.
+- **Never violet or lavender:** keep OKLCH hues outside `270deg-330deg` for all site backgrounds, accents, and gradients (shift toward `255deg` blue or `345deg` rose; third-party trademarks like Stripe retain their official colors).
 
 ## Radius and Buttons
 
-- Pick one corner-radius scale per site: `sharp` (`4px / 6px / 8px`), `soft` (`8px / 12px / 20px`, default), or `round` (`10px / 16px / 24px`) for controls, panels, and outer cards/frames. Software UI windows use one consistent radius (`12–20px`) with a `1px` border. Place/hospitality pages keep square photographs and cards (`0px` radius) with subtle `2px` button corners.
+- Pick one corner-radius scale per site: `sharp` (`4px / 6px / 8px`), `soft` (`8px / 12px / 20px`, default), or `round` (`10px / 16px / 24px`) for controls, panels, and outer cards/frames. Software UI windows use one consistent radius (`12-20px`) with a `1px` border. Place/hospitality pages keep square photographs and cards (`0px` radius) with subtle `2px` button corners.
 - Primary and secondary buttons share one consistent height (`44px` standard, `48px` on place pages and mobile bottom bars, including the header CTA), `16px` label text, `24px` horizontal padding, at most two buttons in a row, and full-width stacking on mobile. Keep one consistent visual family (`solid`, `pill`, `tonal`, `arrow`, or `block`) across the page. Exactly one filled button marks the primary action per view; secondary buttons share one outline/tonal style; inline links use `.link`. The closing section may feature one oversized primary button on software/product/service pages. Never mix slanted, gradient, ghost, or shadowed buttons, or introduce a third button style. Hover and press behaviour: `motion.md`.
 - Where the chosen button style includes a directional arrow SVG, keep one consistent arrow icon style and apply it only to action links/buttons that navigate or trigger flow.
 
@@ -58,13 +58,13 @@ Select the typography pairing from `library/type.json` and apply a strict hierar
 - **`<header>`:** `position: fixed`, full viewport width, `72px` height (`56px` mobile), opaque background matching `--bg` (or dark inverse on dark tech navs), crisp `1px` bottom hairline from first paint, `z-index: 10`, invariant across all scroll depths (never translucent blur, shrinking, hiding on scroll, shadow-on-scroll, color flip, or floating detached pill). Nothing else on the page is sticky (except intentional multi-step sticky showcases inside their own section). The header inner container matches the exact page container width and edge lines.
 - Pick one navigation layout suited to the client (`sections.md`): standard bar with mega-menu or product cards, centered links (`nav-centre`), or split left-links / centered-brand / right-action (`nav-split` for hospitality/place sites).
 - **Logo:** client's official SVG, or a minimal geometric SVG mark beside the brand name at `20px` in the display font. Repeat the exact lockup in the footer.
-- **Links:** four to six plain one-word nouns (`Menu`, `Rooms`, `Workshop`, `Visit`, `About`) at `15px` weight `500` that never wrap, each pointing to an on-page `#id` or existing route; at most one secondary text link when genuinely supported (e.g., `Sign in` for an app with accounts, `Gift cards` for a shop), plus the primary CTA button. Dropdown panels open cleanly after `150ms` hover intent (flat solid surface with `1px` border—no drop shadows on product/service/place pages); clicking the parent word navigates directly to its section. Mark the active page with `aria-current="page"` and a crisp `2px` underline bar.
-- **Tablet (`768px–1023px`):** retain the primary CTA button beside a `44x44px` menu toggle button (styled like the secondary button), never collapsing to logo + hamburger alone.
+- **Links:** four to six plain one-word nouns (`Menu`, `Rooms`, `Workshop`, `Visit`, `About`) at `15px` weight `500` that never wrap, each pointing to an on-page `#id` or existing route; at most one secondary text link when genuinely supported (e.g., `Sign in` for an app with accounts, `Gift cards` for a shop), plus the primary CTA button. Dropdown panels open cleanly after `150ms` hover intent (flat solid surface with `1px` border--no drop shadows on product/service/place pages); clicking the parent word navigates directly to its section. Mark the active page with `aria-current="page"` and a crisp `2px` underline bar.
+- **Tablet (`768px-1023px`):** retain the primary CTA button beside a `44x44px` menu toggle button (styled like the secondary button), never collapsing to logo + hamburger alone.
 - **Mobile (`< 768px`):** the menu toggle opens a full-screen navigation sheet (`56px` tap rows, closing on any link tap; place sites append the street address and weekly hours at the bottom). Include a fixed bottom action bar (`nav.actionbar`, required on place pages, optional elsewhere) on `--bg` with a `1px` top hairline holding one full-width (`342x48px`) primary button or two equal `48px` buttons. Keep it hidden on initial load until the hero's primary button scrolls out of view, and hide it whenever an equivalent primary CTA (or footer directions link) is visible on screen so duplicate primary actions never appear simultaneously. Mark hidden bars `inert` so focus never enters off-screen controls.
 
 ## Footer
 
-The closing CTA and directory footer share a single final viewport-height `<footer class="closing">` (`layout-v4.md`): row 1 holds the closing action, row 2 holds the directory on one unified ground. Variants: multi-column directory (`footer-columns`), dark inverse closing footer (`footer-dark` — one step darker than dark pages with a top hairline), lit neutral statement slab (`footer-statement`, tech only), or large-address hospitality footer (`footer-visit`).
+The closing CTA and directory footer share a single final viewport-height `<footer class="closing">` (`layout-v4.md`): row 1 holds the closing action, row 2 holds the directory on one unified ground. Variants: multi-column directory (`footer-columns`), dark inverse closing footer (`footer-dark` -- one step darker than dark pages with a top hairline), lit neutral statement slab (`footer-statement`, tech only), or large-address hospitality footer (`footer-visit`).
 
 The legal row contains: brand copyright with current year, `Privacy`, `Terms` (`Imprint` only when the brief supplies real company registration details), and a single concise credits line (`<details class="credits">` or compact credits link per `copy-rules.md`). Keep social links omitted unless real account URLs are provided in the brief.
 
@@ -94,7 +94,7 @@ Every page works seamlessly via keyboard and screen reader out of the box:
 - **Accessible names:** every link, button, input, tab, and toggle has a clear text label or `aria-label` in the page's language (essential for icon-only buttons).
 - **Images:** informative photographs carry descriptive `alt` text; purely decorative images use `alt=""`; composite live-HTML product UI mocks carry `role="img"` and a descriptive `aria-label` (or clear semantic landmarks).
 - **Heading hierarchy:** step strictly one level at a time inside `<main>` (`h1` -> `h2` -> `h3`); footer column headings use `<h3>` (or `<h2>` where structurally appropriate without skipping levels).
-- **Logical tab order:** natural DOM order only—never use positive `tabindex` (`> 0`).
+- **Logical tab order:** natural DOM order only--never use positive `tabindex` (`> 0`).
 - **Immediate focus visibility:** crisp `2px` `:focus-visible` outline in `--accent` (`>= 3:1` contrast against background), `2px` offset, with zero animation delay. Ensure `scroll-margin-top` keeps anchor-targeted or focused elements clear of the fixed `72px` header.
 - **Menu toggle state:** toggle `aria-expanded` accurately on the mobile navigation button when opening/closing the drawer.
 
@@ -120,19 +120,21 @@ See `motion.md`.
      --bg: #0c0d0e;
      --ink: #f4f5f6;
      --accent: #ff4d00;
+     --accent-ink: #0c0d0e; /* 5.85:1 on #ff4d00; on light grounds use e.g. #c23b00 with #ffffff (5.04:1) */
      --surface: #141618;
-     --muted: #8a8f98;
+     --muted: #8e949e;
      --font-display: 'Geist', sans-serif;
      --font-text: 'Geist', sans-serif;
    }
    ```
+   *(Always pair `--accent` button labels with `--accent-ink` at `>= 4.5:1` contrast.)*
 
 2. **Viewport Container Geometry (`HeroSection`):**
    ```tsx
    export function HeroSection({ children }: { children: React.ReactNode }) {
      return (
-       <section className="relative w-full min-h-[900px] h-[100svh] max-h-[1080px] flex items-center justify-center overflow-hidden">
-         <div className="w-full max-w-[1280px] mx-auto px-6 md:px-12 lg:px-20">
+       <section className="relative w-full min-h-[100svh] lg:h-[100svh] lg:max-h-[1080px] flex items-center justify-center">
+         <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
            {children}
          </div>
        </section>

@@ -12,7 +12,7 @@ Guides architectural cleanup, readability simplification, and dead-code removal 
 ---
 
 ## When to Activate (and When NOT to)
-- **Use for:** Consolidating duplicates, splitting large files (<~400 lines), extracting deeply nested blocks with early returns, simplifying `async/await` chains, unwinding over-abstracted single-use wrappers, or safely removing dead code/unused imports/exports.
+- **Use for:** Consolidating duplicates, splitting large files (<~400 lines target when splitting cohesive modules; 800 lines hard ceiling per `04-eng-universal-engineering-standards`), extracting deeply nested blocks with early returns, simplifying `async/await` chains, unwinding over-abstracted single-use wrappers, or safely removing dead code/unused imports/exports.
 - **Do NOT use for:** Adding new features (`04-eng-test-driven-development`), fixing broken runtime behavior (`04-eng-minimal-defect-patching`), or unrequested formatting churn outside active scope (`04-eng-universal-engineering-standards`).
 
 ---
@@ -23,7 +23,7 @@ Guides architectural cleanup, readability simplification, and dead-code removal 
 | :--- | :--- |
 | *"It's just moving files/renaming, no need to run tests before and after."* | Refactors break subtle imports, dynamic requires, and serialization contracts. Prove tests pass before AND after. |
 | *"I noticed a bug / missing feature while cleaning up, I'll fix/add it in the same diff."* | Mixing structural refactoring with behavioral edits destroys review traceability. Keep them separate. |
-| *"A test failed after simplifying, I'll update the assertion to match."* | Failed assertions prove your refactor changed behavior. Revert or fix the refactor—never relax assertions. |
+| *"A test failed after simplifying, I'll update the assertion to match."* | Failed assertions prove your refactor changed behavior. Revert or fix the refactor--never relax assertions. |
 
 ---
 

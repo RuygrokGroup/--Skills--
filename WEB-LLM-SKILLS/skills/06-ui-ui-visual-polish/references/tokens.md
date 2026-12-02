@@ -36,7 +36,7 @@ For apps and dashboards use graphite, or a ramp just as grey, for every surface.
 | Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
 | Primary text | #ededed | #efe9de | #eef0f5 |
 | Secondary text | #a1a1a6 | #aaa398 | #a3a9b8 |
-| Muted text and icons | #85858b | #8a847a | #7a8296 |
+| Muted text and icons | #8a8a8f | #908b81 | #7e8699 |
 
 ### Light
 
@@ -48,9 +48,9 @@ For apps and dashboards use graphite, or a ramp just as grey, for every surface.
 | Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
 | Primary text | #171717 | #1f1b16 | #111827 |
 | Secondary text | #525252 | #5e554a | #4b5565 |
-| Muted text and icons | #737373 | #7b7266 | #6b7487 |
+| Muted text and icons | #6f6f6f | #70675d | #646c7e |
 
-Muted text is for meta and captions only and stays near 4.5 to 1 on its surface. Body text uses primary or secondary.
+Muted text is for meta and captions only and passes `>= 4.5:1` contrast against background, card, and raised surfaces. Body text uses primary or secondary.
 
 Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a34a on light, negative #e5484d on dark and #dc2626 on light.
 
@@ -63,7 +63,7 @@ Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a
 
 ## Buttons
 
-- Hero buttons 44 to 48 tall, navigation buttons 32 to 36, padding 16 to 20 on the sides.
+- Hero buttons 44 to 48 tall, desktop navigation buttons 32 to 36 (on mobile/touch viewports, expand interactive hit areas to >= 44x44px via padding or `::before` pseudo-elements per `06-ui-responsive-layout-system`), padding 16 to 20 on the sides.
 - Primary on dark: an off white from the ramp with dark text, or the accent. Primary on light: the primary text color as a fill with white text, or the accent.
 - Secondary: the raised surface with a hairline, primary text.
 - A soft top highlight like `inset 0 1px 0 rgba(255,255,255,0.12)` on dark buttons gives depth without a glow.
@@ -107,11 +107,11 @@ Letter spacing is 0 for anything under 16px, slightly positive like 0.01em is fi
 | Card | 12 to 16 |
 | Panel or window | 14 to 20 |
 
-Nested radius: inner = outer − padding, never below 4. A 16px card with 8px padding holds items with an 8px radius.
+Nested radius: inner = outer - padding, never below 4. A 16px card with 8px padding holds items with an 8px radius.
 
 ## Icons
 
-lucide, 16 or 18px, stroke 1.5, color of the muted or secondary text role, 8 to 10px gap to the label.
+One consistent geometric SVG set matching the codebase (`Phosphor`, `Solar`, `Iconamoon`, or `Lucide`; see `06-ui-brand-website-craft/references/icons.md`), 16 or 18px, stroke 1.5, color of the muted or secondary text role, 8 to 10px gap to the label.
 
 ## Depth
 

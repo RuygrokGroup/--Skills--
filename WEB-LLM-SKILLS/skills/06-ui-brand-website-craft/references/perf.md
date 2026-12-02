@@ -6,7 +6,7 @@ Evaluating the numbers:
 
 - **Timing uses a median of 3 loads** across runs on an idle machine. One load on a busy CPU is noise; a wide spread indicates host contention.
 - **Idle-host discipline:** verify host CPU load is under 50% before trusting timing thresholds; rerun on an idle machine rather than treating host contention as a page regression.
-- **CPU-rendered baselines (FCP/LCP):** compare pages against each other under identical throttling rather than comparing directly with field telemetry.
+- **CPU-rendered local baselines (FCP/LCP):** Throttled local SwiftShader/CDP captures measure relative regressions under software rendering (`<= 2.5s` / `4.5s` WARN, `<= 4.5s` / `8s` FAIL below) rather than replacing production field CWV targets (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` in `06-ui-technical-seo-and-cwv`).
 - **WebGL fallback baseline:** Software WebGL (SwiftShader) runs shaders on the CPU and swamps the main thread, so measure long tasks and blocking time with the still fallback active; profile real GPU shader compilation separately.
 - Counts (images, contexts, modules) and byte sizes are exact and independent of host load.
 

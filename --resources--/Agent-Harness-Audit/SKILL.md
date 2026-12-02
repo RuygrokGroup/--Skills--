@@ -18,7 +18,7 @@ Inspect actual workspace files rather than guessing scores:
 1. **Tool & Skill Coverage:** Relevant project workflows documented clearly without redundant overlapping triggers.
 2. **Context Efficiency:** Lean entrypoint prompts (`SKILL.md`), progressive disclosure (`references/`), zero bloated static instructions or stray mirror directories.
 3. **Quality Gates:** Explicit lint, typecheck, build, and test verification loops before completion (`04-eng-pre-completion-verification`, `04-eng-universal-engineering-standards`).
-4. **Session & Memory Continuity:** Clear plans/handoffs (`03-plan-implementation-planning`, `07-ops-session-state-handoff`) preserving failure history across restarts.
+4. **Session & Memory Continuity:** Clear plans/handoffs (`02-disc-intent-elicitation`, `03-plan-execution`, `07-ops-session-state-handoff`) preserving failure history across restarts.
 5. **Evaluation & Regression Guards:** Reproducible checks, edge-case testing, and factual evidence contracts.
 6. **Security Guardrails:** Zero hardcoded secrets, untrusted-input boundaries, audited MCP permissions (`05-back-application-security-audit`).
 7. **Cost & Model Routing Efficiency:** Appropriate model tiers matched to task complexity (see Matrix below).

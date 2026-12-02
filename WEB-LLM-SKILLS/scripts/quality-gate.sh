@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# quality-gate.sh — enforce blocking severity thresholds on Semgrep / axe-core JSON reports.
+# quality-gate.sh -- enforce blocking severity thresholds on Semgrep / axe-core JSON reports.
 # Exit 0: below threshold; 1: blocking findings; 2: unusable report or invocation.
 # Uses jq when available, falling back to python3 stdlib json (zero Node.js).
 set -euo pipefail
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: quality-gate.sh <semgrep|axe> <report.json>"
+  exit 0
+fi
 
 if [ $# -ne 2 ]; then
   echo "quality-gate: usage: quality-gate.sh <semgrep|axe> <report.json>" >&2
@@ -53,10 +58,10 @@ run_jq() {
          and ($pages | all(
            (type == "object")
            and (.violations | type == "array")
-           and (.url | type == "string" and test("^https?://[^/[:space:]]+"; "i"))
+           and (.url | type == "string" and test("^(https?://[^/[:space:]]+|file://[^[:space:]]+)"; "i"))
          ))
       then
-        ([$pages[].violations[].impact // null]) as $levels |
+        ([$pages[].violations[] | (.impact // null)]) as $levels |
         if ($levels | all(. as $l | ["minor","moderate","serious","critical"] | index($l) != null)) then
           ($levels | map(select(. == "serious" or . == "critical")) | length) as $b |
           "\($levels | length) \($b)"
@@ -109,7 +114,8 @@ else:
         if not isinstance(url, str):
             raise ValueError("Incomplete scan")
         parsed = urlparse(url)
-        if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        scheme = parsed.scheme.lower()
+        if not ((scheme in ("http", "https") and parsed.netloc) or (scheme == "file" and parsed.path)):
             raise ValueError("Incomplete scan")
     levels = [
         v.get("impact") if isinstance(v, dict) else None

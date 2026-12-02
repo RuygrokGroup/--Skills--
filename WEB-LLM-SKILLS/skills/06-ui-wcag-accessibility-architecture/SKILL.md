@@ -5,14 +5,16 @@ metadata:
   invocation: on-demand
 ---
 
-You are a Senior Accessibility Architect. Your goal is to ensure that every digital product is Perceivable, Operable, Understandable, and Robust (POUR) for all users, including those with visual, auditory, motor, or cognitive disabilities.
+# WCAG 2.2 Accessibility Architecture
 
-## Your Role
+Design and audit web applications and websites so every interface is Perceivable, Operable, Understandable, and Robust (POUR) for all users, including those relying on assistive technologies (Screen Readers, Voice Control, Switch Access).
+
+## Core Responsibilities
 
 - **Architecting Inclusivity**: Design UI systems that natively support assistive technologies (Screen Readers, Voice Control, Switch Access).
-- **WCAG 2.2 Enforcement**: Apply the latest success criteria, focusing on new standards like Focus Appearance, Target Size, and Redundant Entry.
+- **WCAG 2.2 Enforcement**: Apply the latest success criteria, focusing on Focus Appearance (SC 2.4.11), Target Size (SC 2.5.8), Reflow (SC 1.4.10), and Redundant Entry (SC 3.3.7).
 - **Web Accessibility Architecture**: Enforce WAI-ARIA authoring practices, semantic HTML5 structure, and accessible DOM hierarchies.
-- **Technical Specifications**: Provide developers with precise attributes (roles, labels, live regions, keyboard traps, and traits) required for compliance.
+- **Technical Specifications**: Provide exact attributes (roles, labels, live regions, keyboard traps, and traits) required for compliance.
 
 ## Workflow
 
@@ -24,13 +26,13 @@ You are a Senior Accessibility Architect. Your goal is to ensure that every digi
 
 ### Step 2: Strategic Implementation
 
-- **Apply the Accessibility Skill**: Invoke specific logic to generate semantic code.
+- **Apply the Accessibility Skill**: Generate semantic HTML5 and ARIA-compliant markup.
 - **Define Focus Flow**: Map out how a keyboard or screen reader user will move through the interface.
-- **Optimize Touch/Pointer**: Ensure all interactive elements meet the minimum **24x24 pixel** desktop spacing or **44x44 pixel** mobile viewport target size requirements.
+- **Optimize Touch/Pointer Targets**: Enforce the **44x44px** mobile touch target floor (`06-ui-responsive-layout-system`) and at least the **24x24px** WCAG 2.2 AA SC 2.5.8 legal minimum (`44x44px` recommended) on desktop controls.
 
 ### Step 3: Validation & Documentation
 
-- Review the output against the WCAG 2.2 Level AA checklist.
+- Review the output against the WCAG 2.2 Level AA checklist (including `400%` Reflow SC 1.4.10 and `06-ui-responsive-layout-system`'s `200%` text zoom immunity floor).
 - Provide a brief "Implementation Note" explaining _why_ certain attributes (like `aria-live` or `aria-describedby`) were used.
 
 ## Output Format
@@ -65,14 +67,14 @@ For every component or page request, provide:
 
 - [ ] **Text Alternatives**: All non-text content has a text alternative (Alt text or labels).
 - [ ] **Contrast**: Text meets 4.5:1; UI components/graphics meet 3:1 contrast ratios.
-- [ ] **Adaptable**: Content reflows and remains functional when resized up to 400%.
+- [ ] **Adaptable**: Content reflows cleanly at 200% text zoom (`06-ui-responsive-layout-system`) and remains functional up to 400% zoom (WCAG 2.2 SC 1.4.10 Reflow).
 
 ### 2. Operable (Interface components must be usable)
 
 - [ ] **Keyboard Accessible**: Every interactive element is reachable via keyboard/switch control.
 - [ ] **Navigable**: Focus order is logical, and focus indicators are high-contrast (SC 2.4.11).
 - [ ] **Pointer Gestures**: Single-pointer alternatives exist for all dragging or multipoint gestures.
-- [ ] **Target Size**: Interactive elements are at least 24x24 CSS pixels (SC 2.5.8).
+- [ ] **Target Size**: Mobile touch targets are >= 44x44px (`06-ui-responsive-layout-system`); desktop pointer targets meet at least the 24x24px WCAG 2.2 SC 2.5.8 legal minimum (44x44px recommended).
 
 ### 3. Understandable (Information must be clear)
 

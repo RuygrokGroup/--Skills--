@@ -10,7 +10,7 @@ Draw the image as a grid of characters, brightness picking the character. It wor
 - Code, developer tools: `. : / { } < > = #`
 - Music: note names like `c d e g a` and `b #`
 - Writing, reading: lowercase letters of a word from the product
-- Data, monitoring: `. · : | + #`
+- Data, monitoring: `. | : | + #`
 
 Keep the cell between 6 and 10px, use the mono from the type choice, and color the glyphs from the image or from the ramp. Let a few cells change slowly over time so the picture feels alive.
 
@@ -68,11 +68,19 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
     }
   };
 
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    draw(0);
+    return () => {};
+  }
+
   let frame = 0;
   let last = 0;
   let step = 0;
   let visible = true;
-  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(canvas);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+  });
+  observer.observe(canvas);
   const loop = (now) => {
     frame = requestAnimationFrame(loop);
     if (!visible || now - last < 1000 / fps) return;
@@ -80,7 +88,10 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
     draw(step++);
   };
   frame = requestAnimationFrame(loop);
-  return () => cancelAnimationFrame(frame);
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+  };
 }
 ```
 

@@ -3,22 +3,19 @@ name: 07-ops-branch-integration-closeout
 description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work. Structured closeout for branches and worktrees.
 metadata:
   invocation: user-workflow
-  version: "1.0.0"
 ---
 
 # Branch Integration Closeout
 
 ## Overview
 
-**Core principle:** Verify tests → Detect environment → Present options → Execute choice → Clean up.
-
-**Announce at start:** "I'm using `07-ops-branch-integration-closeout` to complete this work."
+**Core principle:** Verify tests -> Detect environment -> Present options -> Execute choice -> Clean up.
 
 ## Step 1: Verify Tests
 
 Run the project's full test suite using the detected package manager or language toolchain (`pnpm`/`bun`/`yarn`/`npm` test, `cargo test`, `pytest`, `go test ./...`).
 
-**If tests fail**, report the failures and stop — the menu comes after a green suite:
+**If tests fail**, report the failures and stop -- the menu comes after a green suite:
 
 ```
 Tests failing (<N> failures). Must fix before completing:
@@ -33,7 +30,7 @@ Tests failing (<N> failures). Must fix before completing:
 ```bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
-# Capture now, while still inside the workspace — Step 5 changes directory
+# Capture now, while still inside the workspace -- Step 5 changes directory
 # before cleanup (Step 6) needs this value
 WORKTREE_PATH=$(git rev-parse --show-toplevel)
 ```
@@ -44,18 +41,18 @@ This determines which menu to show and how cleanup works:
 |-------|------|---------|
 | `GIT_DIR == GIT_COMMON` (normal repo) | Standard 3 options | No worktree to clean up |
 | `GIT_DIR != GIT_COMMON`, named branch | Standard 3 options | Provenance-based (see Step 6) |
-| `GIT_DIR != GIT_COMMON`, detached HEAD | Reduced 2 options (no merge) | Externally managed — leave in place |
+| `GIT_DIR != GIT_COMMON`, detached HEAD | Reduced 2 options (no merge) | Externally managed -- leave in place |
 
 ## Step 3: Determine Base Branch
 
-The base branch is whatever this work forked from — usually named in the
+The base branch is whatever this work forked from -- usually named in the
 plan, the conversation, or the branch's upstream. If it is not already
 known, ask: "This branch split from <your best guess> - is that correct?"
 Confirm before merging: merging into the wrong base is expensive to undo.
 
 ## Step 4: Present Options
 
-**Normal repo and named-branch worktree — present exactly these 3 options:**
+**Normal repo and named-branch worktree -- present exactly these 3 options:**
 
 ```
 Implementation complete. What would you like to do?
@@ -67,7 +64,7 @@ Implementation complete. What would you like to do?
 Which option?
 ```
 
-**Detached HEAD — present exactly these 2 options:**
+**Detached HEAD -- present exactly these 2 options:**
 
 ```
 Implementation complete. You're on a detached HEAD (externally managed workspace).
@@ -78,7 +75,7 @@ Implementation complete. You're on a detached HEAD (externally managed workspace
 Which option?
 ```
 
-Present the menu exactly as written — concise, with every option coming
+Present the menu exactly as written -- concise, with every option coming
 from the list above. Discarding the work happens only in response to the
 user explicitly asking for it (see "If the user asks to
 discard the work" below). Wait for their answer; the integration decision
@@ -95,9 +92,11 @@ is theirs.
 MAIN_ROOT=$(git -C "$(git rev-parse --git-common-dir)/.." rev-parse --show-toplevel)
 cd "$MAIN_ROOT"
 
-# Merge first — verify success before removing anything
+# Merge first -- verify success before removing anything
 git checkout <base-branch>
-git pull
+if git rev-parse --abbrev-ref --symbolic-full-name @{u} >/dev/null 2>&1; then
+  git pull --ff-only
+fi
 git merge <feature-branch>
 
 # Verify tests on merged result
@@ -105,7 +104,7 @@ git merge <feature-branch>
 ```
 
 If tests fail on the merged result: stop, leave the worktree and branch in
-place, and investigate — nothing has been pushed, so the merge is local
+place, and investigate -- nothing has been pushed, so the merge is local
 and recoverable.
 
 Once the merged result is green: clean up the worktree (Step 6), then
@@ -117,9 +116,9 @@ git branch -d <feature-branch>
 
 ### Option 2: Push and Create PR
 
-Delegate branch push, PR template discovery, and pull request creation using git/gh CLI against `<base-branch>` (for detached HEAD, first push `git push origin HEAD:refs/heads/<new-branch>` and report the branch/PR URL to the user).
+Push the branch, check for any repository PR template (`.github/pull_request_template.md`), and create the pull request directly via `git push` and `gh pr create` against `<base-branch>` (for detached HEAD, first push `git push origin HEAD:refs/heads/<new-branch>` and report the branch/PR URL to the user).
 
-Keep the worktree — the user iterates on PR feedback there.
+Keep the worktree -- the user iterates on PR feedback there.
 
 ### Option 3: Keep As-Is
 
@@ -156,14 +155,14 @@ git branch -D <feature-branch>
 
 **Runs for Option 1 and confirmed discards.** Options 2 and 3 always
 preserve the worktree. Both callers have already changed directory to the
-main repo root — worktree removal must run from outside the worktree —
+main repo root -- worktree removal must run from outside the worktree --
 and use the `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values captured in
 Step 2, from before that directory change.
 
 **If `GIT_DIR == GIT_COMMON`:** Normal repo, no worktree to clean up. Done.
 
 **If `WORKTREE_PATH` is under `.worktrees/` or `worktrees/`:** This workflow
-created this worktree — we own cleanup:
+created this worktree -- we own cleanup:
 
 ```bash
 git worktree remove "$WORKTREE_PATH"
@@ -171,7 +170,7 @@ git worktree prune  # Self-healing: clean up any stale registrations
 ```
 
 **If removal is refused** (`contains modified or untracked files`): the
-worktree holds files that exist nowhere else — uncommitted plans, notes,
+worktree holds files that exist nowhere else -- uncommitted plans, notes,
 or scratch work. Never `--force` on your own initiative. Show the
 user what is at stake and ask:
 
@@ -180,7 +179,7 @@ git -C "$WORKTREE_PATH" status --porcelain -uall
 ```
 
 ```
-Worktree removal refused — these files were never committed:
+Worktree removal refused -- these files were never committed:
 
 <file list>
 
@@ -193,7 +192,7 @@ Which?
 
 Carry out the choice, then remove the worktree.
 
-**Otherwise:** The host environment owns this workspace — leave it in
+**Otherwise:** The host environment owns this workspace -- leave it in
 place. If your platform provides a workspace-exit tool, use it.
 
 ## Quick Reference
@@ -211,11 +210,11 @@ place. If your platform provides a workspace-exit tool, use it.
 |--------|---------|
 | "Tests passed earlier this session" | Run the suite on the tree you are about to integrate. A green run only proves the tree it ran on. |
 | "They obviously want it merged" | Integration is the user's decision. Present the menu and wait. |
-| "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when the user asks for it in so many words. |
+| "They seem done with this feature -- I'll offer to discard it" | The menu is complete as written. Discard happens only when the user asks for it in so many words. |
 | "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |
-| "This other worktree looks stale — I'll clean it too" | Clean up only worktrees under `.worktrees/` or `worktrees/`. Everything else belongs to the host. |
-| "Removal refused — `--force` is just finishing the cleanup" | The refusal means files exist only in that worktree. `--force` destroys them permanently. Show the user and ask. |
+| "This other worktree looks stale -- I'll clean it too" | Clean up only worktrees under `.worktrees/` or `worktrees/`. Everything else belongs to the host. |
+| "Removal refused -- `--force` is just finishing the cleanup" | The refusal means files exist only in that worktree. `--force` destroys them permanently. Show the user and ask. |
 | "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put while you investigate. |
 | "The base branch is obviously main" | Confirm the fork point or ask. Merging into the wrong base is expensive to undo. |
-| "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on the user's explicit request. |
+| "The push was rejected -- force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on the user's explicit request. |

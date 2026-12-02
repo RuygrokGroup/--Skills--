@@ -205,7 +205,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.03,
    "trackingXl": -0.038,
@@ -246,7 +246,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.035,
    "trackingXl": -0.042,
@@ -287,7 +287,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.035,
    "trackingXl": -0.04,
@@ -329,7 +329,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.03,
    "trackingXl": -0.04,
@@ -461,7 +461,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.035,
    "trackingXl": -0.045,
@@ -554,7 +554,7 @@
     50,
     150
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "115%",
    "tracking": -0.02,
    "trackingXl": -0.03,
@@ -605,7 +605,7 @@
     75,
     100
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "96%",
    "tracking": -0.03,
    "trackingXl": -0.04,
@@ -688,7 +688,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.03,
    "trackingXl": -0.04,
@@ -729,7 +729,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.03,
    "trackingXl": -0.04,
@@ -771,7 +771,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.03,
    "trackingXl": -0.04,
@@ -814,7 +814,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.035,
    "trackingXl": -0.045,
@@ -856,7 +856,7 @@
     400,
     600
    ],
-   "tech": 400,
+   "tech": 500,
    "stretch": "100%",
    "tracking": -0.03,
    "trackingXl": -0.04,
@@ -1158,7 +1158,11 @@
  {
   "id": "instrument-sans",
   "class": "neo-grotesk",
-  "kinds": {},
+  "kinds": {
+   "product": 3,
+   "service": 2,
+   "software": 1
+  },
   "moods": [
    "calm",
    "precise"
@@ -1208,7 +1212,9 @@
   ],
   "display": {
    "family": "Instrument Serif",
-   "s": [],
+   "s": [
+    400
+   ],
    "tech": 400,
    "stretch": "100%",
    "tracking": -0.012,

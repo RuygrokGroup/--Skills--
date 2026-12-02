@@ -46,9 +46,9 @@ Named style classes (define once in kebab-case, e.g., `heading-1`, `body-4`, `bu
 
 ## 2. Spacing Tokens & Nested Radius Formula
 
-- **Spacing Tokens:** `Spacing-0` (`0`), `Spacing-50` (`4px`), `Spacing-100` (`8px`), `Spacing-150` (`12px`), `Spacing-200` (`16px`), `Spacing-300` (`24px`), `Spacing-400` (`32px`), `Spacing-500` (`40px`), `Spacing-600` (`48px`), `Spacing-700` (`64px`), `Spacing-800` (`80px`), `Spacing-900` (`96px`).
+- **Spacing Tokens:** Shared `4px` modular scale (`Spacing-0` (`0`), `Spacing-50` (`4px`), `Spacing-100` (`8px`), `Spacing-150` (`12px`), `Spacing-200` (`16px`), `Spacing-300` (`24px`), `Spacing-400` (`32px`), `Spacing-500` (`40px`), `Spacing-600` (`48px`), `Spacing-700` (`64px`), `Spacing-800` (`80px`), `Spacing-900` (`96px`), nested inside `06-ui-brand-website-craft`'s `128px` macro scale).
 - **Nested Radius:** `inner radius = outer radius - gap` (e.g., card `24px` + padding `16px` -> inner image `8px`; pill `9999px` inner stays pill; zero borders on cards unless full perimeter neutral hairline; zero single-sided accent card edges).
-- **Calibrated Dark Surfaces:** `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`.
+- **Calibrated Dark Surfaces (Standalone SaaS Funnels):** `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209` (multi-screen editorial sites use `06-ui-brand-website-craft`'s near-black `#0c0d0e`..`#141416` palette tokens).
 
 ---
 
@@ -56,7 +56,7 @@ Named style classes (define once in kebab-case, e.g., `heading-1`, `body-4`, `bu
 
 - **Base Curve:** `ease-[cubic-bezier(0.22,1,0.36,1)]`, `duration-500` for layout/position shifts, `duration-300` (`>=200ms`) for color/opacity hover, animating only `transform` and `opacity`.
 - **Navigation Entrance:** Floating bar centered off top edge with subtle blur; mobile panel opens full-height; staggered links translate up `24px` (`Spacing-300`) fading in (`60ms` step, capped at `400ms`).
-- **Section Scroll Reveals:** Rise `32px` fading `0 -> 1` over `600–800ms` once via `IntersectionObserver` / `whileInView` (zero unthrottled scroll listeners).
+- **Section Scroll Reveals:** Rise `32px` fading `0 -> 1` over `600-800ms` once via `IntersectionObserver` / `whileInView` (zero unthrottled scroll listeners).
 - **Mandatory Tagline Reveal Section:**
-  - Dedicated mid/lower section (`>=2` lines in `Heading 3`–`Heading 1`, max-width `680px`, muted `25–35%` base opacity -> full text color word-by-word via `IntersectionObserver` or `requestAnimationFrame`).
+  - Dedicated mid/lower section (`>=2` lines in `Heading 3`-`Heading 1`, max-width `680px`, muted `25-35%` base opacity -> full text color word-by-word via `IntersectionObserver` or `requestAnimationFrame`).
   - Under `prefers-reduced-motion: reduce`, render all words at full contrast immediately.

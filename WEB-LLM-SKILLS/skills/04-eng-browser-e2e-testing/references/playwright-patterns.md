@@ -8,9 +8,9 @@ Companion reference for `04-eng-browser-e2e-testing`. Contains full POM, spec, `
 
 ```text
 tests/
-├── e2e/{auth,features,api}/*.spec.ts
-├── fixtures/{auth,data}.ts
-└── playwright.config.ts
+|-- e2e/{auth,features,api}/*.spec.ts
+|-- fixtures/{auth,data}.ts
+`-- playwright.config.ts
 ```
 
 ```typescript
@@ -108,5 +108,5 @@ test('authenticated mutation flow', async ({ page, context }) => {
 - **Network timing:** use `waitForResponse(...)` instead of arbitrary `waitForTimeout()`.
 - **Animation stability:** `locator.waitFor({ state: 'visible' })` before clicking.
 - **Quarantine (Floor Guard compliant):** never add `.skip()` to hide failing feature tests; pre-existing tracked infra flakes use `test.fixme(true, 'Tracked flake - Issue #123')`.
-- **CI (`.github/workflows/e2e.yml`):** install frozen lockfile $\to$ `playwright install --with-deps` $\to$ `playwright test` $\to$ `actions/upload-artifact@v4` on `if: always()` (`retention-days: 30`).
+- **CI (`.github/workflows/e2e.yml`):** install frozen lockfile -> `playwright install --with-deps` -> `playwright test` -> `actions/upload-artifact@v4` on `if: always()` (`retention-days: 30`).
 - **E2E Report Template:** record Date, Duration, Status, Total/Passed/Failed/Flaky/Skipped counts, failing `file:line`, screenshot/trace paths, and recommended fix.

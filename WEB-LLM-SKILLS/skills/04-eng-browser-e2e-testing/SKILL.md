@@ -13,10 +13,10 @@ Create, run, and maintain resilient browser E2E suites covering critical user jo
 
 ## 1. Execution Workflow & Runner Detection
 
-1. **Prioritize Journeys by Risk:** `HIGH` (auth, billing, mutations, uploads) $\to$ `MEDIUM` (search, nav) $\to$ `LOW` (visual polish).
+1. **Prioritize Journeys by Risk:** `HIGH` (auth, billing, mutations, uploads) -> `MEDIUM` (search, nav) -> `LOW` (visual polish).
 2. **Author Deterministically:**
    - Use Page Object Model (POM) + `[data-testid]` / semantic ARIA role locators (`page.locator(...).click()`, never raw `page.click()`).
-   - Wait on explicit network/state events (`waitForResponse`, auto-wait locators) — **never** `waitForTimeout()`.
+   - Wait on explicit network/state events (`waitForResponse`, auto-wait locators) -- **never** `waitForTimeout()`.
    - Reuse sealed test cookies/storage state across authenticated specs instead of logging in via UI before every test.
    - Add explicit environment guards refusing destructive mutation/billing tests against `production`.
 3. **Detect Package Manager & Run:** Infer `pnpm`, `bun`, `yarn`, or `npm` from lockfiles:
@@ -32,7 +32,7 @@ Create, run, and maintain resilient browser E2E suites covering critical user jo
 
 ## 2. Stability, Flake Quarantine & Artifacts
 
-- **Stress-Test New Critical Paths:** Run new tests repeatedly (`--repeat-each=10` or 3–5x locally) before marking stable.
+- **Stress-Test New Critical Paths:** Run new tests repeatedly (`--repeat-each=10` or 3-5x locally) before marking stable.
 - **Floor Guard Compliance (`04-eng-universal-engineering-standards`):** Never use `.skip()`, `.only()`, or `.fixme()` to mask a regression during feature/bug work. Quarantine only pre-existing tracked CI infra flakes via `test.fixme(true, 'Tracked flake - Issue #...')`.
 - **Artifact Capture:** Configure `forbidOnly: !!process.env.CI`, `trace: 'on-first-retry'`, `screenshot: 'only-on-failure'`, `video: 'retain-on-failure'`, and upload HTML/JUnit/trace artifacts in CI on `if: always()`.
 - **E2E Report Output:** Summarize Passed/Failed/Flaky/Skipped counts, exact failing `file:line`, attached screenshot/trace paths, and root fix.

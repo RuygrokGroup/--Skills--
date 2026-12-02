@@ -1,6 +1,6 @@
 ---
 name: 06-ui-technical-seo-and-cwv
-description: "Stack-agnostic build-time SEO standard and technical SEO audit checklist for public websites: metadata, sitemaps, robots.txt, escaped JSON-LD, canonicals, Core Web Vitals (LCP under 2.5s, INP under 200ms, CLS under 0.1), and gtag.js preservation (Next.js recommended for new public sites)."
+description: "Stack-agnostic build-time SEO standard and technical SEO audit checklist for public websites: metadata, sitemaps, robots.txt, escaped JSON-LD, canonicals, Core Web Vitals & JS bundle profiling, and existing analytics preservation (Next.js recommended for new public sites)."
 metadata:
   invocation: on-demand
 ---
@@ -19,9 +19,9 @@ This is a proactive build-time development standard, not an instruction to run a
 - Building, editing, or routing public-facing marketing websites, ecommerce pages, blogs, docs, and public landing pages.
 - Implementing page metadata, canonicals, `sitemap.xml` / `sitemap.ts`, or `robots.txt` / `robots.ts` across any web framework.
 - Creating Schema.org JSON-LD structured data in server-rendered or static HTML templates.
-- Optimizing media for Core Web Vitals (LCP priority loading, dimensions/aspect ratios for CLS).
+- Optimizing media, scripts, and JS bundles for Core Web Vitals (`FCP`, `LCP`, `INP`, `CLS`, `TBT`, `< 200 KB` gzipped initial JS).
 - Implementing canonical URLs, redirects (`301`/`308`), or custom `404` error boundaries.
-- Connecting or maintaining direct `gtag.js` Google Analytics event instrumentation.
+- Connecting or maintaining established analytics instrumentation (`gtag.js` or existing GTM container).
 
 ### Negative Triggers (When NOT to Use)
 - **Backend APIs, Databases & Pipelines:** REST/GraphQL endpoints, database schemas/migrations, background workers.
@@ -35,7 +35,7 @@ This is a proactive build-time development standard, not an instruction to run a
 1. **Integrated Build Quality:** Consider indexing, crawlability, and semantic markup while drafting the component or route, not weeks after release.
 2. **User Purpose First:** Pages must be fast, accurate, and genuinely useful to humans. Never compromise usability, accessibility, or security to stuff keywords.
 3. **Respect Existing Architecture:** Reuse project-level metadata helpers, existing routing schemes, and established analytics wrappers. Never duplicate metadata systems.
-4. **Preserve Tracking Infrastructure:** The site owner configures analytics separately. **NEVER reinstall GA4, NEVER inject Google Tag Manager (GTM) when direct `gtag.js` is established, and NEVER recreate Search Console properties.**
+4. **Preserve Tracking Infrastructure:** Preserve the project's established analytics setup (whether direct `gtag.js` or an existing GTM container); never duplicate trackers or swap analytics architectures unrequested, and never recreate Search Console properties.
 5. **No Invented Claims:** Never fabricate customer reviews, aggregate ratings, staff credentials, publication dates, or fake business locations in schema markup.
 
 ---
@@ -68,11 +68,14 @@ export const metadata: Metadata = {
 };
 ```
 
-For dynamic routes (e.g. `app/(marketing)/blog/[slug]/page.tsx`), use `generateMetadata`:
+For dynamic routes (e.g. `app/(marketing)/blog/[slug]/page.tsx`), use `generateMetadata` (Next.js 15+ async `params`):
 ```typescript
-// app/(marketing)/blog/[slug]/page.tsx - Dynamic metadata
+// app/(marketing)/blog/[slug]/page.tsx - Dynamic metadata (Next.js 15+ async params)
+type Props = { params: Promise<{ slug: string }> };
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
   if (!post) return { title: 'Post Not Found' };
 
   return {
@@ -153,24 +156,26 @@ export function JsonLd({ schema }: { schema: Record<string, unknown> }) {
 
 ---
 
-## 5. Core Web Vitals (CWV) Targets
+## 5. Core Web Vitals (CWV) & JS Bundle Targets
 
-Every public page must be engineered to meet Google 75th-percentile field targets:
+Every public page must be engineered to meet Google 75th-percentile field targets and bundle budgets (see [references/cwv-and-bundle-profiling.md](references/cwv-and-bundle-profiling.md) for `lighthouse`, `webpack-bundle-analyzer`, `knip`, `web-vitals` v4 instrumentation, and report templates):
 
-| CWV Metric | Threshold | Key Engineering Lever |
+| Metric | Target | Key Engineering Lever |
 | :--- | :---: | :--- |
+| **First Contentful Paint (FCP)** | `[PASS]` **< 1.8s** | Inline critical CSS, eliminate render-blocking head scripts. |
 | **Largest Contentful Paint (LCP)** | `[PASS]` **<= 2.5s** | Next.js `<Image priority>`, edge ISR caching, preload critical font subsets. |
-| **Interaction to Next Paint (INP)** | `[PASS]` **<= 200ms** | Minimal main-thread blocking, defer non-critical JS, lightweight state trees. |
+| **Interaction to Next Paint (INP)** | `[PASS]` **<= 200ms** | Minimal main-thread blocking, defer non-critical hydration, lightweight state trees. |
 | **Cumulative Layout Shift (CLS)** | `[PASS]` **<= 0.1** | Explicit `width`/`height` on images and video embeds, font fallback metric matching. |
+| **Total Blocking Time (TBT)** | `[PASS]` **< 200ms** | Route/component code splitting, offload CPU-heavy work to workers. |
+| **Initial Gzipped JS Bundle** | `[PASS]` **< 200 KB** | Tree shaking, dynamic imports, lean dependencies (`> 500 KB` red flag). |
 
 ---
 
 ## 6. Tracking Setup Preservation (Strict Protocol)
 
-The site's analytics setup is established at project initialization:
-- **Direct `gtag.js` Standard:** GA4 is implemented via direct Google tag scripts (`gtag.js`).
-- **NO Google Tag Manager:** Do NOT introduce GTM if the project is built with direct `gtag.js`.
-- **Preserve Existing Trackers:** Do not remove, reset, or reinstall existing measurement IDs (`G-XXXXXXXXXX`).
+Preserve the project's established analytics setup (whether direct `gtag.js` or an existing GTM container); never duplicate trackers or swap analytics architectures unrequested:
+- **Keep Existing Wrapper:** Maintain existing `gtag.js` scripts or an existing GTM container and measurement/container IDs (`G-XXXXXXXXXX` / `GTM-XXXXXXX`) without reinstalling or removing them.
+- **No Unrequested GTM Injection:** Do NOT introduce GTM into a project configured for direct `gtag.js`, and do NOT strip an existing GTM container to swap to direct `gtag.js`.
 - **Event Integrity:** Instrument business events using existing project event utilities (e.g. `trackEvent('lead_submit')`). Distinguish actual conversions from arbitrary clicks.
 
 ---
@@ -193,7 +198,7 @@ Apply the relevant subset for the task at hand:
 ## 8. Non-Negotiable Restrictions
 
 - `[FAIL]` **Never apply this skill to backend or internal app tasks.**
-- `[FAIL]` **Never introduce Google Tag Manager when the project uses direct `gtag.js`.**
+- `[FAIL]` **Never duplicate trackers or swap analytics architectures (`gtag.js` <-> GTM) unrequested.**
 - `[FAIL]` **Never lazy-load the above-the-fold hero / LCP image.**
 - `[FAIL]` **Never index authenticated dashboards or expose private customer routes to crawlers.**
 - `[FAIL]` **Never fabricate schema review scores, ratings, or fake physical business addresses.**

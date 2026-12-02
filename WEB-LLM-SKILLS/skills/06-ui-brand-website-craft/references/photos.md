@@ -1,6 +1,6 @@
 # Photographs
 
-A place (café, bakery, guesthouse, shop, studio) is defined by its photographs: two or three on every screen,
+A place (cafe, bakery, guesthouse, shop, studio) is defined by its photographs: two or three on every screen,
 preferably the client's own. Software leads with its authentic interface; a photograph there is a real person or real
 hardware device. A game leads with its own key art, in-engine shots, or trailer poster. A physical product is shown
 in authentic photographs on neutral backdrops. A photograph never stands where an effect, a drawing or an empty box would.

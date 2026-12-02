@@ -38,16 +38,16 @@ Scalable server-side architecture principles applicable across any backend runti
 
 ## 3. Caching, Distributed Locks, Rate Limits & Durable Queues
 
-- **Cache-Aside & Explicit TTLs:** Check cache (`namespace:entity:id`), load on miss, write back with a bounded TTL (`5–15m` API cache; `24h` sessions), and explicitly invalidate on mutation. Never allow unbounded TTL-less cache keys, `KEYS *` scans in production, or unprotected cache-miss stampedes (guard hot rebuilds with singleflight/locks).
+- **Cache-Aside & Explicit TTLs:** Check cache (`namespace:entity:id`), load on miss, write back with a bounded TTL (`5-15m` API cache; `24h` sessions), and explicitly invalidate on mutation. Never allow unbounded TTL-less cache keys, `KEYS *` scans in production, or unprotected cache-miss stampedes (guard hot rebuilds with singleflight/locks).
 - **Token-Safe Distributed Locks:** Acquire locks atomically (`SET lock:<res> <token> NX PX <ttl_ms>` or advisory DB lock) and release in `finally` using atomic compare-and-delete matching `<token>` (never unconditional `DEL`).
-- **Shared Rate Limiting:** Enforce limits via shared state (Redis, API gateway, WAF) — **never** per-process memory counters that reset on deploy and fail open across replicas.
+- **Shared Rate Limiting:** Enforce limits via shared state (Redis, API gateway, WAF) -- **never** per-process memory counters that reset on deploy and fail open across replicas.
 - **Durable Async Queues Over In-Memory Arrays:** Offload webhooks, media/PDF jobs, and heavy workflows to durable queues (Redis Streams with consumer groups + `XACK`, cloud queues, or DB `FOR UPDATE SKIP LOCKED`) rather than volatile in-memory arrays or fire-and-forget Pub/Sub.
 
 ---
 
 ## 4. Error Handling, Resilience & Container Hygiene
 
-- **Error Boundary & Logging:** Throw typed operational errors for expected failures (`400/401/403/404/409`); catch unexpected throws centrally, emit structured JSON logs (`timestamp`, `requestId`, `userId`, sanitized error context) server-side, and return generic `500` responses without stack-trace leakage.
+- **Error Boundary & Logging:** Throw typed operational errors for expected failures (`400/401/403/404/409/422`) matching the `05-back-rest-api-contracts` error envelope; catch unexpected throws centrally, emit structured JSON logs (`timestamp`, `requestId`, `userId`, sanitized error context) server-side, and return generic `500` responses without stack-trace leakage.
 - **Idempotent Retries:** Wrap transient outbound calls in exponential backoff (`2^attempt * baseMs`) with jitter; never auto-retry non-idempotent writes without an `Idempotency-Key`.
 - **Container & Process Hygiene (When Containerizing):** Use multi-stage builds with pinned base versions (never `:latest`), run as an explicit non-root user, drop unnecessary OS capabilities (`cap_drop: ALL`, `read_only` root FS where practical), never bake secrets into image layers, and expose explicit `/health` probes.
 

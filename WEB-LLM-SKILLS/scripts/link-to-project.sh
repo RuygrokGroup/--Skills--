@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# link-to-project.sh — Link WEB-LLM-SKILLS dynamically into any target project under .agents/skills.
-# Creates a live symbolic link so edits in WEB-LLM-SKILLS propagate across projects with zero drift.
+# link-to-project.sh -- Link WEB-LLM-SKILLS dynamically into any target project under .agents/.
+# Creates live symbolic links so edits in WEB-LLM-SKILLS propagate across projects with zero drift.
 #
 # Usage:
-#   bash scripts/link-to-project.sh [--force] [--no-agents-md] <target-project-dir>
+#   bash scripts/link-to-project.sh <target-project-dir>
 #   bash scripts/link-to-project.sh --unlink <target-project-dir>
 set -euo pipefail
 
@@ -12,23 +12,17 @@ usage() {
 usage: link-to-project.sh [OPTIONS] <target-project-dir>
 
 Options:
-  --unlink        Remove the .agents/skills symlink (and untouched pointer) cleanly
-  --force         Overwrite an existing .agents/AGENTS.md file if present
-  --no-agents-md  Only link .agents/skills; do not create .agents/AGENTS.md
-  -h, --help      Show this help message
+  --unlink    Remove the .agents/skills and .agents/scripts symlinks cleanly
+  -h, --help  Show this help message
 EOF
 }
 
 unlink_mode=0
-force_mode=0
-copy_agents_md=1
 target_dir=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --unlink) unlink_mode=1; shift ;;
-    --force) force_mode=1; shift ;;
-    --no-agents-md) copy_agents_md=0; shift ;;
     -h|--help) usage; exit 0 ;;
     -*) echo "link-to-project: unknown option: $1" >&2; usage; exit 2 ;;
     *)
@@ -68,7 +62,6 @@ target_abs=$(cd "$target_dir" && pwd)
 agents_dir="$target_abs/.agents"
 skills_link="$agents_dir/skills"
 scripts_link="$agents_dir/scripts"
-agents_md="$agents_dir/AGENTS.md"
 
 if [[ "$unlink_mode" -eq 1 ]]; then
   if [[ -L "$skills_link" ]]; then
@@ -87,11 +80,6 @@ if [[ "$unlink_mode" -eq 1 ]]; then
   elif [[ -e "$scripts_link" ]]; then
     echo "link-to-project: refusing to remove non-symlink $scripts_link" >&2
     exit 1
-  fi
-
-  if [[ -f "$agents_md" ]] && grep -q "^# WEB-LLM-SKILLS Agent Pointer$" "$agents_md" 2>/dev/null; then
-    rm "$agents_md"
-    echo "link-to-project: removed generated pointer $agents_md"
   fi
 
   # Remove .agents/ only if completely empty

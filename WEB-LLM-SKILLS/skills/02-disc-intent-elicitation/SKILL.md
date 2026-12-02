@@ -17,23 +17,23 @@ People often ask for a convention (*"build a dashboard"*, *"make it faster"*) ra
 
 ## When to Use & Constraints
 
-**Apply when:** starting a new feature, greenfield project, or ambiguous task lacking *who*, *why*, *success*, or *binding constraints*; or when turning requirements/specs into a step-by-step implementation plan.
+**Apply when:** clarifying what the user actually wants (who, why, success criteria, binding constraints) on an ambiguous ask, or turning settled requirements/specs into a step-by-step `### Task N:` implementation plan. *(Use `02-disc-solution-design-discovery` for open-ended approach brainstorming/design docs, and `02-disc-specification-authoring` for formal capability maps/specs.)*
 **Skip when:** unambiguous small fixes, pure read-only info queries, or confidence is already `>= 95%` and no multi-file plan is needed.
 **Fast-path rule:** For routine tasks (bug fixes, adding an endpoint, a database column, a UI component with clear specs), skip the full discovery chain and proceed directly to the relevant `04-eng-*`, `05-back-*`, or `06-ui-*` skill.
-**Safety Guard:** Never treat assumed answers as authorization for security changes, financial transactions, legal compliance, or irreversible/destructive actions—flag those explicitly for verification.
+**Safety Guard:** Never treat assumed answers as authorization for security changes, financial transactions, legal compliance, or irreversible/destructive actions -- flag those explicitly for verification.
 
 ---
 
 ## The Process
 
 ### Step 0: Ground in Existing Context First
-Read referenced files and connected code per `02-disc-solution-design-discovery` (*Look Before You Ask*) before asking anything. Never ask what the codebase already answers.
+Read referenced files and connected code (*Look Before You Ask*) before asking anything. Never ask what the codebase already answers.
 
 ### Step 1: Hypothesize With a Confidence Number
-State your current 1-sentence hypothesis and an honest `0–100%` confidence score. If `< 70%`, append what is still missing on the same line:
+State your current 1-sentence hypothesis and an honest `0-100%` confidence score. If `< 70%`, append what is still missing on the same line:
 ```text
 HYPOTHESIS: You want a way to answer "how are we doing?" in standup, and "dashboard" was the convention that came to mind.
-CONFIDENCE: ~30% — missing: who it's for, what "metrics" means, and what success looks like
+CONFIDENCE: ~30% -- missing: who it's for, what "metrics" means, and what success looks like
 ```
 
 ### Step 2: Ask One Question at a Time With a Guess Attached
@@ -48,21 +48,21 @@ When the user answers with best-practice buzzwords (*"scalable"*, *"clean archit
 > *"If you didn't have to justify this to anyone, what would you actually want?"*
 
 ### Step 4: Restate Intent in the User's Own Words
-Once confidence reaches **~95%** (*test: can you predict their reaction to the next 3 questions?* — if stuck after several rounds, pause and flag the missing foundation), write back a tight 6-line restate (`Out of scope` is mandatory):
+Once confidence reaches **~95%** (*test: can you predict their reaction to the next 3 questions?* -- if stuck after several rounds, pause and flag the missing foundation), write back a tight 6-line restate (`Out of scope` is mandatory):
 ```text
 Here's what I now think you want:
 
 - Outcome:      <one line>
-- User:         <one line — who benefits>
-- Why now:      <one line — what changed>
-- Success:      <one line — how we know it worked>
-- Constraint:   <one line — the binding limit>
-- Out of scope: <one line — what we're explicitly not doing>
+- User:         <one line -- who benefits>
+- Why now:      <one line -- what changed>
+- Success:      <one line -- how we know it worked>
+- Constraint:   <one line -- the binding limit>
+- Out of scope: <one line -- what we're explicitly not doing>
 
 Yes / no / refine?
 ```
 
-### Step 5 & 6: Explicit Confirmation & Terminal Stop Rule (CRITICAL)
+### Step 5: Explicit Confirmation & Terminal Stop Rule (CRITICAL)
 Do **not** accept *"Whatever you think is best"* (re-frame as two concrete choices), *"Sounds good"*, or *"Sure, let's go"* (ask *"Anything you'd refine?"*). Loop until an explicit **"yes"**.
 
 When confirmed:

@@ -11,16 +11,21 @@ Complements [SKILL.md](../SKILL.md) with multi-phase GitHub PR review workflows 
 * Read repository rules, contributing docs, and any linked PRDs/plans for intent.
 
 ### 2. Full-Context Head Inspection
-Read every modified file **in full** (not just diff hunks) via local checkout or:
+Read every modified/added file **in full** (not just diff hunks) via local head checkout or `gh api` (skipping deletions `D`, resolving renames, and guarding large `>1 MB` blobs via `size`):
 ```bash
-gh pr diff <NUMBER> --name-only | while IFS= read -r file; do
+gh pr diff <NUMBER> --name-status | awk '$1 != "D" {print $NF}' | while IFS= read -r file; do
+  size=$(gh api "repos/{owner}/{repo}/contents/$file?ref=<head-branch>" --jq '.size // 0' 2>/dev/null || echo 0)
+  if [ "$size" -gt 1048576 ]; then
+    echo "SKIP >1MB blob: $file ($size bytes) -- inspect via local git show"
+    continue
+  fi
   gh api "repos/{owner}/{repo}/contents/$file?ref=<head-branch>" --jq '.content' | base64 -d
 done
 ```
-*(Large PRs >50 files: warn about scope and prioritize source code $\to$ tests $\to$ config/docs).*
+*(Large PRs >50 files: warn about scope and prioritize source code -> tests -> config/docs).*
 
 ### 3. Seven-Category Review Audit
-Evaluate: **Correctness** (bugs, races, null paths), **Type Safety** (`any`/unsafe casts), **Pattern Compliance**, **Security** (SSRF/XSS/injection/secrets), **Performance** (N+1/indexes/loops/payloads), **Completeness** (tests/migrations/docs), and **Maintainability** (dead code/nesting). Enforce the $\ge 80\%$ confidence gate from `SKILL.md`.
+Evaluate: **Correctness** (bugs, races, null paths), **Type Safety** (`any`/unsafe casts), **Pattern Compliance**, **Security** (SSRF/XSS/injection/secrets), **Performance** (N+1/indexes/loops/payloads), **Completeness** (tests/migrations/docs), and **Maintainability** (dead code/nesting). Enforce the >= 80% confidence gate from `SKILL.md`.
 
 ### 4. Local Verification & Decision Rules
 Run available typecheck, lint, test, and build commands and capture exact Pass/Fail status.
@@ -30,11 +35,11 @@ Run available typecheck, lint, test, and build commands and capture exact Pass/F
 
 ---
 
-## Part B: Native Formatter Quality Gate (Zero External Hooks)
+## Part B: Native Formatter Quality Gate (Read-Only Check)
 
-Run the repository's native formatter check matching each modified file extension before finalizing reviews or PRs:
+During read-only review, run **only** the formatter check command matching each modified file extension. Never run `--write` / auto-fix commands during a read-only review -- include them solely as remediation hints for the author:
 
-| Extension | Check Command | Auto-Fix Command |
+| Extension | Read-Only Review Check | Author Remediation Hint (Do Not Run in Review) |
 | :--- | :--- | :--- |
 | `.ts`, `.tsx`, `.js`, `.jsx`, `.json`, `.md` | `npx biome check <file>` or `npx prettier --check <file>` | `npx biome check --write <file>` or `npx prettier --write <file>` |
 | `.py`, `.pyi` | `ruff format --check <file>` | `ruff format <file>` |

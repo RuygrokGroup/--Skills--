@@ -7,7 +7,7 @@ Apply the quiet micro-interaction layer:
 - Underlines draw smoothly; focus rings appear instantly without transition delay.
 - **The Raycast Principle:** Never animate keyboard shortcuts or command palettes (`animation: none`).
 - **Physical Origin:** Tooltips, popovers, and floating menus scale from their trigger origin (`transform-origin`), entering from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
-- **Stagger Restraint:** Stagger delays are `30–80ms` non-uniform cascading; stagger is strictly decorative and never blocks user interaction.
+- **Stagger Restraint:** Stagger delays are `30-80ms` non-uniform cascading; stagger is strictly decorative and never blocks user interaction.
 
 ## The rule: every page moves, in three places
 
@@ -30,7 +30,7 @@ On tech, gaming, and software pages only: at most one subtle UI demo loop per ca
   - Menu panel open: `200ms` (after `150ms` hover intent); close: `120ms`
   - Tab indicator slide: `240ms`
   - Linked photo zoom: `600ms` in, `400ms` out
-  - Tech card UI demo cycle: `2.5–4.0s` (`3.2s` default)
+  - Tech card UI demo cycle: `2.5-4.0s` (`3.2s` default)
   - Tech entrance/roll helpers: `700ms` roll, `1000ms` hero count, `600ms` level bar, `3.2s` gentle hover/sway
 - **Curves:**
   - Standard UI transitions: `cubic-bezier(0.2, 0.8, 0.2, 1)`
@@ -39,7 +39,7 @@ On tech, gaming, and software pages only: at most one subtle UI demo loop per ca
   - Continuous tech loops/drifts: `linear`
   - **Zero overshoot / bounce** on UI transitions.
 - **GPU-composited properties only:** animate `transform` and `opacity` (plus `color`/`background-color`/`border-color` on hover). Never animate `width`, `height`, `top`, `left`, `margin`, or `padding`. (Inside self-contained tech demos, `clip-path` or `background-position` on small text spans is acceptable).
-- **Exact distances:** linked card lift `2px`, photo zoom `1.02–1.03`, arrow icon nudge `3px`, dropdown panel drop `6px`, button hover step `1px` up (`2px` on oversized closing CTAs; none on plain text-link secondaries), press `1px` down + `scale(0.985)`.
+- **Exact distances:** linked card lift `2px`, photo zoom `1.02-1.03`, arrow icon nudge `3px`, dropdown panel drop `6px`, button hover step `1px` up (`2px` on oversized closing CTAs; none on plain text-link secondaries), press `1px` down + `scale(0.985)`.
 
 ## The hover layer
 
@@ -55,11 +55,11 @@ Hover effects apply only on fine-pointer devices (`@media (hover: hover) and (po
 | Software Tabs (click only) | Sliding indicator moves strictly via `transform` (`240ms`), inverting label color cleanly; content panels swap (`<= 200ms`) inside a fixed container height (zero layout resize). Non-tech pages never use tabs | `240ms` |
 | Linked Card | Lifts `2px`, border darkens one step, optional subtle hover shadow (`blur 24px`, `<= 10%` ink opacity) | `180ms` in, `120ms` out |
 | Static Card (no link) | Zero hover lift or shadow change | None |
-| Photo in Linked Card | Scales `1.02–1.03` inside clipped `overflow: hidden` frame (`frame` never grows, image never dims); product title underlines cleanly | `600ms` in, `400ms` out |
+| Photo in Linked Card | Scales `1.02-1.03` inside clipped `overflow: hidden` frame (`frame` never grows, image never dims); product title underlines cleanly | `600ms` in, `400ms` out |
 | Focus Ring | Solid `2px` `--accent` outline, `2px` offset, instant appearance (`transition: none`) | Instant |
 | Form Field | Focus border in `--accent` with crisp `3px` subtle focus halo | `140ms` |
 | UI Switches / Checkboxes (tech) | Thumb slides `16px` via `transform` with slight press stretch; check fades/scales `70% -> 100%`; instant toggle on non-tech | `180ms`, `90ms`, `160ms` |
-| Copy-to-Clipboard Button (tech) | Icon swaps cleanly to checkmark in place, holds `1.5–2.0s`, reverts | `150ms` |
+| Copy-to-Clipboard Button (tech) | Icon swaps cleanly to checkmark in place, holds `1.5-2.0s`, reverts | `150ms` |
 
 FAQs always render all answers expanded (`no accordions`, never animate `height` or `max-height`).
 
@@ -73,16 +73,16 @@ Once on initial load, the hero settles smoothly and stops:
 
 ## Loops inside a card's visual (tech only)
 
-- **One cycle = `2.5–4.0s`** (`3.2s` default), repeating cleanly. Seed every visual on its **completed state** (never start on a blank card or greyed placeholder): hold the completed UI state briefly (`~600ms`), demonstrate one focused interaction step (prompt typing, status changing, pointer clicking at `scale(0.96)`), and hold the finished state for the final `10–15%` of the cycle before gently resetting without blanking.
+- **One cycle = `2.5-4.0s`** (`3.2s` default), repeating cleanly. Seed every visual on its **completed state** (never start on a blank card or greyed placeholder): hold the completed UI state briefly (`~600ms`), demonstrate one focused interaction step (prompt typing, status changing, pointer clicking at `scale(0.96)`), and hold the finished state for the final `10-15%` of the cycle before gently resetting without blanking.
 - **Hover / Focus Restart:** hovering or focusing a static card inside a tech group can play its single demo cycle once while hovered; a paused loop stays paused. Never zoom, tilt, or pan the UI window frame itself.
 - **One Loop Per Card Group:** at most **one** feature card (or diagram) in a grid loops autonomously (`<= 1` active loop visible per screen below the hero); all sibling cards hold their completed state cleanly.
-- **Micro Life Signs (inside active tech visuals only):** crisp `1s` spinner (`12–16px` resolving to check), subtle `2.4s` live ring pulse around a still dot, `1s` hard-stepped input caret inside a field, or `0.6s` subtle audio/activity level bars. Never place unmotivated pulsing dots elsewhere or blinking cursors after headlines.
+- **Micro Life Signs (inside active tech visuals only):** crisp `1s` spinner (`12-16px` resolving to check), subtle `2.4s` live ring pulse around a still dot, `1s` hard-stepped input caret inside a field, or `0.6s` subtle audio/activity level bars. Never place unmotivated pulsing dots elsewhere or blinking cursors after headlines.
 - **Mobile & Reduced Motion:** on small screens (`< 768px`) and under `prefers-reduced-motion`, card loops (except an essential voice call visual if present) hold their crisp completed still state with pause buttons hidden.
 
 ## Tech visual budget
 
 - **One timed hero/featured loop max:** at most one timed motion (UI tour, reel, lit border, live canvas, turning 3D object) in the hero or primary showcase frame. If the hero runs a live shader/effect, run zero additional timed hero loops. Never place two self-moving elements inside one `900px` viewport.
-- **Optional count-up:** at most once per page (hero or one stat block), `1.0–1.2s` on load, reserving tabular width (`font-variant-numeric: tabular-nums`) so digits never shift layout. Never count-up years, prices, or phone numbers, and render the final number directly in HTML for zero-JS / reduced-motion / mobile.
+- **Optional count-up:** at most once per page (hero or one stat block), `1.0-1.2s` on load, reserving tabular width (`font-variant-numeric: tabular-nums`) so digits never shift layout. Never count-up years, prices, or phone numbers, and render the final number directly in HTML for zero-JS / reduced-motion / mobile.
 - **WCAG 2.2.2 Pause Control:** any autonomous loop running longer than **5 seconds** requires a single `32px` circular pause/play toggle button (`12px` inset from bottom-right of its visual panel, or beside the card title in text column so it never occludes cropped UI). Keep the exact same size and position across cards, never over text, never on static visuals. Clicking freezes the active loop and swaps the icon to Play.
 - **Visibility Gating:** pause all `requestAnimationFrame` loops and WebGL renders when off-screen (`IntersectionObserver`) or when the browser tab is hidden (`visibilitychange`). Never restart animations simply because the user scrolled past and returned.
 
@@ -103,4 +103,4 @@ Under `prefers-reduced-motion: reduce`, colors and hover states still respond, m
 - Auto-advancing carousels, timed auto-switching tabs, rotating announcement bars, or moving logo marquees.
 - Random blinking dots, glitter, hue cycling, or scrambled text effects.
 - Card demo cycles longer than `4s` or two loops inside one panel.
-- Hover transitions slower than `150–180ms`, bouncy overshoot curves, delayed button clicks, animated focus rings, or animating `width`/`height`/`margin`/`padding`.
+- Hover transitions slower than `150-180ms`, bouncy overshoot curves, delayed button clicks, animated focus rings, or animating `width`/`height`/`margin`/`padding`.

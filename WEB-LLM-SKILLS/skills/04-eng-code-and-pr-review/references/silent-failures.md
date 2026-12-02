@@ -13,4 +13,4 @@ Zero tolerance for errors that disappear silently or fall back in ways that corr
 5. **Missing Operational Safeguards:** Network/DB/file calls with no timeouts, retries without backoff/bounds, or multi-step mutations lacking transactional rollback.
 
 ## Finding Report Format
-For each issue: **Location** (`file:line`) $\to$ **Severity** $\to$ **Issue** $\to$ **Downstream Impact** $\to$ **Exact Fix**.
+For each issue: **Location** (`file:line`) -> **Severity** -> **Issue** -> **Downstream Impact** -> **Exact Fix**.

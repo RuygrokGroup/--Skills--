@@ -82,7 +82,7 @@ async function waitFor<T>(
 Illustrative domain-specific event helper built on the same polling pattern:
 
 ```typescript
-// Non-executable example — adapt to your own event store / test harness
+// Non-executable example -- adapt to your own event store / test harness
 async function waitForEventCount<T extends { type: string }>(
   getEvents: () => T[],
   eventType: string,
@@ -129,6 +129,6 @@ await new Promise(r => setTimeout(r, 200));   // Then: wait for timed behavior
 
 From debugging session (2025-10-03):
 - Fixed 15 flaky tests across 3 files
-- Pass rate: 60% → 100%
+- Pass rate: 60% -> 100%
 - Execution time: 40% faster
 - No more race conditions

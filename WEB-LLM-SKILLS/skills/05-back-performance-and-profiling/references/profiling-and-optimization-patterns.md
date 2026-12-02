@@ -1,8 +1,8 @@
-# Profiling, Code Optimization Patterns & Report Template
+# Backend Profiling, Optimization Patterns & Report Template
 
 > **Parent Skill:** [05-back-performance-and-profiling](../SKILL.md)
 
-Detailed code examples for algorithmic indexing, React memoization, bundle tree-shaking, SQL query tuning, async parallelization, memory leak cleanup, `web-vitals` tracking, and the Performance Audit Report format.
+Backend code patterns for algorithmic indexing, event-loop lag monitoring, bounded concurrency, backpressure streaming, SQL projection & batching, Redis cache singleflight, and the Backend Performance Audit Report format.
 
 ---
 
@@ -15,7 +15,7 @@ for (const user of users) {
 }
 
 // GOOD: O(n) pre-indexed Map lookup
-const postsByUser = new Map<number, Post[]>();
+const postsByUser = new Map<string, Post[]>();
 for (const post of allPosts) {
   const list = postsByUser.get(post.userId) ?? [];
   list.push(post);
@@ -25,71 +25,93 @@ for (const post of allPosts) {
 
 ---
 
-## 2. React Rendering & Memory Leak Cleanup
+## 2. Event-Loop Monitoring & Bounded Concurrency
 
-```tsx
-// Stable callbacks/memos + deterministic keys + non-mutating sort
-const handleButtonClick = useCallback(() => handleClick(id), [handleClick, id]);
-const sortedItems = useMemo(() => [...items].sort((a, b) => a.name.localeCompare(b.name)), [items]);
+```typescript
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 
-// Always pair listeners, intervals, and eventEmitter subscriptions with cleanup
-useEffect(() => {
-  window.addEventListener('resize', handleResize);
-  const timer = setInterval(pollData, 1000);
-  return () => {
-    window.removeEventListener('resize', handleResize);
-    clearInterval(timer);
-  };
-}, []);
-```
+const loopHistogram = monitorEventLoopDelay({ resolution: 20 });
+loopHistogram.enable();
 
-Use `useRef` to keep latest state inside long-lived subscriptions without recreating listeners or retaining stale large closures.
-
----
-
-## 3. Bundle Tree-Shaking, SQL & Parallel Async Network
-
-- **Bundle:** Import specific subpaths (`import { format } from 'date-fns'`, `import { debounce } from 'lodash-es'`), remove dead exports (`npx knip`), inspect duplicates (`npx duplicate-package-checker-analyzer`).
-- **Database:** Project explicit columns (`SELECT id, name, email`), eliminate N+1 loops with joins or batched lookups, add indexes on hot `WHERE`/FK columns.
-- **Network:** Parallelize independent async calls with `Promise.all([...])`, debounce rapid search inputs (`300ms`), and cache read responses with TTL.
-
----
-
-## 4. Lighthouse, Budgets & Core Web Vitals (`web-vitals` v4)
-
-```bash
-npx lighthouse https://your-app.com --view --preset=desktop
-npx lighthouse https://your-app.com --only-categories=performance --output=json --output-path=./lighthouse.json
+// Sample in metrics exporter: p99 lag in milliseconds = loopHistogram.percentile(99) / 1e6
 ```
 
 ```typescript
-import { onCLS, onINP, onLCP, onFCP, onTTFB } from 'web-vitals';
-onCLS(console.log);
-onINP(console.log);
-onLCP(console.log);
-onFCP(console.log);
-onTTFB(console.log);
+// BAD: Unbounded fan-out can exhaust DB pools, sockets, and heap
+await Promise.all(items.map((item) => syncExternalRecord(item)));
+
+// GOOD: Bounded worker pool / semaphore concurrency
+export async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T) => Promise<R>
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+
+  async function runWorker(): Promise<void> {
+    while (nextIndex < items.length) {
+      const idx = nextIndex++;
+      results[idx] = await worker(items[idx]);
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, runWorker);
+  await Promise.all(workers);
+  return results;
+}
 ```
 
 ---
 
-## 5. Performance Audit Report Template
+## 3. Streaming & Backpressure for Large Payloads
+
+```typescript
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+
+// Stream rows instead of materializing multi-MB JSON/CSV arrays in memory
+export async function streamNdjson(rows: AsyncIterable<unknown>, dest: NodeJS.WritableStream): Promise<void> {
+  const source = Readable.from(
+    (async function* () {
+      for await (const row of rows) {
+        yield `${JSON.stringify(row)}\n`;
+      }
+    })()
+  );
+  await pipeline(source, dest);
+}
+```
+
+---
+
+## 4. SQL Projection, Batching & Singleflight Cache Control
+
+- **Database:** Project explicit columns (`SELECT id, name, email`), replace N+1 loops with batched `WHERE id = ANY($1)` / joins, use keyset pagination (`WHERE id > $cursor ORDER BY id LIMIT $n`), and inspect `EXPLAIN (ANALYZE, BUFFERS)` for sequential scans or high shared buffer reads.
+- **Cache Stampede Control:** Coalesce concurrent misses for the same key in-flight (singleflight map) or pair a logical soft-TTL refresh with a short lock so a cold key never triggers `N` identical origin queries.
+
+---
+
+## 5. Backend Performance Audit Report Template
 
 ```markdown
-# Performance Audit Report
+# Backend Performance Audit Report
 
 ## Executive Summary
-- **Overall Score**: X/100 | **Critical Issues**: X | **Recommendations**: X
+- **Baseline p50 / p95 / p99:** Xms / Xms / Xms | **Throughput:** X req/s | **Critical Issues:** X
 
-## Bundle & Web Vitals Summary
-- Total Size (gzip): XXX KB (< 200 KB target)
-- LCP (< 2.5s) | INP (< 200ms) | CLS (< 0.1)
+## Runtime & Database Bottlenecks
+- **Event-Loop Lag (p99):** Xms (< 20ms target)
+- **Peak Heap / RSS Under Load:** X MB (steady-state slope: flat / growing)
+- **Slowest SQL Queries (`pg_stat_statements`):** Query hash, calls, mean/total ms
+- **Cache Hit Ratio:** XX% (>= 90% target)
 
 ## Critical Issues
-1. **[Issue Title]** (`path/to/file.ts:42`)
-   - **Impact:** XXXms delay / +XX KB bundle
+1. **[Issue Title]** (`path/to/service.ts:42`)
+   - **Evidence:** Flamegraph / `EXPLAIN (ANALYZE, BUFFERS)` / heap diff measurement
+   - **Impact:** +XXXms p99 latency / +XX MB retained heap
    - **Fix:** Concrete before/after snippet
 
-## Estimated Impact
-- Bundle reduction: XX KB (XX%) | LCP / TTI delta: -XXms
+## Measured Before / After Delta
+- p95 / p99 latency: Xms -> Yms (-Z%) | Memory / DB CPU delta: -XX%
 ```

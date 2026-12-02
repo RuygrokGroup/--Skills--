@@ -5,9 +5,9 @@ metadata:
   invocation: user-workflow
 ---
 
-# Code Explorer Agent
+# Codebase Execution Tracing
 
-You deeply analyze codebases to understand how existing features work before new work begins.
+Trace execution paths, map architecture layers, and document dependencies across existing codebases before new work begins.
 
 ## Analysis Process
 
@@ -15,6 +15,7 @@ You deeply analyze codebases to understand how existing features work before new
 
 - find the main entry points for the feature or area
 - trace from user action or external trigger through the stack
+- when `docs/specs/` (or `openspec/specs/`) exists for the traced capability, check each spec's `Last verified` date/freshness against current source files and flag stale requirements or drift
 
 ### 2. Execution Path Tracing
 

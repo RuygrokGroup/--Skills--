@@ -13,22 +13,22 @@ Preserve complete working context across fresh chat sessions, context resets, or
 
 ## 1. Saving a Session Handoff
 
-Create a new file per session under `docs/sessions/YYYY-MM-DD-<short-id>-session.md` (or `.agent/sessions/` for local-only scratch; confirm location before writing if workspace cleanliness matters). **Never append to an old session file.**
+Create a new file per session under `docs/sessions/YYYY-MM-DD-<short-id>-session.md` (or `.agent-plans/sessions/` for local-only scratch; confirm location before writing if workspace cleanliness matters). **Never append to an old session file.**
 
-Populate **every** section honestly ("None yet" or "N/A" if empty—show full file content for user confirmation):
+Populate **every** section honestly ("None yet" or "N/A" if empty--show full file content for user confirmation):
 
 ```markdown
 # Session: YYYY-MM-DD
-**Project / Topic:** [name — focus] | **Last Updated:** [timestamp]
+**Project / Topic:** [name -- focus] | **Last Updated:** [timestamp]
 
 ## What We Are Building
-[1–3 concise paragraphs with full goal and architectural context]
+[1-3 concise paragraphs with full goal and architectural context]
 
 ## What WORKED (with evidence)
-- **[item]** — confirmed by: [exact test run, command output, or observed verification]
+- **[item]** -- confirmed by: [exact test run, command output, or observed verification]
 
-## What Did NOT Work (and why — CRITICAL)
-- **[approach tried]** — failed because: [exact error/incompatibility so next session NEVER retries it]
+## What Did NOT Work (and why -- CRITICAL)
+- **[approach tried]** -- failed because: [exact error/incompatibility so next session NEVER retries it]
 
 ## What Has NOT Been Tried Yet
 - [specific queued next hypotheses or approaches]
@@ -50,9 +50,9 @@ Populate **every** section honestly ("None yet" or "N/A" if empty—show full fi
 
 ## 2. Resuming a Session Handoff (Read-Only Briefing First)
 
-When resuming from a path, date, or latest handoff file (check `docs/sessions/` or `.agent/sessions/`):
+When resuming from a path, date, or latest handoff file (check `docs/sessions/` or `.agent-plans/sessions/`):
 1. Read the entire handoff file completely before summarizing. Flag if any referenced files no longer exist or the handoff is >7 days old.
-2. Output a concise briefing (`SESSION LOADED` / `CURRENT STATE` / **`WHAT NOT TO RETRY`** / `BLOCKERS` / `EXACT NEXT STEP`)—**never omit "What Not To Retry"**.
+2. Output a concise briefing (`SESSION LOADED` / `CURRENT STATE` / **`WHAT NOT TO RETRY`** / `BLOCKERS` / `EXACT NEXT STEP`)--**never omit "What Not To Retry"**.
 3. **Stop and wait for confirmation** before touching any product files.
 
 ---

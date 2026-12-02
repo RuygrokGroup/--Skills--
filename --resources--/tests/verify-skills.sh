@@ -70,11 +70,12 @@ for coll_path in targets:
 
     coll_errors = []
     proactive = []
-    router_on_demand = []
+    on_demand = []
     user_workflow = []
 
     for folder in skill_dirs:
-        skill_md = os.path.join(skills_dir, folder, "SKILL.md")
+        skill_path = os.path.join(skills_dir, folder)
+        skill_md = os.path.join(skill_path, "SKILL.md")
         if not os.path.isfile(skill_md):
             coll_errors.append(f"Missing SKILL.md in skills/{folder}")
             continue
@@ -102,22 +103,21 @@ for coll_path in targets:
         inv = m_inv.group(1).strip().strip("\"'") if m_inv else ""
         has_disable = bool(re.search(r"^disable-model-invocation:\s*true\s*$", fm, re.M))
 
+        if coll_name == "WEB-LLM-SKILLS" and has_disable:
+            coll_errors.append(f"{folder}: WEB-LLM-SKILLS uses routerless invocation and must not set disable-model-invocation: true")
+
         if inv == "proactive-model":
             if has_disable:
                 coll_errors.append(f"{folder}: proactive-model must not set disable-model-invocation: true")
             proactive.append(folder)
-        elif inv == "router-on-demand":
-            if not has_disable:
-                coll_errors.append(f"{folder}: router-on-demand must set disable-model-invocation: true")
-            router_on_demand.append(folder)
+        elif inv == "on-demand":
+            on_demand.append(folder)
         elif inv == "user-workflow":
-            if not has_disable:
-                coll_errors.append(f"{folder}: user-workflow must set disable-model-invocation: true")
             user_workflow.append(folder)
         elif coll_name == "WEB-LLM-SKILLS":
             coll_errors.append(f"{folder}: invalid or missing metadata.invocation '{inv}'")
 
-        # Word & Line Budgets for WEB-LLM-SKILLS
+        # Word & Line Budgets and root-file hygiene for WEB-LLM-SKILLS
         lines = len(text.splitlines())
         words = len(text.split())
         if coll_name == "WEB-LLM-SKILLS":
@@ -125,6 +125,12 @@ for coll_path in targets:
                 coll_errors.append(f"{folder}/SKILL.md exceeds 300 lines ({lines})")
             if words > 1650:
                 coll_errors.append(f"{folder}/SKILL.md exceeds 1650 words ({words})")
+            for entry in sorted(os.listdir(skill_path)):
+                if entry.startswith("."):
+                    continue
+                full_entry = os.path.join(skill_path, entry)
+                if os.path.isfile(full_entry) and entry != "SKILL.md":
+                    coll_errors.append(f"Stray root file in skills/{folder}/{entry} (move docs to references/)")
 
     # Specific checks for WEB-LLM-SKILLS governance
     if coll_name == "WEB-LLM-SKILLS":
@@ -143,25 +149,35 @@ for coll_path in targets:
                 if f"({os.path.join('skills', folder, 'SKILL.md')})" not in readme_text:
                     coll_errors.append(f"README.md missing directory link for {folder}")
 
-        router_path = os.path.join(skills_dir, "01-gov-skill-router", "SKILL.md")
-        if os.path.isfile(router_path):
-            with open(router_path, "r", encoding="utf-8") as fh:
-                router_text = fh.read()
-            if f"**{count}**" not in router_text or f"({count} Canonical Skills)" not in router_text:
-                coll_errors.append(f"01-gov-skill-router/SKILL.md count does not match {count}")
-            for folder in skill_dirs:
-                if folder not in router_text:
-                    coll_errors.append(f"01-gov-skill-router/SKILL.md does not list {folder}")
-
-            # Verify 100% of router-on-demand skills appear in Section 3 Decision Matrix
-            sec3_match = re.search(r"## 3\..*?\n(.*?)\n## 4\.", router_text, flags=re.S)
-            if not sec3_match:
-                coll_errors.append("01-gov-skill-router/SKILL.md missing Section 3 -> Section 4 boundary")
-            else:
-                sec3_text = sec3_match.group(1)
-                for folder in router_on_demand:
-                    if folder not in sec3_text:
-                        coll_errors.append(f"01-gov-skill-router/SKILL.md Section 3 matrix omits router-on-demand skill: {folder}")
+        # ASCII-safety & LaTeX math check across WEB-LLM-SKILLS text files
+        # (Arabic/RTL script examples in 06-ui-ui-visual-polish/references/{rtl,signs}.md are allowed)
+        rtl_allow = {
+            "skills/06-ui-ui-visual-polish/references/rtl.md",
+            "skills/06-ui-ui-visual-polish/references/signs.md",
+        }
+        for root_dir, dirs, files in os.walk(coll_path):
+            dirs[:] = [d for d in dirs if not d.startswith(".")]
+            for fn in sorted(files):
+                if fn.startswith("."):
+                    continue
+                if not fn.endswith((".md", ".sh", ".json")):
+                    continue
+                fp = os.path.join(root_dir, fn)
+                rel_fp = os.path.relpath(fp, coll_path).replace(os.sep, "/")
+                with open(fp, "r", encoding="utf-8") as tfh:
+                    file_text = tfh.read()
+                bad_chars = []
+                for ch in file_text:
+                    cp = ord(ch)
+                    if cp > 127:
+                        if rel_fp in rtl_allow and ((0x0600 <= cp <= 0x06FF) or cp in (0x00AB, 0x00BB)):
+                            continue
+                        bad_chars.append(ch)
+                        break
+                if bad_chars:
+                    coll_errors.append(f"Disallowed non-ASCII character {repr(bad_chars[0])} detected in {rel_fp}")
+                if re.search(r"\$(?:\\to|\\ge|\\le|\\approx|\\times|>30\\%)\$", file_text):
+                    coll_errors.append(f"LaTeX math marker detected in {rel_fp}")
 
     # Verify all relative markdown links and forbid cross-skill ../ escapes
     md_files = sorted(glob.glob(os.path.join(coll_path, "**", "*.md"), recursive=True))
@@ -198,7 +214,7 @@ for coll_path in targets:
     else:
         msg = f"  [PASS] {coll_name}: {len(skill_dirs)} skill(s) verified clean"
         if coll_name == "WEB-LLM-SKILLS":
-            msg += f" ({len(proactive)} proactive, {len(router_on_demand)} router-on-demand, {len(user_workflow)} user-workflow; 0 broken links)"
+            msg += f" ({len(proactive)} proactive, {len(on_demand)} on-demand, {len(user_workflow)} user-workflow; 0 broken links)"
         print(msg)
 
     total_skills += len(skill_dirs)

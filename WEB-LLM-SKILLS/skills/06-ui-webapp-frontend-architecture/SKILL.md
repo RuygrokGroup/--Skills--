@@ -57,9 +57,9 @@ Divide frontend architecture by application archetype rather than forcing one re
 
 ## 5. The Four Pillars of Frontend Architecture
 
-- **Pillar 1 — Content (Material):** Finished, project-neutral UI materials encoding semantic HTML, ARIA, keyboard operability, and named design tokens (`bg-surface-neutral`), free of outer layout widths or hardcoded hex colors.
-- **Pillar 2 — Presentation:** Respect the 4-tier breakpoint scale and `@container` queries; functional at 200% text zoom. Keep `'use client'` boundaries at minimal leaf components rather than entire pages.
-- **Pillar 3 — 5-State Data Contract:** Account explicitly for all 5 discriminated states (`DataContractState<T>` TypeScript union in [references/patterns.md](references/patterns.md)):
+- **Pillar 1 -- Content (Material):** Finished, project-neutral UI materials encoding semantic HTML, ARIA, keyboard operability, and named design tokens (`bg-surface-neutral`), free of outer layout widths or hardcoded hex colors.
+- **Pillar 2 -- Presentation:** Respect the 4-tier breakpoint scale and `@container` queries; functional at 200% text zoom. Keep `'use client'` boundaries at minimal leaf components rather than entire pages.
+- **Pillar 3 -- 5-State Data Contract:** Account explicitly for all 5 discriminated states (`DataContractState<T>` TypeScript union in [references/patterns.md](references/patterns.md)):
 
 | State | Required UI Behavior |
 | :--- | :--- |
@@ -69,9 +69,9 @@ Divide frontend architecture by application archetype rather than forcing one re
 | **Ready** | Fully populated view matching the domain schema. |
 | **Partial** | Available fields rendered with clear missing-data indicators when permitted by contract. |
 
-- **Pillar 4 — Zero-LocalStorage Auth Law & Caching:**
+- **Pillar 4 -- Zero-LocalStorage Auth Law & Caching:**
   - Cache public site data via CDN/ISR HTTP headers.
-  - Store private authenticated session data **strictly in memory or `sessionStorage`** (real credentials in `HttpOnly` cookies)—**NEVER in `localStorage`**. Avoid aggressive background re-fetching on private SPAs; invalidate caches immediately after mutations and enforce authorization strictly on the server.
+  - Store **auth tokens strictly in `HttpOnly; Secure; SameSite` cookies** (matching `05-back-application-security-audit`) -- **NEVER** in `localStorage` or `sessionStorage`. Reserve `memory` or `sessionStorage` strictly for non-credential private UI/session view state. Avoid aggressive background re-fetching on private SPAs; invalidate caches immediately after mutations and enforce authorization strictly on the server.
 
 ---
 
@@ -85,7 +85,7 @@ Alongside `06-ui-responsive-layout-system` floors (`viewport-fit=cover`, `@media
 
 | Anti-Pattern | Severity | Remediation |
 | :--- | :---: | :--- |
-| `[BAD]` Storing private auth tokens in `localStorage` | `[CRITICAL]` | Move immediately to `sessionStorage` or in-memory state. |
+| `[BAD]` Storing auth tokens in `localStorage` or `sessionStorage` | `[CRITICAL]` | Move auth tokens strictly to `HttpOnly; Secure; SameSite` cookies; keep only non-credential UI state in memory/`sessionStorage`. |
 | `[BAD]` Marking full page as `'use client'` for 1 widget | `[HIGH]` | Extract widget into an isolated client component leaf. |
 | `[BAD]` Unhandled empty or error states | `[HIGH]` | Implement full 5-state `DataContractState<T>` matrix. |
 | `[BAD]` Discarding user form context on error | `[HIGH]` | Use modal error popup with inline retry loop preserving context. |

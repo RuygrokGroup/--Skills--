@@ -10,7 +10,7 @@ metadata:
 Write a structured specification before writing code so user and agent share verified acceptance criteria and boundaries. *(For full Markdown templates, delta spec format, rationalizations, and red flags, see [references/spec-templates.md](references/spec-templates.md).)*
 
 - **Inspect Existing Code First:** Read referenced schemas, routes, and architecture before drafting; never ask what the codebase already answers.
-- **Discovery Before Spec:** Use `02-disc-intent-elicitation` for unclear intent and `02-disc-solution-design-discovery` for open-ended approach exploration.
+- **Discovery Before Spec:** Use `02-disc-intent-elicitation` to clarify ambiguous intent/turn specs into `### Task N:` plans, and `02-disc-solution-design-discovery` for open-ended approach exploration and design docs. Use this skill when formal Phase 0 Capability Maps or Phase 1/Delta Specs under `docs/specs/` are required.
 
 ---
 
@@ -23,12 +23,12 @@ Starting a project/feature with incomplete requirements, multi-module changes, a
 ## The Gated Workflow
 
 ```text
-SPECIFY (Phase 0 Map + Phase 1 Spec) ──→ Human Approves ──→ 02-disc-intent-elicitation
+SPECIFY (Phase 0 Map + Phase 1 Spec) --> Human Approves --> 02-disc-intent-elicitation
 ```
 
 ### Phase 0: Capability Map (Only When Bundling Multiple Capabilities)
 Skip Phase 0 for single-capability features. Decompose first when requirements bundle independently testable modules (e.g. `identity`, `billing`, `notifications`, `reporting`):
-- Propose a compact table (`Module id` kebab-case, `Responsibility`, `Depends on` — acyclic, arrows one way) plus `Build order`.
+- Propose a compact table (`Module id` kebab-case, `Responsibility`, `Depends on` -- acyclic, arrows one way) plus `Build order`.
 - Gate human approval on the capability map before writing per-module specs (`docs/specs/capability-map.md`, `docs/specs/<module>.md`).
 
 ### Phase 1: Specify (Greenfield) or Delta Spec (Post-Ship)

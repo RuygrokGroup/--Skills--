@@ -14,10 +14,20 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: build-review-diff.sh [-C DIR] PLAN_FILE BASE HEAD [OUTFILE]"
+  exit 0
+fi
+
 if [ "${1:-}" = "-C" ]; then
   [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
   cd "$2"
   shift 2
+fi
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: build-review-diff.sh [-C DIR] PLAN_FILE BASE HEAD [OUTFILE]"
+  exit 0
 fi
 
 if [ $# -lt 3 ] || [ $# -gt 4 ]; then
@@ -126,7 +136,7 @@ else
     if [ "$commits" -gt 0 ]; then
       git -C "$repo" log --oneline "${base_sha}..${head_sha}"
     else
-      echo "(0 commits — reviewing working-tree/staged changes against ${base7})"
+      echo "(0 commits -- reviewing working-tree/staged changes against ${base7})"
     fi
     echo
     echo "## Working tree status"
@@ -138,7 +148,7 @@ else
     if ! git -C "$repo" diff --quiet -- 2>/dev/null && ! git -C "$repo" diff --cached --quiet "$base_sha" -- 2>/dev/null; then
       staged_diff_needed=true
       echo
-      echo "## Files changed (staged index vs ${base7} — differs from working tree)"
+      echo "## Files changed (staged index vs ${base7} -- differs from working tree)"
       git -C "$repo" diff --cached --stat "$base_sha"
     fi
     if [ "$has_untracked" = true ]; then
@@ -151,7 +161,7 @@ else
     git -C "$repo" diff -U10 "$base_sha"
     if [ "$staged_diff_needed" = true ]; then
       echo
-      echo "## Diff (staged index vs ${base7} — differs from working tree)"
+      echo "## Diff (staged index vs ${base7} -- differs from working tree)"
       git -C "$repo" diff --cached -U10 "$base_sha"
     fi
     if [ "$has_untracked" = true ]; then
@@ -168,7 +178,7 @@ else
           continue
         elif [ -d "$repo/$f" ]; then
           echo "diff --git a/$f b/$f"
-          echo "(untracked directory / nested repository — skipped inline diff)"
+          echo "(untracked directory / nested repository -- skipped inline diff)"
           continue
         fi
         # git diff --no-index exits 1 whenever files differ; ignore that non-error exit.

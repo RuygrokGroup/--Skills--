@@ -1,12 +1,12 @@
 # Copy Registers & AI Tell Audit
 
-Pair every client with a distinct voice register from Section 1 (`copy-rules.md` integrity and five rules always override register style), then audit the draft against the measurable tells and device budgets in Sections 2–4.
+Pair every client with a distinct voice register from Section 1 (`copy-rules.md` integrity and five rules always override register style), then audit the draft against the measurable tells and device budgets in Sections 2-4.
 
 ---
 
 ## 1. Twelve Voice Registers (Choose One Per Client)
 
-**Avoid Register 0 (the model's default):** warm, wry, modest, slightly literary prose ending paragraphs on a deadpan twist and calling itself *honest*, *calm*, or *quiet*. Pick the register matching the buyer, price, and client character—or copy the client's own writing sample first.
+**Avoid Register 0 (the model's default):** warm, wry, modest, slightly literary prose ending paragraphs on a deadpan twist and calling itself *honest*, *calm*, or *quiet*. Pick the register matching the buyer, price, and client character--or copy the client's own writing sample first.
 
 | # | Register | Core Moves & Sound | Best Fit / Fails When |
 |---|---|---|---|
@@ -40,12 +40,12 @@ Use each device intentionally where it lands hardest; exceeding its page budget 
 | Device | Max Per Page | Rule |
 |---|---|---|
 | Two-fragment heading (`"X. Y."`) | `1` | Prefer noun+claim or verb+object headings elsewhere |
-| Number-pair heading (`"Four X, one Y"`) | `0–1` | State what the section holds instead |
+| Number-pair heading (`"Four X, one Y"`) | `0-1` | State what the section holds instead |
 | Negation run (`"No X. No Y."`) | `1` | Only when every refusal is verifiable |
 | Contrast frames (`"X, not Y"`, `"rather than"`, `"instead of"`, `"without the"`) | `2` combined | State the positive fact alone elsewhere |
 | Dry closing line on a paragraph | `2` (never consecutive) | End most paragraphs on concrete information |
 | Pun / brand line | `1` (never `<h1>`) | Pair with a hard brief fact underneath |
-| Eyebrow labels | `1–2` | Headings that name the thing need none |
+| Eyebrow labels | `1-2` | Headings that name the thing need none |
 | Virtue words about client (`honest`, `calm`, `quiet`, `actually`, `simply`, `genuinely`, `thoughtful`, `intentional`) | `0` | Show via facts/admissions (`<= 2` literal physical adjectives like *quiet room* allowed) |
 | Footer sign-off / pun | `0` | Legal row + facts only |
 
@@ -53,7 +53,7 @@ Use each device intentionally where it lands hardest; exceeding its page budget 
 
 ## 3. Banned AI Tells & Immediate Fixes
 
-- **Ban Words `[copy-slop-word]`:** *delve, tapestry, testament to, realm, embark, beacon, multifaceted, paradigm, myriad, plethora, meticulous, intricate, interplay, garner, boasts, elevate, unlock, unleash, empower, harness, supercharge, turbocharge, seamless, effortless, cutting-edge, revolutionary, transformative, holistic, next-level, next-generation, world-class, best-in-class, game-changer, game-changing, state-of-the-art, bespoke, synergy, leverage, reimagine, powerful, robust, nestled, unparalleled, unrivalled.* *(Literal trade uses—e.g. climbing harness, bespoke tailoring—or verified brief brand names are exempt.)*
+- **Ban Words `[copy-slop-word]`:** *delve, tapestry, testament to, realm, embark, beacon, multifaceted, paradigm, myriad, plethora, meticulous, intricate, interplay, garner, boasts, elevate, unlock, unleash, empower, harness, supercharge, turbocharge, seamless, effortless, cutting-edge, revolutionary, transformative, holistic, next-level, next-generation, world-class, best-in-class, game-changer, game-changing, state-of-the-art, bespoke, synergy, leverage, reimagine, powerful, robust, nestled, unparalleled, unrivalled.* *(Literal trade uses--e.g. climbing harness, bespoke tailoring--or verified brief brand names are exempt.)*
 - **Stock Lines `[copy-stock-phrase]`:** *"In today's fast-paced world"*, *"Unlock the power of"*, *"The future of X is here"*, *"Say goodbye to"*, *"Whether you're A or B"*, *"Join thousands of"*, *"Trusted by teams worldwide"*, *"Imagine a world where"*, *"Look no further"*, *"one-stop shop"*, *"at your fingertips"*, *"It's not just a X, it's a Y"*, *"Here's the thing"*, *"Let that sink in"*.
 - **Residue & Process Talk `[copy-residue]` / `[copy-reveal]`:** *"Certainly!"*, *"I hope this helps"*, `[Company Name]`, `{{tokens}}`, `[NEED]`, markdown syntax on rendered HTML, *"Below you'll find"*, *"Here are 3 reasons"*, `-ing` riders (*", ensuring a smooth start"*), `"serves as"`/`"plays a key role"` puffery, em-dash overuse, exclamation marks in body copy, stale copyright years.
 - **Invented Specifics & Default Cast:** Never invent timestamps (`"6:12 a.m."`), batch numbers, `3x` / `98%` stats, or three-metric stat strips outside brief facts. Ban overused model cast names (`Priya`, `Amara Okafor`, `Fieldnote`, `Kestrel`, `Halcyon`, `Lumen`, `Nimbus`, `Acme`, `Northwind`, `Apex`, `Zenith`, `Vertex`).

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Begin one task of an inline plan execution in a single call: extract the
-# task's brief (via extract-task-brief.sh, so inline and subagent workflows
-# share one workspace) and record BASE, the baseline commit the task's
+# Begin one task of a plan execution in a single call: extract the
+# task's brief (via extract-task-brief.sh, so single-session and delegated
+# workflows share one workspace) and record BASE, the baseline commit the task's
 # working-tree diff (or commit range) is measured from.
 #
 # Usage: task-start.sh [-C DIR] PLAN_FILE TASK_NUMBER
@@ -10,10 +10,20 @@
 #   base:  <full SHA of HEAD>
 set -euo pipefail
 
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: task-start.sh [-C DIR] PLAN_FILE TASK_NUMBER"
+  exit 0
+fi
+
 if [ "${1:-}" = "-C" ]; then
   [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
   cd "$2"
   shift 2
+fi
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: task-start.sh [-C DIR] PLAN_FILE TASK_NUMBER"
+  exit 0
 fi
 
 if [ $# -ne 2 ]; then

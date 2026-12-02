@@ -5,7 +5,7 @@
     "bg": "#faf8f5",
     "ink": "#1c1917",
     "surface": "#f4efe8",
-    "muted": "#78716c",
+    "muted": "#726b67",
     "accent": "#c2410c",
     "accentInk": "#ffffff",
     "tags": [
@@ -25,7 +25,7 @@
     "bg": "#fdfcf7",
     "ink": "#27201b",
     "surface": "#f5f0e6",
-    "muted": "#7d7065",
+    "muted": "#776b60",
     "accent": "#9a4714",
     "accentInk": "#ffffff",
     "tags": [
@@ -45,7 +45,7 @@
     "bg": "#fcfbf7",
     "ink": "#261e19",
     "surface": "#f5ede3",
-    "muted": "#857366",
+    "muted": "#79685d",
     "accent": "#b45309",
     "accentInk": "#ffffff",
     "tags": [
@@ -65,7 +65,7 @@
     "bg": "#fbf9f4",
     "ink": "#231c18",
     "surface": "#f2ede2",
-    "muted": "#7a6d63",
+    "muted": "#75695f",
     "accent": "#a1421c",
     "accentInk": "#ffffff",
     "tags": [
@@ -85,7 +85,7 @@
     "bg": "#fafaf6",
     "ink": "#1f221e",
     "surface": "#f1f2eb",
-    "muted": "#6f756b",
+    "muted": "#6a6f66",
     "accent": "#47633e",
     "accentInk": "#ffffff",
     "tags": [
@@ -105,7 +105,7 @@
     "bg": "#fbfaf8",
     "ink": "#201c1a",
     "surface": "#f3eeea",
-    "muted": "#7d716a",
+    "muted": "#756a64",
     "accent": "#b85d19",
     "accentInk": "#ffffff",
     "tags": [
@@ -125,7 +125,7 @@
     "bg": "#f8faf9",
     "ink": "#16221d",
     "surface": "#edf3f0",
-    "muted": "#64786f",
+    "muted": "#5f726a",
     "accent": "#1e5e45",
     "accentInk": "#ffffff",
     "tags": [
@@ -145,7 +145,7 @@
     "bg": "#f9f9f6",
     "ink": "#1a1f1b",
     "surface": "#f0f1ec",
-    "muted": "#6d756e",
+    "muted": "#686f68",
     "accent": "#3e6b52",
     "accentInk": "#ffffff",
     "tags": [
@@ -165,7 +165,7 @@
     "bg": "#faf9f6",
     "ink": "#1f1d19",
     "surface": "#f2eee7",
-    "muted": "#787065",
+    "muted": "#726b60",
     "accent": "#7c4d2d",
     "accentInk": "#ffffff",
     "tags": [
@@ -185,7 +185,7 @@
     "bg": "#f8fafc",
     "ink": "#0f172a",
     "surface": "#f0f4f8",
-    "muted": "#64748b",
+    "muted": "#617087",
     "accent": "#1e40af",
     "accentInk": "#ffffff",
     "tags": [
@@ -205,7 +205,7 @@
     "bg": "#faf9f6",
     "ink": "#1c1917",
     "surface": "#f1eee7",
-    "muted": "#736b63",
+    "muted": "#726a63",
     "accent": "#44403c",
     "accentInk": "#ffffff",
     "tags": [
@@ -225,7 +225,7 @@
     "bg": "#f8f8f8",
     "ink": "#18181b",
     "surface": "#ededed",
-    "muted": "#6b6b72",
+    "muted": "#6a6a71",
     "accent": "#832814",
     "accentInk": "#ffffff",
     "tags": [
@@ -245,7 +245,7 @@
     "bg": "#fbf9f5",
     "ink": "#211b16",
     "surface": "#f2eee5",
-    "muted": "#7a6f62",
+    "muted": "#756a5e",
     "accent": "#8a4b1d",
     "accentInk": "#ffffff",
     "tags": [
@@ -265,8 +265,8 @@
     "bg": "#fcfbf8",
     "ink": "#24211e",
     "surface": "#f5f2eb",
-    "muted": "#827a71",
-    "accent": "#9e6d38",
+    "muted": "#746d65",
+    "accent": "#986732",
     "accentInk": "#ffffff",
     "tags": [
       "celebration",
@@ -285,7 +285,7 @@
     "bg": "#faf8f7",
     "ink": "#251e1f",
     "surface": "#f3eeee",
-    "muted": "#7d6e71",
+    "muted": "#77686b",
     "accent": "#993d56",
     "accentInk": "#ffffff",
     "tags": [
@@ -305,8 +305,8 @@
     "bg": "#fdfbf6",
     "ink": "#1f1d19",
     "surface": "#f5f0e5",
-    "muted": "#7c7466",
-    "accent": "#a17822",
+    "muted": "#746c5f",
+    "accent": "#8c6617",
     "accentInk": "#ffffff",
     "tags": [
       "formal",
@@ -345,7 +345,7 @@
     "bg": "#f8fafb",
     "ink": "#1e293b",
     "surface": "#eef2f5",
-    "muted": "#627282",
+    "muted": "#606f7f",
     "accent": "#334155",
     "accentInk": "#ffffff",
     "tags": [
@@ -365,7 +365,7 @@
     "bg": "#f7faf9",
     "ink": "#13211f",
     "surface": "#edf3f1",
-    "muted": "#5d736f",
+    "muted": "#5d726e",
     "accent": "#0d6b63",
     "accentInk": "#ffffff",
     "tags": [
@@ -405,7 +405,7 @@
     "bg": "#faf9f7",
     "ink": "#1d1a17",
     "surface": "#f1eee8",
-    "muted": "#736c64",
+    "muted": "#716a63",
     "accent": "#6e4c30",
     "accentInk": "#ffffff",
     "tags": [
@@ -425,7 +425,7 @@
     "bg": "#f9f9f9",
     "ink": "#18181b",
     "surface": "#eeeeee",
-    "muted": "#6e6e76",
+    "muted": "#6b6b73",
     "accent": "#dc2626",
     "accentInk": "#ffffff",
     "tags": [
@@ -445,9 +445,9 @@
     "bg": "#fafaf9",
     "ink": "#1c1917",
     "surface": "#f1f0ee",
-    "muted": "#716e6a",
+    "muted": "#6f6c69",
     "accent": "#d97706",
-    "accentInk": "#ffffff",
+    "accentInk": "#1c1917",
     "tags": [
       "modern",
       "balanced",
@@ -486,7 +486,7 @@
     "ink": "#18181b",
     "surface": "#f0f0f0",
     "muted": "#686870",
-    "accent": "#059669",
+    "accent": "#047857",
     "accentInk": "#ffffff",
     "tags": [
       "developer",
@@ -605,8 +605,8 @@
     "bg": "#faf9f8",
     "ink": "#1f1b18",
     "surface": "#f2eee9",
-    "muted": "#766c64",
-    "accent": "#ea580c",
+    "muted": "#746a63",
+    "accent": "#c2410c",
     "accentInk": "#ffffff",
     "tags": [
       "agentic",
@@ -625,7 +625,7 @@
     "bg": "#f9f9f9",
     "ink": "#18181b",
     "surface": "#ececee",
-    "muted": "#6a6a74",
+    "muted": "#696973",
     "accent": "#be123c",
     "accentInk": "#ffffff",
     "tags": [
@@ -646,7 +646,7 @@
     "ink": "#0f172a",
     "surface": "#edf2f7",
     "muted": "#596e85",
-    "accent": "#0284c7",
+    "accent": "#0369a1",
     "accentInk": "#ffffff",
     "tags": [
       "gameplay",
@@ -665,7 +665,7 @@
     "bg": "#f9f9f8",
     "ink": "#1c1b18",
     "surface": "#f0eee8",
-    "muted": "#726e65",
+    "muted": "#6f6b63",
     "accent": "#b45309",
     "accentInk": "#ffffff",
     "tags": [
@@ -745,7 +745,7 @@
     "bg": "#fbf9f4",
     "ink": "#231d17",
     "surface": "#f3ece0",
-    "muted": "#7a6e60",
+    "muted": "#74695c",
     "accent": "#b45309",
     "accentInk": "#ffffff",
     "tags": [
@@ -765,7 +765,7 @@
     "bg": "#faf9f6",
     "ink": "#1a1f1b",
     "surface": "#f1efe9",
-    "muted": "#6d736a",
+    "muted": "#686e66",
     "accent": "#1e5e45",
     "accentInk": "#ffffff",
     "tags": [
@@ -777,6 +777,89 @@
       "retail",
       "workshop",
       "studio"
+    ]
+  },
+  {
+    "id": "obsidian-ember",
+    "name": "Obsidian & Signal Ember",
+    "bg": "#0c0d0e",
+    "ink": "#f4f5f6",
+    "surface": "#141618",
+    "muted": "#8e949e",
+    "accent": "#ff4d00",
+    "accentInk": "#0c0d0e",
+    "tags": [
+      "dark",
+      "developer",
+      "systems"
+    ],
+    "trades": [
+      "devtool",
+      "ai",
+      "hardware",
+      "software"
+    ]
+  },
+  {
+    "id": "void-azure",
+    "name": "Void Slate & Sky Azure",
+    "bg": "#090d16",
+    "ink": "#f1f5f9",
+    "surface": "#111827",
+    "muted": "#8e9db2",
+    "accent": "#38bdf8",
+    "accentInk": "#090d16",
+    "tags": [
+      "dark",
+      "cloud",
+      "precision"
+    ],
+    "trades": [
+      "saas",
+      "devtool",
+      "ai",
+      "fintech"
+    ]
+  },
+  {
+    "id": "carbon-emerald",
+    "name": "Carbon & Phosphor Emerald",
+    "bg": "#0a0e0c",
+    "ink": "#ecfdf5",
+    "surface": "#121a16",
+    "muted": "#869e92",
+    "accent": "#34d399",
+    "accentInk": "#0a0e0c",
+    "tags": [
+      "dark",
+      "terminal",
+      "infrastructure"
+    ],
+    "trades": [
+      "devtool",
+      "fintech",
+      "ai",
+      "software"
+    ]
+  },
+  {
+    "id": "midnight-crimson",
+    "name": "Midnight Ash & Arcade Crimson",
+    "bg": "#0b0b0e",
+    "ink": "#f4f4f6",
+    "surface": "#15151a",
+    "muted": "#91919e",
+    "accent": "#fb7185",
+    "accentInk": "#0b0b0e",
+    "tags": [
+      "dark",
+      "gaming",
+      "kinetic"
+    ],
+    "trades": [
+      "game",
+      "hardware",
+      "ai"
     ]
   }
 ]

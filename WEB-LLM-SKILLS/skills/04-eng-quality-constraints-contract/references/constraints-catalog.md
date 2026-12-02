@@ -26,11 +26,11 @@ Last reviewed: YYYY-MM-DD by @owner
 | Types | Zero type errors | `tsc --noEmit` | every edit |
 | Lint | Zero errors from our config | `biome check` | every edit |
 | Secrets | No secrets in source | `gitleaks dir . --redact` | every edit |
-| Coverage | Changed lines ≥ 80% covered | `vitest run --coverage` + git diff | task end, CI |
+| Coverage | Changed lines >= 80% covered | `vitest run --coverage` + git diff | task end, CI |
 | Security: code | Nothing at high or above | `<pm> run check:security` | CI |
 | Security: deps | Nothing at high or above | `osv-scanner scan source -r .` | CI |
 | Accessibility | Zero critical or serious | `<pm> run check:a11y` | preview deploy |
-| Performance | LCP ≤ 2500ms, CLS ≤ 0.1 | `lighthouse $PREVIEW_URL --output=json` | preview deploy |
+| Performance | LCP <= 2500ms, CLS <= 0.1 | `lighthouse $PREVIEW_URL --output=json` | preview deploy |
 
 ## Measured, not yet enforced
 
@@ -73,7 +73,7 @@ Add one line to the repository's primary agent instruction file (if used):
 
 ### Five Critical Pitfalls
 1. **`--redact` on gitleaks is mandatory** so matched secrets never land in transcripts or summaries.
-2. **Lighthouse and axe require a live URL** — drop them cleanly on CLIs/libraries with no HTTP target.
+2. **Lighthouse and axe require a live URL** -- drop them cleanly on CLIs/libraries with no HTTP target.
 3. **Scope slow tools to the diff** (`stryker run --mutate`, Semgrep path lists).
 4. **Reuse existing `lcov` output** intersected with `git diff` rather than running tests twice.
 5. **Check Semgrep registry license** before redistributing rules (`opengrep` shares the format).
@@ -138,6 +138,6 @@ Rank checks by circularity: **External** (axe-core, osv-scanner, Lighthouse) > *
 | *"Our tests are the constraints"* | Self-written tests don't cover new-line %, CVEs, or bundle growth. |
 | *"We can't hit 80% coverage"* | Ratchet today's number (`must not fall`) instead. |
 | *"Slow checks stall the agent"* | Move slow tools out of `check:fast` into CI/VERIFY. |
-| *"Constraints block shipping"* | Use a dated, owned Exception — never delete the rule. |
+| *"Constraints block shipping"* | Use a dated, owned Exception -- never delete the rule. |
 
 **Red Flags:** Interview past 4 questions; budget the repo fails today without a ratchet; number with no backing tool; hand-rolled checker instead of de facto tool; `CONSTRAINTS.md` edited in the same commit as failing feature code; exception with no owner or >1 year expiry; passing `--no-verify`.

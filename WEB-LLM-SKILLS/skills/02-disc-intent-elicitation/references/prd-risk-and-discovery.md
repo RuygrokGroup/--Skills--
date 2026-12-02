@@ -10,7 +10,7 @@ Complements [SKILL.md](../SKILL.md) with specialized planning modes, refactor ph
 | :--- | :--- |
 | `path/to/name.prd.md` | Read the PRD, pick the next pending delivery milestone, and write `docs/plans/YYYY-MM-DD-{name}.md`. Update only that milestone row from `pending` to `in-progress` and set its `Plan` cell. |
 | Exploratory feature request | Run `07-ops-codebase-execution-tracing` (entry points, execution chains, layers) and `05-back-system-architecture` (system topology & domain boundaries) before drafting tasks. |
-| Deep user discovery needed | Hand off to `02-disc-intent-elicitation` or `02-disc-solution-design-discovery` first when core requirements (<70% confidence) remain unclear. |
+| Deep user discovery needed | Hand off to `02-disc-solution-design-discovery` or `02-disc-specification-authoring` first when architecture choices or formal specs remain unresolved. |
 
 ---
 
@@ -47,25 +47,38 @@ Add subscription billing with Free/Pro/Enterprise tiers. Users upgrade via Strip
 - Signed webhook handler for subscription lifecycle events
 - Server-side tier enforcement middleware
 
-## Implementation Phases
+## Implementation Tasks
 
-### Phase 1: Database & Webhook Backend
-1. **Create subscription migration** (`migrations/004_subscriptions.sql`)
-   - Action: `subscriptions` table (`user_id`, `stripe_customer_id`, `stripe_subscription_id`, `status`, `tier`) with tenant/user RLS
-   - Verification: Migration applies cleanly up/down
-2. **Create Stripe webhook handler** (`src/app/api/webhooks/stripe/route.ts`)
-   - Action: Verify webhook signature; handle `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted` idempotently
-   - Risk: High — missing signature check or out-of-order timestamps
+### Task 1: Create Subscription Migration
+- Files: `migrations/004_subscriptions.sql`
+- Interfaces: Produces `subscriptions` table (`user_id`, `stripe_customer_id`, `stripe_subscription_id`, `status`, `tier`) with tenant/user RLS.
+- Action: Add idempotent up/down SQL migration and index `stripe_subscription_id`.
+- Expected: Migration applies cleanly up/down and `psql` / migration check exits 0.
 
-### Phase 2: Checkout Flow
-3. **Create checkout API route** (`src/app/api/checkout/route.ts`)
-   - Action: Authenticate caller; create Stripe Checkout session server-side from allowlisted `price_id`
-4. **Build pricing UI** (`src/components/PricingTable.tsx`)
-   - Action: Render tiers, loading/error states, upgrade actions
+### Task 2: Create Stripe Webhook Handler
+- Files: `src/app/api/webhooks/stripe/route.ts`, `src/app/api/webhooks/stripe/route.test.ts`
+- Interfaces: Consumes `subscriptions` table from Task 1; exports `POST` webhook route.
+- Action: Verify webhook signature; handle `checkout.session.completed`, `customer.subscription.updated`, and `customer.subscription.deleted` idempotently.
+- Risk: High -- missing signature check or out-of-order timestamps.
+- Expected: Invalid signatures return `400`; duplicate webhook deliveries pass idempotency test.
 
-### Phase 3: Tier Enforcement
-5. **Add server-side tier guard** (`src/middleware/tier.ts`)
-   - Action: Gate protected endpoints by active subscription tier; handle `past_due`/`canceled` edge states
+### Task 3: Create Checkout API Route
+- Files: `src/app/api/checkout/route.ts`, `src/app/api/checkout/route.test.ts`
+- Interfaces: Consumes `subscriptions` table from Task 1; produces `{ data: { url } }` checkout redirect payload.
+- Action: Authenticate caller; create Stripe Checkout session server-side from allowlisted `price_id`.
+- Expected: Unauthenticated requests return `401`; invalid tier returns `422`; valid tier returns `201`.
+
+### Task 4: Build Pricing UI
+- Files: `src/components/PricingTable.tsx`, `src/components/PricingTable.test.tsx`
+- Interfaces: Consumes `POST /api/checkout` contract from Task 3.
+- Action: Render Free/Pro/Enterprise tiers, loading/error states, and upgrade actions.
+- Expected: Component tests pass across loading, error, and redirect states.
+
+### Task 5: Add Server-Side Tier Guard
+- Files: `src/middleware/tier.ts`, `src/middleware/tier.test.ts`
+- Interfaces: Consumes `subscriptions.tier` and `subscriptions.status` updated in Task 2.
+- Action: Gate protected endpoints by active subscription tier; handle `past_due`/`canceled` edge states.
+- Expected: Protected route tests return `403` for insufficient tier and `200` for active Pro/Enterprise.
 
 ## Testing Strategy
 - Unit: Event parsing, idempotent state transitions, tier checks

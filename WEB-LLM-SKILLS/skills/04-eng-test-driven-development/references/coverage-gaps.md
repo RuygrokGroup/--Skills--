@@ -1,6 +1,6 @@
 # Systematic Coverage Gap Analysis & Test Synthesis
 
-Use this workflow when analyzing test coverage reports and closing gaps toward the $\ge 80\%$ target across branches, statements, functions, and lines.
+Use this workflow when analyzing test coverage reports and closing gaps toward the >= 80% target across branches, statements, functions, and lines.
 
 ---
 
@@ -27,7 +27,7 @@ Use this workflow when analyzing test coverage reports and closing gaps toward t
    - **Priority 2:** Error paths & exception boundaries (4xx/5xx, network/DB drops)
    - **Priority 3:** Boundary & null edge cases (`null`, `""`, `[]`, `0`, `-1`, max limits)
    - **Priority 4:** Remaining conditional branches
-4. **Verify Isolation & Re-Measure:** Place tests adjacent to source following repo convention (`foo.ts` $\to$ `foo.test.ts`), keep tests independent with clean mocks, rerun the full suite + coverage, and repeat until $\ge 80\%$.
+4. **Verify Isolation & Re-Measure:** Place tests adjacent to source following repo convention (`foo.ts` -> `foo.test.ts`), keep tests independent with clean mocks, rerun the full suite + coverage, and repeat until >= 80%.
 
 ---
 
@@ -35,10 +35,10 @@ Use this workflow when analyzing test coverage reports and closing gaps toward t
 
 ```text
 Coverage Report
-────────────────────────────────────────────────────
+----------------------------------------------------
 File                        Before    After
 src/services/auth.ts        45%       88%
 src/utils/validation.ts     32%       82%
-────────────────────────────────────────────────────
+----------------------------------------------------
 Overall:                    67%       84%   [PASS]
 ```

@@ -64,15 +64,19 @@ aws iam enable-mfa-device \
 #### Cloud Secrets Managers
 
 ```typescript
-// PASS: CORRECT: Use cloud secrets manager
-import { SecretsManager } from '@aws-sdk/client-secrets-manager';
+// PASS: CORRECT (Production Cloud): Use cloud secrets manager with rotation
+import { SecretsManagerClient, GetSecretValueCommand } from '@aws-sdk/client-secrets-manager';
 
-const client = new SecretsManager({ region: 'us-east-1' });
-const secret = await client.getSecretValue({ SecretId: 'prod/api-key' });
-const apiKey = JSON.parse(secret.SecretString).key;
+const client = new SecretsManagerClient({ region: 'us-east-1' });
+const secret = await client.send(new GetSecretValueCommand({ SecretId: 'prod/api-key' }));
+const apiKey = JSON.parse(secret.SecretString ?? '{}').key;
 
-// FAIL: WRONG: Hardcoded or in environment variables only
-const apiKey = process.env.API_KEY; // Not rotated, not audited
+// PASS: CORRECT (Local / Container Runtime): Fail-fast env var check at boot
+const runtimeApiKey = process.env.API_KEY;
+if (!runtimeApiKey) throw new Error('API_KEY is required');
+
+// FAIL: WRONG: Hardcoded literal credential in source
+const hardcodedKey = 'sk-live-1234567890abcdef';
 ```
 
 #### Secrets Rotation
@@ -141,24 +145,30 @@ resource "aws_security_group" "bad" {
 #### CloudWatch/Logging Configuration
 
 ```typescript
-// PASS: CORRECT: Comprehensive logging
-import { CloudWatchLogsClient, CreateLogStreamCommand } from '@aws-sdk/client-cloudwatch-logs';
+// PASS: CORRECT: Comprehensive logging (AWS SDK v3)
+import { CloudWatchLogsClient, PutLogEventsCommand } from '@aws-sdk/client-cloudwatch-logs';
+
+const cloudwatch = new CloudWatchLogsClient({ region: 'us-east-1' });
 
 const logSecurityEvent = async (event: SecurityEvent) => {
-  await cloudwatch.putLogEvents({
-    logGroupName: '/aws/security/events',
-    logStreamName: 'authentication',
-    logEvents: [{
-      timestamp: Date.now(),
-      message: JSON.stringify({
-        type: event.type,
-        userId: event.userId,
-        ip: event.ip,
-        result: event.result,
-        // Never log sensitive data
-      })
-    }]
-  });
+  await cloudwatch.send(
+    new PutLogEventsCommand({
+      logGroupName: '/aws/security/events',
+      logStreamName: 'authentication',
+      logEvents: [
+        {
+          timestamp: Date.now(),
+          message: JSON.stringify({
+            type: event.type,
+            userId: event.userId,
+            ip: event.ip,
+            result: event.result,
+            // Never log sensitive data
+          }),
+        },
+      ],
+    })
+  );
 };
 ```
 
@@ -192,13 +202,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Scan for secrets
+      # Scan for secrets (pin to a release tag or immutable full commit SHA in production)
       - name: Secret scanning
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@v3
 
-      # Dependency audit
-      - name: Audit dependencies
-        run: npm audit --audit-level=high
+      # Reproducible install + dependency audit
+      - name: Install and audit dependencies
+        run: |
+          npm ci
+          npm audit --audit-level=high
 
       # Use OIDC, not long-lived tokens
       - name: Configure AWS credentials
@@ -211,15 +223,14 @@ jobs:
 #### Supply Chain Security
 
 ```json
-// package.json - Use lock files and integrity checks
 {
   "scripts": {
-    "install": "npm ci",  // Use ci for reproducible builds
     "audit": "npm audit --audit-level=moderate",
     "check": "npm outdated"
   }
 }
 ```
+*(Run `npm ci` in CI pipelines rather than invoking `npm ci` inside an `"install"` lifecycle script.)*
 
 #### Verification Steps
 
@@ -236,10 +247,12 @@ jobs:
 #### Cloudflare Security Configuration
 
 ```typescript
-// PASS: CORRECT: Cloudflare Workers with security headers
+// PASS: CORRECT: Cloudflare Workers with explicit origin allowlist (avoids self-fetch loops) & security headers
 export default {
-  async fetch(request: Request): Promise<Response> {
-    const response = await fetch(request);
+  async fetch(request: Request, env: { ORIGIN_HOST: string }): Promise<Response> {
+    const incomingUrl = new URL(request.url);
+    const originUrl = new URL(incomingUrl.pathname + incomingUrl.search, `https://${env.ORIGIN_HOST}`);
+    const response = await fetch(originUrl.toString(), request);
 
     // Add security headers
     const headers = new Headers(response.headers);
@@ -355,6 +368,6 @@ resource "aws_db_instance" "good" {
 - [CIS AWS Foundations Benchmark](https://www.cisecurity.org/benchmark/amazon_web_services)
 - [Cloudflare Security Documentation](https://developers.cloudflare.com/security/)
 - [OWASP Cloud Security](https://owasp.org/www-project-cloud-security/)
-- [Terraform Security Best Practices](https://www.terraform.io/docs/cloud/guides/recommended-practices/)
+- [Terraform Security Best Practices](https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices)
 
 **Remember**: Cloud misconfigurations are the leading cause of data breaches. A single exposed S3 bucket or overly permissive IAM policy can compromise your entire infrastructure. Always follow the principle of least privilege and defense in depth.

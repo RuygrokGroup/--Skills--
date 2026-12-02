@@ -6,7 +6,7 @@
 #
 # The plan file's location never picks the repository. An executor working
 # in a linked worktree commonly holds an absolute path to the plan in the
-# main checkout (03-plan-implementation-planning leaves the plan uncommitted
+# main checkout (02-disc-intent-elicitation leaves the plan uncommitted
 # there), and its workspace and commits belong to the worktree it is working
 # in. And a caller standing outside any repository, such as the skill's own
 # directory, is in the wrong place: guessing a repository from the plan would
@@ -23,6 +23,11 @@
 #
 # Usage: plan-repo.sh [--with-commit]
 set -euo pipefail
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "usage: plan-repo.sh [--with-commit]"
+  exit 0
+fi
 
 with_commit=false
 if [ "${1:-}" = "--with-commit" ]; then
