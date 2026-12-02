@@ -1,7 +1,6 @@
 ---
 name: 03-plan-quality-constraints-contract
 description: "Codifies project quality bars as CONSTRAINTS.md contracts with sane numeric defaults, de facto tool wiring, and diff-scoped floor guards (floor-guard.sh / quality-gate.sh) so agents cannot silently weaken standards."
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

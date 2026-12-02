@@ -8,7 +8,6 @@ description: >-
   Trigger ONLY for frontend web design, landing pages, web applications (React, Next.js, HTML), UI styling,
   and layout verification. DO NOT trigger for backend APIs, database schemas,
   DevOps/CI pipelines, or video editing.
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

@@ -1,7 +1,6 @@
 ---
 name: 05-back-system-architecture
 description: "Unified software architecture specialist for system topology, domain boundaries, type design invariants, and scalable implementation blueprints. Router-invoked when designing new features, evaluating trade-offs, or refactoring subsystems."
-disable-model-invocation: true
 metadata:
   invocation: router-on-demand
 ---

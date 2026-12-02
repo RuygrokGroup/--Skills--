@@ -1,7 +1,6 @@
 ---
 name: 02-disc-legacy-spec-extraction
 description: "Extracts flat behavioral specs (Requirement and Invariant blocks with metadata anchors) from brownfield codebases under docs/specs/{capability}/spec.md without prerequisite skills."
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

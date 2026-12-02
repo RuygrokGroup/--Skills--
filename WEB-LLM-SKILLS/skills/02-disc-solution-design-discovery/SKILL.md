@@ -1,7 +1,6 @@
 ---
 name: 02-disc-solution-design-discovery
 description: "Structured divergent/convergent brainstorming and idea refinement for creative and engineering work: sharpening raw prompts (HMW, SCAMPER, 12-month pre-mortem), Socratic design discovery, evaluating concrete approaches, and writing approved design docs before planning."
-disable-model-invocation: true
 metadata:
   invocation: router-on-demand
   version: "1.0.0"

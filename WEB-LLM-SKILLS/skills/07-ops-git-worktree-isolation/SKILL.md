@@ -1,7 +1,6 @@
 ---
 name: 07-ops-git-worktree-isolation
 description: Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback.
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
   version: "1.0.0"

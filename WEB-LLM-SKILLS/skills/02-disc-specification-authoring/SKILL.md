@@ -1,7 +1,6 @@
 ---
 name: 02-disc-specification-authoring
 description: Creates Phase 0 Capability Maps, Phase 1 Specifications, and Delta Specs under docs/specs/ before coding when starting projects/features or evolving shipped specs.
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

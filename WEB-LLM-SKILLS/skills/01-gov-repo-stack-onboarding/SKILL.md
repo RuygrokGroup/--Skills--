@@ -1,7 +1,6 @@
 ---
 name: 01-gov-repo-stack-onboarding
 description: "Detect a repository's language, framework, database, and UI stack and generate a dry-run onboarding & skills activation plan without mutating files until approved."
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

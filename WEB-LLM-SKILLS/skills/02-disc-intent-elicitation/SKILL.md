@@ -1,7 +1,6 @@
 ---
 name: 02-disc-intent-elicitation
 description: Extracts what the user actually wants instead of what they assume they should ask for via a one-question-at-a-time interview until ~95% confidence before planning or coding.
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

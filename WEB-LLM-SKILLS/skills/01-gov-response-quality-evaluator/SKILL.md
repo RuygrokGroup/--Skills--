@@ -1,7 +1,6 @@
 ---
 name: 01-gov-response-quality-evaluator
 description: "Evaluates agent output against a 5-axis quality rubric (accuracy, completeness, clarity, actionability, conciseness). Use after any non-trivial task when reviewing agent execution against quality standards."
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

@@ -1,7 +1,6 @@
 ---
 name: 07-ops-architecture-codemaps-and-docs
 description: "Synchronize repository documentation from source-of-truth files (package.json, env templates, schemas, routes) and generate token-lean architectural codemaps under docs/CODEMAPS/."
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

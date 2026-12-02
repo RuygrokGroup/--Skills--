@@ -1,7 +1,6 @@
 ---
 name: 06-ui-adversarial-ui-edge-testing
 description: "Stress-tests UI components with realistic worst-case data (long names, unbreakable emails, 1-letter names, missing fields, 0/1/1,000 items, RTL, extreme numbers) behind a dev toggle and reports every break with fixes."
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---

@@ -1,7 +1,6 @@
 ---
 name: 04-eng-review-feedback-triage
 description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation.
-disable-model-invocation: true
 metadata:
   invocation: router-on-demand
   version: "1.0.0"

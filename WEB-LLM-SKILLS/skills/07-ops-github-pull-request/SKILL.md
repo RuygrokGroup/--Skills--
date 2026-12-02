@@ -1,7 +1,6 @@
 ---
 name: 07-ops-github-pull-request
 description: "Create a GitHub PR from current branch with unpushed commits — discovers templates, analyzes changes, pushes"
-disable-model-invocation: true
 metadata:
   invocation: user-workflow
 ---
