@@ -113,3 +113,10 @@ else
   ln -s "$scripts_src" "$scripts_link"
   echo "link-to-project: linked $scripts_link -> $scripts_src"
 fi
+
+if obscura_path=$(command -v obscura 2>/dev/null); then
+  echo "link-to-project: obscura detected at $obscura_path (Tier-1 headless browser ready)."
+else
+  echo "link-to-project: note: optional Tier-1 browser 'obscura' not found on \$PATH (skills fall back to Playwright/curl)."
+  echo "link-to-project: install via prebuilt release (https://github.com/h4ckf0r0day/obscura/releases) or: cargo install --git https://github.com/h4ckf0r0day/obscura"
+fi

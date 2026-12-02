@@ -75,6 +75,7 @@ Calibrated variables and font pairings live in `library/palettes.json` and `libr
 - **Step 4 -- Component Assembly:** Fixed opaque `<header>` with `1px` hairline, zero scroll-triggered text reveals, authentic data instead of lorem ipsum, official SVGs.
 - **Step 5 -- Throttled Visual Verification (Native CDP):**
   > **Do NOT run CDP/screenshots on routine CSS tweaks or minor edits.** Run browser verification **only** on initial full-page builds, persistent layout bugs, or explicit requests. Test `1440x900`, `1024x768`, `768x1024`, and `390x844` (`scrollWidth === clientWidth`, `>= 44x44px` touch targets).
+  - **Engine boundary:** Optional fast structural overflow (`scrollWidth === clientWidth`) and asset smoke checks may use `obscura`, but full visual craft sign-off, font/CSS layout parity, WebGL, and [references/perf.md](references/perf.md) CPU/LCP budgets require real Chromium CDP.
 
 ---
 

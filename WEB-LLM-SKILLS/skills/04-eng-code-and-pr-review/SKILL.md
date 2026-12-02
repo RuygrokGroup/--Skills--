@@ -88,7 +88,7 @@ Pair with domain references when reviewing specialized code: `04-eng-universal-e
 
 ## 6. Output & Verdict Format
 
-For each finding:
+For each finding (or use compact one-line mode for fast reviews: `path:line: [SEVERITY] <failure mode>. Fix: <remediation>.`):
 ```text
 [CRITICAL|HIGH|MEDIUM|LOW] Concise Issue Title
 File: path/to/file.ts:42

@@ -13,6 +13,11 @@ Create, run, and maintain resilient browser E2E suites covering critical user jo
 
 ## 1. Execution Workflow & Runner Detection
 
+### Browser Engine Selection (Two-Tier)
+- **Tier 1 -- Obscura CLI (`$PATH`, default when installed):** Use `obscura fetch`, `obscura serve --port 9222 --allow-private-network` (with `playwright-core` `connectOverCDP`), or optional `obscura mcp` (`browser_snapshot` / `LP.getMarkdown`) for fast DOM journeys, auth cookie flows, SSR checks, and lightweight functional testing.
+- **Tier 2 -- Real Chromium / Playwright (escalate when required):** Use full Chromium for cross-browser parity, visual/CSS layout polish, WebGL/Canvas, Service Workers, Lighthouse/CWV timings, and `axe-core` WCAG conformance.
+*(See [references/obscura-patterns.md](references/obscura-patterns.md) for CLI/CDP commands, `--allow-private-network` boundaries, and V8 `--eval` rules.)*
+
 1. **Prioritize Journeys by Risk:** `HIGH` (auth, billing, mutations, uploads) -> `MEDIUM` (search, nav) -> `LOW` (visual polish).
 2. **Author Deterministically:**
    - Use Page Object Model (POM) + `[data-testid]` / semantic ARIA role locators (`page.locator(...).click()`, never raw `page.click()`).

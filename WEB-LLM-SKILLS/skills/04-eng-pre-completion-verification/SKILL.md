@@ -141,3 +141,5 @@ Re-run the full `04-eng-pre-completion-verification` checklist before claiming d
 ## Integration with Automation
 
 This skill complements automated CI/linter checks by providing comprehensive pre-completion verification across build, types, lint, coverage, security, and git diffs.
+
+**Verify & Stop:** Once `VERIFICATION REPORT` shows `READY` and all checks pass after your final edit, stop immediately--do not run speculative cleanup or unrequested refactoring.

@@ -108,3 +108,5 @@ import { describe, it, expect, mock } from 'bun:test'
 - [ ] Independent isolated tests with deterministic fixtures
 - [ ] >= 80% coverage verified with `<coverage>`
 - [ ] Zero skipped/disabled tests (`04-eng-universal-engineering-standards`)
+
+**Verify & Stop:** Once `GREEN`, `REFACTOR`, and `>= 80%` coverage pass, emit the concise TDD evidence summary and stop without scope expansion.

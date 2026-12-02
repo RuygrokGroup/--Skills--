@@ -65,11 +65,14 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 
 ### 2. In Cursor IDE
 * **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
-* **Universal User Rule:** Add to Cursor User Rules:
-  > *"Before executing any non-trivial task, check `.agents/skills/` and load the matching specialist `SKILL.md`."*
+* **Universal User Rule (Skills + Auto-Clarity Chat Mode):** Add to Cursor / Claude Code / Antigravity User Rules:
+  > *"Before executing any non-trivial task, check `.agents/skills/` and load the matching specialist `SKILL.md`. Default chat replies to terse, high-signal bullets/fragments with zero filler (keeping exact paths, symbols, commands, and errors), but expand to full clear prose for plans, specs, security/irreversible warnings, required structured reports, and whenever the user asks for an explanation."*
 
 ### 3. In Claude Code & Google Antigravity
 * Both tools natively scan `.agents/skills/` and `skills/` one level deep and auto-activate matching skills from their `name` and `description`.
+
+### 4. Optional Tier-1 Headless Browser (`obscura` CLI)
+* `WEB-LLM-SKILLS` remains 100% zero-dependency, but [02-disc-official-docs-grounding](skills/02-disc-official-docs-grounding/SKILL.md), [04-eng-browser-e2e-testing](skills/04-eng-browser-e2e-testing/SKILL.md), and [06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md) prefer `obscura` on `$PATH` (installed via any method you prefer, e.g. GitHub Releases or `cargo install`) for fast docs/DOM/SSR checks before escalating to Chromium/Playwright (`obscura mcp` is optional).
 
 ---
 
