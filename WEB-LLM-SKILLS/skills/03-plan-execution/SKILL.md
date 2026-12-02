@@ -1,12 +1,12 @@
 ---
-name: 03-plan-inline-plan-execution
-description: Use when executing an implementation plan in the current session as the implementer yourself — the user chose inline execution, or no subagent tool is available.
+name: 03-plan-execution
+description: Use when executing an approved implementation plan in the current session — supports both inline execution (single-session task-by-task) and subagent execution (fresh subagents per task with two-stage review).
 metadata:
   invocation: user-workflow
   version: "1.0.0"
 ---
 
-# Inline Plan Execution
+# Plan Execution (Inline & Subagent Modes)
 
 Execute an approved implementation plan task-by-task in the current session (no per-task subagent or per-task reviewer), backed by disk-persisted task briefs, TDD verification, an on-disk ledger (`progress.md`), and one fresh-context final review at the end.
 
@@ -20,10 +20,10 @@ Execute an approved implementation plan task-by-task in the current session (no 
 
 ---
 
-## When to Use
+## Execution Modes
 
-- User chose inline execution at plan handoff, or the active harness has no subagent tool.
-- Tasks are mostly independent; prefer `03-plan-subagent-plan-execution` when per-task fresh-context reviews are desired on long plans.
+- **Inline Mode (Default / No Subagents):** Execute all tasks sequentially in the current session, backed by disk-persisted task briefs, TDD verification, `progress.md`, and one final review at the end.
+- **Subagent Mode (Independent Tasks + Subagent Tool Available):** Dispatch a fresh implementer subagent per task, run a two-stage task review (spec compliance + code quality) after each task, and run one broad whole-branch review at the end. Hand artifacts as files (`extract-task-brief.sh`, `build-review-diff.sh`, `<workspace>/task-N-report.md`).
 
 ---
 

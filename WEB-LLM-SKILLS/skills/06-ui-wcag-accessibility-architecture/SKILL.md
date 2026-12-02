@@ -1,6 +1,6 @@
 ---
 name: 06-ui-wcag-accessibility-architecture
-description: "Accessibility Architect specializing in WCAG 2.2 compliance for Web applications and websites. Router-invoked when designing UI components, establishing design systems, or auditing code for inclusive user experiences."
+description: "Accessibility Architect specializing in WCAG 2.2 compliance for Web applications and websites. On-demand when designing UI components, establishing design systems, or auditing code for inclusive user experiences."
 metadata:
   invocation: router-on-demand
 ---

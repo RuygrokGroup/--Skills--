@@ -210,3 +210,13 @@ Every mobile UI must respect physical touch ergonomics before the first componen
 | `[BAD]` Touch targets under 44x44px on mobile | `[HIGH]` | Expand click/touch target hit area with padding or pseudo-elements. |
 | `[BAD]` Font size `< 16px` on mobile text inputs | `[HIGH]` | Set mobile input font size to `16px` (`1rem`) to prevent iOS Safari auto-zoom. |
 | `[BAD]` Horizontal overflow / scroll on mobile | `[CRITICAL]` | Remove fixed widths, unconstrained image tags, or negative margins causing overflow. |
+
+
+---
+
+## Adversarial UI Edge Testing (Worst-Case Data)
+
+When stress-testing responsive layouts against realistic worst-case data (*"Aleksandra Wiśniewska-Kowalczyk"*, `"Jo"`, missing avatars, `0` items, `1` item, `1,000+` rows, `320px` width, `200%` text zoom, `dir="rtl"`):
+1. **Use plausible or schema-backed values** (never `"aaaa..."`); pull real `maxLength` limits from Zod/Valibot/DB/API types.
+2. **Test behind a dev-only toggle** (`?data=worst` with Demo / Worst case / Empty / One / 1,000 rows) at the mock/API boundary rather than hardcoding into components.
+3. **Report breaks before fixing** unless explicitly asked to fix, and re-verify all toggle states after any fix.

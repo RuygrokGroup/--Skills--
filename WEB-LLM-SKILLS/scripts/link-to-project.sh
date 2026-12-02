@@ -58,7 +58,6 @@ here=$(cd "$(dirname "$0")" && pwd)
 repo_root=$(cd "$here/.." && pwd)
 skills_src="$repo_root/skills"
 scripts_src="$repo_root/scripts"
-template_agents_md="$repo_root/templates/.agents/AGENTS.md"
 
 if [[ ! -d "$skills_src" ]]; then
   echo "link-to-project: source skills/ directory not found at $skills_src" >&2
@@ -125,15 +124,4 @@ else
   fi
   ln -s "$scripts_src" "$scripts_link"
   echo "link-to-project: linked $scripts_link -> $scripts_src"
-fi
-
-if [[ "$copy_agents_md" -eq 1 ]]; then
-  if [[ ! -f "$template_agents_md" ]]; then
-    echo "link-to-project: warning: template not found at $template_agents_md" >&2
-  elif [[ ! -e "$agents_md" ]] || [[ "$force_mode" -eq 1 ]]; then
-    cp "$template_agents_md" "$agents_md"
-    echo "link-to-project: wrote $agents_md"
-  else
-    echo "link-to-project: kept existing $agents_md (pass --force to overwrite)"
-  fi
 fi

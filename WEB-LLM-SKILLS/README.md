@@ -45,13 +45,12 @@ WEB-LLM-SKILLS/
 │   ├── find-test-polluter.sh
 │   └── link-to-project.sh
 ├── templates/      # Portable starter pointer files (.agents/AGENTS.md)
-└── skills/         # Single source of truth for all capabilities (49 skills, 1-level duty folders)
+└── skills/         # Single source of truth for all capabilities (40 skills, 1-level duty folders)
     ├── 02-disc-solution-design-discovery/
     ├── 03-plan-implementation-planning/
     ├── 04-eng-universal-engineering-standards/
     ├── 05-back-system-architecture/
     ├── 06-ui-webapp-frontend-architecture/
-    ├── 07-ops-git-worktree-isolation/
     ├── 08-work-read-only-side-question/
     └── ...
 ```
@@ -77,13 +76,12 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 
 ---
 
-## Master Skills Directory (49 Canonical Skills)
+## Master Skills Directory (40 Canonical Skills)
 
 ### 01. Governance & Harness Ops (4)
 * **[01-gov-agent-harness-audit](skills/01-gov-agent-harness-audit/SKILL.md)** `[User Workflow]` — Auditing agent harness setups across 7 reliability/context/security dimensions plus model-tier routing.
 * **[01-gov-repo-stack-onboarding](skills/01-gov-repo-stack-onboarding/SKILL.md)** `[User Workflow]` — Detecting repo stack manifests and producing a dry-run skills onboarding plan.
 * **[01-gov-session-pattern-extractor](skills/01-gov-session-pattern-extractor/SKILL.md)** `[User Workflow]` — Extracting, overlap-auditing, and formatting reusable session patterns & portable instincts.
-* **[01-gov-response-quality-evaluator](skills/01-gov-response-quality-evaluator/SKILL.md)** `[User Workflow]` — Scoring agent responses against a 5-axis rubric (accuracy, completeness, clarity, actionability, conciseness).
 
 ### 02. Discovery, Research & Specifications (5)
 * **[02-disc-intent-elicitation](skills/02-disc-intent-elicitation/SKILL.md)** `[User Workflow]` — Interactive one-question-at-a-time requirements elicitation until ~95% confidence.
@@ -94,10 +92,8 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 
 ### 03. Planning & Execution Orchestration (5)
 * **[03-plan-implementation-planning](skills/03-plan-implementation-planning/SKILL.md)** `[User Workflow]` — Gated 70% confidence planning engine, risk assessment, PRD tracking, and `### Task N:` contract steps.
-* **[03-plan-inline-plan-execution](skills/03-plan-inline-plan-execution/SKILL.md)** `[User Workflow]` — Single-session plan execution with shared `.agent-plans/` progress ledger and completion contract.
-* **[03-plan-subagent-plan-execution](skills/03-plan-subagent-plan-execution/SKILL.md)** `[User Workflow]` — Sequential fresh subagents per plan task with two-stage spec & quality review.
+* **[03-plan-execution](skills/03-plan-execution/SKILL.md)** `[User Workflow]` — Single-session plan execution with shared `.agent-plans/` progress ledger and completion contract.
 * **[03-plan-quality-constraints-contract](skills/03-plan-quality-constraints-contract/SKILL.md)** `[User Workflow]` — Codifying project quality bars as `CONSTRAINTS.md` contracts enforced by `scripts/quality-gate.sh` and `scripts/floor-guard.sh`.
-* **[03-plan-bounded-autonomous-loops](skills/03-plan-bounded-autonomous-loops/SKILL.md)** `[User Workflow]` — Managing bounded autonomous execution loops with `.agent-plans/` loop state, stop caps, and stall escalation.
 
 ### 04. Core Engineering, Testing & Verification (10)
 * **[04-eng-universal-engineering-standards](skills/04-eng-universal-engineering-standards/SKILL.md)** `[Proactive Standard]` — Universal engineering invariants, multi-interpretation surfacing, Senior Engineer Simplicity Test, Anti-Bar-Lowering Floor Guard, and Anti-Sycophancy.
@@ -128,21 +124,15 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 * **[06-ui-wcag-accessibility-architecture](skills/06-ui-wcag-accessibility-architecture/SKILL.md)** `[Router On-Demand]` — WCAG 2.2 AA accessibility architecture, semantic HTML, ARIA patterns, and keyboard focus audits.
 * **[06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md)** `[Router On-Demand]` — Build-time SEO & crawlability (metadata, sitemaps, JSON-LD, CWV targets, `gtag.js` preservation — Next.js recommended for new public sites) and site audit checklist.
 * **[06-ui-ui-visual-polish](skills/06-ui-ui-visual-polish/SKILL.md)** `[Router On-Demand]` — Stripping generic AI tells, visual bloat, and template chrome across 9 ordered craft passes (CC-BY-4.0).
-* **[06-ui-adversarial-ui-edge-testing](skills/06-ui-adversarial-ui-edge-testing/SKILL.md)** `[User Workflow]` — Stress-testing UI layouts with adversarial edge-case data (long names, RTL, missing images, extreme overflows).
 
 ### 07. Diagnostics, Git & Ops (7)
 * **[07-ops-codebase-execution-tracing](skills/07-ops-codebase-execution-tracing/SKILL.md)** `[User Workflow]` — Execution-path tracing, dependency mapping, and architecture discovery across existing repos.
 * **[07-ops-architecture-codemaps-and-docs](skills/07-ops-architecture-codemaps-and-docs/SKILL.md)** `[User Workflow]` — Generating token-lean `docs/CODEMAPS/` architecture maps and syncing docs from real source files.
-* **[07-ops-git-worktree-isolation](skills/07-ops-git-worktree-isolation/SKILL.md)** `[User Workflow]` — Creating isolated git worktrees cleanly with verified baseline tests.
 * **[07-ops-branch-integration-closeout](skills/07-ops-branch-integration-closeout/SKILL.md)** `[User Workflow]` — Structured merge/PR/cleanup/discard completion workflow once tests pass.
-* **[07-ops-github-pull-request](skills/07-ops-github-pull-request/SKILL.md)** `[User Workflow]` — Analyzing branch commits & templates to push clean, well-structured GitHub Pull Requests.
 * **[07-ops-session-state-handoff](skills/07-ops-session-state-handoff/SKILL.md)** `[User Workflow]` — Saving/resuming evidence-backed Markdown session handoffs and managing git checkpoints.
-* **[07-ops-open-source-release-audit](skills/07-ops-open-source-release-audit/SKILL.md)** `[User Workflow]` — Preparing private repositories for clean open-source release with secret sanitization and contributor docs.
 
 ### 08. Communication & Productivity Workflows (3)
 * **[08-work-read-only-side-question](skills/08-work-read-only-side-question/SKILL.md)** `[User Workflow]` — Answering mid-task side questions read-only without derailing or losing active workflow state.
-* **[08-work-technical-doc-coauthoring](skills/08-work-technical-doc-coauthoring/SKILL.md)** `[User Workflow]` — Three-stage collaborative document drafting with blind-spot reader verification.
-* **[08-work-engineering-status-comms](skills/08-work-engineering-status-comms/SKILL.md)** `[User Workflow]` — 3P status updates, incident reports, engineering memos, and leadership briefings.
 
 ---
 

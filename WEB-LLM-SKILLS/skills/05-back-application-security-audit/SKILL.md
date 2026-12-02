@@ -1,6 +1,6 @@
 ---
 name: 05-back-application-security-audit
-description: "Stack-agnostic security vulnerability detection, OWASP Top 10 checklist, secrets/injection/SSRF remediation, session/RLS auth checks, and agent/MCP surface auditing. Router-invoked when implementing auth, user input, API endpoints, file uploads, payments, or sensitive data."
+description: "Stack-agnostic security vulnerability detection, OWASP Top 10 checklist, secrets/injection/SSRF remediation, session/RLS auth checks, and agent/MCP surface auditing. On-demand when implementing auth, user input, API endpoints, file uploads, payments, or sensitive data."
 metadata:
   invocation: router-on-demand
 ---
