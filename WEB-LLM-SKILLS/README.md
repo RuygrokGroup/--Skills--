@@ -4,9 +4,9 @@
 
 * **Zero Dependencies (Terminal-Only):** Pure Markdown skills plus centralized POSIX/Bash utilities in `scripts/` (with `jq` / `python3` stdlib fallback where JSON parsing is required). No `node_modules`, no Node.js runtime scripts, and no background daemons.
 * **Duty-Based 1-Level Taxonomy:** Every capability lives as a clean, non-overlapping `SKILL.md` package under `skills/<domain>-<duty>/`, preserving 100% 1-level auto-discovery compatibility across AI coding harnesses.
-* **Two-Tier Autonomous Progressive Routing:** Keep `7` universal guardrails (`proactive-model`) active at startup while `01-gov-skill-router` autonomously inspects your natural prompt and loads matching specialist (`router-on-demand`) or workflow (`user-workflow`) skills just-in-time—zero memorization or manual tags required.
+* **Two-Tier Autonomous Progressive Loading:** Keep `6` universal guardrails (`proactive-model`) active at startup while the AI assistant autonomously matches your natural prompt to specialist (`router-on-demand`) or workflow (`user-workflow`) skills just-in-time—zero memorization or manual tags required.
 * **Stack-Open Core + Opinionated Web Preset:** Base coding standards define clean, general engineering logic once (`04-eng-universal-engineering-standards`) so models adapt naturally to the repository's active stack, paired with deep opt-in playbooks when working in web/Next.js/Tailwind or persistence layers.
-* **Invocation Clarity:** Every skill declares `metadata.invocation` as **`[Proactive Standard]`** (`proactive-model`, Tier 1 always active), **`[Router On-Demand]`** (`router-on-demand`, Tier 2 autonomously loaded by `01-gov-skill-router`), or **`[User Workflow]`** (`user-workflow`, multi-step playbooks triggered explicitly or when routed).
+* **Invocation Clarity:** Every skill declares `metadata.invocation` as **`[Proactive Standard]`** (`proactive-model`, Tier 1 always active), **`[Router On-Demand]`** (`router-on-demand`, Tier 2 autonomously loaded on demand), or **`[User Workflow]`** (`user-workflow`, multi-step playbooks triggered explicitly or when relevant).
 
 ---
 
@@ -21,7 +21,7 @@ bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-to
 ### What this sets up:
 1. **`.agents/skills/`** $\to$ Symlinked to `WEB-LLM-SKILLS/skills/` (live updates propagate with zero drift).
 2. **`.agents/scripts/`** $\to$ Symlinked to `WEB-LLM-SKILLS/scripts/` (enforces floor guards, diff builders, and quality gates).
-3. **`.agents/AGENTS.md`** $\to$ Copied into the target project so Cursor, Claude Code, and Google Antigravity automatically enforce the 7 Tier 1 core baselines and route tasks through `01-gov-skill-router`.
+3. **`.agents/AGENTS.md`** $\to$ Copied into the target project so Cursor, Claude Code, and Google Antigravity automatically enforce the 6 Tier 1 core baselines and load specialist skills on demand.
 
 *To detach cleanly later, run: `bash /path/to/WEB-LLM-SKILLS/scripts/link-to-project.sh --unlink /path/to/your-target-project`*
 
@@ -45,8 +45,7 @@ WEB-LLM-SKILLS/
 │   ├── find-test-polluter.sh
 │   └── link-to-project.sh
 ├── templates/      # Portable starter pointer files (.agents/AGENTS.md)
-└── skills/         # Single source of truth for all capabilities (50 skills, 1-level duty folders)
-    ├── 01-gov-skill-router/
+└── skills/         # Single source of truth for all capabilities (49 skills, 1-level duty folders)
     ├── 02-disc-solution-design-discovery/
     ├── 03-plan-implementation-planning/
     ├── 04-eng-universal-engineering-standards/
@@ -71,17 +70,16 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 ### 2. In Cursor IDE
 * **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
 * **Universal User Rule:** Add to Cursor User Rules:
-  > *"Before executing any non-trivial task, check `.agents/skills/` and follow `.agents/skills/01-gov-skill-router/SKILL.md`."*
+  > *"Before executing any non-trivial task, check `.agents/skills/` and load the matching specialist `SKILL.md`."*
 
 ### 3. In Claude Code & Google Antigravity
-* Both tools natively scan `.agents/skills/` and `skills/` one level deep and auto-activate `01-gov-skill-router`.
+* Both tools natively scan `.agents/skills/` and `skills/` one level deep and auto-activate matching skills from their `name` and `description`.
 
 ---
 
-## Master Skills Directory (50 Canonical Skills)
+## Master Skills Directory (49 Canonical Skills)
 
-### 01. Governance & Harness Ops (5)
-* **[01-gov-skill-router](skills/01-gov-skill-router/SKILL.md)** `[Proactive Standard]` — Master autonomous router (two-tier decision matrix, trust boundary, floor guard, and output density baseline).
+### 01. Governance & Harness Ops (4)
 * **[01-gov-agent-harness-audit](skills/01-gov-agent-harness-audit/SKILL.md)** `[User Workflow]` — Auditing agent harness setups across 7 reliability/context/security dimensions plus model-tier routing.
 * **[01-gov-repo-stack-onboarding](skills/01-gov-repo-stack-onboarding/SKILL.md)** `[User Workflow]` — Detecting repo stack manifests and producing a dry-run skills onboarding plan.
 * **[01-gov-session-pattern-extractor](skills/01-gov-session-pattern-extractor/SKILL.md)** `[User Workflow]` — Extracting, overlap-auditing, and formatting reusable session patterns & portable instincts.
