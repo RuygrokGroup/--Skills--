@@ -2,7 +2,7 @@
 name: 04-eng-minimal-defect-patching
 description: Fix bugs and small behavior defects at the narrowest responsible layer. Enforces strict zero-drift guardrails, minimal diffs, regression proof, and prohibits unrelated cleanups.
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
 ---
 
 # Surgical Patch Skill
@@ -19,7 +19,7 @@ Trigger this skill whenever:
 
 ## Negative Triggers (When NOT to Use)
 
-- Adding a new product feature (use `04-eng-test-driven-development` or `03-plan-inline-plan-execution`)
+- Adding a new product feature (use `04-eng-test-driven-development` or `03-plan-execution`)
 - Restructuring clean code or removing dead code without changing behavior (use `04-eng-behavior-preserving-refactoring`)
 - The root cause is still unknown or ambiguous (use `04-eng-root-cause-debugging` first)
 

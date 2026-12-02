@@ -29,7 +29,7 @@ Execute an approved implementation plan task-by-task in the current session (no 
 
 ## Setup
 
-1. Verify an isolated worktree via `07-ops-git-worktree-isolation` (never work directly on `main`/`master` without consent).
+1. Verify an isolated worktree (never work directly on `main`/`master` without consent).
 2. Run `bash scripts/plan-workspace.sh PLAN_FILE` from the active working tree to resolve `<workspace>` (`<repo-root>/.agent-plans/<slug>/`).
 3. Initialize `# Plan ledger — plan: <plan file path>` in `<workspace>/progress.md` (or resume safely per [references/execution-details.md](references/execution-details.md)).
 4. Load `04-eng-test-driven-development` before Task 1, read the Plan + Spec, create todos per task, and run the pre-flight interface scan (`Pre-flight: no shared interfaces` or per-seam rulings).

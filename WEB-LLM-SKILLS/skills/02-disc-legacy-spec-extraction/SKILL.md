@@ -38,4 +38,4 @@ Extract behavioral specifications from existing codebases lacking formal specs s
 ### Phase 3: Generate & Integrate
 Write one spec file per capability using the exact schema in [references/output-format.md](references/output-format.md). Flag ambiguous code via `<!-- uncertainty: <reason> -->` without modifying code.
 
-**Downstream integration:** `07-ops-codebase-execution-tracing` checks `Last verified` freshness; `02-disc-specification-authoring` authors follow-up delta specs; `03-plan-implementation-planning` turns spec changes into `### Task N:` plans; `04-eng-test-driven-development` derives tests from `#### Scenario:` blocks.
+**Downstream integration:** `07-ops-codebase-execution-tracing` checks `Last verified` freshness; `02-disc-specification-authoring` authors follow-up delta specs; `02-disc-intent-elicitation` turns spec changes into `### Task N:` plans; `04-eng-test-driven-development` derives tests from `#### Scenario:` blocks.

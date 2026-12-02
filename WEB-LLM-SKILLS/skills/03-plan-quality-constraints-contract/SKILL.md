@@ -21,7 +21,7 @@ Apply when:
 - Starting a project or major feature with no written quality bar
 - User asks to *"set up constraints"*, *"add quality gates"*, or *"define our standards"*
 - CI checks exist without clear merge-blocking contracts, or thresholds get debated per-PR
-- Before running `03-plan-bounded-autonomous-loops` or unattended multi-step execution
+- Before running unattended multi-step execution
 
 **When NOT to use:**
 - `CONSTRAINTS.md` already exists and is not being modified — read and obey it instead

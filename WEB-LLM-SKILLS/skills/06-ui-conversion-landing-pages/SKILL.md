@@ -3,7 +3,7 @@ name: 06-ui-conversion-landing-pages
 description: >-
   Complete system for building high-converting landing pages: conversion structure, layout archetypes, copywriting formulas, SEO/AEO, and strict visual rules (typography, spacing, nested radius, dark surfaces, hero layout, and motion). Use for marketing landing pages and conversion funnels; DO NOT use for backend APIs or database schemas.
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
 ---
 
 # Conversion Landing Pages

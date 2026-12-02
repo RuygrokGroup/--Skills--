@@ -2,7 +2,7 @@
 name: 05-back-performance-and-profiling
 description: "Performance analysis and optimization specialist. Use for identifying bottlenecks, optimizing slow code, reducing bundle sizes, and improving runtime performance (profiling, memory leaks, render optimization, algorithmic improvements)."
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
 ---
 
 # Performance Optimizer

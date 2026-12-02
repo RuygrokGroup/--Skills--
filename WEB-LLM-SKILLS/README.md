@@ -4,9 +4,9 @@
 
 * **Zero Dependencies (Terminal-Only):** Pure Markdown skills plus centralized POSIX/Bash utilities in `scripts/` (with `jq` / `python3` stdlib fallback where JSON parsing is required). No `node_modules`, no Node.js runtime scripts, and no background daemons.
 * **Duty-Based 1-Level Taxonomy:** Every capability lives as a clean, non-overlapping `SKILL.md` package under `skills/<domain>-<duty>/`, preserving 100% 1-level auto-discovery compatibility across AI coding harnesses.
-* **Two-Tier Autonomous Progressive Loading:** Keep `6` universal guardrails (`proactive-model`) active at startup while the AI assistant autonomously matches your natural prompt to specialist (`router-on-demand`) or workflow (`user-workflow`) skills just-in-time—zero memorization or manual tags required.
+* **Two-Tier Autonomous Progressive Loading:** Keep `6` universal guardrails (`proactive-model`) active at startup while the AI assistant autonomously matches your natural prompt to specialist (`on-demand`) or workflow (`user-workflow`) skills just-in-time—zero memorization or manual tags required.
 * **Stack-Open Core + Opinionated Web Preset:** Base coding standards define clean, general engineering logic once (`04-eng-universal-engineering-standards`) so models adapt naturally to the repository's active stack, paired with deep opt-in playbooks when working in web/Next.js/Tailwind or persistence layers.
-* **Invocation Clarity:** Every skill declares `metadata.invocation` as **`[Proactive Standard]`** (`proactive-model`, Tier 1 always active), **`[Router On-Demand]`** (`router-on-demand`, Tier 2 autonomously loaded on demand), or **`[User Workflow]`** (`user-workflow`, multi-step playbooks triggered explicitly or when relevant).
+* **Invocation Clarity:** Every skill declares `metadata.invocation` as **`[Proactive Standard]`** (`proactive-model`, Tier 1 always active), **`[Router On-Demand]`** (`on-demand`, Tier 2 autonomously loaded on demand), or **`[User Workflow]`** (`user-workflow`, multi-step playbooks triggered explicitly or when relevant).
 
 ---
 
@@ -45,9 +45,8 @@ WEB-LLM-SKILLS/
 │   ├── find-test-polluter.sh
 │   └── link-to-project.sh
 ├── templates/      # Portable starter pointer files (.agents/AGENTS.md)
-└── skills/         # Single source of truth for all capabilities (40 skills, 1-level duty folders)
+└── skills/         # Single source of truth for all capabilities (37 skills, 1-level duty folders)
     ├── 02-disc-solution-design-discovery/
-    ├── 03-plan-implementation-planning/
     ├── 04-eng-universal-engineering-standards/
     ├── 05-back-system-architecture/
     ├── 06-ui-webapp-frontend-architecture/
@@ -76,11 +75,9 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 
 ---
 
-## Master Skills Directory (40 Canonical Skills)
+## Master Skills Directory (37 Canonical Skills)
 
 ### 01. Governance & Harness Ops (4)
-* **[01-gov-agent-harness-audit](skills/01-gov-agent-harness-audit/SKILL.md)** `[User Workflow]` — Auditing agent harness setups across 7 reliability/context/security dimensions plus model-tier routing.
-* **[01-gov-repo-stack-onboarding](skills/01-gov-repo-stack-onboarding/SKILL.md)** `[User Workflow]` — Detecting repo stack manifests and producing a dry-run skills onboarding plan.
 * **[01-gov-session-pattern-extractor](skills/01-gov-session-pattern-extractor/SKILL.md)** `[User Workflow]` — Extracting, overlap-auditing, and formatting reusable session patterns & portable instincts.
 
 ### 02. Discovery, Research & Specifications (5)
@@ -91,7 +88,6 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 * **[02-disc-official-docs-grounding](skills/02-disc-official-docs-grounding/SKILL.md)** `[Proactive Standard]` — Resolving current library/framework documentation via Context7 MCP (primary) and official vendor URLs (fallback).
 
 ### 03. Planning & Execution Orchestration (5)
-* **[03-plan-implementation-planning](skills/03-plan-implementation-planning/SKILL.md)** `[User Workflow]` — Gated 70% confidence planning engine, risk assessment, PRD tracking, and `### Task N:` contract steps.
 * **[03-plan-execution](skills/03-plan-execution/SKILL.md)** `[User Workflow]` — Single-session plan execution with shared `.agent-plans/` progress ledger and completion contract.
 * **[03-plan-quality-constraints-contract](skills/03-plan-quality-constraints-contract/SKILL.md)** `[User Workflow]` — Codifying project quality bars as `CONSTRAINTS.md` contracts enforced by `scripts/quality-gate.sh` and `scripts/floor-guard.sh`.
 

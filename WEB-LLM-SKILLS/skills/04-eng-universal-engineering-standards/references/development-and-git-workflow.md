@@ -7,7 +7,7 @@
 0. **Research & Reuse Before Writing Code:**
    - Search existing repo patterns first, then primary docs (Context7 MCP / official vendor docs), and package registries before hand-rolling utilities.
 1. **Plan First & Assumption-First Protocol:**
-   - Use `03-plan-implementation-planning` (or `02-disc-solution-design-discovery` / `02-disc-intent-elicitation` for unclear scope) to break work into verifiable phased steps with explicit checks before coding.
+   - Use `02-disc-intent-elicitation` (or `02-disc-solution-design-discovery` / `02-disc-intent-elicitation` for unclear scope) to break work into verifiable phased steps with explicit checks before coding.
    - Where ambiguity is minor, inspect codebase conventions, document reasonable assumptions under `Clarifications & Presumed Decisions`, and present a complete plan rather than spamming questionnaires.
 2. **TDD Execution:**
    - Use `04-eng-test-driven-development`: reproduce bugs or specify new behavior with a failing test first (RED), implement the simplest passing code (GREEN), and refine cleanly (IMPROVE) targeting >=80% coverage across unit, integration, and E2E tests.
@@ -46,7 +46,7 @@ At the **start of a new session** before editing repository files:
 ```
 Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 
-When preparing PRs (`07-ops-github-pull-request`): analyze the entire branch commit history (`git diff <base>...HEAD`), summarize intent and trade-offs, and document exact verification evidence. **Never run `git commit` or `git push` automatically unless explicitly authorized.**
+When preparing PRs: analyze the entire branch commit history (`git diff <base>...HEAD`), summarize intent and trade-offs, and document exact verification evidence. **Never run `git commit` or `git push` automatically unless explicitly authorized.**
 
 ---
 

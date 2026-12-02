@@ -23,7 +23,7 @@ Starting a project/feature with incomplete requirements, multi-module changes, a
 ## The Gated Workflow
 
 ```text
-SPECIFY (Phase 0 Map + Phase 1 Spec) ──→ Human Approves ──→ 03-plan-implementation-planning
+SPECIFY (Phase 0 Map + Phase 1 Spec) ──→ Human Approves ──→ 02-disc-intent-elicitation
 ```
 
 ### Phase 0: Capability Map (Only When Bundling Multiple Capabilities)
@@ -35,7 +35,7 @@ Skip Phase 0 for single-capability features. Decompose first when requirements b
 1. **Surface Assumptions Immediately:** List `ASSUMPTIONS I'M MAKING` before drafting so misunderstandings surface early.
 2. **Cover Six Core Areas:** `Objective`, `Commands` (full flags), `Project Structure`, `Code Style` (1 real snippet), `Testing Strategy`, and `Boundaries` (`Always` / `Ask first` / `Never`), plus `Success Criteria` (reframe vague wishes like *"faster"* into measurable targets like `LCP < 2.5s`), `Out of Scope (Deferred)` for V2 ideas, and `Open Questions`.
 3. **Storage & Format:** Save under `docs/specs/YYYY-MM-DD-<topic>.md` (or `*-delta.md` for post-ship changes) using [references/spec-templates.md](references/spec-templates.md). If the project already uses OpenSpec, keep its native storage/format instead of duplicating.
-4. **Stop After Writing the Spec (CRITICAL):** Summarize the spec + Open Questions, ask for approval, and **STOP YOUR TURN IMMEDIATELY**. Never invoke `03-plan-implementation-planning` or edit code in the same turn.
+4. **Stop After Writing the Spec (CRITICAL):** Summarize the spec + Open Questions, ask for approval, and **STOP YOUR TURN IMMEDIATELY**. Never invoke `02-disc-intent-elicitation` or edit code in the same turn.
 
 ---
 

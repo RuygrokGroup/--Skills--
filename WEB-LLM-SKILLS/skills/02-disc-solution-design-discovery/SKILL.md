@@ -2,7 +2,7 @@
 name: 02-disc-solution-design-discovery
 description: "Structured divergent/convergent brainstorming and idea refinement for creative and engineering work: sharpening raw prompts (HMW, SCAMPER, 12-month pre-mortem), Socratic design discovery, evaluating concrete approaches, and writing approved design docs before planning."
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
   version: "1.0.0"
 ---
 
@@ -22,7 +22,7 @@ Before replying, ask yourself: what do I know about what the user wants, and why
   1. Lay out viable approaches in a dedicated message and let the user pick one.
   2. Write the design doc (short or full).
   3. Get explicit user approval of that doc.
-  4. Invoke `03-plan-implementation-planning`.
+  4. Invoke `02-disc-intent-elicitation`.
 
 *(Exceptions: an approved throwaway spike, or the user explicitly opting out of discovery questions.)*
 
@@ -47,7 +47,7 @@ When a prompt is raw, ambiguous, or untested (e.g., *"what if we built X?"*):
 4. **Converge & 12-Month Pre-Mortem:**
    - Rank variants on **Feasibility × Impact**.
    - Run a **12-Month Pre-Mortem:** *"Imagine this shipped and failed completely 12 months from now — list the top 3 reasons why."* Convert each reason into a testable assumption.
-   - Recommend one MVP wedge (optionally saving a one-pager to `docs/ideas/<idea-name>.md` covering HMW, direction, top 3 fatal assumptions, MVP scope in/out, and next step: `02-disc-intent-elicitation`, `02-disc-specification-authoring`, or `03-plan-implementation-planning`).
+   - Recommend one MVP wedge (optionally saving a one-pager to `docs/ideas/<idea-name>.md` covering HMW, direction, top 3 fatal assumptions, MVP scope in/out, and next step: `02-disc-intent-elicitation`, `02-disc-specification-authoring`, or `02-disc-intent-elicitation`).
 
 ---
 
@@ -92,7 +92,7 @@ Play back settled parts as you go (~200–300 words per chunk), clearly separati
 **Builder check (for a project):** Dispatch a fresh subagent with [builder-check-prompt.md](builder-check-prompt.md) (or review as a fresh builder yourself if no subagent tool exists). Resolve answered/minor items directly and bring only material "theirs" questions to the user in one concise message before finalizing.
 
 <HARD-GATE>
-Nothing gets built (no product code, scaffolding, installs, or implementation skills) until the user approves the design doc (short or full). Exceptions: user opted out of discovery, or approved a throwaway spike. After design approval, invoke `03-plan-implementation-planning` and no other skill.
+Nothing gets built (no product code, scaffolding, installs, or implementation skills) until the user approves the design doc (short or full). Exceptions: user opted out of discovery, or approved a throwaway spike. After design approval, invoke `02-disc-intent-elicitation` and no other skill.
 </HARD-GATE>
 
 ---

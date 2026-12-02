@@ -2,7 +2,7 @@
 name: 06-ui-responsive-layout-system
 description: "Mandatory responsive design system for websites, webapps, and UI components across screen sizes. Enforces standard responsive breakpoint geometry (Mobile under 768px, Tablet md:768px, Laptop lg:1024px, Desktop xl:1280px+), mobile-first CSS/Tailwind, container queries, mobile ergonomics (44x44px touch targets), and fluid clamp scaling. DO NOT trigger for backend APIs, database schemas, systems services, or CLI tools."
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
 ---
 
 # Responsive Design System

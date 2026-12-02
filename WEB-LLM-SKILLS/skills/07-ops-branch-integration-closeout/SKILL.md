@@ -117,7 +117,7 @@ git branch -d <feature-branch>
 
 ### Option 2: Push and Create PR
 
-Delegate branch push, PR template discovery, and pull request creation directly to `07-ops-github-pull-request` against `<base-branch>` (for detached HEAD, first push `git push origin HEAD:refs/heads/<new-branch>` and report the branch/PR URL to the user).
+Delegate branch push, PR template discovery, and pull request creation using git/gh CLI against `<base-branch>` (for detached HEAD, first push `git push origin HEAD:refs/heads/<new-branch>` and report the branch/PR URL to the user).
 
 Keep the worktree — the user iterates on PR feedback there.
 

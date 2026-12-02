@@ -1,26 +1,26 @@
 ---
 name: 02-disc-intent-elicitation
-description: Extracts what the user actually wants instead of what they assume they should ask for via a one-question-at-a-time interview until ~95% confidence before planning or coding.
+description: Clarifies what the user actually wants (one-question-at-a-time interview with 70% codebase-backed auto-decisions up to ~95% intent confidence) and produces a contract-bound implementation plan before coding. Works in both normal agent sessions and planning mode.
 metadata:
   invocation: user-workflow
 ---
 
-# Intent Elicitation
+# Intent Elicitation & Implementation Planning
 
 ## Overview
 
-People often ask for a convention (*"build a dashboard"*, *"make it faster"*) rather than the underlying outcome. Catching that mismatch before specs or code exist avoids 10x rework later.
+People often ask for a convention (*"build a dashboard"*, *"make it faster"*) rather than the underlying outcome. Catching that mismatch and grounding technical decisions in the codebase before touching code avoids 10x rework later.
 
-`02-disc-intent-elicitation` runs before `02-disc-solution-design-discovery` (approach exploration) and `02-disc-specification-authoring` (formal specs), asking one question at a time with your best guess attached until you can predict what the user will say next. *(For worked examples, rationalizations, and red flags, see [references/examples-and-guardrails.md](references/examples-and-guardrails.md).)*
+`02-disc-intent-elicitation` unifies requirement clarification and implementation planning for both normal agent sessions and planning mode. *(For worked examples, red flags, PRD/risk templates, and plan examples, see [references/examples-and-guardrails.md](references/examples-and-guardrails.md) and [references/prd-risk-and-discovery.md](references/prd-risk-and-discovery.md).)*
 
 ---
 
 ## When to Use & Constraints
 
-**Apply when:** the ask lacks *who*, *why*, *success*, or *binding constraints*; uses vague conventions; forces silent assumptions; or the user asks (*"interview me"*, *"grill me"*).
-**Skip when:** unambiguous small fixes, pure read-only info queries, or confidence is already `>= 95%`.
-**Fast-path rule:** For routine tasks (bug fixes, adding an endpoint, a database column, a UI component with clear specs), skip the full discovery chain and proceed directly to the relevant `04-eng-*` or `05-back-*` skill. Reserve the full elicitation → discovery → spec → plan chain for greenfield features, ambiguous requirements, or multi-day projects.
-**Live-user constraint:** Do **not** run in CI, scheduled runs, or `03-plan-bounded-autonomous-loops` — flag underspecified asks as blockers instead of guessing.
+**Apply when:** starting a new feature, greenfield project, or ambiguous task lacking *who*, *why*, *success*, or *binding constraints*; or when turning requirements/specs into a step-by-step implementation plan.
+**Skip when:** unambiguous small fixes, pure read-only info queries, or confidence is already `>= 95%` and no multi-file plan is needed.
+**Fast-path rule:** For routine tasks (bug fixes, adding an endpoint, a database column, a UI component with clear specs), skip the full discovery chain and proceed directly to the relevant `04-eng-*`, `05-back-*`, or `06-ui-*` skill.
+**Safety Guard:** Never treat assumed answers as authorization for security changes, financial transactions, legal compliance, or irreversible/destructive actions—flag those explicitly for verification.
 
 ---
 
@@ -66,6 +66,6 @@ Yes / no / refine?
 Do **not** accept *"Whatever you think is best"* (re-frame as two concrete choices), *"Sounds good"*, or *"Sure, let's go"* (ask *"Anything you'd refine?"*). Loop until an explicit **"yes"**.
 
 When confirmed:
-1. Deliver the confirmed Statement of Intent.
-2. Offer downstream paths (save to `docs/intent/[topic].md` if approved, draft spec via `02-disc-specification-authoring`, or explore approaches via `02-disc-solution-design-discovery`).
-3. **STOP YOUR TURN IMMEDIATELY.** Do not invoke tools or start downstream work in this turn.
+1. Deliver the confirmed Statement of Intent (and if a multi-file implementation plan is needed, write it to `docs/plans/YYYY-MM-DD-<feature-name>.md` using `### Task N:` headings, exact file paths/signatures, TDD steps, and a `## Clarifications & Presumed Decisions (Confidence >= 70%)` section for codebase-derived defaults).
+2. Offer downstream paths: execute via `03-plan-execution`, draft formal specs via `02-disc-specification-authoring`, or explore approaches via `02-disc-solution-design-discovery`.
+3. **Wait for explicit user approval** before modifying production code.

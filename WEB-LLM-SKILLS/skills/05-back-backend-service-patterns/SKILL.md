@@ -2,7 +2,7 @@
 name: 05-back-backend-service-patterns
 description: "Stack-agnostic backend architecture patterns: controller/service/repository layering, atomic transactions, caching/TTL/lock hygiene, durable queues, distributed rate limiting, container security, and structured logging."
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
 ---
 
 # Backend Development Patterns

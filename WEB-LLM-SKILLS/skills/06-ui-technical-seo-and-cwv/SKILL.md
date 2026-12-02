@@ -2,7 +2,7 @@
 name: 06-ui-technical-seo-and-cwv
 description: "Stack-agnostic build-time SEO standard and technical SEO audit checklist for public websites: metadata, sitemaps, robots.txt, escaped JSON-LD, canonicals, Core Web Vitals (LCP under 2.5s, INP under 200ms, CLS under 0.1), and gtag.js preservation (Next.js recommended for new public sites)."
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
 ---
 
 # Website SEO System

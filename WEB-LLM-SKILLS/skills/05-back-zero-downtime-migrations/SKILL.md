@@ -2,7 +2,7 @@
 name: 05-back-zero-downtime-migrations
 description: "Deprecation and migration: systematic lifecycle for sunsetting endpoints/schemas, HTTP Deprecation/Sunset headers, and zero-downtime Expand/Migrate/Contract database and API transitions."
 metadata:
-  invocation: router-on-demand
+  invocation: on-demand
 ---
 
 # Deprecation & Zero-Downtime Migration Protocol
