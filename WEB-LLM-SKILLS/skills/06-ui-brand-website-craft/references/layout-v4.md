@@ -1,11 +1,11 @@
-# Layout: one section per screen, equal edges, heroes, type
+# Layout: equal edges, Part 2 hero, Part 3 sections, type
 
-The layout specification for every page (House Rules 3, 4, and 6). Symmetric outer container boundaries, viewport-screen section heights, and hero geometry enforce `1440x900` math and consistent alignment from top to bottom. Design tokens, buttons, and navigation live in `system.md`.
+The layout specification for every page (House Rules 3, 4, and 6). Default page structure is [product-page-default.md](product-page-default.md) (Set B Part 2 hero + Part 3 sections) under the [anti-ai-tells-contract.md](anti-ai-tells-contract.md). Symmetric outer container boundaries and 12-column geometry enforce `1440x900` math. Design tokens, buttons, and navigation live in `system.md`.
 
 ## 1. What the good sites do
 
 - `figma.com` and `x.ai`: the hero fills the first screen cleanly with nothing of the second section peeking over the fold; sections hold `0.45` to `1.25` screens of content with generous vertical breathing room. We push that clarity slightly further: every major section frames cleanly inside one or two viewport screens.
-- Across company sites, heroes fill screen 1 cleanly, and sections read cleanly in isolation when tall enough (`>= 0.95` screen) with generous vertical padding (`>= 220px` visual gap between blocks).
+- Across company sites, heroes fill screen 1 cleanly, and sections read cleanly in isolation when tall enough (`>= 0.95` screen) with Part 3 desktop gaps of **140-200px** between sections (never use the retired `>= 220px` fill target when it fights empty budgets).
 - Achieve this rhythm purely with intentional CSS section sizing and padding--never scroll-jacking.
 
 ## 2. One section per screen
@@ -41,54 +41,28 @@ Verify layout rhythm across `1440x900`, `1024x768`, `768x1024`, and `390x844` vi
 
 - **Two-screen sections as two distinct screen rows:** When using a two-screen (`200svh`) section, divide its inner container into two `100svh` rows: row 1 (`360-708px` content) holds the `<h2>` and first group; row 2 (`420-708px` content, no second `<h2>`) begins at `120px` top padding inside the second screen so scrolling down lands cleanly on a balanced view.
 - **Top-aligned:** the single `<h2>` begins at top padding (`120px` desktop, `96px` mobile, leaving `48px` clear under the fixed header). Never vertically center non-hero section content; never place a second `<h2>` inside one section.
-- **Section density (`>= 55%` target fill; `< 50%` fails):** keep vertical gaps clean (`~192px` between screen contents); merge sparse blocks (standalone quotes, short logo rows, small stat rows, short FAQs under `495px`) into the bottom of the preceding section without adding a new heading or background change. Never build thin "strip" sections.
-- **Section separation:** separate sections only by full-bleed background changes (`--bg` / `--surface` / inverse) or generous whitespace--never horizontal `<hr>` rules, drop shadows, or inset colored bands. Lists inside a section may use crisp `1px` row dividers inside container edges.
-- **Close + footer together:** `<footer class="closing">` occupies one final screen (`100svh`, expanding cleanly on mobile if needed) with two rows: row 1 holds the closing CTA and row 2 holds directory links and the legal line. Never add a separate closing banner section above the footer.
-- **No scroll tricks:** never use CSS `scroll-snap`, scroll-jacking, or heavy smooth-scroll libraries. Only multi-step visual chapters may use native CSS `position: sticky` inside their own bounded section; nothing else on the page is sticky.
+- **Section density (Part 3 empty budgets win):** Hero keeps about **60% empty**; thesis band about **70% empty**; desktop gaps between sections **140-200px**. Do not apply older `>= 55%` fill targets when they fight these budgets. Never build bordered strip sections or divider bands.
+- **Section separation:** one continuous background with **no seams or divider bands** between sections (Part 3). Separate with spacing only--never horizontal `<hr>` rules between sections, drop shadows, or inset colored bands as defaults. Swiss hairline tables may use horizontal `1px` rules inside the specs section only.
+- **Close:** Part 3 tip 6 -- conversion strip (price, finish choice, one plain solid button) above an edge-to-edge oversized wordmark. **No link columns, no newsletter box** as defaults. Legal line may sit discreetly under the wordmark.
+- **No scroll tricks:** never use CSS `scroll-snap`, scroll-jacking, fade-up-on-scroll on every section, or heavy smooth-scroll libraries. Part 3 sticky dissection uses native CSS `position: sticky` inside its own bounded section only; nothing else on the page is sticky.
 
-## 3. The hero
+## 3. The hero (Set B Part 2 -- default for every trade)
 
-- **Exactly the first screen:** `100svh` (`min-height` safe fallback for tall content only if never clipping CTA), fixed header overlaid at top, top padding `120px` desktop (`96px` mobile), bottom padding `64px` (`24px` + mobile bar clearance on mobile). Desktop hero content finishes by `y <= 836` at `1440x900`. Nothing of section 2 peeks onto the initial load across `1440x900`, `1024x768`, `768x1024`, and `390x844`.
-- **Hero composition:** holds an optional `14px` notice line above `<h1>`, the `<h1>`, one plain sub-line (`15-30` words), at most two buttons (one on place pages), and the hero visual. One clear factual claim, zero slogans, zero captions under the visual, zero floating duplicate cards, and max two button styles (`primary` + `secondary`). Primary CTAs stay above the fold at every breakpoint.
-- **The `<h1>`:** sits first at `y = 120` (`96` on mobile), wraps to at most three lines at every width, and is never smaller than `<h2>` (`28-60px` on mobile). An optional `14px` notice line (`>= 4.5:1` contrast, containing a real number like changed hours or delivery cutoff) sits `16px` above `<h1>`--never a colored announcement bar above `<header>`.
-- **Visual terminates cleanly inside screen 1:** placed as a full-bleed background layer behind words, beside words in a `5/6` split, or below words ending by `y = 836` (`~296px` under text). Never let the fold slice half of a bare photograph or floating box awkwardly at `1440x900` or `768x1024`.
-- **First screen at tablet (`768x1024`):** stacked splits place text first, then the visual in remaining viewport space. Either end cleanly `>= 24px` above the bottom of the screen (whole product/card) OR bleed cleanly across a generous cropped region (`>= 96px` faded edge on a product window) with the focal UI/CTA clearly above the fade--never losing the bottom border of a boxed card across the fold. Below `1024px`, drop secondary overlapping float cards (`cursor`/`notify` popovers) so the primary visual remains clean and centered.
-- **Optional docked trust row:** software and product pages may dock one compact strip (`<= 96px` tall) at the bottom of screen 1 for real customer logos (with permission), a real brief rating, or three hard brief facts--hidden on mobile unless everything fits comfortably above the fold. Never dock strips on service or place pages.
-- **Mobile (`390x844`):** copy leads above the visual (except place hero photography, below, when ending cleanly above the fold). Stack buttons cleanly unless both fit comfortably side by side.
-- **Allowed hero media:** full-bleed still photograph, centered product hero stage, framed product UI window, or bold typographic statement (when no visual assets exist). Tech/software/gaming only: muted inline poster-first video loop (with pause button) or interactive 3D cutaway/render (poster first, progressive canvas hydration). Non-tech pages never autoplay video or WebGL. Never build hero carousels, crossfade slideshows, splash gates, or load animations that hide text.
-- **Every hero image shows the real work:** the client's actual product, UI, device, or room--never abstract gradient art or stock lifestyle filler.
+Default hero for **every** marketing/brand page. Full recipe and z-index CSS: [product-page-default.md](product-page-default.md). Do not use the retired multi-archetype table (`split` / `centred` / `word` / optional pill / status pulse) as the default path.
 
-### Hero archetypes by trade
+Build **in this order**:
 
-Select the hero layout matching the project's trade archetype and genuine client assets:
-- **Gaming:** Full-bleed key art or trailer poster with game title + genre (`<= 40` chars) and status/launch date.
-- **Software / SaaS:** Authentic live-HTML product UI in an inset/split frame alongside plain `<h1>` (`2-8` words) and primary CTA.
-- **Physical Product / Tech Hardware:** Product featured prominently (`>= 80%` container span) on flat ground, cutaway, or authentic 3D render (only if brief asks for 3D).
-- **Place (Hospitality / Local Shop):** Daylight exterior/interior photography of the room, counter, or shopfront.
+1. **Product name ~92% viewport width** in one bold typeface, edge to edge (`clamp(6rem, 18vw, 12rem)`). No eyebrow, no badge pill, no sparkle, no arrow characters in CTAs.
+2. **Cutout dead centre over the headline** -- type behind (`z-index: 1`), product in front (`z-index: 2`). Subject = trade cutout from [product-page-default.md](product-page-default.md) (UI window, hardware, venue, craft).
+3. **One directional key light + grounded contact shadow** under the product. No glows, blur blobs, or gradient orbs.
+4. **Pin real sourced specs to the corners** on the 12-column grid; keep about **60% of the hero empty**.
+5. **One small frosted-glass control dock** only (swatches / finish, price, one solid button). Nothing else. This is the only frosted surface allowed by default.
+6. **Motion:** slow float + one light sweep on the product only. Nothing else animates (including no pulsing live dots, no fade-up of sibling chrome).
 
-| Archetype | Composition at `1440px` | At `390px` | Motion |
-|---|---|---|---|
-| `split` | Text cols `1-5`; visual cols `7-12`, top-aligned with `<h1>`, right edge anchored; max one small opaque float card at lower-left | Text, then visual (`>= 240px` tall) | Optional single dot/status pulse (tech only) |
-| `photo` | Full-bleed photograph background, copy on calm dark region across 6 cols (`h1: 80px`, max 2 lines), 3-4 brief facts along bottom | Top-cropped photo, words below on `--bg` | None |
-| `product` | Header row (`h1` cols `1-7` max 2 lines; lead + stacked buttons cols `9-12`), then large unboxed product photo/cutout across container (`>= 80%` width) ending `>= 24px` above fold | Stacked; full-width photo or `86%` centered render | None (renders stay still unless live 3D requested) |
-| `editorial` | Oversized `156px` headline across container with 1-2 inline cropped product/craft pills inside text lines | `56px` over 4 lines | Inline pills open once on load (tech only); still elsewhere |
-| `collage` | Text cols `1-5`; lit frame cols `7-12` showing live product UI cropped at bottom + 1 small looping result card | Main UI frame alone | 1 looping card (tech only) |
-| `word` | Oversized `144px` `<h1>` (2 lines) with 1 subtle animated terminal word; lead + buttons cols `1-6`, facts cols `8-12` | `54px` over 3 lines | Live word runs 2 cycles then rests (tech only) |
-| `film` | 16:9 cinema frame holding poster across container, crisp white `<h1>` on calm region, centered play control | Frame, then copy | Plays video only on user click |
-| `statement` | Calm `56px` typographic statement (2 lines) on `--bg` (or dark inverse on tech), lead, buttons, brief facts | `34px` over 3 lines | None |
-| `triptych` | `52px` `<h1>` cols `1-3`, 3-5 framed collage pieces cols `4-9`, single bold CTA cols `10-12` | Stacked collage (`342px`), full-width CTA | Gentle swap every `2.8s` (tech only; still elsewhere) |
-| `centred` | Optional pill, centered `72px` `<h1>` with brand mark, lead, up to 2 pill buttons, full-width product UI window fading cleanly over its bottom `18%` | Window drops sidebar column cleanly | Single window story loop (tech only) |
-
-Every hero fills exactly one viewport screen, honors the symmetric left/right container edges, caps `<h1>` length (`2-8` words), and permits at most one quiet motion (which rests under `prefers-reduced-motion` and on mobile).
-
-### The place hero
-
-For hospitality and local brick-and-mortar businesses (cafes, bakeries, guesthouses, bookshops, local studios): one crisp, still, full-bleed daylight photograph under the fixed header with zero overlays (no text on image, no gradient scrim, no badge), and the copy cleanly below on `--bg`.
-
-- **`1440px`:** full-bleed `480px`-tall photograph (`y = 72..552`, focal subject centered in middle `640px`), `40px` gap below. Underneath on the `1200px` container: `<h1>` at `48/53px` on columns `1-6` (`max 3` lines); from the center split line (`x = 732`), sub-line at `20/30px` (what it is, where it is, today's hours, `<= 80` chars) and one `48px`-tall filled primary CTA `24px` underneath. Ends around `y = 760` (`<= 836`).
-- Bookshops/retail shops may optionally use a `1200x504px` letterboxed photo inside container lines (`24px` under header).
-- **`768-1023px`:** photo `<= 56vw` tall, words stacked below, ending `>= 24px` above bottom edge. **`390px`:** at least `390x292px` (or `4:5` portrait crop filling remaining screen height up to `390x488px` so the screen ends cleanly on the button), `24px` gap, `<h1>` at `32/37px` (`<= 3` lines), sub-line `18/28px`, one `342x48px` primary CTA.
-- **Subject rule:** always a real daylight shot of the venue itself (room from the doorway, counter with espresso machine/oven, shopfront with real customers)--never moody coffee foam closeups or generic scenery. Put the visit/hours section on screen 2, never inside screen 1.
+- **Exactly the first screen:** `100svh`, fixed header overlaid, nothing of section 2 peeking on load across `1440x900`, `1024x768`, `768x1024`, `390x844`.
+- **Ground:** one flat background colour or a real photograph -- not cream/`#F4F1EA` unless the brief asks; not purple/violet/pink gradients.
+- **Mobile:** keep name + cutout layering readable; dock may go full-width under the cutout; never introduce a second CTA style or bordered card chrome in the hero.
+- **Never:** hero carousels, crossfade slideshows, splash gates, optional pills, terminal-word decor, architecture diagrams, or fake code/path prompts as decoration.
 
 ## 4. Equal edges and the 12-column grid
 
@@ -98,8 +72,8 @@ For hospitality and local brick-and-mortar businesses (cafes, bakeries, guesthou
   - Place `1200px` container (`1440px` viewport): 3-col = `282px`, 4-col = `384px`, 5-col = `486px`, 6-col = `588px`, 7-col = `690px`.
   - Mobile `342px` container (`390px` viewport): 1 full `342px` column or two `165px` tiles (`12px` gap); never narrower than `165px`.
 - **Strict grid anchoring:** every block starts on the left container edge or an interior column start, and ends on a column end or the right container edge. Elements wider than half the container span the full container width. Card grids (`6+6`, `4+4+4`, `3+3+3+3`) stretch from left container edge to right container edge, share equal row height, and never leave orphan half-empty rows.
-- **Two text alignments maximum:** the left container edge and one chosen split column edge (`col 6`, `col 7`, or `col 8`; place pages always `6+6` at `col 7`). Use that exact split ratio consistently across hero splits, feature splits, FAQs, and visit blocks. Left-align headings (`<h1>`, `<h2>`, closing and pricing headings)--the `centred` hero is the sole centered exception. Never center or right-align wide (`> 50%`) text blocks.
-- **Splits:** text left, visual right, top-aligned (`align-items: start`), on every split across the page--never zigzag or alternate left/right. Place `<h2>` and intro at the left edge; only card boxes add internal text padding (`32-48px`), never inset bare column text. On mobile, text always stacks before the visual.
+- **Two text alignments maximum:** the left container edge and one chosen split column edge. Part 3 requires asymmetric **7/5 and 4/8** splits that pair a close-up with one verifiable metric each -- zigzag those ratios; never stack heading, text, and photo centred.
+- **Card grids:** do **not** default to `3+3+3` icon-card rows or bordered every-card outlines. Group with spacing and alignment first ([anti-ai-tells-contract.md](anti-ai-tells-contract.md)).
 - **Image framing:** either a `0..100vw` full-bleed background layer (`aria-hidden`) OR snapped cleanly to grid column widths (`628`, `410`, `302px`; place `588`, `384`, `282px`), sharing one aspect ratio per row (`4:5`, `4:3`, `3:2`, or `1:1`), and max `708px` tall outside the hero.
 - **Zero asymmetrical bleeds:** full-bleed images always span edge-to-edge (`100%` viewport); cropped product UI windows bleed strictly inside their framed container boundary, never protruding out to just one side of the viewport.
 - **Zero clipping or peeking:** no text ellipsis truncation, no vertical overlaps, no sideways scrollbars (`scrollWidth === clientWidth`) at `1440`, `1280`, `1024`, `768`, and `390px`.
@@ -107,14 +81,12 @@ For hospitality and local brick-and-mortar businesses (cafes, bakeries, guesthou
 
 ## 5. Typography
 
-- **Source of truth:** `library/type.json` defines every approved pairing, weights (`"w"` for variable `[min, max]` weight axes; `"s"` for static discrete weights), tracking, and scale adjustment. Load via Google Fonts with `display=swap` (max 4 font files total). Avoid generic boilerplate defaults (`Roboto`, `Open Sans`, `Montserrat`).
-- **One or two families max:** one display + one body/UI family (plus optional mono for developer tools), never three.
-- **Weights:** display headings at `400` on product, service, and place pages; `500` on tech/software/gaming pages--rely on size contrast and tight negative tracking (`-0.5%` to `-4.5%` at `40px+`), never heavy bold (`700` or `800`). Body and UI labels use `400` and `500` (`600` strictly for an initial brand monogram if used). Never use `300` light weights under `20px`.
-- **Type scale (`1440px / 390px`):**
-  - Standard / Tech: `h1: 72 / 38px`, `h2: 48 / 30px`, `h3 & quotes: 28 / 24px`, `lead & card title: 20 / 18px`, `body: 16 / 26px` line-height, `small: 14px`, `labels: 13px / 500` sentence case, `stat: 38 / 28px` (strictly smaller than `h2`).
-  - Place (Hospitality / Local): `h1: 48/53px` (`32/37px` mobile), `h2: 32/40px` (`24/30px` mobile), `room/offer names: 20/28px` (`18/26px`), `sub-line: 20/30px` (`18/28px`), `body: 16/26px`, `small: 14/20px`, `labels: 13/16px`.
-  - Maintain `>= 1.3x` scale step between heading levels on desktop (`>= 1.2x` mobile), `13px` labels (`11px` absolute floor strictly for non-interactive compact badges/UI metadata), and `<= 62ch` line width.
-- Never style non-heading body text at `>= 40px` outside an intentional oversized hero wordmark/footer display brand mark.
+- **Source of truth:** `library/type.json`. Prefer entries **without** `briefOnly: true`. Load via Google Fonts with `display=swap`. Avoid generic boilerplate defaults (`Roboto`, `Open Sans`, `Montserrat`, `Inter` on marketing pages).
+- **One type family for the whole page** by default. Serif / Instrument Serif / second family only when the brief asks (`briefOnly` pairings). Mono only for real code or Swiss spec labels (Part 3 tip 4) -- never for decorative SNAKE_CASE / ALL_CAPS labels.
+- **Heading tracking:** between `0` and `-0.02em` only. Never tighter.
+- **Weights:** headings `400`-`500` (rare `600`); never `700`/`800` slabs; never italicise a word in a headline for emphasis. Sentence case everywhere; no all-caps letter-spaced subtitles; no full stop at the end of headings or titles.
+- **Two text colours only:** `--ink` and one muted grey (`--muted`). No opacity tints on text. One accent for chrome/CTA only.
+- **Type scale notes:** Part 2 name uses `clamp(6rem, 18vw, 12rem)`. Part 3 thesis `40-56px`. Pull-quote `44-52px`. Body `16px+`, `<= 62ch`. Labels sentence case `13px` / `500`.
 
 ## 6. Native CDP Visual Verification Checklist
 
@@ -125,8 +97,9 @@ When performing visual verification (`SKILL.md` Step 5) via the environment's pr
 | `hero-fold` | Hero is shorter than viewport, overflows past `100svh`, or lets section 2 peek onto initial load |
 | `hero-fit` | Long `<h1>` wraps past 3 lines or pushes primary CTA below the fold |
 | `section-height` | Non-hero section fails 1-screen (`100svh`) or 2-screen (`200svh`) geometry on desktop |
-| `sparse-section` | Section content fills under 50% of its screen height without visual balance |
-| `neighbour-bleed` | Adjacent section background or headings intrude into current viewport tile |
+| `empty-budget` | Hero not ~60% empty, thesis not ~70% empty, or section gaps outside 140-200px on desktop |
+| `part2-part3` | Hero or below-hero flow diverges from product-page-default.md without brief override |
+| `neighbour-bleed` | Divider bands / seams appear between sections, or adjacent chrome intrudes |
 | `edge-alignment` | Content blocks miss shared left/right container coordinates, bleed asymmetrically to one edge, or clip UI panels unevenly |
 | `left-lines` | Page prose aligns to more than two consistent left grid coordinates |
 | `overflow-x` | `document.documentElement.scrollWidth > window.innerWidth` at any tested breakpoint |

@@ -2,7 +2,7 @@
 
 > **Parent Skill:** [06-ui-conversion-landing-pages](../SKILL.md)
 
-Complete token lookup tables for Tailwind type snapping, named text styles, spacing scale, nested corner radii, dark surfaces, and scroll-triggered tagline reveals.
+Complete token lookup tables for Tailwind type snapping, named text styles, spacing scale, nested corner radii, and dark surfaces. Scroll-triggered section reveals and opacity tagline reveals are **not defaults** -- brief-only under the shared anti-AI contract ([anti-ai-tells-contract.md](anti-ai-tells-contract.md)).
 
 ---
 
@@ -47,16 +47,14 @@ Named style classes (define once in kebab-case, e.g., `heading-1`, `body-4`, `bu
 ## 2. Spacing Tokens & Nested Radius Formula
 
 - **Spacing Tokens:** Shared `4px` modular scale (`Spacing-0` (`0`), `Spacing-50` (`4px`), `Spacing-100` (`8px`), `Spacing-150` (`12px`), `Spacing-200` (`16px`), `Spacing-300` (`24px`), `Spacing-400` (`32px`), `Spacing-500` (`40px`), `Spacing-600` (`48px`), `Spacing-700` (`64px`), `Spacing-800` (`80px`), `Spacing-900` (`96px`), nested inside `06-ui-brand-website-craft`'s `128px` macro scale).
-- **Nested Radius:** `inner radius = outer radius - gap` (e.g., card `24px` + padding `16px` -> inner image `8px`; pill `9999px` inner stays pill; zero borders on cards unless full perimeter neutral hairline; zero single-sided accent card edges).
-- **Calibrated Dark Surfaces (Standalone SaaS Funnels):** `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209` (multi-screen editorial sites use `06-ui-brand-website-craft`'s near-black `#0c0d0e`..`#141416` palette tokens).
+- **Nested Radius:** `inner radius = outer radius - gap`. Marketing buttons/controls stay in the **8-16px** radius band. Zero borders on cards unless a full-perimeter neutral hairline has a job; zero single-sided accent card edges / coloured left quote bars; no divider lines inside cards.
+- **Calibrated Dark Surfaces (Standalone SaaS Funnels):** `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209` when the brief calls for dark funnels; otherwise prefer flat non-cream grounds from non-`briefOnly` brand palettes. Never default to `#F4F1EA` cream.
 
 ---
 
-## 3. Motion Curves & Scroll Tagline Reveal Specification
+## 3. Motion Curves (defaults)
 
-- **Base Curve:** `ease-[cubic-bezier(0.22,1,0.36,1)]`, `duration-500` for layout/position shifts, `duration-300` (`>=200ms`) for color/opacity hover, animating only `transform` and `opacity`.
-- **Navigation Entrance:** Floating bar centered off top edge with subtle blur; mobile panel opens full-height; staggered links translate up `24px` (`Spacing-300`) fading in (`60ms` step, capped at `400ms`).
-- **Section Scroll Reveals:** Rise `32px` fading `0 -> 1` over `600-800ms` once via `IntersectionObserver` / `whileInView` (zero unthrottled scroll listeners).
-- **Mandatory Tagline Reveal Section:**
-  - Dedicated mid/lower section (`>=2` lines in `Heading 3`-`Heading 1`, max-width `680px`, muted `25-35%` base opacity -> full text color word-by-word via `IntersectionObserver` or `requestAnimationFrame`).
-  - Under `prefers-reduced-motion: reduce`, render all words at full contrast immediately.
+- **Base Curve:** `ease-[cubic-bezier(0.22,1,0.36,1)]`, `duration-500` for layout/position shifts, `duration-300` (`>=200ms`) for color hover, animating only `transform` and `opacity` (plus solid color/border on hover -- **no opacity-tinted body/tagline text**).
+- **Navigation:** Fixed opaque header matching brand craft. Floating blurred / translucent nav bars are brief-only.
+- **Hero motion:** Part 2 step 6 only -- slow float + one light sweep on the product. Nothing else animates by default.
+- **Section scroll reveals / opacity tagline reveals:** **Off by default** (Set B Part 1 #19). Brief-only if explicitly requested; under `prefers-reduced-motion` always render full-contrast static text.

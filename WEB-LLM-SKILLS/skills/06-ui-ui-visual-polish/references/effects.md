@@ -1,10 +1,10 @@
 # Effects
 
-Code treatments that turn an image into something made for this page. They are optional. Use one only when it fits the character in the direction, on the main visual only, and never as decoration on other elements.
+Code treatments that turn an image into something made for this page. **Default for marketing pages: do not use these.** Show the real product cutout / UI / photograph instead ([anti-ai-tells-contract.md](anti-ai-tells-contract.md), [product-page-default.md](product-page-default.md)). Glyphs, ASCII treatments, dither, and halftone are **brief-only**, never on authentic product photos, and never as decoration on other elements.
 
-## Glyphs
+## Glyphs (brief-only; never as marketing decoration)
 
-Draw the image as a grid of characters, brightness picking the character. It works best when the characters come from the product's own material, so the image is literally made of what the product deals with.
+**Banned as a default** (Set A #19: no ASCII art / terminal art as decoration). Use only when the brief explicitly asks. Draw the image as a grid of characters, brightness picking the character. It works best when the characters come from the product's own material.
 
 - Money, invoices, finance: `. : 1 7 4 0 8 $ %`
 - Code, developer tools: `. : / { } < > = #`
@@ -97,17 +97,17 @@ function glyphs(canvas, image, { cell = 8, chars = ". :1740$%", font = "Geist Mo
 
 For a large canvas, bake the tinted glyphs for each cell once into an offscreen canvas and only redraw the cells that change on a step.
 
-## Halftone dots
+## Halftone dots (brief-only; never on photos)
 
-Dots on a grid whose size follows brightness. Suits editorial, print and crafted characters. Same sampling as glyphs, but draw `arc` circles with a radius of `light * cell / 2` in one ink color on the page color.
+**Default: do not use.** Halftone / 1-bit treatments on authentic photographs are banned by the shared anti-AI contract. Only apply when the brief explicitly asks, and never over real product photos.
 
-## Dithering
+## Dithering (brief-only; never on photos)
 
-An ordered or error diffusion dither into two or three colors from the ramp. Suits retro, technical and playful characters. Do it once when the image loads, not on every frame.
+**Default: do not use** on marketing photos or as page-ground craft. Ordered / error-diffusion dither is brief-only and must never be applied over authentic photographs (Set A #18 / Set B Part 1 #20).
 
-## Duotone
+## Duotone (brief-only)
 
-Map the image's brightness onto two colors, the darkest surface of the ramp and the accent or the primary text color. The simplest way to make any generated image belong to the palette. In CSS, a grayscale image under a `mix-blend-mode: color` layer of the accent, or an SVG `feColorMatrix` filter.
+**Default: do not use** on marketing photos. Map brightness onto two ramp colours only when the brief asks. In CSS, a grayscale image under a `mix-blend-mode: color` layer of the accent, or an SVG `feColorMatrix` filter.
 
 ## Performance
 

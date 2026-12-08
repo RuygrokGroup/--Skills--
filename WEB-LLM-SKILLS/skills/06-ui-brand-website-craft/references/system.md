@@ -1,6 +1,6 @@
 # System
 
-One cohesive design system for the whole page. Use one set of design tokens (`--bg`, `--surface`, `--ink`, `--muted`, `--accent`) and consistent component classes; never add a second grid, spacing scale, type scale, radius family, button style, card recipe, hairline, fade, or link style. One strict system per page: one button shape, one radius family, one card recipe, one hairline weight, one corner-control size, one link style, and one repeated block template. Section heights, hero frames, edges, splits, and type sizes are defined in `layout-v4.md`; backgrounds in `backgrounds.md`; hover and loop timings in `motion.md`.
+One cohesive design system for the whole page under [anti-ai-tells-contract.md](anti-ai-tells-contract.md) and [product-page-default.md](product-page-default.md). Use one set of design tokens (`--bg`, `--surface`, `--ink`, `--muted`, `--accent`) and consistent component classes; never add a second grid, spacing scale, type scale, radius family, button style, card recipe, hairline, fade, or link style. Exactly **two text colours** for copy (`--ink` + `--muted`) and **one accent** for chrome. Section structure, hero frames, edges, and splits are defined in `layout-v4.md` / `product-page-default.md`; backgrounds in `backgrounds.md`; hover timings in `motion.md`.
 
 ## Base
 
@@ -28,30 +28,30 @@ Standard layout spacing across desktop (`>= 1024px`) and mobile (`< 768px`):
 
 ## Type
 
-Select the typography pairing from `library/type.json` (`"w"` indicates a variable `[min, max]` weight range; `"s"` indicates discrete static font weights `[400, 500, ...]`) and apply a strict hierarchy (`h1`, `h2`, `h3`, lead, card title, `16px` body, `14px` small, `13px` label, `38px/28px` stat). On hospitality/place pages, keep `<h2>` compact (`clamp(24px, 0.762vw + 21px, 32px)`).
+Select a **single type family** from `library/type.json` that is not marked `briefOnly` (unless the brief asks for serif / Instrument Serif / a second family). `"w"` = variable weight range; `"s"` = static discrete weights.
 
-- Headline and text weights follow `layout-v4.md` section 5 with tight display tracking.
-- Body text (`sub-lines`, card descriptions, list items, FAQ answers) is `16px` or larger, line-height `1.5` to `1.8`, in `--ink` at `>= 7:1` contrast. `--muted` (`>= 4.5:1` contrast) is strictly for labels, dates, metadata, and a muted heading continuation (`<h2>Send invoices in minutes. <span class="muted">Clients pay by card.</span></h2>`). Large muted text (`24px+`) maintains at least `3:1` contrast. On place pages, all text stays `>= 4.5:1` (`>= 7:1` on any brand-colored band). Never use `14px` paragraphs or `15px` grey card copy.
-- Keep at most one quieter small-text tier in the hero (a muted fact line or a subtle eyebrow pill above `<h1>`).
-- Highlight by ink contrast, never marker-style highlights or colored text badges; accent-colored words appear at most once per page (never on place pages).
-- Use sentence case everywhere; labels at `13px` weight `500` (never all-caps tracked eyebrows or small caps); italics only for quotes, attributions, and contact notes. Use curly quotes, non-breaking spaces before units (never break `"250"` from `"W"`), and cap prose lines at `62ch`. Keep page labels/notes at `13px+` (never render any compact read-only micro-badge/UI preview below the `11px` absolute floor).
-- Keep one consistent size per element role across the page. A stat figure never outgrows `<h2>` or `<h1>`, even at `390px`. Every visible word is live DOM text, never baked into an image, and text never shrinks automatically to cram a box.
+- Headline tracking between `0` and `-0.02em` only -- never tighter. No full stop at the end of headings or titles. Do not italicise a single word in a headline for emphasis.
+- Body text is `16px` or larger, line-height `1.5` to `1.8`, in solid `--ink` at `>= 7:1` contrast. `--muted` (`>= 4.5:1`) is the only second text colour -- labels, dates, attributions, metadata. **No opacity tints on text** (never `~84%` ink or `25-35%` reveal fades).
+- **No eyebrow labels** and **no badge pills** above headings. Corner-pinned hero specs (Part 2) are plain muted facts, not pills.
+- Highlight by ink weight/size, never marker highlights, sparkles, or colored text badges.
+- Use sentence case everywhere; labels at `13px` weight `500` (never all-caps letter-spaced subtitles; never SNAKE_CASE / ALL_CAPS chrome labels). Italics only for quotes, attributions, and contact notes. No interpuncts (`*`) as separators -- write normal sentences. Cap prose lines at `62ch`.
+- Monospace only for real code or Swiss spec labels (Part 3 tip 4). Every visible word is live DOM text.
 
 ## Colour
 
 - **The interface stays 90 to 95% neutral;** colour comes from photographs, real product UI, and authentic logos. Choose one near-black ink (never pure `#000`) for copy, hairlines (`12-15%` ink opacity), button outlines, UI icons, and a designed brand mark.
 - **Real logos keep their authentic colours:** a client's mark or a third-party integration icon uses official SVGs (`icons.md`), never redrawn or arbitrarily tinted. A newly coined fictional client gets a simple geometric brand mark rather than a borrowed logo.
-- **One accent at most,** drawn from the client's product, storefront, or `library/palettes.json`: used for the primary button (the single filled accent button per view), focus rings, interactive links, active state in UI previews, and an optional brand band. Keep accent coverage under `3%` of viewport area elsewhere; ensure label text on accent passes `>= 4.5:1` and the accent passes `>= 3:1` against the page ground.
-- **Grounds:** use the three ground roles (`--bg`, `--surface`, and dark inverse/brand band) plus subtle CSS grounds on technical pages (`backgrounds.md`). Full dark pages and dark heroes belong strictly to tech/software/gaming.
+- **One accent at most,** drawn from the client's product, storefront, or `library/palettes.json`: used for the primary button (the single filled accent button per view), focus rings, interactive links, and active state in UI previews. Do **not** insert optional brand-band seams that break the continuous Part 3 ground unless the brief asks. Keep accent coverage under `3%` of viewport area elsewhere; ensure label text on accent passes `>= 4.5:1` and the accent passes `>= 3:1` against the page ground.
+- **Grounds:** default to one flat `--bg` (or a real photograph). No cream/beige/`#F4F1EA` grounds unless the brief asks. No glowing blur blobs, gradient orbs, mesh, or dither grounds unless the brief asks (`backgrounds.md`). Continuous page ground with no divider bands (Part 3).
 - **Grade consistency:** light or dark theme is chosen once at design time or via explicit user toggle, never switched on scroll.
 - **Copy over photography:** allowed only in the hero and one closing band on tech, product, or service pages--strictly over a calm, naturally dark crop area (verified on mobile crop too) or inside an opaque surface container. Never add artificial dark scrims or gradient overlays over photos; never place copy on photos on place pages.
 - **Never violet or lavender:** keep OKLCH hues outside `270deg-330deg` for all site backgrounds, accents, and gradients (shift toward `255deg` blue or `345deg` rose; third-party trademarks like Stripe retain their official colors).
 
 ## Radius and Buttons
 
-- Pick one corner-radius scale per site: `sharp` (`4px / 6px / 8px`), `soft` (`8px / 12px / 20px`, default), or `round` (`10px / 16px / 24px`) for controls, panels, and outer cards/frames. Software UI windows use one consistent radius (`12-20px`) with a `1px` border. Place/hospitality pages keep square photographs and cards (`0px` radius) with subtle `2px` button corners.
-- Primary and secondary buttons share one consistent height (`44px` standard, `48px` on place pages and mobile bottom bars, including the header CTA), `16px` label text, `24px` horizontal padding, at most two buttons in a row, and full-width stacking on mobile. Keep one consistent visual family (`solid`, `pill`, `tonal`, `arrow`, or `block`) across the page. Exactly one filled button marks the primary action per view; secondary buttons share one outline/tonal style; inline links use `.link`. The closing section may feature one oversized primary button on software/product/service pages. Never mix slanted, gradient, ghost, or shadowed buttons, or introduce a third button style. Hover and press behaviour: `motion.md`.
-- Where the chosen button style includes a directional arrow SVG, keep one consistent arrow icon style and apply it only to action links/buttons that navigate or trigger flow.
+- Button / control radius **8-16px** (contract default). Prefer `sharp` (`8px`) or soft controls within that range. Place photographs stay square (`0px`) where craft requires it.
+- **Buttons are solid, one colour, no glow.** Default visual family is `solid`. Do not use `arrow` CTAs or arrow characters (-> -> >) inside buttons/links unless the brief asks. No gradient icon tiles. Primary height `44px` (`48px` place/mobile bar), `16px` label, `24px` horizontal padding. Exactly one filled primary per view. Hover/press: `motion.md`.
+- **Frosted glass:** allowed **only** for the single Part 2 hero control dock. Elsewhere `backdrop-filter` / glass stays banned unless the brief asks.
 
 ## Nav
 
@@ -62,15 +62,13 @@ Select the typography pairing from `library/type.json` (`"w"` indicates a variab
 - **Tablet (`768px-1023px`):** retain the primary CTA button beside a `44x44px` menu toggle button (styled like the secondary button), never collapsing to logo + hamburger alone.
 - **Mobile (`< 768px`):** the menu toggle opens a full-screen navigation sheet (`56px` tap rows, closing on any link tap; place sites append the street address and weekly hours at the bottom). Include a fixed bottom action bar (`nav.actionbar`, required on place pages, optional elsewhere) on `--bg` with a `1px` top hairline holding one full-width (`342x48px`) primary button or two equal `48px` buttons. Keep it hidden on initial load until the hero's primary button scrolls out of view, and hide it whenever an equivalent primary CTA (or footer directions link) is visible on screen so duplicate primary actions never appear simultaneously. Mark hidden bars `inert` so focus never enters off-screen controls.
 
-## Footer
+## Footer / close (Part 3 tip 6)
 
-The closing CTA and directory footer share a single final viewport-height `<footer class="closing">` (`layout-v4.md`): row 1 holds the closing action, row 2 holds the directory on one unified ground. Variants: multi-column directory (`footer-columns`), dark inverse closing footer (`footer-dark` -- one step darker than dark pages with a top hairline), lit neutral statement slab (`footer-statement`, tech only), or large-address hospitality footer (`footer-visit`).
-
-The legal row contains: brand copyright with current year, `Privacy`, `Terms` (`Imprint` only when the brief supplies real company registration details), and a single concise credits line (`<details class="credits">` or compact credits link per `copy-rules.md`). Keep social links omitted unless real account URLs are provided in the brief.
+Default close is the **conversion strip** (price, finish choice, one plain solid button) above an **edge-to-edge oversized wordmark**. No link columns, no newsletter box. Legal row under the wordmark: brand copyright with current year, `Privacy`, `Terms` (`Imprint` only when the brief supplies registration details), and one concise credits line (`copy-rules.md`). Social links only when real account URLs are in the brief. Multi-column `footer-columns` is retired as a default (brief-only).
 
 ## Cards, Lists and Forms
 
-- Cards follow `cards.md`; one consistent height per row; never text in a box inside a box. Use borderless tiles for rooms, models, and team portraits; ruled `.rows` (`1px` bottom border per row) for menus, pricing tables, and technical specs; open un-collapsed FAQs (never accordions).
+- Prefer spacing-first grouping over outlining every card (`cards.md`). Borders must have a job. **No divider lines inside cards. No bordered stat cards. No coloured left-border bars on quotes or callouts.** Specs use Swiss hairline tables (Part 3 tip 4). Open un-collapsed FAQs (never accordions).
 - **Opening hours:** structure cleanly as a `<dl class="hours">` of `<dt>`/`<dd>` pairs. Only highlight today's row dynamically when real hours and a real venue timezone are provided in the brief; never show a live "Open now" indicator derived from assumed placeholder hours. Ensure hours read cleanly as static HTML without JavaScript.
 - **Visible placeholders:** never leave `[bracketed placeholders]`, `"(sample)"`, or broken/empty visual containers in rendered markup.
 

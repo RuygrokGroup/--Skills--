@@ -5,8 +5,8 @@ How to replace decorative filler with a visual that belongs to this product, and
 ## Decide what the visual is
 
 1. **Does the screen need one?** Dashboards, settings and most app screens do not. Landing heroes and empty states usually do.
-2. **Is there an image tool?** For a landing hero, generate a scene from the world as the background of the whole hero, with the subject on one side and calm space for the headline on the other. Then show the product rising from the bottom edge. This is the strongest hero.
-3. **Show the product.** Below the scene, or as the visual when there is no tool, build a preview in code of what the page already promises. Pick the one moment that proves the headline, not the whole app. A scheduling tool shows one week with a booked slot, a code review tool shows one diff with a comment, a habit app shows a streak on one card. Use the project's own components when they exist, otherwise careful HTML in the new palette, with plausible data and real looking names. Frame it like a window or a device only if that helps it read.
+2. **Marketing heroes default to Part 2** in [product-page-default.md](product-page-default.md): product name behind, cutout in front, flat ground or real photograph, no glow orbs.
+3. **Show the product.** Build a preview in code of what the page already promises (UI window, hardware, venue). No architecture/node diagrams unless the brief asks. No fake code paths, ASCII art, spinning globes, or terminal art as decoration. Use plausible sourced data -- never invented statistics.
 4. **Write the scene as one sentence.** Use the world and character from the direction and write the subject as one plain sentence before generating anything. If you cannot say it in one sentence, it is not clear yet.
 
 These examples only show the shape of a good sentence. Do not reuse them, derive yours from the product in front of you.
@@ -28,11 +28,11 @@ Pick one that fits the character, and keep it for the whole page.
 - **Product object render.** A real looking object from the product, like a payment card, a phone or a package, studio lit with true materials, used as a moment inside the interface. Good for anything that touches the physical world.
 - **Light and optics.** One physical phenomenon on a dark field, like light splitting through a prism. Good for technical or data products.
 - **Engraving or print.** A monochrome engraving or woodcut in one ink on a soft tinted page, with type and palette that belong to the same world. Good for products with heritage, craft or an editorial voice.
-- **A code treatment over an image.** Rendering a generated image as glyphs, dots or a duotone in the page palette, so it feels made for the page. See [effects.md](effects.md).
+- **A code treatment over an image.** Brief-only. Never dither / halftone / 1-bit over authentic photographs. See [effects.md](effects.md).
 
 What tends to fail:
 
-- Prompts that ask for film grain, paper grain or a mottled texture. Models bake a fine checker pattern into the image. Add texture in code if you need it.
+- Prompts that ask for film grain, paper grain, dither, or mottled texture on product photos (banned on photos; brief-only elsewhere).
 - A print style, like engraving, woodcut or risograph, on one image while the rest of the page is a plain modern interface. It reads as a filter. The same styles work well when the whole brand lives in them, with matching type and a paper palette, like a monochrome engraving on a soft tinted page.
 - Several subjects or a busy collage. The idea stops reading in a second.
 - Purple and blue glossy abstractions of any kind.

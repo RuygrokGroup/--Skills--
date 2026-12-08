@@ -115,12 +115,12 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 
 ### 06. Frontend, UI Craft, Accessibility & SEO (7)
 * **[06-ui-webapp-frontend-architecture](skills/06-ui-webapp-frontend-architecture/SKILL.md)** `[On-Demand]` -- SSR/SSG/ISR (websites) vs. CSR/SPA (webapps) split, 5-state Data Contract, Zero-LocalStorage law, React render optimization, and webapp shell ergonomics.
-* **[06-ui-brand-website-craft](skills/06-ui-brand-website-craft/SKILL.md)** `[User Workflow]` -- Trade-calibrated brand websites and webapps with 1440x900 single-screen geometry, palette/type libraries, anti-slop copy standards, and throttled native CDP visual verification.
-* **[06-ui-conversion-landing-pages](skills/06-ui-conversion-landing-pages/SKILL.md)** `[On-Demand]` -- Conversion-focused SaaS landing page structure, 1:1:1 intent law, proof, and objection handling.
+* **[06-ui-brand-website-craft](skills/06-ui-brand-website-craft/SKILL.md)** `[User Workflow]` -- Brand/marketing sites with shared anti-AI tells contract, default Set B Part 2 hero + Part 3 sections for every trade, one type family / two text colours / one accent (serif, cream, diagrams, glow brief-only), palette/type libraries, and throttled native CDP verification.
+* **[06-ui-conversion-landing-pages](skills/06-ui-conversion-landing-pages/SKILL.md)** `[On-Demand]` -- Conversion strategy + 1:1:1 intent law on the same Part 2-3 structure and anti-AI contract (no default scroll reveals / opacity taglines / 3-up icon cards).
 * **[06-ui-responsive-layout-system](skills/06-ui-responsive-layout-system/SKILL.md)** `[On-Demand]` -- Canonical responsive breakpoint geometry, mobile-first enhancement, container queries, and mobile ergonomics (44x44px touch / 16px input floors).
 * **[06-ui-wcag-accessibility-architecture](skills/06-ui-wcag-accessibility-architecture/SKILL.md)** `[On-Demand]` -- WCAG 2.2 AA accessibility architecture, semantic HTML, ARIA patterns, and keyboard focus audits.
 * **[06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md)** `[On-Demand]` -- Build-time SEO & crawlability (metadata, sitemaps, JSON-LD), Core Web Vitals & JS bundle profiling, analytics preservation, and site audit checklist.
-* **[06-ui-ui-visual-polish](skills/06-ui-ui-visual-polish/SKILL.md)** `[On-Demand]` -- Stripping generic AI tells, visual bloat, and template chrome across 9 ordered craft passes (CC-BY-4.0).
+* **[06-ui-ui-visual-polish](skills/06-ui-ui-visual-polish/SKILL.md)** `[On-Demand]` -- Stripping generic AI tells across 9 ordered craft passes; marketing surfaces defer to the shared Set A/B contract + Part 2-3 defaults (CC-BY-4.0).
 
 ### 07. Diagnostics, Git & Ops (4)
 * **[07-ops-codebase-execution-tracing](skills/07-ops-codebase-execution-tracing/SKILL.md)** `[User Workflow]` -- Execution-path tracing, dependency mapping, and architecture discovery across existing repos.

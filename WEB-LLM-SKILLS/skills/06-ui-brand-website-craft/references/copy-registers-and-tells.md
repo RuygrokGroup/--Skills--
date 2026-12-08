@@ -39,25 +39,27 @@ Use each device intentionally where it lands hardest; exceeding its page budget 
 
 | Device | Max Per Page | Rule |
 |---|---|---|
-| Two-fragment heading (`"X. Y."`) | `1` | Prefer noun+claim or verb+object headings elsewhere |
+| Two-fragment heading (`"X. Y."`) | `0` | No full stop at end of headings; retire period-separated heading devices as defaults |
 | Number-pair heading (`"Four X, one Y"`) | `0-1` | State what the section holds instead |
-| Negation run (`"No X. No Y."`) | `1` | Only when every refusal is verifiable |
+| Negation run (`"No X. No Y."`) | `1` | Only when every refusal is verifiable; avoid strings of two-word sentences |
 | Contrast frames (`"X, not Y"`, `"rather than"`, `"instead of"`, `"without the"`) | `2` combined | State the positive fact alone elsewhere |
 | Dry closing line on a paragraph | `2` (never consecutive) | End most paragraphs on concrete information |
-| Pun / brand line | `1` (never `<h1>`) | Pair with a hard brief fact underneath |
-| Eyebrow labels | `1-2` | Headings that name the thing need none |
-| Virtue words about client (`honest`, `calm`, `quiet`, `actually`, `simply`, `genuinely`, `thoughtful`, `intentional`) | `0` | Show via facts/admissions (`<= 2` literal physical adjectives like *quiet room* allowed) |
+| Pun / brand line | `1` (never hero name) | Pair with a hard brief fact underneath |
+| Eyebrow labels | `0` | Never above headings (contract) |
+| Badge pills above headline | `0` | Say news in a sentence |
+| Interpuncts (`*`) as separators | `0` | Write normal sentences |
+| Virtue / decor words (`honest`, `calm`, `quiet`, `effortless`, `real` as emphasis, `actually`, `simply`, `genuinely`, `thoughtful`, `intentional`) | `0` | Show via specific facts (`quiet room` only when literally describing acoustics/space) |
 | Footer sign-off / pun | `0` | Legal row + facts only |
 
 ---
 
 ## 3. Banned AI Tells & Immediate Fixes
 
-- **Ban Words `[copy-slop-word]`:** *delve, tapestry, testament to, realm, embark, beacon, multifaceted, paradigm, myriad, plethora, meticulous, intricate, interplay, garner, boasts, elevate, unlock, unleash, empower, harness, supercharge, turbocharge, seamless, effortless, cutting-edge, revolutionary, transformative, holistic, next-level, next-generation, world-class, best-in-class, game-changer, game-changing, state-of-the-art, bespoke, synergy, leverage, reimagine, powerful, robust, nestled, unparalleled, unrivalled.* *(Literal trade uses--e.g. climbing harness, bespoke tailoring--or verified brief brand names are exempt.)*
+- **Ban Words `[copy-slop-word]`:** *delve, tapestry, testament to, realm, embark, beacon, multifaceted, paradigm, myriad, plethora, meticulous, intricate, interplay, garner, boasts, elevate, unlock, unleash, empower, harness, supercharge, turbocharge, seamless, effortless, cutting-edge, revolutionary, transformative, holistic, next-level, next-generation, world-class, best-in-class, game-changer, game-changing, state-of-the-art, bespoke, synergy, leverage, reimagine, powerful, robust, nestled, unparalleled, unrivalled,* plus decorative *quiet*, *calm*, and *real* used for emphasis instead of a specific fact. *(Literal trade uses--e.g. climbing harness, bespoke tailoring, quiet room acoustics--or verified brief brand names are exempt.)*
 - **Stock Lines `[copy-stock-phrase]`:** *"In today's fast-paced world"*, *"Unlock the power of"*, *"The future of X is here"*, *"Say goodbye to"*, *"Whether you're A or B"*, *"Join thousands of"*, *"Trusted by teams worldwide"*, *"Imagine a world where"*, *"Look no further"*, *"one-stop shop"*, *"at your fingertips"*, *"It's not just a X, it's a Y"*, *"Here's the thing"*, *"Let that sink in"*.
-- **Residue & Process Talk `[copy-residue]` / `[copy-reveal]`:** *"Certainly!"*, *"I hope this helps"*, `[Company Name]`, `{{tokens}}`, `[NEED]`, markdown syntax on rendered HTML, *"Below you'll find"*, *"Here are 3 reasons"*, `-ing` riders (*", ensuring a smooth start"*), `"serves as"`/`"plays a key role"` puffery, em-dash overuse, exclamation marks in body copy, stale copyright years.
-- **Invented Specifics & Default Cast:** Never invent timestamps (`"6:12 a.m."`), batch numbers, `3x` / `98%` stats, or three-metric stat strips outside brief facts. Ban overused model cast names (`Priya`, `Amara Okafor`, `Fieldnote`, `Kestrel`, `Halcyon`, `Lumen`, `Nimbus`, `Acme`, `Northwind`, `Apex`, `Zenith`, `Vertex`).
-- **Template Symmetry `[copy-rhythm]`:** Vary section density to match what the brief actually knows rather than giving every card identical sentence counts.
+- **Residue & Process Talk `[copy-residue]` / `[copy-reveal]`:** *"Certainly!"*, *"I hope this helps"*, `[Company Name]`, `{{tokens}}`, `[NEED]`, markdown syntax on rendered HTML, *"Below you'll find"*, *"Here are 3 reasons"*, `-ing` riders (*", ensuring a smooth start"*), `"serves as"`/`"plays a key role"` puffery, em-dash overuse, exclamation marks in body copy, stale copyright years, interpunct separators (`*`), arrow characters in CTAs (-> -> >).
+- **Invented Specifics & Default Cast:** Never invent timestamps (`"6:12 a.m."`), batch numbers, `3x` / `98%` stats, or metric strips outside brief facts. Never show more than three metrics in one marketing visual; lead with the one number that matters. Footnote every measured Swiss-table number with test conditions. Ban overused model cast names (`Priya`, `Amara Okafor`, `Fieldnote`, `Kestrel`, `Halcyon`, `Lumen`, `Nimbus`, `Acme`, `Northwind`, `Apex`, `Zenith`, `Vertex`).
+- **Template Symmetry `[copy-rhythm]`:** One plain sentence per idea. Ban strings of two-word sentences. Vary section density to match what the brief actually knows rather than giving every card identical sentence counts.
 
 ---
 

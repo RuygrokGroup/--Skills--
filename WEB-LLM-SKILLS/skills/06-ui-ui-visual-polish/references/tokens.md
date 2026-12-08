@@ -23,34 +23,32 @@ Starting values for each pass. When the project already has a good system, keep 
 
 ## Neutral ramps
 
-For apps and dashboards use graphite, or a ramp just as grey, for every surface. For landing pages pick the ramp whose tint matches the world in the direction. Warm suits paper, wood, food, craft and anything human. Ink suits night, sky, water and anything technical. You can tint your own ramp the same way, keeping saturation very low, so a surface never reads as a color on its own.
+For apps and dashboards use graphite (or a low-chroma grey) for every surface. For **marketing / landing pages**: exactly **two text colours** -- ink + one muted grey -- plus one accent for chrome ([anti-ai-tells-contract.md](anti-ai-tells-contract.md)). Do **not** default to cream / beige / `#F4F1EA` friends (Warm cream columns below are **brief-only**). Prefer Graphite or Ink for marketing defaults.
 
 ### Dark
 
-| Role | Graphite | Warm | Ink |
+| Role | Graphite (default) | Ink (default) | Warm (brief-only cream-adjacent) |
 | --- | --- | --- | --- |
-| Deepest surface, like a sidebar | #0f0f10 | #12110f | #07080d |
-| Page background | #141415 | #161513 | #0b0d14 |
-| Card | #19191b | #1c1a18 | #11141c |
-| Raised, like an active row or input | #232325 | #262421 | #1a1e28 |
-| Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
-| Primary text | #ededed | #efe9de | #eef0f5 |
-| Secondary text | #a1a1a6 | #aaa398 | #a3a9b8 |
-| Muted text and icons | #8a8a8f | #908b81 | #7e8699 |
+| Deepest surface, like a sidebar | #0f0f10 | #07080d | #12110f |
+| Page background | #141415 | #0b0d14 | #161513 |
+| Card | #19191b | #11141c | #1c1a18 |
+| Raised, like an active row or input | #232325 | #1a1e28 | #262421 |
+| Hairline | ink at 8% | ink at 8% | ink at 8% |
+| Ink (primary text) | #ededed | #eef0f5 | #efe9de |
+| Muted (secondary text / icons) | #8a8a8f | #7e8699 | #908b81 |
 
 ### Light
 
-| Role | Graphite | Warm | Ink |
+| Role | Graphite (default) | Ink (default) | Warm (brief-only; not for marketing defaults) |
 | --- | --- | --- | --- |
-| Page background | #fafafa | #f7f4ee | #f5f7fa |
-| Card | #ffffff | #fdfbf7 | #ffffff |
-| Raised, like an active row or input | #f4f4f5 | #efe9df | #eceff4 |
-| Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
-| Primary text | #171717 | #1f1b16 | #111827 |
-| Secondary text | #525252 | #5e554a | #4b5565 |
-| Muted text and icons | #6f6f6f | #70675d | #646c7e |
+| Page background | #fafafa | #f5f7fa | #f7f4ee |
+| Card | #ffffff | #ffffff | #fdfbf7 |
+| Raised, like an active row or input | #f4f4f5 | #eceff4 | #efe9df |
+| Hairline | ink at 8% | ink at 8% | ink at 8% |
+| Ink (primary text) | #171717 | #111827 | #1f1b16 |
+| Muted (secondary text / icons) | #6f6f6f | #646c7e | #70675d |
 
-Muted text is for meta and captions only and passes `>= 4.5:1` contrast against background, card, and raised surfaces. Body text uses primary or secondary.
+Marketing copy uses **only ink + muted** (no third "secondary" body colour; no opacity tints). Muted is for meta, captions, and attributions and passes `>= 4.5:1`. App/dashboard chrome may keep denser roles, but marketing pages stay at two text colours.
 
 Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a34a on light, negative #e5484d on dark and #dc2626 on light.
 
@@ -72,14 +70,14 @@ Semantic colors, toned to sit inside any ramp: positive #4cc38a on dark and #16a
 
 Pick by the character in the direction. All of these are free, and a partner can come from any row.
 
-| Character | Interface family | Optional partner |
+| Character | Default family (marketing = one family) | Brief-only / mono |
 | --- | --- | --- |
-| Precise, technical, calm | Geist, IBM Plex Sans, Plus Jakarta Sans | Geist Mono, IBM Plex Mono, JetBrains Mono for figures and meta |
-| Warm, friendly, human | Instrument Sans, DM Sans, Figtree | Instrument Serif or Newsreader for the hero headline only |
-| Editorial, literary, crafted | Instrument Sans or Plus Jakarta Sans for the interface | Newsreader, Instrument Serif or Fraunces for headlines |
-| Playful, bold | Space Grotesk, Bricolage Grotesque | a mono for small labels |
+| Precise, technical, calm | Geist, IBM Plex Sans, Plus Jakarta Sans | Mono for real code only; serif partners only if brief asks |
+| Warm, friendly, human | Instrument Sans, DM Sans, Figtree | Instrument Serif / Newsreader only if brief asks |
+| Editorial, literary, crafted | Instrument Sans or Plus Jakarta Sans | Newsreader / Instrument Serif / Fraunces only if brief asks |
+| Playful, bold | Space Grotesk, Bricolage Grotesque | Mono for real code only -- not decorative labels |
 
-A display serif belongs to large headlines only, never to labels or buttons.
+Do not default to Instrument Serif or any serif for headlines. Prefer non-`briefOnly` entries from `06-ui-brand-website-craft/library/type.json`.
 
 For Arabic, Persian, Urdu and Hebrew, the families and sizes are in [rtl.md](rtl.md). The letter spacing values below are for Latin only.
 
@@ -96,7 +94,7 @@ For Arabic, Persian, Urdu and Hebrew, the families and sizes are in [rtl.md](rtl
 | Page title | 28 to 36 | 1.15 | 400 to 500 |
 | Hero headline | 56 to 72 desktop, 36 to 44 mobile | 1.02 to 1.08 | 400 to 500 |
 
-Letter spacing is 0 for anything under 16px, slightly positive like 0.01em is fine for small muted text. Display text from 40px can go to -0.02em, and from 56px to -0.03em.
+Letter spacing is 0 for anything under 16px; slightly positive like 0.01em is fine for small muted text. Heading / display tracking stays between `0` and `-0.02em` -- never tighter.
 
 ## Radius
 

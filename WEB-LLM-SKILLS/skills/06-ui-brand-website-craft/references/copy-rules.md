@@ -1,16 +1,16 @@
 # Copy Rules & Structure
 
-Say what the product or place is and what it does in words a stranger understands in five seconds. Every sentence must sound natural spoken aloud to a customer--zero metaphors, poetry, invented terms, or ad fluff (the single brand line of rule 3 aside).
+Say what the product or place is and what it does in words a stranger understands in five seconds. Every sentence must sound natural spoken aloud to a customer--zero metaphors, poetry, invented terms, or ad fluff (the single brand line of rule 3 aside). Enforce [anti-ai-tells-contract.md](anti-ai-tells-contract.md) and [copy-registers-and-tells.md](copy-registers-and-tells.md) on every draft.
 
 ---
 
 ## 1. The Five Non-Negotiable Rules
 
-1. **The `<h1>` names the category** (and for an unknown brand, the buyer or place) in 2-8 words: `"Payroll app for restaurant teams"`, `"Dental clinic in central Malmo"`, `"Kelpmoor, a co-op sailing game"`. Places: what + where in `<= 40` chars. Never use a riddle, bare command, or mood line as the `<h1>`.
-2. **Screen 1 holds one hard fact:** a real number, place, price, or brief date.
-3. **Every heading has a concrete noun** naming the thing (*Rooms and prices*, *Works with your tools*, or a short claim like *Pays staff on the same day*). Max 1 brand pun/figure of speech per page (never the `<h1>`), backed by a hard fact underneath.
-4. **Buttons are a verb + concrete object** (`1-5` words: *Book a room*, *Order a cake*, *Start a free trial*). Never *"Learn more"*, *"Read more"*, *"Discover"*, *"Explore"*, *"More"*, or *"Click here"*.
-5. **Consistent, bounded primary CTA:** Max 2 actions in the hero (1 on a place), max 10 distinct button labels per page. The main CTA reads identically word-for-word in the nav, hero, closing CTA, and sticky mobile bar (keep the mobile bottom bar hidden whenever the same CTA is visible on screen).
+1. **Part 2 hero name:** the product/brand name is the oversized hero title (~92% viewport width). Supporting category claim may sit in the thesis band (Part 3 tip 1), not as an eyebrow or badge pill. Never use a riddle, bare command, or mood line as the hero name. No full stop at the end of headings or titles.
+2. **Screen 1 holds sourced corner specs:** real brief numbers pinned to corners (Part 2 step 4) -- never invented statistics; never decorative use of the word "real".
+3. **Every heading has a concrete noun** naming the thing. Max 1 brand pun/figure of speech per page (never the hero name), backed by a hard fact underneath. No strings of two-word sentences. No eyebrow labels above headings.
+4. **Buttons are a verb + concrete object** (`1-5` words: *Book a room*, *Order a cake*, *Start a free trial*). Never *"Learn more"*, *"Read more"*, *"Discover"*, *"Explore"*, *"More"*, or *"Click here"*. No arrow characters (-> -> >) inside buttons or links unless the brief asks.
+5. **Consistent, bounded primary CTA:** One solid primary in the frosted hero dock; the same label on the Part 3 conversion strip and mobile bar when present (hide the mobile bar whenever that CTA is already on screen).
 
 ---
 

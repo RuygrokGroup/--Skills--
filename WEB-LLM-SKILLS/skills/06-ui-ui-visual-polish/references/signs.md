@@ -1,26 +1,32 @@
 # Signs of slop
 
-Go through every group and note each sign you find with where it lives. Each line pairs the sign with its fix.
+Go through every group and note each sign you find with where it lives. Each line pairs the sign with its fix. For marketing pages, also enforce the shared contract: [anti-ai-tells-contract.md](anti-ai-tells-contract.md).
 
 ## Surfaces and color
 
-- Purple to blue or violet to pink gradients on backgrounds, cards, buttons or the active nav item -> one neutral surface, accent only where it means something
-- Gradient text in headings, numbers or the logo -> solid primary text color *(optional subtle monochrome `<h1>` fade permitted only in dark conversion heroes under `06-ui-conversion-landing-pages`)*
-- Colored glows, like `shadow-[0_0_20px_rgba(139,92,246,0.5)]`, `drop-shadow` on emoji or glowing pills -> remove, depth from surface steps and hairlines
+- Purple to blue or violet to pink gradients on backgrounds, cards, buttons or the active nav item -> one flat neutral surface or a real photograph; accent only where it means something
+- Cream or beige page backgrounds (`#F4F1EA` and friends) as AI defaults -> non-cream neutral unless the brief asks
+- Gradient text in headings, numbers or the logo -> solid ink (no opacity tints on marketing text)
+- Colored glows, glowing blur blobs, gradient orbs, `shadow-[0_0_20px_rgba(139,92,246,0.5)]`, `drop-shadow` on emoji or glowing pills -> remove; depth from surface steps and hairlines (brief-only if retained)
 - Radial color washes or blurred blobs behind content -> remove
-- Neon or high contrast colored borders -> hairline at 6 to 10% opacity
-- Many near identical tints of the same hue for text, like five lavenders -> three text roles from one neutral ramp
+- Neon or high contrast colored borders; coloured left-border bars on quotes/callouts -> remove or full-perimeter hairline with a job
+- Many near identical tints of the same hue for text -> marketing: exactly two text colours (ink + one grey)
 - Every element highlighted, so nothing stands out -> one accent used once or twice per screen
-- Glass cards with a white inner highlight and a colored shadow -> plain raised surface with a hairline
+- Glass cards with a white inner highlight and a colored shadow -> plain raised surface; frosted glass only for Part 2 hero dock on marketing pages
+- Outlining every card; divider lines inside cards; bordered stat cards; row of three icon cards -> group with spacing; show the real product
 
 ## Type
 
 - Headings at weight 800 or 900 -> 400 to 500 and size for hierarchy
-- Uppercase labels with wide tracking, like `NAVIGATION` or `PAID THIS MONTH` -> sentence case at normal or slightly open tracking
+- Instrument Serif / any serif headlines or multi-family marketing pages -> one sans family unless the brief asks
+- Heading tracking tighter than `-0.02em` -> clamp to `0` .. `-0.02em`
+- Full stop at the end of headings or titles -> remove
+- Uppercase labels with wide tracking, like `NAVIGATION` or `PAID THIS MONTH`; SNAKE_CASE / ALL_CAPS chrome labels -> sentence case
+- Monospace used for decorative labels -> monospace only for real code (or Swiss spec labels on marketing Part 3 tables)
 - Too many sizes and weights on one screen -> a few sizes from the scale, weights 400 and 500
 - Numbers in mixed formats, like `$48,210` next to `$124,860.40`, or `07` -> one format, tabular figures
 - Negative letter spacing on small text -> zero or slightly positive
-- Italic used for emphasis -> color or weight instead
+- Italic used for emphasis in headlines -> color or weight instead
 
 ## Icons
 
@@ -44,48 +50,54 @@ Go through every group and note each sign you find with where it lives. Each lin
 - Exclamation marks and `!!` -> plain statement
 - Changes without a reference, like `+12%!!` or `3 less!!` -> `+12% vs last month`, `3 fewer vs last month`
 - Wordy placeholders, like `Search anything...` -> `Search`
-- Hype words, like supercharge, seamless, unlock, magic, revolutionize -> what the thing actually does
-- Trailing periods on labels and buttons -> none
-- Fake looking data, like `$123,456` or `[X]` -> plausible numbers
+- Hype words, like supercharge, seamless, unlock, magic, revolutionize, elevate, effortless, cutting-edge, next-generation, leverage; decorative quiet / calm / real -> what the thing actually does, with a specific sourced fact
+- Interpuncts (`*`) as separators; arrow characters (-> -> >) inside buttons or links -> normal sentences; solid CTAs without arrows unless brief asks
+- Strings of two-word sentences; invented statistics; more than three metrics without leading with the one that matters -> one plain sentence per idea; sourced numbers only
+- Trailing periods on labels, buttons, and headings/titles -> none
+- Fake looking data, like `$123,456` or `[X]` -> plausible sourced numbers
 
 ## Components
 
-- Glowing pills for counts, plans, shortcuts or status -> quiet mono text or a keycap
-- `PRO`, `New [sparkle]`, `Beta [rocket]` badges everywhere -> remove or one quiet text badge
-- Every element a full pill, from search to buttons to cards -> radius by size, nested radius math
-- Charts with rainbow bars, glowing bars, pill shaped bars or uppercase day labels -> one or two series, muted grid and mono labels, one highlight color
+- Glowing pills for counts, plans, shortcuts or status; badge pills above headlines (`New`, `AI-powered`, `Beta`) -> remove; say news in a sentence
+- Small uppercase eyebrow labels above headings; [sparkle] / [sparkle] sparkles anywhere -> remove
+- Pulsing green "live" status dots -> remove unless the brief asks
+- Every element a full pill, from search to buttons to cards -> buttons solid, one colour, radius 8-16px, no glow
+- Charts with rainbow bars, glowing bars, pill shaped bars or uppercase day labels -> one or two series, muted grid, one highlight color
 - Every chart or stack in several shades of the accent, so nothing leads -> neutral steps with the accent only on the one thing that matters
-- Sparklines, tallies or mini bars added to every stat card -> the number, its label and its change
-- Equal cards side by side, each with the same chart or layout -> one main chart, compact stats, varied widths
+- Sparklines, tallies or mini bars added to every stat card; bordered every-item cards -> spacing-first; lead with the one number that matters (max three metrics in a marketing visual)
+- Equal cards side by side, each with the same chart or layout; `01 / 02 / 03` section numbering -> one main chart, varied rhythm, no numbered section chrome
 - Logo as a gradient tile with a sparkle and a gradient wordmark -> product name as text plus a simple flat mark
 - Logo mark as a glossy orb, a gradient ball or a glowing dot -> a flat glyph in one solid color, or the wordmark alone
+- Fake code comments, file paths, terminal prompts, ASCII art, spinning globes, or terminal art as decoration -> remove; show the real product
 
 ## Landing pages and heroes
 
-- A pill badge above the headline, like `[sparkle] Introducing X 2.0` -> remove, or a quiet text link if it is real news
+- A pill badge or eyebrow above the headline -> remove; say news in a sentence
 - A headline that could fit any product, like `Supercharge your workflow with AI` -> say what the product does for whom
-- Gradient or shimmer on the headline -> solid text *(or subtle monochrome `<h1>` fade only in dark conversion heroes under `06-ui-conversion-landing-pages`)*
-- Floating blobs, orbs, grids and glowing lines behind the hero -> plain background or one real product visual
-- Everything stacked and centered, headline, text, buttons and a picture below -> an asymmetric split or text over a large product view, see the Layout pass
-- Three or more buttons, or chips and avatars stacked under the buttons -> one primary and at most one secondary action
-- `Trusted by 10,000+ teams`, `Loved by 10,000+`, rows of avatar dots or five stars without a source -> ask if it is real, then make it quiet and specific or remove it
-- Parallax and elements floating on scroll -> static layout, motion only with a purpose
-- Feature cards with an emoji, a bold title and a vague line each -> fewer features, concrete copy, line icons or none
+- Gradient or shimmer / opacity fades on the headline -> solid ink
+- Floating blobs, orbs, grids and glowing lines behind the hero -> flat background or one real product cutout (marketing default: Part 2 hero in product-page-default.md)
+- Everything stacked and centered, headline, text, buttons and a picture below -> Part 2 cutout-over-type / Part 3 asymmetric 7/5 and 4/8 splits
+- Three or more buttons, or chips and avatars stacked under the buttons -> one solid primary in the frosted dock
+- `Trusted by 10,000+ teams`, invented stats, unsourced stars -> sourced numbers only or remove
+- Fade-up-on-scroll on every section; parallax -> static sections; marketing hero motion = slow float + one light sweep only
+- Feature cards with an emoji, a bold title and a vague line each; architecture/node diagrams as the hero -> real product UI / subject
 
 ## Visuals
 
-- Glossy 3D blobs, orbs, liquid chrome shapes or a purple nebula as the hero visual -> the product itself or one concrete metaphor for what it does
+- Glossy 3D blobs, orbs, liquid chrome shapes or a purple nebula as the hero visual -> the product itself
 - Stock robots, glowing brains, circuit lines or holograms for anything AI -> remove, or show what the AI actually produces
+- Dithering, halftone, or 1-bit filters on photos -> remove (brief-only technique elsewhere, never on photos)
+- Architecture diagrams or node graphs on marketing pages -> show the actual product UI unless the brief asks
 - Text, fake buttons or a fake logo baked into an image -> real text in the page, a clean image without text
-- An image that does not blend into the page, with a hard edge and a different black -> background matched to the page and a soft mask at the edges
-- A visual on every section -> one visual where it helps, usually only the hero
+- An image that does not blend into the page, with a hard edge and a different black -> background matched to the page
+- A visual on every section -> follow Part 3 order on marketing pages
 
 ## Motion
 
-- `animate-pulse`, `animate-ping` or breathing glows on things that are not live -> static
+- `animate-pulse`, `animate-ping`, pulsing green live dots, or breathing glows on things that are not live -> static unless brief asks
 - `transition-all` and `hover:scale` on cards and buttons -> color or surface step on hover, a tiny scale down on press
 - Bouncy springs and overshoot on simple UI -> one ease-out curve
-- Everything flying in on load from different directions -> one short fade and rise with a small stagger
+- Everything flying in on load from different directions; fade-up-on-scroll every section -> marketing: Part 2 step 6 only
 - Parallax, floating loops and elements that move on scroll -> static layout
 - Animating width, height, top or left -> transform and opacity
 

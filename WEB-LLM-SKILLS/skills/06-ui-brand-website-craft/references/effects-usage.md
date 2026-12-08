@@ -7,28 +7,29 @@ canvas, WebGL context, or complex visual treatment creates: subtle background wa
 
 Effects are permitted **strictly** on site-kind tech, software, and gaming (AI and developer tools count as software), and on product pages with technical hardware subjects. They are **strictly forbidden** on place, physical product brands/shops, service firms, medical clinics, or boutique hospitality (site-kind other).
 
-### On Site-Kind Other (Place, Service, Shop, Clinic, Craft)
-Photographs, authentic typography, and flat neutral CSS colors carry the entire page. Banned:
-- Canvas and WebGL contexts
-- Autoplay video, complex CSS gradients, SVG pattern or texture grounds
-- `backdrop-filter`, CSS filters, `mix-blend-mode`, glassmorphism, artificial grain, halftone, dither, duotone
-- Gratuitous custom cursors or heavy scroll/animation libraries
-Allowed:
-- The hero's clean single entrance
-- High-resolution authentic photographs (client or vetted stand-ins)
-- Real brand SVG icons, clean architecture diagrams (not on places)
+### Defaults for every marketing page
+Photographs, authentic typography, flat grounds, and the Part 2 product cutout carry the page ([product-page-default.md](product-page-default.md)). **Banned as defaults** (brief override only where the contract allows):
+- Canvas/WebGL, complex CSS gradients, glow blobs / gradient orbs
+- Artificial grain, halftone, dither, duotone on photos or as page craft
+- Architecture / node diagrams on marketing pages (show the actual product UI / subject instead)
+- `backdrop-filter` / glassmorphism **except** the single Part 2 frosted control dock
+- Fade-up-on-scroll on every section; pulsing green live status dots
+- Fake code comments, file paths, terminal prompts, ASCII art, spinning globes, or terminal art as decoration
+Allowed by default:
+- Part 2 hero motion (slow float + one light sweep on the product only)
+- High-resolution authentic photographs (client or vetted stand-ins); no dither/halftone/1-bit filters on them
+- Real brand SVG icons and true-size product UI cutouts
 - On a physical product whose brief asks for 3D: a clean, still product render on flat ground
 
-## What Each Kind Gets
+## What Each Kind Gets (defaults)
 
-| Visual Dimension | Tech / Software / Gaming | Product / Service (Other) | Place (Hospitality / Shop) |
-|---|---|---|---|
-| Lead Visual | Real UI capture, hardware photo/render, or game art | Authentic client photograph (or vetted stand-in) | Authentic photography (or region landscape) |
-| Live Effects | At most 1 subtle live effect | None | None |
-| Card Grounds | Flat `--surface` or single quiet wash | Flat `--surface` token | Flat `--surface` token |
-| Interaction Beats | 1 to 2 subtle interactive sections | 1 subtle interaction (photo cross-fade/focus) | Photo- or type-led only |
-| Diagram Cards | 0 to 2, subtle pulse | 0 or 1, static | None |
-| CSS Grounds | 0 to 2 subtle neutral grounds (`backgrounds.md`) | Flat neutral tokens | Flat neutral tokens |
+| Visual Dimension | All marketing trades (default) | Brief-only extras |
+|---|---|---|
+| Lead Visual | Part 2 cutout of the real subject | 3D live render if brief asks |
+| Live Effects | Part 2 step 6 only | One additional tech effect if brief asks |
+| Card Grounds | Flat / spacing-first (no outline-every-card) | Soft wash if brief asks |
+| Diagram Cards | None on marketing pages | Architecture/node graphs if brief asks |
+| CSS Grounds | One flat colour or real photograph | Glow/mesh/dither only if brief asks |
 
 **The Subject Always Comes Before the Effect:** An effect must never stand where the product, device, or place should be. Hardware with no client photos takes stand-in photos of that kind of machine in use; games lead with world key art or setting photography.
 
@@ -51,7 +52,8 @@ Allowed:
 ## Strict Invariants ("Never")
 
 - **NEVER** apply a live effect, WebGL shader, or textured gradient to a non-technical page (cafes, clinics, hospitality, boutique brands).
-- **NEVER** apply a filter, dither, or artificial grain over an authentic photograph.
+- **NEVER** apply a filter, dither, halftone, or 1-bit effect over an authentic photograph (Set A #18 / Set B Part 1 #20).
 - **NEVER** put a live, continuously moving canvas inside a small interactive card.
-- **NEVER** place an explanatory caption or apology note under any visual.
-- **NEVER** use violet or purple gradient fills in site design.
+- **NEVER** place an explanatory caption or apology note under any visual except the single Part 3 macro corner caption.
+- **NEVER** use violet or purple gradient fills in site design unless rendering an authentic third-party mark or the brief asks.
+- **NEVER** ship architecture/node diagrams on marketing pages unless the brief asks.

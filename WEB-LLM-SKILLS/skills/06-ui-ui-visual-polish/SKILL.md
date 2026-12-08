@@ -14,16 +14,20 @@ metadata:
 
 > **Attribution:** Created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under CC BY 4.0. Keep this credit in any copy or adaptation. Also incorporates design-studio anti-template guardrails merged from `frontend-design`.
 
-Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, shouting copy, cream/serif/terracotta or pitch-black/neon templates, dot-joined eyebrows, and uniform cards. **Unslopping fixes craft while keeping the product intact.** Quiet chrome leaves room for one or two purposeful content moments grounded in the product's real world.
+Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, shouting copy, cream/serif/terracotta or pitch-black/neon templates, dot-joined eyebrows, and uniform cards. **Unslopping fixes craft while keeping the product intact.** Restrained chrome leaves room for one or two purposeful content moments grounded in the product's world.
 
 ---
 
 ## Precedence & Skill Routing
 
-- **Aesthetic Refactor, Dashboard/App Craft & UI Polish (This Skill):** Surgical 9-pass redline cleanup, stripping AI tells, neutral ramps, chart/stat-card hierarchy, and bespoke product character.
-- **Marketing Conversion Strategy & Copy:** Defer landing page intake, copywriting formulas, and AEO structure to `06-ui-conversion-landing-pages`.
-- **Full Website Geometry & Trade Design Systems:** Defer 1440x900 multi-screen archetypes, trade palettes, and throttled native CDP visual verification to `06-ui-brand-website-craft` (user workflow).
-- **Responsive Grids & A11y:** Defer fluid breakpoints/`clamp()` and mobile touch/input floors (`>= 44x44px`, `>= 16px` editable inputs) to `06-ui-responsive-layout-system`, and WCAG 2.2 audits to `06-ui-wcag-accessibility-architecture`.
+1. Explicit brief requirements win.
+2. Shared marketing contract wins on marketing/landing surfaces: [references/anti-ai-tells-contract.md](references/anti-ai-tells-contract.md) and [references/product-page-default.md](references/product-page-default.md) (mirrors of `06-ui-brand-website-craft`; keep in sync).
+3. Then this skill's 9 passes (app/dashboard chrome may keep denser craft; marketing pages must still pass the shared pre-ship gate).
+
+- **Aesthetic Refactor, Dashboard/App Craft & UI Polish (This Skill):** Surgical 9-pass redline cleanup, stripping AI tells, and bespoke product character.
+- **Marketing Conversion Strategy & Copy:** Defer landing intake/AEO to `06-ui-conversion-landing-pages` (same shared contract).
+- **Full Website Geometry & Trade Design Systems:** Defer Part 2-3 default structure, trade subjects, and CDP verification to `06-ui-brand-website-craft`.
+- **Responsive Grids & A11y:** Defer to `06-ui-responsive-layout-system` and `06-ui-wcag-accessibility-architecture`.
 
 ---
 
@@ -44,15 +48,15 @@ Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, 
    *(Preserve real brand logos/colors/fonts; purple glows, sparkles, and gradient blobs are slop unless explicitly confirmed by user).*
 5. **Apply 9 Ordered Passes (Using [references/tokens.md](references/tokens.md) & [references/passes.md](references/passes.md)):**
    1. **Spacing:** Strict 4px scale (`16px` panels, `20-24px` cards, `24-32px` page edges, `32-36px` sidebar rows); zero odd margin hacks like `mt-[13px]`.
-   2. **Color:** One tinted neutral ramp, 3 text roles, 1 chrome accent (`>= 4.5:1` contrast). Ban surface gradients, colored glows, radial blobs, neon borders, and UI/card gradient text *(optional monochrome subtle `<h1>` fade permitted only in dark conversion heroes under `06-ui-conversion-landing-pages`)*.
-   3. **Icons:** Zero emoji UI icons; one geometric SVG set matching the codebase (`Phosphor`, `Solar`, `Iconamoon`, or `Lucide`; `16-18px`, `1.5` stroke), uniform aligned icon boxes.
-   4. **Copy:** Specific headlines grounded in real facts, no exclamation marks (`!`), no greetings, no hype filler (`seamless`, `revolutionize`, `supercharge`), no `PRO`/`New` sparkle pills.
-   5. **Type:** Character-fitted pair (1 UI + max 1 mono/display), weights `400-500` (rare `600`; zero `700-900` slabs, zero italics), sentence case everywhere, `tabular-nums`, <80 char body measure.
+   2. **Color:** One tinted neutral ramp; **marketing: exactly 2 text colours** (ink + one grey) + 1 chrome accent (`>= 4.5:1`). Apps may keep denser ramps but still ban surface gradients, colored glows, radial blobs, neon borders, cream/`#F4F1EA` defaults, and opacity-tinted text on marketing copy.
+   3. **Icons:** Zero emoji / sparkle UI icons; one geometric SVG set (`Phosphor`, `Solar`, `Iconamoon`, or `Lucide`; `16-18px`, `1.5` stroke), uniform aligned icon boxes. No gradient icon tiles.
+   4. **Copy:** Specific headlines grounded in sourced facts; no `!`, greetings, hype filler, decorative quiet/calm/real, eyebrow labels, badge pills, arrow chars in CTAs, or interpunct separators. See shared contract.
+   5. **Type:** **One type family** for marketing pages (serif / Instrument Serif / second family only if brief asks). Heading tracking `0` to `-0.02em` only. Weights `400-500` (rare `600`); zero italics for emphasis; sentence case; mono only for real code / Swiss specs; no SNAKE_CASE or ALL_CAPS labels.
    6. **Layout:** Preserve app shell (`240-280px` sidebar, fluid main) or hero scene/split (`1` primary + max `1` secondary CTA). On mobile, follow `06-ui-responsive-layout-system` (`>= 11px` floor strictly on compact read-only micro-labels; interactive inputs stay `>= 16px`).
-   7. **Details:** Nested radii (`inner = outer - padding >= 4px`), ranked chart hierarchy + single highlight accent, KPI stat cards without decorative sparklines, varied grid rhythm, tactile focus/hover states.
-   8. **Visuals:** Replace generic blobs/3D filler with real UI previews or domain visuals (see [references/visuals.md](references/visuals.md), [references/effects.md](references/effects.md)).
-   9. **Motion:** Strip infinite pulse/ping/shimmer, `transition-all`, bouncy springs, and card-container hover scale; animate strictly `transform`, `opacity`, and colors with one easing curve.
-6. **Verify & Report:** Run checklist below, re-render (max 3 renders), and summarize changes per pass.
+   7. **Details:** Nested radii (`inner = outer - padding >= 4px`), ranked chart hierarchy + single highlight accent, varied grid rhythm, tactile focus/hover states. Apps may keep compact KPI rows without sparklines; marketing pages use Part 3 metrics/Swiss specs -- not bordered stat cards.
+   8. **Visuals:** Replace generic blobs/3D filler with real UI previews or domain visuals. No architecture diagrams, dither/halftone on photos, ASCII/terminal art, or fake code-path decor as defaults (see [references/visuals.md](references/visuals.md), [references/effects.md](references/effects.md)).
+   9. **Motion:** Strip infinite pulse/ping/shimmer, pulsing green live dots, fade-up-on-scroll every section, `transition-all`, bouncy springs, and card-container hover scale; animate strictly `transform`, `opacity`, and colors with one easing curve. Marketing heroes: Part 2 step 6 only.
+6. **Verify & Report:** Run checklist below **and** the shared Set A / Set B pre-ship gate for marketing pages; re-render (max 3 renders); summarize changes per pass.
 
 ---
 
@@ -60,9 +64,11 @@ Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, 
 
 - [ ] 5-line Direction locked; existing real brand preserved without template swaps
 - [ ] Strict 4px spacing scale; aligned columns for icons, labels, and `tabular-nums` values
-- [ ] Neutral ramp + single accent (`>= 4.5:1`); zero glows, hue blobs, neon borders, or UI gradient text
-- [ ] Zero emoji UI chrome; uniform geometric icon set; sentence case everywhere (no `01/02/03` or `A | B | C` template chrome)
-- [ ] Weights `400-600`, no italics, no negative tracking on small text; mobile interactive inputs `>= 16px`
-- [ ] Nested radii consistent; charts structured with 1 hero focal visualization; KPI cards free of filler sparklines
-- [ ] Real hero visual or product preview; no animated layout properties (`width`/`height`/`top`/`left`) or unrequested motion loops
+- [ ] Marketing: ink + one grey + one accent; zero opacity text tints; zero glows/hue blobs/neon borders/cream defaults unless brief asks
+- [ ] Zero emoji/sparkle chrome; uniform geometric icons; sentence case; no eyebrows, badge pills, `01/02/03`, `*` separators, or arrow CTAs
+- [ ] One type family on marketing pages; heading tracking `0`..`-0.02em`; weights `400-600`; no italics for emphasis; mono only for real code
+- [ ] Spacing-first grouping; borders have a job; no card-internal dividers; no coloured left quote bars; no 3-up icon card rows
+- [ ] Real product preview; no architecture diagrams / dither-on-photos / fake terminal decor unless brief asks
+- [ ] No fade-up-every-section; no pulsing live dots unless brief asks; marketing motion = Part 2 step 6
+- [ ] Shared contract pre-ship gate completed for marketing surfaces
 - [ ] **Template test:** Changing the product name alone would break fit (character & signature are specific)

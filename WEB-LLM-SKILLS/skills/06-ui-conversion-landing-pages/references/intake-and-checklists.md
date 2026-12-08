@@ -26,19 +26,20 @@ Companion reference for `06-ui-conversion-landing-pages`.
 
 ## 3. Required Output Format (From-Scratch Builds)
 
-Return these before writing code, then build section-by-section (Hero -> Benefits -> How it works -> Proof -> FAQ -> Final CTA):
-1. **Page outline:** Section list and order.
-2. **Hero copy:** Headline, subheadline, primary CTA, proof line.
-3. **Benefits:** `3-5` outcome-driven bullets.
-4. **How it works:** `3` concrete steps.
-5. **FAQ:** `6-12` real objection Q&As.
-6. **SEO / AEO:** `index` vs `noindex` call, title, meta description, FAQ schema decision.
-7. **Layout archetype:** `A`, `B`, `C`, or `D` with rationale.
+Return these before writing code, then build **Part 2 hero -> Part 3 sections** (map strategy content into those bands -- no 3-up icon-card how-it-works):
+1. **Page outline:** Part 2 + Part 3 order from [product-page-default.md](product-page-default.md).
+2. **Hero:** Product name, cutout subject, corner specs (sourced), dock CTA/price/finish.
+3. **Thesis + sticky chapters:** One-sentence thesis; three short chapters with sourced facts.
+4. **Proof inventory:** Macro subject, asymmetric metrics (one each), Swiss specs with footnotes, one pull-quote.
+5. **FAQ / objections:** `6-12` real Q&As woven as open copy where needed (not bordered cards).
+6. **SEO / AEO:** `index` vs `noindex`, title, meta description, FAQ schema decision.
+7. **Conversion archetype:** `A`, `B`, `C`, or `D` messaging density -- chrome still Part 2-3.
 
 ---
 
 ## 4. Pre-Ship Checklist
 
-- **Strategy:** `1:1:1` offer/audience/CTA, zero competing above-fold CTAs, specific numbers, risk reversal, proof beside claim, deliberate layout archetype.
-- **Visual:** Single approved typeface (no italics, max `600` weight), no hyphens/orphans (`text-wrap: balance`/`pretty`), Tailwind scale steps, named text styles, tokenized spacing, nested radius formula (`inner = outer - gap`), perimeter hairlines, flat neutral surfaces, `680px` hero cap, `Phosphor`/`Solar`/`Iconamoon` (`Lucide` when matching existing app UI), `B7` easing curve + `prefers-reduced-motion`, zero `{{placeholder}}` DOM residue, zero `390px` horizontal overflow.
-- **Content & Ship:** Real domain copy, all interactive states (hover, active `scale(0.97)`, focus, skeleton, empty, inline error), Privacy/Terms footer, branded 404, skip-to-content link, favicon + OG tags, semantic landmarks.
+- **Strategy:** `1:1:1` offer/audience/CTA, zero competing above-fold CTAs, sourced numbers only, risk reversal, proof beside claim.
+- **Shared anti-AI / product-page gate:** Complete the unified pre-ship gate in [anti-ai-tells-contract.md](anti-ai-tells-contract.md) (all Set A rules, all Set B Part 1 signs, all Part 2 steps, all Part 3 tips) and fix anything that slipped in.
+- **Visual:** One type family; two text colours + one accent; heading tracking `0`..`-0.02em`; solid buttons radius `8-16px`; flat/photo ground; no fade-up-every-section; no opacity text tints; `Phosphor`/`Solar`/`Iconamoon`/`Lucide`; `prefers-reduced-motion`; zero `{{placeholder}}`; zero `390px` horizontal overflow.
+- **Content & Ship:** Domain copy without decorative quiet/calm/real, all interactive states (hover, active `scale(0.97)`, focus, skeleton, empty, inline error), Privacy/Terms under wordmark (no link-column footer by default), skip-to-content, favicon + OG tags, semantic landmarks.

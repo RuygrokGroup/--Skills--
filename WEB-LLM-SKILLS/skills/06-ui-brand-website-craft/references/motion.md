@@ -9,17 +9,15 @@ Apply the quiet micro-interaction layer:
 - **Physical Origin:** Tooltips, popovers, and floating menus scale from their trigger origin (`transform-origin`), entering from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
 - **Stagger Restraint:** Stagger delays are `30-80ms` non-uniform cascading; stagger is strictly decorative and never blocks user interaction.
 
-## The rule: every page moves, in three places
+## The rule: Part 2 step 6 + hover only (defaults)
 
-Every page, regardless of trade archetype, shares three restrained layers of motion, and nothing else moves:
+Default marketing motion under [product-page-default.md](product-page-default.md) / [anti-ai-tells-contract.md](anti-ai-tells-contract.md):
 
-1. **The hero's entrance** on load, once: `<h1>` reveals smoothly (`~700ms` line by line), followed by its sub-line and CTAs (`520ms` fade up `12px`), while the hero visual settles cleanly (`1.05 -> 1` for photos over `1.1s`, `0.98 -> 1` for UI windows over `900ms`). Total duration `~1.1s`, then the hero stands completely still.
-2. **Subtle section interaction:** At most one or two quiet interactions across the page (e.g., photo cross-fade in a showcase list, or single-fire emphasis on a statement section). On place, product, and service pages, motion stays strictly photo- or type-led; shaders and WebGL remain strictly on tech, gaming, and software (`effects-usage.md`).
-3. **The hover and press layer** on links, buttons, linked cards, linked photographs, and explicit click interactions (tabs on software pages, image swaps on interactive feature lists).
+1. **Hero product motion only:** a slow float and one light sweep on the product cutout. Nothing else animates in the hero (no line-by-line name reveals, no CTA fade-ups, no pulsing live dots).
+2. **Hover and press layer** on links, buttons, linked photographs, and explicit click interactions.
+3. **No fade-up-on-scroll on every section.** No cards fading/rising/staggering on scroll, no text parallax, no scroll-jacking. Part 3 sticky dissection uses native CSS `position: sticky` only.
 
-On tech, gaming, and software pages only: at most one subtle UI demo loop per card group (or diagram pulse), one timed hero/featured-frame loop, one optional load-time count, and the single subtle background effect (`effects-usage.md`). Non-tech pages omit all tickers, marquees, slideshows, looping widgets, pulsing status dots, and count-ups. 3D product renders stay still by default unless explicitly requested live (max 1 context, with a corner pause button, still on mobile and under `prefers-reduced-motion`).
-
-**Scrolling never animates elements aggressively.** No cards fading/rising/staggering continuously on scroll, no text parallax, and zero scroll-jacking or smooth-scroll hijacking libraries. Sticky multi-step sequences use native CSS `position: sticky` inside their own section container only.
+Brief-only extras (never AI defaults): tech UI demo loops, diagram pulses, load-time counts, background effects, live 3D. Omit tickers, marquees, slideshows, and pulsing green "live" status dots unless the brief asks. Hold still under `prefers-reduced-motion`.
 
 **Purposefulness test:** Name the purpose of every animation in one phrase (e.g., *"hero entrance: establishes subject then action"*, *"hover: signals clickable card"*). Any decorative loop lacking concrete utility gets cut. Every element remains legible at `opacity: 1` without JavaScript and under `prefers-reduced-motion`.
 
@@ -39,7 +37,7 @@ On tech, gaming, and software pages only: at most one subtle UI demo loop per ca
   - Continuous tech loops/drifts: `linear`
   - **Zero overshoot / bounce** on UI transitions.
 - **GPU-composited properties only:** animate `transform` and `opacity` (plus `color`/`background-color`/`border-color` on hover). Never animate `width`, `height`, `top`, `left`, `margin`, or `padding`. (Inside self-contained tech demos, `clip-path` or `background-position` on small text spans is acceptable).
-- **Exact distances:** linked card lift `2px`, photo zoom `1.02-1.03`, arrow icon nudge `3px`, dropdown panel drop `6px`, button hover step `1px` up (`2px` on oversized closing CTAs; none on plain text-link secondaries), press `1px` down + `scale(0.985)`.
+- **Exact distances:** linked card lift `2px`, photo zoom `1.02-1.03`, dropdown panel drop `6px`, button hover step `1px` up (`2px` on oversized closing CTAs; none on plain text-link secondaries), press `1px` down + `scale(0.985)`. No arrow-character / arrow-icon CTA motion unless the brief asks.
 
 ## The hover layer
 
@@ -47,8 +45,7 @@ Hover effects apply only on fine-pointer devices (`@media (hover: hover) and (po
 
 | Element | Interaction | Timing |
 |---|---|---|
-| Primary / Secondary Button | Background shifts `14%` toward ink (outline gains subtle fill + stronger border) and lifts `1px` (`2px` oversized CTA); `:active` presses `1px` down + `scale(0.985)`; text-link secondaries keep underline and scale `0.985` only | `150ms` in, `120ms` out, `90ms` press |
-| Arrow Icon | Moves `3px` right on parent hover and settles back; one consistent arrow glyph per page | `150ms` / `120ms` |
+| Primary / Secondary Button | Background shifts `14%` toward ink (outline gains subtle fill + stronger border) and lifts `1px` (`2px` oversized CTA); `:active` presses `1px` down + `scale(0.985)`; text-link secondaries keep underline and scale `0.985` only. No `->` / arrow characters inside the label unless the brief asks | `150ms` in, `120ms` out, `90ms` press |
 | Inline Link | Subtle `1px` hairline at rest with crisp `1px` ink underline drawing left-to-right on hover; nav/footer links draw `1px` line `4px` below text | `150ms` / `120ms` |
 | Header Navigation | Dropdown menu opens after `150ms` intent, fades in with `6px` drop (entire panel together, never column-by-column), closes in `120ms`; chevron rotates `180deg` on tech, flips cleanly on other kinds | `200ms` / `120ms` |
 | Current Page Link | Crisp `2px` underline bar under active nav item (`aria-current="page"`) | Static |
@@ -63,20 +60,19 @@ Hover effects apply only on fine-pointer devices (`@media (hover: hover) and (po
 
 FAQs always render all answers expanded (`no accordions`, never animate `height` or `max-height`).
 
-## The hero's entrance (every kind)
+## The hero's motion (Part 2 step 6 -- every kind)
 
-Once on initial load, the hero settles smoothly and stops:
-- `<h1>` enters line-by-line from clean overflow masks (`700ms` per line, `80ms` stagger, `<= 240ms` span between first and last line).
-- Subsequent hero column items (lead paragraph, CTAs, brief facts) fade up `12px` (`520ms`, `60ms` apart) as the headline settles.
-- Hero photography settles gently from `scale(1.05)` to `1` over `1.1s` inside its frame; product UI windows settle from `scale(0.98)` over `900ms` as one unified unit (never animating individual text lines inside UI cards).
-- **Non-blocking progressive safety:** never hide hero copy behind JS gates that risk blank text if scripts delay or fail; ensure CSS fallback reveals text within `<= 700ms`, and display immediately at rest without script or under `prefers-reduced-motion`. Never add splash preloaders or entry gates.
+Default marketing hero motion only:
+- Slow float + one light sweep on the **product cutout**. Nothing else animates (no line-by-line name reveals, no CTA fade-ups, no pulsing live dots).
+- Name, corner specs, and frosted dock render static from first paint.
+- Under `prefers-reduced-motion` and when JS is unavailable: cutout stands still immediately. Never hide hero copy behind JS gates or splash preloaders.
 
 ## Loops inside a card's visual (tech only)
 
 - **One cycle = `2.5-4.0s`** (`3.2s` default), repeating cleanly. Seed every visual on its **completed state** (never start on a blank card or greyed placeholder): hold the completed UI state briefly (`~600ms`), demonstrate one focused interaction step (prompt typing, status changing, pointer clicking at `scale(0.96)`), and hold the finished state for the final `10-15%` of the cycle before gently resetting without blanking.
 - **Hover / Focus Restart:** hovering or focusing a static card inside a tech group can play its single demo cycle once while hovered; a paused loop stays paused. Never zoom, tilt, or pan the UI window frame itself.
 - **One Loop Per Card Group:** at most **one** feature card (or diagram) in a grid loops autonomously (`<= 1` active loop visible per screen below the hero); all sibling cards hold their completed state cleanly.
-- **Micro Life Signs (inside active tech visuals only):** crisp `1s` spinner (`12-16px` resolving to check), subtle `2.4s` live ring pulse around a still dot, `1s` hard-stepped input caret inside a field, or `0.6s` subtle audio/activity level bars. Never place unmotivated pulsing dots elsewhere or blinking cursors after headlines.
+- **Micro Life Signs:** brief-only inside authentic product UI fragments when the brief asks. Never default to pulsing green "live" status dots, live ring pulses, or blinking cursors after headlines ([anti-ai-tells-contract.md](anti-ai-tells-contract.md)).
 - **Mobile & Reduced Motion:** on small screens (`< 768px`) and under `prefers-reduced-motion`, card loops (except an essential voice call visual if present) hold their crisp completed still state with pause buttons hidden.
 
 ## Tech visual budget
@@ -88,12 +84,12 @@ Once on initial load, the hero settles smoothly and stops:
 
 ## Scroll & Mobile Chrome
 
-- Nothing triggers aggressive motion on scroll: no continuous scroll-scrubbed text/card reveals, no parallax text, and no scroll-jacking libraries. Single-fire reveals (where used) run once via `IntersectionObserver` with instant visible fallback under `prefers-reduced-motion`.
+- Nothing triggers fade-up-on-scroll or aggressive motion on scroll: no section reveals, no continuous scroll-scrubbed text/card reveals, no parallax text, and no scroll-jacking libraries. Single-fire scroll reveals are **off by default** (brief-only if the brief asks; always full-contrast under `prefers-reduced-motion`).
 - The fixed header stays identical at every scroll position. The mobile bottom action bar slides up (`240ms`, instant under `prefers-reduced-motion`) only once the hero's primary CTA scrolls out of view, and steps away whenever another equivalent primary CTA or footer action enters the viewport.
 
 ## Reduced motion, no script, phones
 
-Under `prefers-reduced-motion: reduce`, colors and hover states still respond, menus fade gently, presses shift tone rather than moving, tab/switch controls snap cleanly, underlines appear without travel, heroes stand settled immediately, all loops/effects/diagrams render their completed frame, and pause buttons stay hidden. On mobile (`< 768px`), heavy canvases degrade to static high-DPI posters with zero simulated pointer animations, while preserving the clean hero entrance.
+Under `prefers-reduced-motion: reduce`, colors and hover states still respond, menus fade gently, presses shift tone rather than moving, tab/switch controls snap cleanly, underlines appear without travel, heroes stand still immediately (no float/sweep), all loops/effects/diagrams render their completed frame, and pause buttons stay hidden. On mobile (`< 768px`), heavy canvases degrade to static high-DPI posters with zero simulated pointer animations.
 
 ## Never
 
