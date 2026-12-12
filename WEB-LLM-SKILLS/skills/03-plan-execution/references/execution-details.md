@@ -35,3 +35,8 @@ After all tasks pass `task-done.sh`, package the whole branch diff via `bash scr
 | *"I read my own diff; final reviewer is redundant"* | Same-author blind spots miss regressions; one fresh review is the floor. |
 | *"Fix is obvious, no failing test needed"* | The failing test is the proof the finding existed and is fixed. |
 | *"I'll polish minor nits while in there"* | Unrequested edits add risk and suite churn. Log minors; let the user decide. |
+| *"Isolation requires a feature branch / worktree"* | Stay on the current checkout. Do not create branches or worktrees unless the user asked. |
+| *"Never work directly on main/master"* | `main`/`master` with uncommitted edits is the default when that is already the checkout. |
+| *"Execute means create a branch first"* | "Execute" means implement the plan in the working tree. Branch creation is a separate, explicit ask. |
+| *"Finish means open a PR / merge menu"* | Finish with rulings, verification proof, and suggested commit details. Leave git integration to the human unless they ask. |
+| *"Zero Auto-Commits allows branch switches"* | Zero Auto Git Mutation covers checkout, branch, worktree, commit, push, and PR create -- all require an explicit in-session ask. |

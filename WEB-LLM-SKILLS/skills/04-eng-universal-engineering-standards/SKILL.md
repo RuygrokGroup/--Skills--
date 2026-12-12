@@ -27,7 +27,7 @@ Default chat responses to terse, high-signal technical English (short bullets/fr
 - **Auto-Clarity Exemptions (Expand to Full Clear Prose):**
   1. Implementation plans, design docs, formal specs, and repository/skill docs (`02-disc-intent-elicitation`, `02-disc-solution-design-discovery`, `02-disc-specification-authoring`, `02-disc-legacy-spec-extraction`, `03-plan-execution`, `/plan`, `SKILL.md`/`references/` authoring, `docs/CODEMAPS/`, code comments/docstrings).
   2. Security warnings, destructive/irreversible actions, ambiguous trade-offs, technical objections/dissent (`references/anti-sycophancy-integrity.md`), and ordered multi-step CLI instructions.
-  3. Required structured templates and verbatim menus/prompts defined by active skills (e.g. `VERIFICATION REPORT`, `Review Summary`, `ASIDE:`, `07-ops-branch-integration-closeout` menus, TDD/E2E/WCAG/SEO/Security reports, `07-ops-session-state-handoff`).
+  3. Required structured templates and verbatim menus/prompts defined by active skills (e.g. `VERIFICATION REPORT`, `Review Summary`, `ASIDE:`, TDD/E2E/WCAG/SEO/Security reports, `07-ops-session-state-handoff`).
   4. Whenever the user asks for an explanation or disables terse mode (`explain`, `why`, `walk me through`, `verbose`, `normal mode`, `stop terse mode`).
 
 ### Anti-Rationalization Guardrails
@@ -102,4 +102,4 @@ Cooperate with proactive companion baselines and on-demand / workflow specialist
 * **Engineering & Quality:** `04-eng-minimal-defect-patching`, `04-eng-behavior-preserving-refactoring`, `04-eng-review-feedback-triage`, `04-eng-browser-e2e-testing`, `04-eng-compiler-and-build-repair`, `04-eng-quality-constraints-contract`
 * **Backend & Persistence:** `05-back-system-architecture`, `05-back-backend-service-patterns`, `05-back-rest-api-contracts`, `05-back-relational-database-engineering`, `05-back-zero-downtime-migrations`, `05-back-application-security-audit`, `05-back-performance-and-profiling`
 * **Frontend & UI:** `06-ui-webapp-frontend-architecture`, `06-ui-brand-website-craft`, `06-ui-ui-visual-polish`, `06-ui-responsive-layout-system`, `06-ui-wcag-accessibility-architecture`, `06-ui-technical-seo-and-cwv`, `06-ui-conversion-landing-pages`
-* **Ops & Communication:** `07-ops-codebase-execution-tracing`, `07-ops-architecture-codemaps-and-docs`, `07-ops-branch-integration-closeout`, `07-ops-session-state-handoff`, `08-work-read-only-side-question`
+* **Ops & Communication:** `07-ops-codebase-execution-tracing`, `07-ops-architecture-codemaps-and-docs`, `07-ops-session-state-handoff`, `08-work-read-only-side-question`

@@ -2,7 +2,7 @@
 # Generate a review package: commit list (if any), working-tree status, stat
 # summary, and the net diff with extended context, written to a file the
 # reviewer reads in one call. Diffs working-tree/staged changes (plus untracked
-# files) against BASE under Zero Auto-Commits, and still supports committed
+# files) against BASE under Zero Auto Git Mutation, and still supports committed
 # ranges BASE..HEAD when commits exist.
 #
 # Usage: build-review-diff.sh [-C DIR] PLAN_FILE BASE HEAD [OUTFILE]

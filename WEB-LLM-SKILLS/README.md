@@ -30,7 +30,7 @@ bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-to
 
 ```text
 WEB-LLM-SKILLS/
-|-- README.md       # Master catalog (all 37 skills), usage guides & intake governance
+|-- README.md       # Master catalog (all 36 skills), usage guides & intake governance
 |-- LICENSE         # MIT License (with CC-BY-4.0 notice for 06-ui-ui-visual-polish)
 |-- scripts/        # Centralized pure Bash/POSIX utilities (zero JS)
 |   |-- plan-repo.sh
@@ -43,7 +43,7 @@ WEB-LLM-SKILLS/
 |   |-- floor-guard.sh
 |   |-- find-test-polluter.sh
 |   `-- link-to-project.sh
-`-- skills/         # Single source of truth for all capabilities (37 skills, 1-level duty folders)
+`-- skills/         # Single source of truth for all capabilities (36 skills, 1-level duty folders)
     |-- 02-disc-solution-design-discovery/
     |-- 04-eng-universal-engineering-standards/
     |-- 05-back-system-architecture/
@@ -57,7 +57,7 @@ WEB-LLM-SKILLS/
 ## How to Use Across AI Tools
 
 ### 1. Dynamic Project Linking (Recommended -- Zero Drift)
-Link all 37 skills and utility scripts into any target project under `.agents/` without copying files:
+Link all 36 skills and utility scripts into any target project under `.agents/` without copying files:
 ```bash
 bash WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-project
 ```
@@ -76,7 +76,7 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 
 ---
 
-## Master Skills Directory (37 Canonical Skills)
+## Master Skills Directory (36 Canonical Skills)
 
 ### 01. Governance & Harness Ops (1)
 * **[01-gov-session-pattern-extractor](skills/01-gov-session-pattern-extractor/SKILL.md)** `[User Workflow]` -- Extracting, overlap-auditing, and formatting reusable session patterns & portable instincts.
@@ -122,10 +122,9 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 * **[06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md)** `[On-Demand]` -- Build-time SEO & crawlability (metadata, sitemaps, JSON-LD), Core Web Vitals & JS bundle profiling, analytics preservation, and site audit checklist.
 * **[06-ui-ui-visual-polish](skills/06-ui-ui-visual-polish/SKILL.md)** `[On-Demand]` -- Stripping generic AI tells across 9 ordered craft passes; marketing surfaces defer to the shared Set A/B contract + Part 2-3 defaults (CC-BY-4.0).
 
-### 07. Diagnostics, Git & Ops (4)
+### 07. Diagnostics, Git & Ops (3)
 * **[07-ops-codebase-execution-tracing](skills/07-ops-codebase-execution-tracing/SKILL.md)** `[User Workflow]` -- Execution-path tracing, dependency mapping, and architecture discovery across existing repos.
 * **[07-ops-architecture-codemaps-and-docs](skills/07-ops-architecture-codemaps-and-docs/SKILL.md)** `[User Workflow]` -- Generating token-lean `docs/CODEMAPS/` architecture maps and syncing docs from real source files.
-* **[07-ops-branch-integration-closeout](skills/07-ops-branch-integration-closeout/SKILL.md)** `[User Workflow]` -- Structured merge/PR/cleanup/discard completion workflow once tests pass.
 * **[07-ops-session-state-handoff](skills/07-ops-session-state-handoff/SKILL.md)** `[User Workflow]` -- Saving/resuming evidence-backed Markdown session handoffs and managing git checkpoints.
 
 ### 08. Communication & Productivity Workflows (1)
@@ -143,8 +142,8 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
    Keep base standards general and adaptable across stacks; enforce zero hardcoded credentials, schema validation at trust boundaries, and immutable data flow.
 4. **Token Density & Progressive Disclosure:**
    Keep `SKILL.md` entrypoints focused and clean (<~300 lines / <=1,650 words), offloading deep specifications or large examples into `references/`. Keep formatting crisp and ASCII-safe (`[PASS]`, `[FAIL]`, `[GOOD]`, `[BAD]`).
-5. **Strict Commit Governance (Zero Auto-Commits):**
-   AI assistants may prepare, validate, and summarize changes, but **MUST NEVER run `git commit` automatically**. Present exact verification results and suggested commit details for the human developer to review and commit manually.
+5. **Strict Git Governance (Zero Auto Git Mutation):**
+   AI assistants may prepare, validate, and summarize changes, but **MUST NEVER** create/switch branches, add worktrees, commit, push, or open PRs unless the user explicitly authorized that action in this session. Staying on `main`/`master` with uncommitted edits is a valid default. Present exact verification results and suggested commit details for the human developer to review and commit manually.
 
 ---
 

@@ -10,9 +10,9 @@ metadata:
 Execute an approved implementation plan task-by-task using one unified contract -- whether implemented directly in the current session or delegated to subagents -- backed by disk-persisted task briefs, RED-GREEN TDD verification, an on-disk ledger (`progress.md`), and one fresh-context final review at the end.
 
 **Core Operating Invariants:**
-- **Continuous Execution:** Execute all tasks sequentially without stopping to ask *"Should I continue?"*. Stop only for: (1) irreversible/destructive actions, (2) security-sensitive changes, (3) merges/pushes/publishes outside the worktree, or (4) a broken plan where every path forward is a guess.
+- **Continuous Execution:** Execute all tasks sequentially without stopping to ask *"Should I continue?"*. Stop only for: (1) irreversible/destructive actions, (2) security-sensitive changes, (3) a user-requested merge/push/publish/PR that needs confirmation or failed, or (4) a broken plan where every path forward is a guess. Never *initiate* merges, pushes, publishes, PRs, commits, or branch/checkout changes on your own.
 - **Rulings, Not Stalls:** Resolve ambiguities against the Spec (`spec` wins over `plan`) and record `Ruling: <decision> -- <why> -- <cost if wrong>` in `<workspace>/progress.md`.
-- **Zero Auto-Commits:** Leave verified changes in the working tree for human commit (`BASE` is the baseline SHA for diffs, never `HEAD~1`).
+- **Zero Auto Git Mutation:** Leave verified changes in the working tree for the human. Do not run `git checkout` / `git switch` / `git branch` / `git worktree add` / `git commit` / `git push` / `gh pr create` (or equivalents) unless the user explicitly requested that action in this session. Working on `main`/`master` with uncommitted edits is the default when that is already the checkout. (`BASE` is the baseline SHA for diffs, never `HEAD~1`.)
 - **Context Hygiene:** Redirect long test logs to workspace files, read task briefs rather than re-reading the whole plan, and keep narration to one line between tool calls.
 - **Delegation & Concurrency Guardrails:**
   - Never run parallel file-writing subagents on the same working tree unless each has an isolated workspace; coordinate and serialize `progress.md` updates in the parent session.
@@ -26,7 +26,7 @@ Execute an approved implementation plan task-by-task using one unified contract 
 
 *(Run script paths as `scripts/<name>.sh` inside this repo or `.agents/scripts/<name>.sh` in linked projects.)*
 
-1. Verify an isolated worktree (never work directly on `main`/`master` without consent).
+1. Stay on the current branch/checkout. Working on `main`/`master` is allowed and preferred when that is already the checkout. Do not create feature branches, switch branches, or add worktrees for isolation unless the user explicitly asked in this session. Record the current branch in `progress.md` as factual status only (never invent or switch to one).
 2. Run `bash scripts/plan-workspace.sh PLAN_FILE` (or `.agents/scripts/plan-workspace.sh`) from the active working tree to resolve `<workspace>` (`<repo-root>/.agent-plans/<slug>/`).
 3. Initialize `# Plan ledger -- plan: <plan file path>` in `<workspace>/progress.md` (or resume safely per [references/execution-details.md](references/execution-details.md)).
 4. Load `04-eng-test-driven-development` before Task 1, read the Plan + Spec, create todos per task, and run the pre-flight interface scan (`Pre-flight: no shared interfaces` or per-seam rulings).
@@ -64,4 +64,4 @@ bash scripts/task-done.sh PLAN_FILE N BASE -- <test command>
    ```
 2. Dispatch one fresh reviewer using [references/code-reviewer.md](references/code-reviewer.md) (relying on the harness's native `Auto` or cost-appropriate tier, or perform a separate self-review pass if no subagent tool exists, noting it in the ledger and summary).
 3. Triage findings and execute ONE TDD-verified fix wave for Critical/Important issues per [references/execution-details.md](references/execution-details.md).
-4. Present **"Rulings I made"**, **"Deferred minors"**, exact verification proof, and suggested commit details for manual human commit, delete this plan's `<workspace>`, and finish via `07-ops-branch-integration-closeout`.
+4. Present **"Rulings I made"**, **"Deferred minors"**, exact verification proof, and suggested commit details for the human to commit manually; delete this plan's `<workspace>`; stop. Do not open a merge/PR menu, create/switch branches, commit, push, or create a PR unless the user explicitly asks in this session.

@@ -46,7 +46,9 @@ At the **start of a new session** before editing repository files:
 ```
 Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 
-When preparing PRs: analyze the entire branch commit history (`git diff <base>...HEAD`), summarize intent and trade-offs, and document exact verification evidence. **Never run `git commit` or `git push` automatically unless explicitly authorized.**
+When preparing PRs (only after the user explicitly asks): analyze the entire branch commit history (`git diff <base>...HEAD`), summarize intent and trade-offs, and document exact verification evidence.
+
+**Zero Auto Git Mutation:** Never create/switch branches, add worktrees, commit, push, or open PRs unless the user explicitly authorized that action in this session. Staying on `main`/`master` with uncommitted working-tree edits is a valid default when that is already the checkout. Present suggested commit details for the human; do not run `git checkout` / `git switch` / `git branch` / `git worktree add` / `git commit` / `git push` / `gh pr create` on your own.
 
 ---
 
