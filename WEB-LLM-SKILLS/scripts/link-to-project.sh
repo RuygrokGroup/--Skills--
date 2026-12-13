@@ -114,9 +114,14 @@ else
   echo "link-to-project: linked $scripts_link -> $scripts_src"
 fi
 
+# Prefer $PATH; fall back to the workspace-bundled binary under --resources--/core-tools/obscura.
+bundled_obscura="$(cd "$repo_root/.." && pwd)/--resources--/core-tools/obscura/obscura"
 if obscura_path=$(command -v obscura 2>/dev/null); then
   echo "link-to-project: obscura detected at $obscura_path (Tier-1 headless browser ready)."
+elif [[ -x "$bundled_obscura" ]]; then
+  echo "link-to-project: obscura detected at $bundled_obscura (bundled core-tools fallback; Tier-1 ready)."
+  echo "link-to-project: tip: keep that directory on \$PATH (e.g. ~/.zshrc) so shells and agents resolve 'obscura' without an absolute path."
 else
-  echo "link-to-project: note: optional Tier-1 browser 'obscura' not found on \$PATH (skills fall back to Playwright/curl)."
+  echo "link-to-project: note: optional Tier-1 browser 'obscura' not found on \$PATH or in --resources--/core-tools/obscura (skills fall back to Playwright/curl)."
   echo "link-to-project: install via prebuilt release (https://github.com/h4ckf0r0day/obscura/releases) or: cargo install --git https://github.com/h4ckf0r0day/obscura.git -p obscura-cli --bins"
 fi

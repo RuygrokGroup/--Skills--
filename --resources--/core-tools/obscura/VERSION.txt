@@ -1,0 +1,5 @@
+obscura 0.2.9
+platform: aarch64-macos (Apple Silicon)
+source: https://github.com/h4ckf0r0day/obscura/releases/tag/v0.2.9
+asset: obscura-aarch64-macos.tar.gz
+binaries: obscura, obscura-worker (keep in the same directory)

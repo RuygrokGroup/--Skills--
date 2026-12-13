@@ -13,11 +13,16 @@ This directory houses the unified, specialized LLM skill collections for **Ruygr
 ```text
 --Skills--/
 ├── README.md                      <-- Root directory architecture and workspace routing
-├── --resources--/                 <-- Workspace QA tests, git hook utilities, and audit notes
-│   ├── tests/                     <-- Universal QA & verification suite (run-all, verify-skills, test-scripts)
-│   ├── check-git-freshness.sh     <-- Hook utility to warn if local branch is behind upstream
-│   ├── Agent-Harness-Audit/       <-- Harness & model-routing audit skill
-│   └── Skill-Audit.rtf            <-- Reference audit prompt
+├── --resources--/                 <-- Workspace QA, hooks, audits, and shared tools
+│   ├── audits/                    <-- Audit prompts & harness audit skill
+│   │   ├── Agent-Harness-Audit/   <-- Harness & model-routing audit skill
+│   │   └── Skill-Audit.rtf        <-- Reference audit prompt
+│   ├── hooks/                     <-- Session / prompt hook utilities
+│   │   └── check-git-freshness.sh <-- Warn if local branch is behind upstream
+│   ├── tests/                     <-- Universal QA suite (run-all, verify-skills, test-scripts)
+│   ├── core-tools/                <-- Bundled Tier-1 tools (e.g. Obscura)
+│   │   └── obscura/               <-- Prebuilt Obscura CLI + worker (macOS arm64)
+│   └── additional-tools/          <-- Reserved for optional / extra tools
 ├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [37 skills]
 ├── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
 └── TOOLING-LLM-SKILLS/            <-- Document, Office & Tooling Integrations (docx, pptx, xlsx, pdf, claude-api, mcp-builder, skill-creator, figma-mcp-design-system, jira-issue-workflow)
@@ -26,6 +31,11 @@ This directory houses the unified, specialized LLM skill collections for **Ruygr
 Run the workspace verification suite from the repository root (prefix `--resources--` with `./` so shells do not interpret `--` as a CLI option):
 ```bash
 bash ./--resources--/tests/run-all.sh
+```
+
+Optional — put the bundled Obscura binary on `$PATH` so WEB-LLM-SKILLS Tier-1 browser skills pick it up automatically:
+```bash
+export PATH="/Users/alexanderruygrok/Developer/--Skills--/--resources--/core-tools/obscura:$PATH"
 ```
 
 ---

@@ -1,14 +1,16 @@
 # Obscura Browser Reference Patterns
 
-Companion reference for `04-eng-browser-e2e-testing`. Provides Tier-1 headless CLI and CDP patterns using `obscura` (`h4ckf0r0day/obscura`) when installed on `$PATH`, with automatic fallback to Playwright / Chromium when absent.
+Companion reference for `04-eng-browser-e2e-testing`. Provides Tier-1 headless CLI and CDP patterns using `obscura` (`h4ckf0r0day/obscura`) when available on `$PATH` or via the workspace bundle at `--resources--/core-tools/obscura/`, with automatic fallback to Playwright / Chromium when absent.
 
 ---
 
 ## 1. Availability Check & CLI Basics
 
-Check availability before invoking:
+Check availability before invoking (`$PATH` first, then the Skills workspace bundle):
 ```bash
-command -v obscura >/dev/null 2>&1
+command -v obscura >/dev/null 2>&1 \
+  || [[ -x "/Users/alexanderruygrok/Developer/--Skills--/--resources--/core-tools/obscura/obscura" ]]
+# If only the bundle exists, either export that directory on $PATH or invoke the absolute binary.
 ```
 
 Common `obscura fetch` flags:

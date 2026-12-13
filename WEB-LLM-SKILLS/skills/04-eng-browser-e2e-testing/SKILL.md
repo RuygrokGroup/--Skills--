@@ -14,7 +14,7 @@ Create, run, and maintain resilient browser E2E suites covering critical user jo
 ## 1. Execution Workflow & Runner Detection
 
 ### Browser Engine Selection (Two-Tier)
-- **Tier 1 -- Obscura CLI (`$PATH`, default when installed):** Use `obscura fetch`, `obscura serve --port 9222 --allow-private-network` (via `@playwright/test` / `playwright` `connectOverCDP`), or optional `obscura mcp` (`browser_snapshot`, `browser_markdown`; render-enabled builds also expose `browser_screenshot`/`browser_pdf`, while CDP exposes `LP.getMarkdown`) for fast DOM journeys, auth cookie flows, SSR checks, and lightweight functional testing.
+- **Tier 1 -- Obscura CLI (`$PATH` or `--resources--/core-tools/obscura`, default when available):** Use `obscura fetch`, `obscura serve --port 9222 --allow-private-network` (via `@playwright/test` / `playwright` `connectOverCDP`), or optional `obscura mcp` (`browser_snapshot`, `browser_markdown`; render-enabled builds also expose `browser_screenshot`/`browser_pdf`, while CDP exposes `LP.getMarkdown`) for fast DOM journeys, auth cookie flows, SSR checks, and lightweight functional testing.
 - **Tier 2 -- Real Chromium / Playwright (escalate when required):** Use full Chromium for cross-browser parity (WebKit/Firefox), visual/CSS layout polish, WebGL/Canvas, Service Workers, Lighthouse/CWV timings, `axe-core` WCAG conformance, Playwright `trace`/`video` artifacts, and full `storageState()` `localStorage` fidelity.
 *(See [references/obscura-patterns.md](references/obscura-patterns.md) for CLI/CDP commands, fixture wiring, `--storage-dir`/`addCookies()`, `--allow-private-network` boundaries, and V8 `--eval` rules.)*
 
@@ -24,9 +24,9 @@ Create, run, and maintain resilient browser E2E suites covering critical user jo
    - Wait on explicit network/state events (`waitForResponse`, auto-wait locators) -- **never** `waitForTimeout()`.
    - Reuse sealed test cookies/storage state across authenticated specs instead of logging in via UI before every test (on Obscura Tier-1, prefer `--storage-dir` or `context.addCookies()` over `storageState()` `localStorage`).
    - Add explicit environment guards refusing destructive mutation/billing tests against `production`.
-3. **Detect Package Manager & Run:** Check `command -v obscura` first or infer `pnpm`, `bun`, `yarn`, or `npm` from lockfiles:
+3. **Detect Package Manager & Run:** Check `command -v obscura` (or the workspace bundle under `--resources--/core-tools/obscura`) first, or infer `pnpm`, `bun`, `yarn`, or `npm` from lockfiles:
    ```bash
-   # Tier 1: Obscura CLI fast check (when installed on $PATH)
+   # Tier 1: Obscura CLI fast check ($PATH or bundled core-tools binary)
    command -v obscura >/dev/null 2>&1 && obscura fetch http://localhost:3000 --allow-private-network --dump markdown
 
    # Tier 2: Playwright standard run (full trace/video support)

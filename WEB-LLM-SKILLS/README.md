@@ -72,7 +72,7 @@ This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.age
 * Both tools natively scan `.agents/skills/` and `skills/` one level deep and auto-activate matching skills from their `name` and `description`.
 
 ### 4. Optional Tier-1 Headless Browser (`obscura` CLI)
-* `WEB-LLM-SKILLS` remains 100% zero-dependency, but [02-disc-official-docs-grounding](skills/02-disc-official-docs-grounding/SKILL.md), [04-eng-browser-e2e-testing](skills/04-eng-browser-e2e-testing/SKILL.md), and [06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md) prefer `obscura` on `$PATH` (installed via any method you prefer, e.g. GitHub Releases or `cargo install`) for fast docs/DOM/SSR checks before escalating to Chromium/Playwright (`obscura mcp` is optional).
+* `WEB-LLM-SKILLS` remains 100% zero-dependency, but [02-disc-official-docs-grounding](skills/02-disc-official-docs-grounding/SKILL.md), [04-eng-browser-e2e-testing](skills/04-eng-browser-e2e-testing/SKILL.md), and [06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md) prefer `obscura` when available on `$PATH` **or** via the workspace bundle at `--resources--/core-tools/obscura/` (else install from GitHub Releases / `cargo install`) for fast docs/DOM/SSR checks before escalating to Chromium/Playwright (`obscura mcp` is optional). `scripts/link-to-project.sh` detects both locations.
 
 ---
 
