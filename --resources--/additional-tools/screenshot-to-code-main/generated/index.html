@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fitonist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0a0a0a",
+            panel: "#141414",
+            panel2: "#1a1a1a",
+            line: "#2a2a2a",
+            mute: "#8a8a8a",
+            soft: "#cfcfcf",
+            violet: "#7c5cff",
+            violet2: "#9b7dff",
+            gold: "#f5c84b",
+            teal: "#2ec4b6",
+            mint: "#6ee7b7",
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            card: "0 0 0 1px rgba(255,255,255,0.04), 0 18px 40px rgba(0,0,0,0.45)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background: #050505;
+    }
+    .pill {
+      background: #1c1c1c;
+      border: 1px solid #2a2a2a;
+    }
+    .pill-active {
+      background: #ffffff;
+      color: #111;
+    }
+    .chip {
+      background: #1b1b1b;
+      border: 1px solid #2c2c2c;
+    }
+    .chip-active {
+      background: #2a2a2a;
+      border-color: #3a3a3a;
+      color: #fff;
+    }
+    .grid-cal {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .cal-day {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #7a7a7a;
+    }
+    .cal-day.in {
+      color: #ececec;
+    }
+    .cal-day.sel {
+      background: #7c5cff;
+      color: #fff;
+      font-weight: 600;
+    }
+    .tooltip {
+      background: #111;
+      border: 1px solid #333;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .map-dot {
+      fill: #2a2a2a;
+    }
+    .map-hot {
+      fill: #7c5cff;
+    }
+  </style>
+</head>
+<body class="font-sans text-white antialiased min-h-screen">
+  <div class="max-w-[1440px] mx-auto px-6 py-5">
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="text-[28px] font-semibold tracking-tight">fitonist</div>
+
+      <nav class="hidden md:flex items-center gap-1 pill rounded-full p-1">
+        <a href="#" class="pill-active px-5 py-2 rounded-full text-sm font-medium">Overview</a>
+        <a href="#" class="px-5 py-2 rounded-full text-sm text-mute hover:text-white transition">Analytics</a>
+        <a href="#" class="px-5 py-2 rounded-full text-sm text-mute hover:text-white transition">Finance</a>
+        <a href="#" class="px-5 py-2 rounded-full text-sm text-mute hover:text-white transition">Workouts</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button class="w-10 h-10 rounded-full chip flex items-center justify-center text-mute hover:text-white" aria-label="Search">
+          <i class="fas fa-search text-sm"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <img
+            src="https://placehold.co/40x40/3a2a4a/ffffff?text=OB"
+            alt="Olivia Brooks"
+            class="w-10 h-10 rounded-full object-cover"
+          />
+          <div class="hidden sm:block leading-tight">
+            <div class="text-sm font-medium">Olivia Brooks</div>
+            <div class="text-xs text-mute">admin@fiton.net</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top row -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 mb-4">
+      <!-- Revenue -->
+      <section class="xl:col-span-5 bg-panel rounded-[28px] shadow-card p-6 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-4 mb-2">
+          <div class="flex gap-10">
+            <div>
+              <div class="text-[42px] font-semibold leading-none tracking-tight">79,675</div>
+              <div class="mt-2 text-sm text-mute flex items-center gap-2">
+                This month
+                <span class="text-teal text-xs font-medium">+2.4%</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-[42px] font-semibold leading-none tracking-tight">312</div>
+              <div class="mt-2 text-sm text-mute flex items-center gap-2">
+                Daily subscriptions
+                <span class="text-teal text-xs font-medium">+4.7%</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 chip rounded-full p-1 text-xs text-mute">
+            <button class="px-3 py-1.5 rounded-full hover:text-white">Today</button>
+            <button class="px-3 py-1.5 rounded-full hover:text-white">Week</button>
+            <button class="chip-active px-3 py-1.5 rounded-full">Month</button>
+            <button class="px-3 py-1.5 rounded-full hover:text-white">Range</button>
+          </div>
+        </div>
+
+        <div class="relative mt-4 h-[220px]">
+          <!-- Chart tooltip -->
+          <div class="tooltip absolute left-[58%] top-6 -translate-x-1/2 rounded-xl px-3 py-2 z-10 text-xs">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-violet"></span>
+              <span class="font-medium">$2,894</span>
+            </div>
+            <div class="flex items-center gap-2 text-mute">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              <span>287</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 560 220" class="w-full h-full" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#7c5cff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- grid -->
+            <g stroke="#222" stroke-width="1">
+              <line x1="0" y1="40" x2="560" y2="40" />
+              <line x1="0" y1="90" x2="560" y2="90" />
+              <line x1="0" y1="140" x2="560" y2="140" />
+              <line x1="0" y1="180" x2="560" y2="180" />
+            </g>
+            <!-- area under purple -->
+            <path
+              d="M0,150 C40,130 70,120 100,110 C140,95 170,100 200,85 C240,65 270,55 310,70 C350,85 380,110 420,95 C460,80 500,55 560,45 L560,200 L0,200 Z"
+              fill="url(#gViolet)"
+            />
+            <!-- purple line -->
+            <path
+              d="M0,150 C40,130 70,120 100,110 C140,95 170,100 200,85 C240,65 270,55 310,70 C350,85 380,110 420,95 C460,80 500,55 560,45"
+              fill="none"
+              stroke="#7c5cff"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <!-- yellow line -->
+            <path
+              d="M0,170 C50,160 90,155 130,145 C180,130 220,125 270,135 C320,145 360,155 410,140 C460,125 510,115 560,105"
+              fill="none"
+              stroke="#f5c84b"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <!-- active point -->
+            <line x1="330" y1="20" x2="330" y2="190" stroke="#444" stroke-dasharray="4 4" />
+            <circle cx="330" cy="78" r="6" fill="#7c5cff" />
+            <circle cx="330" cy="78" r="11" fill="none" stroke="#7c5cff" stroke-opacity="0.35" stroke-width="3" />
+          </svg>
+
+          <div class="absolute bottom-0 left-0 right-0 flex justify-between text-[11px] text-mute px-1">
+            <span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>31</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar -->
+      <section class="xl:col-span-3 bg-panel rounded-[28px] shadow-card p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-base font-medium">July 2024</div>
+          <div class="flex gap-2 text-mute">
+            <button class="w-8 h-8 rounded-full chip flex items-center justify-center hover:text-white" aria-label="Prev">
+              <i class="fas fa-chevron-left text-xs"></i>
+            </button>
+            <button class="w-8 h-8 rounded-full chip flex items-center justify-center hover:text-white" aria-label="Next">
+              <i class="fas fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-cal text-[11px] text-mute mb-2">
+          <div class="text-center">Mo</div>
+          <div class="text-center">Tu</div>
+          <div class="text-center">We</div>
+          <div class="text-center">Th</div>
+          <div class="text-center">Fr</div>
+          <div class="text-center">Sa</div>
+          <div class="text-center">Su</div>
+        </div>
+
+        <div class="grid-cal mb-auto" id="calendar"></div>
+
+        <div class="mt-5 pt-4 border-t border-line">
+          <div class="text-mute text-sm mb-1">Total</div>
+          <div class="text-[40px] font-semibold tracking-tight leading-none">$18,434</div>
+        </div>
+      </section>
+
+      <!-- Installs -->
+      <section class="xl:col-span-4 bg-panel rounded-[28px] shadow-card p-6">
+        <div class="flex items-start justify-between mb-1">
+          <div>
+            <div class="text-[42px] font-semibold leading-none tracking-tight">4,365</div>
+            <div class="mt-2 text-sm text-mute">This week</div>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center gap-2 justify-end">
+              <i class="fab fa-apple text-soft"></i>
+              <span class="font-medium">2,876</span>
+            </div>
+            <div class="flex items-center gap-2 justify-end text-mute">
+              <i class="fab fa-google-play"></i>
+              <span class="font-medium text-soft">1,489</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 h-[210px] flex items-end justify-between gap-3 px-1">
+          <!-- Bars Mon-Sun; Friday highlighted -->
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="w-full h-28 rounded-xl border border-dashed border-[#333] bg-[#121212]"></div>
+            <span class="text-xs text-mute">Mon</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="w-full h-36 rounded-xl border border-dashed border-[#333] bg-[#121212]"></div>
+            <span class="text-xs text-mute">Tue</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="w-full h-24 rounded-xl border border-dashed border-[#333] bg-[#121212]"></div>
+            <span class="text-xs text-mute">Wed</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="w-full h-32 rounded-xl border border-dashed border-[#333] bg-[#121212]"></div>
+            <span class="text-xs text-mute">Thu</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2 relative">
+            <div class="absolute -top-7 left-1/2 -translate-x-1/2 text-[11px] whitespace-nowrap">
+              <span class="text-violet font-semibold">562</span>
+              <span class="text-gold ml-1 font-semibold">286</span>
+            </div>
+            <div class="w-full h-44 rounded-xl overflow-hidden flex flex-col">
+              <div class="bg-violet flex-[562]"></div>
+              <div class="bg-gold flex-[286]"></div>
+            </div>
+            <span class="text-xs text-white font-medium">Fri</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="w-full h-20 rounded-xl border border-dashed border-[#333] bg-[#121212]"></div>
+            <span class="text-xs text-mute">Sat</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="w-full h-16 rounded-xl border border-dashed border-[#333] bg-[#121212]"></div>
+            <span class="text-xs text-mute">Sun</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <!-- Popular workouts -->
+      <section class="xl:col-span-4 bg-panel rounded-[28px] shadow-card p-6">
+        <h2 class="text-lg font-medium mb-5">Popular workouts</h2>
+        <ul class="space-y-4">
+          <li class="flex items-center gap-4">
+            <img
+              src="https://placehold.co/56x56/2a2a2a/aaa?text=GM"
+              alt=""
+              class="w-14 h-14 rounded-2xl object-cover"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="font-medium truncate">Good morning</div>
+              <div class="text-sm text-mute">Shoulders · 20 reps</div>
+            </div>
+            <div class="text-mute font-medium">39k</div>
+          </li>
+          <li class="flex items-center gap-4">
+            <img
+              src="https://placehold.co/56x56/333/aaa?text=SB"
+              alt=""
+              class="w-14 h-14 rounded-2xl object-cover"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="font-medium truncate">Seated Back Extension</div>
+              <div class="text-sm text-mute">Lower Back · 15 reps</div>
+            </div>
+            <div class="text-mute font-medium">31k</div>
+          </li>
+          <li class="flex items-center gap-4">
+            <img
+              src="https://placehold.co/56x56/3a3a3a/aaa?text=PU"
+              alt=""
+              class="w-14 h-14 rounded-2xl object-cover"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="font-medium truncate">Pull Ups</div>
+              <div class="text-sm text-mute">Back · 12 reps</div>
+            </div>
+            <div class="text-mute font-medium">27k</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Age range -->
+      <section class="xl:col-span-3 bg-panel rounded-[28px] shadow-card p-6">
+        <h2 class="text-lg font-medium mb-4">Age range</h2>
+        <div class="relative h-[240px]">
+          <!-- Bubble layout -->
+          <div class="absolute left-2 top-4 w-40 h-40 rounded-full bg-violet flex flex-col items-center justify-center text-center shadow-lg">
+            <div class="text-3xl font-semibold">46%</div>
+            <div class="text-xs text-white/80 mt-1 px-4">18–30 years</div>
+          </div>
+          <div class="absolute right-0 top-10 w-28 h-28 rounded-full bg-gold text-ink flex flex-col items-center justify-center text-center">
+            <div class="text-xl font-semibold">32%</div>
+            <div class="text-[10px] mt-1 px-2">30–45 years</div>
+          </div>
+          <div class="absolute left-16 bottom-2 w-24 h-24 rounded-full bg-teal text-ink flex flex-col items-center justify-center text-center">
+            <div class="text-lg font-semibold">18%</div>
+            <div class="text-[10px] mt-0.5 px-2">45–60 years</div>
+          </div>
+          <div class="absolute right-10 bottom-8 w-12 h-12 rounded-full bg-mint text-ink flex items-center justify-center text-sm font-semibold">
+            4%
+          </div>
+        </div>
+      </section>
+
+      <!-- Impressions -->
+      <section class="xl:col-span-5 bg-panel rounded-[28px] shadow-card p-6">
+        <div class="flex flex-col sm:flex-row gap-6 h-full">
+          <div class="flex-1">
+            <div class="relative h-[200px] rounded-2xl overflow-hidden bg-[#101010] border border-line">
+              <!-- Stylized dotted world map via SVG -->
+              <svg viewBox="0 0 400 200" class="w-full h-full opacity-90" aria-hidden="true">
+                <defs>
+                  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                    <circle cx="1.5" cy="1.5" r="1.2" class="map-dot" />
+                  </pattern>
+                </defs>
+                <!-- continents as soft shapes filled with dots -->
+                <path d="M40,70 C70,40 120,35 160,55 C180,65 190,90 170,110 C150,130 110,140 80,125 C50,110 30,90 40,70 Z" fill="url(#dots)" />
+                <path d="M180,50 C220,30 280,35 310,55 C340,75 350,110 320,130 C290,150 240,155 210,135 C180,115 160,80 180,50 Z" fill="url(#dots)" />
+                <path d="M95,135 C120,125 145,140 150,165 C155,185 130,195 105,185 C85,175 80,150 95,135 Z" fill="url(#dots)" />
+                <path d="M300,140 C330,130 360,145 365,165 C370,185 345,195 320,185 C300,175 285,155 300,140 Z" fill="url(#dots)" />
+                <!-- hot regions -->
+                <circle cx="95" cy="85" r="10" class="map-hot" opacity="0.9" />
+                <circle cx="250" cy="70" r="8" class="map-hot" opacity="0.75" />
+                <circle cx="320" cy="150" r="9" class="map-hot" opacity="0.85" />
+                <circle cx="210" cy="100" r="7" class="map-hot" opacity="0.7" />
+              </svg>
+            </div>
+            <div class="mt-4">
+              <div class="text-3xl font-semibold tracking-tight">231,841</div>
+              <div class="text-sm text-mute mt-1">Impressions worldwide</div>
+            </div>
+          </div>
+
+          <div class="sm:w-44 space-y-4 pt-1">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-mute">USA</span>
+              <span class="font-medium">43,987</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-mute">Australia</span>
+              <span class="font-medium">32,648</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-mute">Germany</span>
+              <span class="font-medium">26,563</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-mute">Spain</span>
+              <span class="font-medium">21,514</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function buildCalendar() {
+      const root = document.getElementById("calendar");
+      // July 2024 starts on Monday
+      const daysInMonth = 31;
+      const selected = new Set([13, 14, 15, 16, 17, 18, 19]);
+      for (let d = 1; d <= daysInMonth; d++) {
+        const el = document.createElement("div");
+        el.className = "cal-day in" + (selected.has(d) ? " sel" : "");
+        el.textContent = String(d);
+        root.appendChild(el);
+      }
+    })();
+  </script>
+</body>
+</html>

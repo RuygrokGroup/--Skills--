@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airbus A300-600ST Beluga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: "#0f1018",
+            rail: "#13141d",
+            line: "#2a2c3a",
+            mute: "#8a8eA3",
+            mist: "#d0d2de",
+            accent: "#6b5cff",
+            accent2: "#8f82ff",
+            neon: "#36e58a",
+            danger: "#ff5d6c",
+            ice: "#c4c2f2",
+          },
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0f1018;
+      color: #fff;
+      font-family: Inter, system-ui, sans-serif;
+      min-height: 100vh;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      min-height: 100vh;
+    }
+    .rail {
+      border-right: 1px solid rgba(42,44,58,.8);
+      background: #13141d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0;
+      gap: 6px;
+    }
+    .rail button {
+      width: 42px; height: 42px; border: 0; border-radius: 999px;
+      background: transparent; color: #6c7085; cursor: pointer;
+    }
+    .rail button:hover, .rail button.on { background: #1e2030; color: #fff; }
+    .main {
+      padding: 18px 28px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid #2a2c3a; background: transparent; color: #8a8ea3;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .pct {
+      font-size: 86px; font-weight: 600; line-height: .9;
+      color: #c4c2f2; letter-spacing: -0.03em;
+    }
+    .pill-green {
+      display: inline-flex; align-items: center;
+      padding: 2px 10px; border-radius: 999px;
+      background: rgba(54,229,138,.14); color: #36e58a;
+      font-size: 12px; font-weight: 600;
+    }
+    .clients { display: flex; flex-direction: column; gap: 18px; }
+    .client {
+      display: grid;
+      grid-template-columns: 40px 1fr auto 14px;
+      gap: 12px; align-items: center;
+    }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: #1c1e2b; display: grid; place-items: center;
+      font-size: 11px; font-weight: 700; color: #cfd1de;
+    }
+    .flights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .flight-id { font-size: 14px; font-weight: 600; margin-bottom: 14px; letter-spacing: .02em; }
+    .track {
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 10px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: #36e58a; }
+    .bar {
+      height: 3px; background: #36e58a;
+      box-shadow: 0 0 12px rgba(54,229,138,.35);
+    }
+    .plane-end {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: #fff; color: #0f1018;
+      display: grid; place-items: center;
+      margin-left: -2px;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.08);
+      z-index: 1;
+    }
+    .plane-end.active {
+      background: #6b5cff; color: #fff;
+      box-shadow: 0 0 0 7px rgba(107,92,255,.22), 0 0 26px rgba(107,92,255,.75);
+    }
+    .metric { font-size: 20px; font-weight: 600; margin-left: 12px; font-variant-numeric: tabular-nums; }
+    .locs {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: #8a8ea3;
+    }
+    .locs i { font-size: 10px; margin: 0 4px; }
+    .map-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 340px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(42,44,58,.7);
+      background: #12131c;
+    }
+    #hexMap { width: 100%; height: 100%; display: block; }
+    .map-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      pointer-events: none;
+    }
+    .map-label.green {
+      color: #36e58a;
+      background: rgba(54,229,138,.12);
+      border: 1px solid rgba(54,229,138,.5);
+    }
+    .map-label.white {
+      color: #e8e9f2;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .plane-marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+    .plane-marker .tag {
+      font-size: 11px; font-weight: 600; color: #9b90ff; margin-bottom: 6px;
+    }
+    .plane-marker .orb {
+      width: 42px; height: 42px; border-radius: 999px;
+      background: #6b5cff; display: grid; place-items: center;
+      box-shadow: 0 0 0 8px rgba(107,92,255,.2), 0 0 28px rgba(107,92,255,.7);
+      margin: 0 auto;
+    }
+    .footer {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .tick {
+      height: 3px;
+      border-radius: 999px;
+      background:
+        linear-gradient(#36e58a, #36e58a) left / 68% 100% no-repeat,
+        repeating-linear-gradient(90deg, #3a3d4f 0 2px, transparent 2px 16px);
+      position: relative;
+    }
+    .tick::after {
+      content: "";
+      position: absolute; left: 68%; top: 50%;
+      width: 14px; height: 14px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px; background: #fff;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.12);
+    }
+    .btn {
+      border: 0; border-radius: 999px; padding: 10px 18px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .btn-primary { background: #6b5cff; color: #fff; }
+    .btn-primary:hover { background: #7f72ff; }
+    .btn-ghost {
+      background: transparent; color: #cfd1de;
+      border: 1px solid #2a2c3a;
+    }
+    @media (max-width: 1100px) {
+      .kpis, .flights, .footer { grid-template-columns: 1fr; }
+      .map-wrap { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <button aria-label="Star"><i class="far fa-star"></i></button>
+      <button class="on" aria-label="Dashboard"><i class="fas fa-th-large"></i></button>
+      <button aria-label="Analytics"><i class="fas fa-chart-pie"></i></button>
+      <button aria-label="Schedule"><i class="far fa-clock"></i></button>
+      <button aria-label="Docs"><i class="far fa-file-alt"></i></button>
+      <div style="flex:1"></div>
+      <button aria-label="Alerts" style="position:relative">
+        <i class="far fa-bell"></i>
+        <span style="position:absolute;top:-2px;right:-2px;background:#36e58a;color:#0f1018;font-size:10px;font-weight:700;border-radius:999px;padding:3px 5px">+4</span>
+      </button>
+      <button aria-label="Chat"><i class="far fa-comment"></i></button>
+      <img src="https://placehold.co/40x40/5a457a/ffffff?text=A" alt="" width="40" height="40" style="border-radius:999px;margin-top:8px" />
+    </aside>
+
+    <div class="main">
+      <header style="display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="icon-btn" aria-label="Back"><i class="fas fa-arrow-left" style="font-size:12px"></i></button>
+          <h1 style="margin:0;font-size:20px;font-weight:600">Airbus A300-600ST Beluga</h1>
+        </div>
+        <button class="icon-btn" aria-label="Settings"><i class="fas fa-cog"></i></button>
+      </header>
+
+      <section class="kpis">
+        <div>
+          <div class="pct">82%</div>
+          <p style="margin:16px 0 0;color:#8a8ea3;font-size:15px;line-height:1.5;max-width:280px">
+            Efficiency is above average based on
+            <span class="pill-green">56 parameters</span>
+          </p>
+        </div>
+
+        <div style="display:flex;justify-content:center">
+          <div style="position:relative;width:250px;height:150px">
+            <svg viewBox="0 0 250 150" width="250" height="150">
+              <path d="M30 128 A95 95 0 0 1 220 128" fill="none" stroke="#2a2c3a" stroke-width="14" stroke-linecap="round"/>
+              <path d="M30 128 A95 95 0 0 1 195 52" fill="none" stroke="#6b5cff" stroke-width="14" stroke-linecap="round" style="filter:drop-shadow(0 0 8px rgba(107,92,255,.55))"/>
+            </svg>
+            <div style="position:absolute;left:50%;top:62px;transform:translateX(-50%);text-align:center;width:180px">
+              <div style="font-size:28px;font-weight:600;line-height:1">28,429 <span style="font-size:15px;color:#8a8ea3;font-weight:500">kg</span></div>
+              <div style="font-size:13px;color:#8a8ea3;margin-top:4px">from 45,000 kg</div>
+            </div>
+            <div style="position:absolute;right:8px;top:28px;background:#fff;color:#0f1018;font-size:10px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:999px">IN TRANSFER</div>
+          </div>
+        </div>
+
+        <div class="clients">
+          <div class="client">
+            <div class="logo">AMD</div>
+            <div style="font-size:14px;font-weight:500">AMD</div>
+            <div style="font-size:13px;color:#d0d2de"><span style="color:#8a8ea3">61%</span> <span style="color:#2a2c3a;margin:0 4px">|</span> 7,512 kg</div>
+            <i class="fas fa-arrow-down" style="color:#ff5d6c;font-size:11px"></i>
+          </div>
+          <div class="client">
+            <div class="logo">HP</div>
+            <div style="font-size:14px;font-weight:500">Hewlett-Packard</div>
+            <div style="font-size:13px;color:#d0d2de"><span style="color:#8a8ea3">19%</span> <span style="color:#2a2c3a;margin:0 4px">|</span> 12,987 kg</div>
+            <i class="fas fa-arrow-up" style="color:#36e58a;font-size:11px"></i>
+          </div>
+          <div class="client">
+            <div class="logo"><i class="fab fa-apple"></i></div>
+            <div style="font-size:14px;font-weight:500">Apple</div>
+            <div style="font-size:13px;color:#d0d2de"><span style="color:#8a8ea3">12%</span> <span style="color:#2a2c3a;margin:0 4px">|</span> 8,902 kg</div>
+            <i class="fas fa-arrow-up" style="color:#36e58a;font-size:11px"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="flights">
+        <article>
+          <div class="flight-id">80-9123</div>
+          <div style="display:flex;align-items:center;margin-bottom:10px">
+            <span class="dot"></span>
+            <div class="bar" style="flex:1"></div>
+            <span class="plane-end"><i class="fas fa-plane" style="font-size:11px"></i></span>
+            <span class="metric">512,412</span>
+          </div>
+          <div class="locs">
+            <span><i class="fas fa-map-marker-alt"></i>Guntur, India</span>
+            <span>Turkey<i class="fas fa-map-marker-alt"></i></span>
+          </div>
+        </article>
+
+        <article>
+          <div class="flight-id">AF-4124</div>
+          <div style="display:flex;align-items:center;margin-bottom:10px">
+            <span class="dot"></span>
+            <div class="bar" style="flex:1"></div>
+            <span class="plane-end"><i class="fas fa-plane" style="font-size:11px"></i></span>
+            <span class="metric">623,634</span>
+          </div>
+          <div class="locs">
+            <span><i class="fas fa-map-marker-alt"></i>Incesu, Turkey</span>
+            <span>Norway<i class="fas fa-map-marker-alt"></i></span>
+          </div>
+        </article>
+
+        <article>
+          <div class="flight-id">AA-8415</div>
+          <div style="display:flex;align-items:center;margin-bottom:10px">
+            <span class="dot"></span>
+            <div style="width:36%;height:3px;background-image:linear-gradient(90deg,#36e58a 45%,transparent 45%);background-size:9px 3px"></div>
+            <span class="plane-end active"><i class="fas fa-plane" style="font-size:11px;transform:rotate(-20deg)"></i></span>
+            <div style="flex:1;height:3px;background:#3a3d4f"></div>
+            <span class="metric">522,674</span>
+          </div>
+          <div class="locs">
+            <span><i class="fas fa-map-marker-alt"></i>Hundorp, Norway</span>
+            <span>Cuba<i class="fas fa-map-marker-alt"></i></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="map-wrap" id="mapWrap">
+        <canvas id="hexMap"></canvas>
+        <div class="map-label green" id="lblIN">IN</div>
+        <div class="map-label green" id="lblTUR">TUR</div>
+        <div class="map-label green" id="lblNOR">NOR</div>
+        <div class="map-label white" id="lblCUB">CUB</div>
+        <div class="plane-marker" id="planeMark">
+          <div class="tag">AA-845</div>
+          <div class="orb"><i class="fas fa-plane" style="transform:rotate(40deg);font-size:14px"></i></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div style="font-size:13px;color:#8a8ea3;white-space:nowrap">
+          Distance to arrival:
+          <span style="color:#36e58a;font-weight:600;margin-left:4px">1042</span>
+          <span style="color:#d0d2de"> / 1518 km</span>
+        </div>
+        <div class="tick"></div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary">Contact plane</button>
+          <button class="btn btn-ghost">View cargo</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("hexMap");
+      const wrap = document.getElementById("mapWrap");
+      const ctx = canvas.getContext("2d");
+
+      // Pointy-top hex helpers
+      const size = 9;
+      const hexW = Math.sqrt(3) * size;
+      const hexH = 2 * size;
+
+      function axialToPixel(q, r) {
+        const x = size * (Math.sqrt(3) * q + (Math.sqrt(3) / 2) * r);
+        const y = size * ((3 / 2) * r);
+        return [x, y];
+      }
+
+      function drawHex(cx, cy, fill, stroke) {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 180) * (60 * i - 30);
+          const x = cx + size * Math.cos(a);
+          const y = cy + size * Math.sin(a);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+
+      // Rough land mask in axial coords relative to map center
+      function isLand(q, r) {
+        // Americas
+        if (q > -48 && q < -28 && r > -8 && r < 18) {
+          const n = Math.sin(q * 0.35) * 3 + Math.cos(r * 0.4) * 2;
+          if (r < 2 && q > -42 && q < -32) return (q + 37) ** 2 / 40 + (r + 2) ** 2 / 12 < 1.1;
+          if (r >= 2) return (q + 34 + n * 0.2) ** 2 / 55 + (r - 8) ** 2 / 90 < 1;
+        }
+        // Europe / Africa / Asia blob
+        if (q > -18 && q < 35 && r > -16 && r < 20) {
+          // Europe
+          if (q > -8 && q < 12 && r > -14 && r < 2) {
+            return (q - 2) ** 2 / 70 + (r + 5) ** 2 / 45 < 1.05;
+          }
+          // Africa
+          if (q > -4 && q < 12 && r > 0 && r < 18) {
+            return (q - 3) ** 2 / 55 + (r - 8) ** 2 / 90 < 1;
+          }
+          // Middle East / India
+          if (q > 8 && q < 28 && r > -4 && r < 12) {
+            return (q - 16) ** 2 / 110 + (r - 3) ** 2 / 70 < 1.05;
+          }
+          // North Asia
+          if (q > 10 && q < 34 && r > -14 && r < 0) {
+            return (q - 22) ** 2 / 160 + (r + 6) ** 2 / 50 < 1;
+          }
+        }
+        // Australia
+        if (q > 22 && q < 34 && r > 10 && r < 18) {
+          return (q - 28) ** 2 / 40 + (r - 14) ** 2 / 20 < 1;
+        }
+        return false;
+      }
+
+      // Waypoints in canvas % coords matching route narrative
+      const points = {
+        IN:  { x: 0.70, y: 0.58 },
+        TUR: { x: 0.58, y: 0.42 },
+        NOR: { x: 0.52, y: 0.22 },
+        PLANE: { x: 0.34, y: 0.40 },
+        CUB: { x: 0.22, y: 0.55 },
+      };
+
+      function place(el, p) {
+        el.style.left = p.x * 100 + "%";
+        el.style.top = p.y * 100 + "%";
+      }
+
+      function render() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        ctx.fillStyle = "#12131c";
+        ctx.fillRect(0, 0, w, h);
+
+        const cols = Math.ceil(w / hexW) + 4;
+        const rows = Math.ceil(h / (hexH * 0.75)) + 4;
+        const originQ = -Math.floor(cols * 0.55);
+        const originR = -Math.floor(rows * 0.45);
+
+        for (let r = 0; r < rows; r++) {
+          for (let q = 0; q < cols; q++) {
+            const aq = originQ + q - Math.floor(r / 2);
+            const ar = originR + r;
+            const [px, py] = axialToPixel(aq, ar);
+            const x = px + w * 0.52;
+            const y = py + h * 0.48;
+            if (x < -20 || y < -20 || x > w + 20 || y > h + 20) continue;
+            const land = isLand(aq, ar);
+            drawHex(
+              x,
+              y,
+              land ? "#1b1d2b" : "#141522",
+              land ? "#303348" : "#1c1e2b"
+            );
+          }
+        }
+
+        // Soft vignette
+        const g = ctx.createRadialGradient(w * 0.45, h * 0.45, 40, w * 0.45, h * 0.45, Math.max(w, h) * 0.7);
+        g.addColorStop(0, "rgba(15,16,24,0)");
+        g.addColorStop(1, "rgba(15,16,24,0.55)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        function pt(key) {
+          return [points[key].x * w, points[key].y * h];
+        }
+
+        // Completed path IN -> TUR -> NOR (green dotted)
+        ctx.beginPath();
+        const [inx, iny] = pt("IN");
+        const [tx, ty] = pt("TUR");
+        const [nx, ny] = pt("NOR");
+        const [px, py] = pt("PLANE");
+        const [cx, cy] = pt("CUB");
+        ctx.moveTo(inx, iny);
+        ctx.bezierCurveTo(inx - 40, iny - 40, tx + 40, ty + 30, tx, ty);
+        ctx.bezierCurveTo(tx - 30, ty - 50, nx + 20, ny + 40, nx, ny);
+        ctx.strokeStyle = "#36e58a";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([2, 7]);
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Active path NOR -> plane (solid white)
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.moveTo(nx, ny);
+        ctx.bezierCurveTo(nx - 60, ny + 10, px + 40, py - 30, px, py);
+        ctx.strokeStyle = "rgba(255,255,255,0.9)";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Remaining plane -> CUB (faint dashed)
+        ctx.beginPath();
+        ctx.setLineDash([5, 8]);
+        ctx.moveTo(px, py);
+        ctx.bezierCurveTo(px - 40, py + 30, cx + 40, cy - 20, cx, cy);
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Waypoint dots
+        for (const key of ["IN", "TUR", "NOR"]) {
+          const [x, y] = pt(key);
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#36e58a";
+          ctx.fill();
+        }
+        {
+          const [x, y] = pt("CUB");
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#c5c7d6";
+          ctx.fill();
+        }
+
+        place(document.getElementById("lblIN"), points.IN);
+        place(document.getElementById("lblTUR"), points.TUR);
+        place(document.getElementById("lblNOR"), points.NOR);
+        place(document.getElementById("lblCUB"), points.CUB);
+        place(document.getElementById("planeMark"), points.PLANE);
+        // offset labels slightly from dots
+        document.getElementById("lblIN").style.transform = "translate(12px, -50%)";
+        document.getElementById("lblTUR").style.transform = "translate(12px, -50%)";
+        document.getElementById("lblNOR").style.transform = "translate(12px, -50%)";
+        document.getElementById("lblCUB").style.transform = "translate(12px, -50%)";
+      }
+
+      render();
+      window.addEventListener("resize", render);
+    })();
+  </script>
+</body>
+</html>
