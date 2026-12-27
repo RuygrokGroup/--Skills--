@@ -1,19 +1,24 @@
 #!/usr/bin/env bash
 # copy-agents.sh -- Copy WEB-LLM-SKILLS directly into any target project under .agents/.
-# Creates standalone local copies (no symlinks) for Antigravity and Codex, skipping .DS_Store.
-# Re-running cleanly refreshes .agents/skills and .agents/scripts and removes stale files.
+# Creates standalone local copies (no symlinks) for Antigravity and Codex, skipping .DS_Store,
+# and generates a project-local .agents/skills.json manifest for reliable Antigravity discovery.
+# Re-running cleanly refreshes .agents/skills, .agents/scripts, and .agents/skills.json.
 #
 # Usage:
-#   bash scripts/copy-agents.sh <target-project-dir>
-#   bash scripts/copy-agents.sh --uninstall <target-project-dir>
+#   bash scripts/copy-agents.sh [target-project-dir]
+#   bash scripts/copy-agents.sh --uninstall [target-project-dir]
+#   (defaults to the current working directory when omitted)
 set -euo pipefail
 
 usage() {
   cat >&2 <<'EOF'
-usage: copy-agents.sh [OPTIONS] <target-project-dir>
+usage: copy-agents.sh [OPTIONS] [target-project-dir]
+
+Arguments:
+  target-project-dir  Target project directory (defaults to current directory '.')
 
 Options:
-  --uninstall  Remove copied .agents/skills and .agents/scripts cleanly
+  --uninstall  Remove copied .agents/skills, .agents/scripts, and .agents/skills.json cleanly
   -h, --help   Show this help message
 EOF
 }
@@ -39,9 +44,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$target_dir" ]]; then
-  echo "copy-agents: missing <target-project-dir>" >&2
-  usage
-  exit 2
+  target_dir="."
 fi
 
 if [[ ! -d "$target_dir" ]]; then
@@ -55,8 +58,8 @@ skills_src="$repo_root/skills"
 scripts_src="$repo_root/scripts"
 
 target_abs=$(cd "$target_dir" && pwd -P)
-if [[ "$target_abs" == "$repo_root" ]]; then
-  echo "copy-agents: refusing to copy WEB-LLM-SKILLS into itself: $target_abs" >&2
+if [[ "$target_abs" == "$repo_root" || "$target_abs" == "$repo_root/"* ]]; then
+  echo "copy-agents: refusing to copy inside WEB-LLM-SKILLS repository: $target_abs" >&2
   exit 1
 fi
 
@@ -68,6 +71,7 @@ fi
 agents_dir="$target_abs/.agents"
 skills_dst="$agents_dir/skills"
 scripts_dst="$agents_dir/scripts"
+manifest_dst="$agents_dir/skills.json"
 
 if [[ "$uninstall_mode" -eq 1 ]]; then
   if [[ -L "$skills_dst" ]]; then
@@ -91,6 +95,17 @@ if [[ "$uninstall_mode" -eq 1 ]]; then
     echo "copy-agents: removed $scripts_dst"
   elif [[ -e "$scripts_dst" ]]; then
     echo "copy-agents: refusing to remove non-directory $scripts_dst" >&2
+    exit 1
+  fi
+
+  if [[ -L "$manifest_dst" ]]; then
+    echo "copy-agents: refusing to remove symlink $manifest_dst" >&2
+    exit 1
+  elif [[ -f "$manifest_dst" ]]; then
+    rm "$manifest_dst"
+    echo "copy-agents: removed $manifest_dst"
+  elif [[ -e "$manifest_dst" ]]; then
+    echo "copy-agents: refusing to remove non-file $manifest_dst" >&2
     exit 1
   fi
 
@@ -130,6 +145,54 @@ copy_dir() {
   mv "$staged" "$dst"
 }
 
+write_skills_manifest() {
+  local skills_dir="$1"
+  local manifest_dst="$2"
+  local staged="$stage_root/skills.json"
+  local entry name escaped first=1
+
+  {
+    printf '{\n'
+    printf '  "entries": [\n'
+    printf '    {\n'
+    printf '      "path": ".agents/skills",\n'
+    printf '      "include_only": ['
+    while IFS= read -r name; do
+      [[ -n "$name" ]] || continue
+      escaped="${name//\\/\\\\}"
+      escaped="${escaped//\"/\\\"}"
+      if [[ "$first" -eq 1 ]]; then
+        printf '\n        "%s"' "$escaped"
+        first=0
+      else
+        printf ',\n        "%s"' "$escaped"
+      fi
+    done < <(
+      for entry in "$skills_dir"/*; do
+        if [[ -d "$entry" && -f "$entry/SKILL.md" ]]; then
+          basename "$entry"
+        fi
+      done | LC_ALL=C sort
+    )
+    if [[ "$first" -eq 0 ]]; then
+      printf '\n      ]\n'
+    else
+      printf ']\n'
+    fi
+    printf '    }\n'
+    printf '  ]\n'
+    printf '}\n'
+  } > "$staged"
+
+  if [[ -L "$manifest_dst" ]]; then
+    rm "$manifest_dst"
+  elif [[ -e "$manifest_dst" ]]; then
+    rm -rf "$manifest_dst"
+  fi
+
+  mv "$staged" "$manifest_dst"
+}
+
 copy_dir "$skills_src" "$skills_dst" "skills"
 echo "copy-agents: copied $skills_src -> $skills_dst"
 
@@ -139,6 +202,9 @@ else
   copy_dir "$scripts_src" "$scripts_dst" "scripts"
   echo "copy-agents: copied $scripts_src -> $scripts_dst"
 fi
+
+write_skills_manifest "$skills_dst" "$manifest_dst"
+echo "copy-agents: generated $manifest_dst"
 
 # Prefer $PATH; fall back to the workspace-bundled binary under --resources--/core-tools/obscura.
 bundled_obscura="${OBSCURA_BUNDLED_PATH:-$(cd "$repo_root/.." && pwd -P)/--resources--/core-tools/obscura/obscura}"

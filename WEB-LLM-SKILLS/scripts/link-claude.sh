@@ -3,13 +3,17 @@
 # Creates live symbolic links so edits in WEB-LLM-SKILLS propagate across projects with zero drift.
 #
 # Usage:
-#   bash scripts/link-claude.sh <target-project-dir>
-#   bash scripts/link-claude.sh --unlink <target-project-dir>
+#   bash scripts/link-claude.sh [target-project-dir]
+#   bash scripts/link-claude.sh --unlink [target-project-dir]
+#   (defaults to the current working directory when omitted)
 set -euo pipefail
 
 usage() {
   cat >&2 <<'EOF'
-usage: link-claude.sh [OPTIONS] <target-project-dir>
+usage: link-claude.sh [OPTIONS] [target-project-dir]
+
+Arguments:
+  target-project-dir  Target project directory (defaults to current directory '.')
 
 Options:
   --unlink    Remove the .claude/skills and .claude/scripts symlinks cleanly
@@ -38,9 +42,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$target_dir" ]]; then
-  echo "link-claude: missing <target-project-dir>" >&2
-  usage
-  exit 2
+  target_dir="."
 fi
 
 if [[ ! -d "$target_dir" ]]; then
@@ -54,8 +56,8 @@ skills_src="$repo_root/skills"
 scripts_src="$repo_root/scripts"
 
 target_abs=$(cd "$target_dir" && pwd -P)
-if [[ "$target_abs" == "$repo_root" ]]; then
-  echo "link-claude: refusing to link WEB-LLM-SKILLS into itself: $target_abs" >&2
+if [[ "$target_abs" == "$repo_root" || "$target_abs" == "$repo_root/"* ]]; then
+  echo "link-claude: refusing to link inside WEB-LLM-SKILLS repository: $target_abs" >&2
   exit 1
 fi
 

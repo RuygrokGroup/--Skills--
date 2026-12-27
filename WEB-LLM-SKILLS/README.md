@@ -16,7 +16,13 @@ Install this skill collection into any target project using the command for your
 
 ### Claude Code (`.claude/` -- Live Symlinks)
 
-To link with zero file duplication and automatic live updates, run:
+**Run directly inside your project root** (copy & paste -- defaults to current directory):
+
+```bash
+bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh
+```
+
+**Or target a specific project path from anywhere:**
 
 ```bash
 bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh /path/to/your-target-project
@@ -24,18 +30,25 @@ bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-cl
 
 * Sets up `.claude/skills/` -> symlinked to `WEB-LLM-SKILLS/skills/` (live updates propagate with zero drift).
 * Sets up `.claude/scripts/` -> symlinked to `WEB-LLM-SKILLS/scripts/` (enforces floor guards, diff builders, and quality gates).
-* *To detach cleanly later, run: `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh --unlink /path/to/your-target-project`*
+* *To detach cleanly later, run `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh --unlink` inside your project root (or append `/path/to/your-target-project`).*
 
 ### Antigravity & Codex (`.agents/` -- Direct Local Copy, No Symlinks)
 
-To copy all skills and scripts directly into the project with no symlinks, run:
+**Run directly inside your project root** (copy & paste -- defaults to current directory):
+
+```bash
+bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh
+```
+
+**Or target a specific project path from anywhere:**
 
 ```bash
 bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh /path/to/your-target-project
 ```
 
 * Sets up `.agents/skills/` and `.agents/scripts/` as full local copies (no symlinks; skips `.DS_Store`; re-running refreshes cleanly and removes stale files).
-* *To uninstall cleanly later, run: `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh --uninstall /path/to/your-target-project`*
+* Generates a project-local `.agents/skills.json` manifest listing all copied skills in `include_only` so Antigravity reliably loads all 36/36 (Codex ignores `.agents/skills.json`).
+* *To uninstall cleanly later (removing `.agents/skills`, `.agents/scripts`, and `.agents/skills.json`), run `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh --uninstall` inside your project root (or append `/path/to/your-target-project`).*
 
 ---
 
@@ -71,15 +84,15 @@ WEB-LLM-SKILLS/
 ## How to Use Across AI Tools
 
 ### 1. Project Installation Commands
-Install all 36 skills and utility scripts into any target project using the script matching your tool:
+Install all 36 skills and utility scripts into any target project using the script matching your tool (omit the path when running directly inside your project root):
 ```bash
 # Claude Code (.claude/ -- live symlinks; detach with --unlink)
-bash WEB-LLM-SKILLS/scripts/link-claude.sh /path/to/your-project
+bash WEB-LLM-SKILLS/scripts/link-claude.sh [/path/to/your-project]
 
 # Antigravity & Codex (.agents/ -- full direct local copy, no symlinks; remove with --uninstall)
-bash WEB-LLM-SKILLS/scripts/copy-agents.sh /path/to/your-project
+bash WEB-LLM-SKILLS/scripts/copy-agents.sh [/path/to/your-project]
 ```
-`link-claude.sh` creates live symlinks `.claude/skills` -> `WEB-LLM-SKILLS/skills` and `.claude/scripts` -> `WEB-LLM-SKILLS/scripts` so updates propagate automatically. `copy-agents.sh` writes standalone local directories under `.agents/skills` and `.agents/scripts` (skipping `.DS_Store`), and re-running it refreshes cleanly and removes stale files.
+`link-claude.sh` creates live symlinks `.claude/skills` -> `WEB-LLM-SKILLS/skills` and `.claude/scripts` -> `WEB-LLM-SKILLS/scripts` so updates propagate automatically. `copy-agents.sh` writes standalone local directories under `.agents/skills` and `.agents/scripts` (skipping `.DS_Store`) plus a project-local `.agents/skills.json` manifest (used by Antigravity for reliable 36/36 loading and ignored by Codex), and re-running it refreshes cleanly and removes stale files.
 
 ### 2. In Cursor IDE
 * **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` or `@.claude/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
@@ -88,7 +101,7 @@ bash WEB-LLM-SKILLS/scripts/copy-agents.sh /path/to/your-project
 
 ### 3. In Claude Code, Google Antigravity & Codex
 * **Claude Code** natively scans `.claude/skills/` (symlinked via `link-claude.sh`) and `skills/` one level deep.
-* **Google Antigravity & Codex** natively scan `.agents/skills/` (direct local copies via `copy-agents.sh`) and `skills/` one level deep.
+* **Google Antigravity & Codex** natively scan `.agents/skills/` (direct local copies via `copy-agents.sh`) and `skills/` one level deep. `copy-agents.sh` also emits `.agents/skills.json` with `include_only` so Antigravity loads all 36/36 skills reliably while Codex scans `.agents/skills/` directly and ignores `.agents/skills.json`.
 * Each tool auto-activates matching skills from their `name` and `description`.
 
 ### 4. Optional Tier-1 Headless Browser (`obscura` CLI)
