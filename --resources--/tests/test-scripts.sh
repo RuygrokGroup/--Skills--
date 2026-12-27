@@ -407,35 +407,137 @@ out=$(bash "$scripts_dir/find-test-polluter.sh" -C "$multi_repo" --runner "$tmp/
 [ "$rc" -eq 1 ] || fail "find-test-polluter returned 0 on multi-file pollution (rc=$rc): $out"
 echo "  find-test-polluter.sh: PASS"
 
-echo "=== 5. link-to-project.sh ==="
+echo "=== 5. link-claude.sh ==="
 link_proj="$tmp/linked-proj"
 mkdir -p "$link_proj"
 
-bash "$scripts_dir/link-to-project.sh" "$link_proj" >/dev/null || fail "link-to-project initial link failed"
-[ -L "$link_proj/.agents/skills" ] || fail ".agents/skills is not a symlink"
-[ -L "$link_proj/.agents/scripts" ] || fail ".agents/scripts is not a symlink"
-[ -f "$link_proj/.agents/skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "symlinked engineering standards SKILL.md not reachable"
-[ -f "$link_proj/.agents/skills/03-plan-execution/SKILL.md" ] || fail "symlinked plan execution SKILL.md not reachable"
-[ ! -e "$link_proj/.agents/AGENTS.md" ] || fail "link-to-project should not create .agents/AGENTS.md"
+bash "$scripts_dir/link-claude.sh" "$link_proj" >/dev/null || fail "link-claude initial link failed"
+[ -L "$link_proj/.claude/skills" ] || fail ".claude/skills is not a symlink"
+[ -L "$link_proj/.claude/scripts" ] || fail ".claude/scripts is not a symlink"
+[ ! -e "$link_proj/.agents" ] || fail "link-claude should not create .agents/"
+[ ! -e "$link_proj/.claude/AGENTS.md" ] || fail "link-claude should not create .claude/AGENTS.md"
+[ -f "$link_proj/.claude/skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "symlinked engineering standards SKILL.md not reachable"
+[ -f "$link_proj/.claude/skills/03-plan-execution/SKILL.md" ] || fail "symlinked plan execution SKILL.md not reachable"
 
 # Idempotent re-run succeeds
-bash "$scripts_dir/link-to-project.sh" "$link_proj" >/dev/null || fail "link-to-project idempotent re-run failed"
+bash "$scripts_dir/link-claude.sh" "$link_proj" >/dev/null || fail "link-claude idempotent re-run failed"
 
-# --unlink cleanly removes symlinks without affecting source skills
-bash "$scripts_dir/link-to-project.sh" --unlink "$link_proj" >/dev/null || fail "link-to-project --unlink failed"
-[ ! -e "$link_proj/.agents/skills" ] && [ ! -L "$link_proj/.agents/skills" ] || fail "skills symlink still present after --unlink"
-[ ! -e "$link_proj/.agents/scripts" ] && [ ! -L "$link_proj/.agents/scripts" ] || fail "scripts symlink still present after --unlink"
+# Refuses to target WEB-LLM-SKILLS repo root itself
+repo_root_dir=$(cd "$scripts_dir/.." && pwd -P)
+rc=0
+bash "$scripts_dir/link-claude.sh" "$repo_root_dir" >/dev/null 2>&1 || rc=$?
+[ "$rc" -eq 1 ] || fail "link-claude should refuse self-linking (rc=$rc)"
+
+# --unlink preserves .claude/ when a sibling file exists, then removes it when empty
+echo '{}' > "$link_proj/.claude/settings.json"
+bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null || fail "link-claude --unlink with sibling failed"
+[ ! -e "$link_proj/.claude/skills" ] && [ ! -L "$link_proj/.claude/skills" ] || fail "skills symlink still present after --unlink"
+[ ! -e "$link_proj/.claude/scripts" ] && [ ! -L "$link_proj/.claude/scripts" ] || fail "scripts symlink still present after --unlink"
+[ -f "$link_proj/.claude/settings.json" ] || fail "sibling .claude/settings.json was removed by --unlink"
 [ -f "$scripts_dir/../skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "source skill deleted by --unlink!"
+rm -f "$link_proj/.claude/settings.json"
+bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null || fail "link-claude --unlink empty dir cleanup failed"
+[ ! -e "$link_proj/.claude" ] || fail "empty .claude/ was not removed by --unlink"
 
-# Test obscura-absent vs. obscura-present PATH detection (must remain non-blocking exit 0)
-out_absent=$(PATH="/usr/bin:/bin" bash "$scripts_dir/link-to-project.sh" "$link_proj") || fail "link-to-project failed when obscura absent"
-printf '%s\n' "$out_absent" | grep -q 'not found on \$PATH' || fail "missing obscura notice when absent: $out_absent"
+# Refuses to overwrite or unlink a non-symlink .claude/skills
+mkdir -p "$link_proj/.claude/skills"
+rc=0
+bash "$scripts_dir/link-claude.sh" "$link_proj" >/dev/null 2>&1 || rc=$?
+[ "$rc" -eq 1 ] || fail "link-claude should refuse to overwrite non-symlink (rc=$rc)"
+rc=0
+bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null 2>&1 || rc=$?
+[ "$rc" -eq 1 ] || fail "link-claude --unlink should refuse to remove non-symlink (rc=$rc)"
+rmdir "$link_proj/.claude/skills" "$link_proj/.claude"
+
+# Test obscura detection across all 3 states (absent, bundled fallback, on $PATH)
 mkdir -p "$tmp/bin"
 printf '#!/usr/bin/env bash\nexit 0\n' > "$tmp/bin/obscura"
 chmod +x "$tmp/bin/obscura"
-out_present=$(PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/link-to-project.sh" "$link_proj") || fail "link-to-project failed when obscura present"
-printf '%s\n' "$out_present" | grep -q 'obscura detected at' || fail "missing obscura detected message when present: $out_present"
-bash "$scripts_dir/link-to-project.sh" --unlink "$link_proj" >/dev/null || fail "link-to-project cleanup --unlink failed"
-echo "  link-to-project.sh: PASS"
+out_absent=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj") || fail "link-claude failed when obscura absent"
+printf '%s\n' "$out_absent" | grep -q 'not found on \$PATH' || fail "link-claude missing obscura absent notice: $out_absent"
+out_bundled=$(OBSCURA_BUNDLED_PATH="$tmp/bin/obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj") || fail "link-claude failed with bundled obscura"
+printf '%s\n' "$out_bundled" | grep -q 'bundled core-tools fallback' || fail "link-claude missing bundled obscura notice: $out_bundled"
+out_present=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj") || fail "link-claude failed when obscura present"
+printf '%s\n' "$out_present" | grep -q 'obscura detected at' || fail "link-claude missing obscura detected message: $out_present"
+bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null || fail "link-claude cleanup --unlink failed"
+echo "  link-claude.sh: PASS"
+
+echo "=== 6. copy-agents.sh ==="
+copy_proj="$tmp/copied-proj"
+mkdir -p "$copy_proj"
+
+bash "$scripts_dir/copy-agents.sh" "$copy_proj" >/dev/null || fail "copy-agents initial copy failed"
+[ -d "$copy_proj/.agents/skills" ] && [ ! -L "$copy_proj/.agents/skills" ] || fail ".agents/skills is not a real directory"
+[ -d "$copy_proj/.agents/scripts" ] && [ ! -L "$copy_proj/.agents/scripts" ] || fail ".agents/scripts is not a real directory"
+[ ! -e "$copy_proj/.claude" ] || fail "copy-agents should not create .claude/"
+[ -z "$(find "$copy_proj/.agents" -type l)" ] || fail "copy-agents left symlinks inside .agents/"
+[ -z "$(find "$copy_proj/.agents" -name '.DS_Store')" ] || fail "copy-agents copied .DS_Store into .agents/"
+[ -f "$copy_proj/.agents/skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "copied engineering standards SKILL.md missing"
+[ -f "$copy_proj/.agents/skills/03-plan-execution/SKILL.md" ] || fail "copied plan execution SKILL.md missing"
+[ -x "$copy_proj/.agents/scripts/floor-guard.sh" ] || fail "copied scripts lost executable permission"
+[ -x "$copy_proj/.agents/scripts/copy-agents.sh" ] || fail "copied copy-agents.sh lost executable permission"
+
+# Local independence: mutating copied file does not affect source
+src_skill="$scripts_dir/../skills/04-eng-universal-engineering-standards/SKILL.md"
+copied_skill="$copy_proj/.agents/skills/04-eng-universal-engineering-standards/SKILL.md"
+src_cksum_before=$(cksum "$src_skill" | awk '{print $1, $2}')
+printf '\nLOCAL_EDIT_MARKER\n' >> "$copied_skill"
+src_cksum_after=$(cksum "$src_skill" | awk '{print $1, $2}')
+[ "$src_cksum_before" = "$src_cksum_after" ] || fail "mutating copied skill altered source file!"
+
+# Refresh removes stale files, restores mutated files, and preserves sibling files
+printf 'stale skill\n' > "$copy_proj/.agents/skills/stale.md"
+printf 'stale script\n' > "$copy_proj/.agents/scripts/stale.sh"
+printf 'custom agent note\n' > "$copy_proj/.agents/custom.md"
+bash "$scripts_dir/copy-agents.sh" "$copy_proj" >/dev/null || fail "copy-agents refresh failed"
+[ ! -e "$copy_proj/.agents/skills/stale.md" ] || fail "copy-agents refresh left stale skill file"
+[ ! -e "$copy_proj/.agents/scripts/stale.sh" ] || fail "copy-agents refresh left stale script file"
+! grep -q 'LOCAL_EDIT_MARKER' "$copied_skill" || fail "copy-agents refresh did not restore mutated file"
+[ -f "$copy_proj/.agents/custom.md" ] || fail "copy-agents refresh removed sibling .agents/custom.md"
+[ -z "$(find "$copy_proj/.agents" -type l)" ] || fail "copy-agents refresh left symlinks inside .agents/"
+[ -z "$(find "$copy_proj/.agents" -name '.DS_Store')" ] || fail "copy-agents refresh copied .DS_Store"
+
+# Legacy symlink migration replaces symlink safely without touching source repo
+mig_proj="$tmp/mig-proj"
+mkdir -p "$mig_proj/.agents"
+ln -s "$repo_root_dir/skills" "$mig_proj/.agents/skills"
+bash "$scripts_dir/copy-agents.sh" "$mig_proj" >/dev/null || fail "copy-agents legacy symlink migration failed"
+[ -d "$mig_proj/.agents/skills" ] && [ ! -L "$mig_proj/.agents/skills" ] || fail "legacy symlink was not replaced with real directory"
+[ -f "$src_skill" ] || fail "legacy symlink migration harmed source skill!"
+[ -z "$(find "$mig_proj/.agents" -type l)" ] || fail "legacy symlink migration left symlinks"
+
+# Refuses to target WEB-LLM-SKILLS repo root itself
+rc=0
+bash "$scripts_dir/copy-agents.sh" "$repo_root_dir" >/dev/null 2>&1 || rc=$?
+[ "$rc" -eq 1 ] || fail "copy-agents should refuse self-copy (rc=$rc)"
+
+# --uninstall removes copied dirs, preserves sibling files, then removes empty .agents/
+bash "$scripts_dir/copy-agents.sh" --uninstall "$copy_proj" >/dev/null || fail "copy-agents --uninstall with sibling failed"
+[ ! -e "$copy_proj/.agents/skills" ] || fail ".agents/skills still present after --uninstall"
+[ ! -e "$copy_proj/.agents/scripts" ] || fail ".agents/scripts still present after --uninstall"
+[ -f "$copy_proj/.agents/custom.md" ] || fail "sibling .agents/custom.md was removed by --uninstall"
+[ -f "$src_skill" ] || fail "source skill deleted by --uninstall!"
+rm -f "$copy_proj/.agents/custom.md"
+bash "$scripts_dir/copy-agents.sh" --uninstall "$copy_proj" >/dev/null || fail "copy-agents --uninstall empty dir cleanup failed"
+[ ! -e "$copy_proj/.agents" ] || fail "empty .agents/ was not removed by --uninstall"
+
+# --uninstall refuses to remove a symlink .agents/skills
+sym_proj="$tmp/sym-proj"
+mkdir -p "$sym_proj/.agents"
+ln -s "$repo_root_dir/skills" "$sym_proj/.agents/skills"
+rc=0
+bash "$scripts_dir/copy-agents.sh" --uninstall "$sym_proj" >/dev/null 2>&1 || rc=$?
+[ "$rc" -eq 1 ] || fail "copy-agents --uninstall should refuse symlink (rc=$rc)"
+[ -L "$sym_proj/.agents/skills" ] || fail "copy-agents --uninstall removed symlink despite refusal"
+
+# Test obscura detection across all 3 states (absent, bundled fallback, on $PATH)
+out_absent=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents failed when obscura absent"
+printf '%s\n' "$out_absent" | grep -q 'not found on \$PATH' || fail "copy-agents missing obscura absent notice: $out_absent"
+out_bundled=$(OBSCURA_BUNDLED_PATH="$tmp/bin/obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents failed with bundled obscura"
+printf '%s\n' "$out_bundled" | grep -q 'bundled core-tools fallback' || fail "copy-agents missing bundled obscura notice: $out_bundled"
+out_present=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents failed when obscura present"
+printf '%s\n' "$out_present" | grep -q 'obscura detected at' || fail "copy-agents missing obscura detected message: $out_present"
+bash "$scripts_dir/copy-agents.sh" --uninstall "$copy_proj" >/dev/null || fail "copy-agents cleanup --uninstall failed"
+echo "  copy-agents.sh: PASS"
 
 echo "test-scripts: ALL PASSED"

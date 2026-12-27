@@ -99,7 +99,7 @@ async function gitInit(directory: string) {
 
 If something appears during tests but you don't know which test:
 
-Use the bisection script `scripts/find-test-polluter.sh` (`.agents/scripts/find-test-polluter.sh` in linked projects):
+Use the bisection script `scripts/find-test-polluter.sh` (`.claude/scripts/find-test-polluter.sh` or `.agents/scripts/find-test-polluter.sh` in installed projects):
 
 ```bash
 bash scripts/find-test-polluter.sh '.tmp-state' 'src/**/*.test.ts'

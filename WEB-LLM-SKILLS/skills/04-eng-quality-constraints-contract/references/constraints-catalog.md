@@ -79,7 +79,7 @@ Add one line to the repository's primary agent instruction file (if used):
 5. **Check Semgrep registry license** before redistributing rules (`opengrep` shares the format).
 
 ### Reproducible Script Wiring (`package.json` Example)
-Copy `scripts/quality-gate.sh` (pure Bash + `jq`/`python3` fallback) into your project's `scripts/` (or use `.agents/scripts/` when linked):
+Copy `scripts/quality-gate.sh` (pure Bash + `jq`/`python3` fallback) into your project's `scripts/` (or use `.claude/scripts/` or `.agents/scripts/` in installed projects):
 
 ```json
 {

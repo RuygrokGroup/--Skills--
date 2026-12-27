@@ -1,6 +1,6 @@
 # Stack-Open Web & Software Engineering Skill Collection (`WEB-LLM-SKILLS`)
 
-> A curated, high-density collection of language-agnostic engineering standards, architecture patterns, workflow protocols, and specialist skills for AI coding assistants (**Cursor IDE**, **Claude Code**, and **Google Antigravity**).
+> A curated, high-density collection of language-agnostic engineering standards, architecture patterns, workflow protocols, and specialist skills for AI coding assistants (**Cursor IDE**, **Claude Code**, **Google Antigravity**, and **Codex**).
 
 * **Zero Dependencies (Terminal-Only):** Pure Markdown skills plus centralized POSIX/Bash utilities in `scripts/` (with `jq` / `python3` stdlib fallback where JSON parsing is required). No `node_modules`, no Node.js runtime scripts, and no background daemons.
 * **Duty-Based 1-Level Taxonomy:** Every capability lives as a clean, non-overlapping `SKILL.md` package under `skills/<domain>-<duty>/`, preserving 100% 1-level auto-discovery compatibility across AI coding harnesses.
@@ -10,19 +10,32 @@
 
 ---
 
-## Quick Integration (Link to Any Project)
+## Quick Integration
 
-To integrate this skill collection into any project with zero file duplication and automatic updates, run:
+Install this skill collection into any target project using the command for your AI coding tool:
+
+### Claude Code (`.claude/` -- Live Symlinks)
+
+To link with zero file duplication and automatic live updates, run:
 
 ```bash
-bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-target-project
+bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh /path/to/your-target-project
 ```
 
-### What this sets up:
-1. **`.agents/skills/`** -> Symlinked to `WEB-LLM-SKILLS/skills/` (live updates propagate with zero drift).
-2. **`.agents/scripts/`** -> Symlinked to `WEB-LLM-SKILLS/scripts/` (enforces floor guards, diff builders, and quality gates).
+* Sets up `.claude/skills/` -> symlinked to `WEB-LLM-SKILLS/skills/` (live updates propagate with zero drift).
+* Sets up `.claude/scripts/` -> symlinked to `WEB-LLM-SKILLS/scripts/` (enforces floor guards, diff builders, and quality gates).
+* *To detach cleanly later, run: `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh --unlink /path/to/your-target-project`*
 
-*To detach cleanly later, run: `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-to-project.sh --unlink /path/to/your-target-project`*
+### Antigravity & Codex (`.agents/` -- Direct Local Copy, No Symlinks)
+
+To copy all skills and scripts directly into the project with no symlinks, run:
+
+```bash
+bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh /path/to/your-target-project
+```
+
+* Sets up `.agents/skills/` and `.agents/scripts/` as full local copies (no symlinks; skips `.DS_Store`; re-running refreshes cleanly and removes stale files).
+* *To uninstall cleanly later, run: `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh --uninstall /path/to/your-target-project`*
 
 ---
 
@@ -42,7 +55,8 @@ WEB-LLM-SKILLS/
 |   |-- quality-gate.sh
 |   |-- floor-guard.sh
 |   |-- find-test-polluter.sh
-|   `-- link-to-project.sh
+|   |-- link-claude.sh
+|   `-- copy-agents.sh
 `-- skills/         # Single source of truth for all capabilities (36 skills, 1-level duty folders)
     |-- 02-disc-solution-design-discovery/
     |-- 04-eng-universal-engineering-standards/
@@ -56,23 +70,29 @@ WEB-LLM-SKILLS/
 
 ## How to Use Across AI Tools
 
-### 1. Dynamic Project Linking (Recommended -- Zero Drift)
-Link all 36 skills and utility scripts into any target project under `.agents/` without copying files:
+### 1. Project Installation Commands
+Install all 36 skills and utility scripts into any target project using the script matching your tool:
 ```bash
-bash WEB-LLM-SKILLS/scripts/link-to-project.sh /path/to/your-project
+# Claude Code (.claude/ -- live symlinks; detach with --unlink)
+bash WEB-LLM-SKILLS/scripts/link-claude.sh /path/to/your-project
+
+# Antigravity & Codex (.agents/ -- full direct local copy, no symlinks; remove with --uninstall)
+bash WEB-LLM-SKILLS/scripts/copy-agents.sh /path/to/your-project
 ```
-This creates live symlinks `.agents/skills` -> `WEB-LLM-SKILLS/skills` and `.agents/scripts` -> `WEB-LLM-SKILLS/scripts` so updates propagate automatically across Claude Code, Cursor, Antigravity, and Codex. Run with `--unlink` to detach cleanly.
+`link-claude.sh` creates live symlinks `.claude/skills` -> `WEB-LLM-SKILLS/skills` and `.claude/scripts` -> `WEB-LLM-SKILLS/scripts` so updates propagate automatically. `copy-agents.sh` writes standalone local directories under `.agents/skills` and `.agents/scripts` (skipping `.DS_Store`), and re-running it refreshes cleanly and removes stale files.
 
 ### 2. In Cursor IDE
-* **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
+* **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` or `@.claude/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
 * **Universal User Rule (Skills + Auto-Clarity Chat Mode):** Add to Cursor / Claude Code / Antigravity User Rules:
-  > *"Before executing any non-trivial task, check `.agents/skills/` and load the matching specialist `SKILL.md`. Default chat replies to terse, high-signal bullets/fragments with zero filler (keeping exact paths, symbols, commands, and errors), but expand to full clear prose for plans, specs, `SKILL.md`/docs authoring, security/irreversible warnings, technical dissent, required structured reports/menus, and whenever the user asks to explain or requests `normal mode`."*
+  > *"Before executing any non-trivial task, check `.claude/skills/` or `.agents/skills/` and load the matching specialist `SKILL.md`. Default chat replies to terse, high-signal bullets/fragments with zero filler (keeping exact paths, symbols, commands, and errors), but expand to full clear prose for plans, specs, `SKILL.md`/docs authoring, security/irreversible warnings, technical dissent, required structured reports/menus, and whenever the user asks to explain or requests `normal mode`."*
 
-### 3. In Claude Code & Google Antigravity
-* Both tools natively scan `.agents/skills/` and `skills/` one level deep and auto-activate matching skills from their `name` and `description`.
+### 3. In Claude Code, Google Antigravity & Codex
+* **Claude Code** natively scans `.claude/skills/` (symlinked via `link-claude.sh`) and `skills/` one level deep.
+* **Google Antigravity & Codex** natively scan `.agents/skills/` (direct local copies via `copy-agents.sh`) and `skills/` one level deep.
+* Each tool auto-activates matching skills from their `name` and `description`.
 
 ### 4. Optional Tier-1 Headless Browser (`obscura` CLI)
-* `WEB-LLM-SKILLS` remains 100% zero-dependency, but [02-disc-official-docs-grounding](skills/02-disc-official-docs-grounding/SKILL.md), [04-eng-browser-e2e-testing](skills/04-eng-browser-e2e-testing/SKILL.md), and [06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md) prefer `obscura` when available on `$PATH` **or** via the workspace bundle at `--resources--/core-tools/obscura/` (else install from GitHub Releases / `cargo install`) for fast docs/DOM/SSR checks before escalating to Chromium/Playwright (`obscura mcp` is optional). `scripts/link-to-project.sh` detects both locations.
+* `WEB-LLM-SKILLS` remains 100% zero-dependency, but [02-disc-official-docs-grounding](skills/02-disc-official-docs-grounding/SKILL.md), [04-eng-browser-e2e-testing](skills/04-eng-browser-e2e-testing/SKILL.md), and [06-ui-technical-seo-and-cwv](skills/06-ui-technical-seo-and-cwv/SKILL.md) prefer `obscura` when available on `$PATH` **or** via the workspace bundle at `--resources--/core-tools/obscura/` (else install from GitHub Releases / `cargo install`) for fast docs/DOM/SSR checks before escalating to Chromium/Playwright (`obscura mcp` is optional). `scripts/link-claude.sh` and `scripts/copy-agents.sh` detect both locations.
 
 ---
 

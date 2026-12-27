@@ -21,7 +21,7 @@ Distill non-trivial session insights into clean, reusable skills -- strictly gat
 
 ## 2. Evaluate Location & Overlap Before Writing
 
-1. **Determine Scope:** Ask whether the pattern applies across multiple repos (**Global** `WEB-LLM-SKILLS/skills/`, only on explicit global addition) or solely to the current repo (**Project**). Check `[ -L .agents/skills ]` first: when `.agents/skills` is a symlink to global `WEB-LLM-SKILLS/skills/`, **never** write project-only skills into `.agents/skills/` -- write them to a non-symlinked project path such as `.agent/project-skills/<pattern-name>/SKILL.md` or `docs/patterns/<pattern-name>.md`. Never default uncertain project quirks to Global.
+1. **Determine Scope:** Ask whether the pattern applies across multiple repos (**Global** `WEB-LLM-SKILLS/skills/`, only on explicit global addition) or solely to the current repo (**Project**). Check `[ -L .claude/skills ]` and `[ -L .agents/skills ]` first: **never** write project-only skills into symlinked `.claude/skills/` or managed `.agents/skills/` (re-running `copy-agents.sh` refreshes `.agents/skills/` and removes extra files) -- write them to a non-managed project path such as `.claude/project-skills/<pattern-name>/SKILL.md`, `.agents/project-skills/<pattern-name>/SKILL.md`, or `docs/patterns/<pattern-name>.md`. Never default uncertain project quirks to Global.
 2. **Real Overlap Audit (Read Actual Files First):**
    - [ ] Search existing `skills/` and memory docs for semantic overlap
    - [ ] Check whether appending (**Absorb**) to an existing skill is cleaner than creating a new directory
