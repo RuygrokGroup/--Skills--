@@ -416,8 +416,8 @@ bash "$scripts_dir/link-claude.sh" "$link_proj" >/dev/null || fail "link-claude 
 [ -L "$link_proj/.claude/scripts" ] || fail ".claude/scripts is not a symlink"
 [ ! -e "$link_proj/.agents" ] || fail "link-claude should not create .agents/"
 [ ! -e "$link_proj/.claude/AGENTS.md" ] || fail "link-claude should not create .claude/AGENTS.md"
-[ -f "$link_proj/.claude/skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "symlinked engineering standards SKILL.md not reachable"
-[ -f "$link_proj/.claude/skills/03-plan-execution/SKILL.md" ] || fail "symlinked plan execution SKILL.md not reachable"
+[ -f "$link_proj/.claude/skills/eng-universal-engineering-standards/SKILL.md" ] || fail "symlinked engineering standards SKILL.md not reachable"
+[ -f "$link_proj/.claude/skills/plan-execution/SKILL.md" ] || fail "symlinked plan execution SKILL.md not reachable"
 
 # Idempotent re-run succeeds
 bash "$scripts_dir/link-claude.sh" "$link_proj" >/dev/null || fail "link-claude idempotent re-run failed"
@@ -434,7 +434,7 @@ bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null || fail "lin
 [ ! -e "$link_proj/.claude/skills" ] && [ ! -L "$link_proj/.claude/skills" ] || fail "skills symlink still present after --unlink"
 [ ! -e "$link_proj/.claude/scripts" ] && [ ! -L "$link_proj/.claude/scripts" ] || fail "scripts symlink still present after --unlink"
 [ -f "$link_proj/.claude/settings.json" ] || fail "sibling .claude/settings.json was removed by --unlink"
-[ -f "$scripts_dir/../skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "source skill deleted by --unlink!"
+[ -f "$scripts_dir/../skills/eng-universal-engineering-standards/SKILL.md" ] || fail "source skill deleted by --unlink!"
 rm -f "$link_proj/.claude/settings.json"
 bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null || fail "link-claude --unlink empty dir cleanup failed"
 [ ! -e "$link_proj/.claude" ] || fail "empty .claude/ was not removed by --unlink"
@@ -486,78 +486,43 @@ bash "$scripts_dir/copy-agents.sh" "$copy_proj" >/dev/null || fail "copy-agents 
 [ ! -e "$copy_proj/.claude" ] || fail "copy-agents should not create .claude/"
 [ -z "$(find "$copy_proj/.agents" -type l)" ] || fail "copy-agents left symlinks inside .agents/"
 [ -z "$(find "$copy_proj/.agents" -name '.DS_Store')" ] || fail "copy-agents copied .DS_Store into .agents/"
-[ -f "$copy_proj/.agents/skills/04-eng-universal-engineering-standards/SKILL.md" ] || fail "copied engineering standards SKILL.md missing"
-[ -f "$copy_proj/.agents/skills/03-plan-execution/SKILL.md" ] || fail "copied plan execution SKILL.md missing"
+[ -f "$copy_proj/.agents/skills/eng-universal-engineering-standards/SKILL.md" ] || fail "copied engineering standards SKILL.md missing"
+[ -f "$copy_proj/.agents/skills/plan-execution/SKILL.md" ] || fail "copied plan execution SKILL.md missing"
 [ -x "$copy_proj/.agents/scripts/floor-guard.sh" ] || fail "copied scripts lost executable permission"
 [ -x "$copy_proj/.agents/scripts/copy-agents.sh" ] || fail "copied copy-agents.sh lost executable permission"
-[ -f "$copy_proj/.agents/skills.json" ] && [ ! -L "$copy_proj/.agents/skills.json" ] || fail ".agents/skills.json is missing or a symlink"
-
-validate_manifest() {
-  local manifest_path="$1"
-  local expected_skills_dir="$2"
-  python3 - "$manifest_path" "$expected_skills_dir" <<'PY'
-import json
-import os
-import sys
-
-manifest_path, skills_dir = sys.argv[1], sys.argv[2]
-with open(manifest_path, "r", encoding="utf-8") as fh:
-    data = json.load(fh)
-entries = data.get("entries")
-if not isinstance(entries, list) or len(entries) != 1:
-    raise SystemExit(f"expected 1 entry in {manifest_path}, got {entries!r}")
-entry = entries[0]
-if entry.get("path") != ".agents/skills":
-    raise SystemExit(f"unexpected entry path: {entry.get('path')!r}")
-expected = sorted(
-    d for d in os.listdir(skills_dir)
-    if os.path.isdir(os.path.join(skills_dir, d))
-    and os.path.isfile(os.path.join(skills_dir, d, "SKILL.md"))
-)
-actual = entry.get("include_only")
-if not expected:
-    raise SystemExit("expected non-empty skills directory")
-if actual != expected:
-    raise SystemExit(f"include_only mismatch: len={len(actual) if isinstance(actual, list) else actual!r} vs expected len={len(expected)}")
-PY
-}
-
-validate_manifest "$copy_proj/.agents/skills.json" "$repo_root_dir/skills" || fail ".agents/skills.json validation failed on initial copy"
+[ ! -e "$copy_proj/.agents/skills.json" ] && [ ! -L "$copy_proj/.agents/skills.json" ] || fail "copy-agents should not create .agents/skills.json"
 
 # Local independence: mutating copied file does not affect source
-src_skill="$scripts_dir/../skills/04-eng-universal-engineering-standards/SKILL.md"
-copied_skill="$copy_proj/.agents/skills/04-eng-universal-engineering-standards/SKILL.md"
+src_skill="$scripts_dir/../skills/eng-universal-engineering-standards/SKILL.md"
+copied_skill="$copy_proj/.agents/skills/eng-universal-engineering-standards/SKILL.md"
 src_cksum_before=$(cksum "$src_skill" | awk '{print $1, $2}')
 printf '\nLOCAL_EDIT_MARKER\n' >> "$copied_skill"
 src_cksum_after=$(cksum "$src_skill" | awk '{print $1, $2}')
 [ "$src_cksum_before" = "$src_cksum_after" ] || fail "mutating copied skill altered source file!"
 
-# Refresh removes stale files, restores mutated files and manifest, and preserves sibling files
+# Refresh removes stale files, restores mutated files, and preserves sibling files (including any stale skills.json with a notice)
 printf 'stale skill\n' > "$copy_proj/.agents/skills/stale.md"
 printf 'stale script\n' > "$copy_proj/.agents/scripts/stale.sh"
 printf 'custom agent note\n' > "$copy_proj/.agents/custom.md"
-printf '{corrupt\n' > "$copy_proj/.agents/skills.json"
-bash "$scripts_dir/copy-agents.sh" "$copy_proj" >/dev/null || fail "copy-agents refresh failed"
+printf '{"legacy": true}\n' > "$copy_proj/.agents/skills.json"
+out_stale_manifest=$(bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents refresh failed"
 [ ! -e "$copy_proj/.agents/skills/stale.md" ] || fail "copy-agents refresh left stale skill file"
 [ ! -e "$copy_proj/.agents/scripts/stale.sh" ] || fail "copy-agents refresh left stale script file"
 ! grep -q 'LOCAL_EDIT_MARKER' "$copied_skill" || fail "copy-agents refresh did not restore mutated file"
-validate_manifest "$copy_proj/.agents/skills.json" "$repo_root_dir/skills" || fail ".agents/skills.json was not restored on refresh"
 [ -f "$copy_proj/.agents/custom.md" ] || fail "copy-agents refresh removed sibling .agents/custom.md"
+[ -f "$copy_proj/.agents/skills.json" ] || fail "copy-agents refresh removed existing .agents/skills.json"
+grep -q '"legacy": true' "$copy_proj/.agents/skills.json" || fail "copy-agents refresh modified existing .agents/skills.json"
+printf '%s\n' "$out_stale_manifest" | grep -q 'no longer needed' || fail "copy-agents missing legacy skills.json notice: $out_stale_manifest"
+rm -f "$copy_proj/.agents/skills.json"
 [ -z "$(find "$copy_proj/.agents" -type l)" ] || fail "copy-agents refresh left symlinks inside .agents/"
 [ -z "$(find "$copy_proj/.agents" -name '.DS_Store')" ] || fail "copy-agents refresh copied .DS_Store"
 
-# Legacy symlink migration replaces symlinks safely without touching source repo or sentinel
+# Legacy symlink migration replaces symlink safely without touching source repo
 mig_proj="$tmp/mig-proj"
-sentinel="$tmp/manifest-sentinel.json"
-printf '{"sentinel": true}\n' > "$sentinel"
 mkdir -p "$mig_proj/.agents"
 ln -s "$repo_root_dir/skills" "$mig_proj/.agents/skills"
-ln -s "$sentinel" "$mig_proj/.agents/skills.json"
 bash "$scripts_dir/copy-agents.sh" "$mig_proj" >/dev/null || fail "copy-agents legacy symlink migration failed"
 [ -d "$mig_proj/.agents/skills" ] && [ ! -L "$mig_proj/.agents/skills" ] || fail "legacy symlink was not replaced with real directory"
-[ -f "$mig_proj/.agents/skills.json" ] && [ ! -L "$mig_proj/.agents/skills.json" ] || fail "legacy skills.json symlink was not replaced with real file"
-grep -q '"sentinel": true' "$sentinel" || fail "legacy symlink migration modified sentinel file!"
-validate_manifest "$mig_proj/.agents/skills.json" "$repo_root_dir/skills" || fail "migrated .agents/skills.json validation failed"
 [ -f "$src_skill" ] || fail "legacy symlink migration harmed source skill!"
 [ -z "$(find "$mig_proj/.agents" -type l)" ] || fail "legacy symlink migration left symlinks"
 
@@ -566,18 +531,17 @@ rc=0
 bash "$scripts_dir/copy-agents.sh" "$repo_root_dir" >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 1 ] || fail "copy-agents should refuse self-copy (rc=$rc)"
 
-# --uninstall removes copied dirs and manifest, preserves sibling files, then removes empty .agents/
+# --uninstall removes copied dirs, preserves sibling files, then removes empty .agents/
 bash "$scripts_dir/copy-agents.sh" --uninstall "$copy_proj" >/dev/null || fail "copy-agents --uninstall with sibling failed"
 [ ! -e "$copy_proj/.agents/skills" ] || fail ".agents/skills still present after --uninstall"
 [ ! -e "$copy_proj/.agents/scripts" ] || fail ".agents/scripts still present after --uninstall"
-[ ! -e "$copy_proj/.agents/skills.json" ] && [ ! -L "$copy_proj/.agents/skills.json" ] || fail ".agents/skills.json still present after --uninstall"
 [ -f "$copy_proj/.agents/custom.md" ] || fail "sibling .agents/custom.md was removed by --uninstall"
 [ -f "$src_skill" ] || fail "source skill deleted by --uninstall!"
 rm -f "$copy_proj/.agents/custom.md"
 bash "$scripts_dir/copy-agents.sh" --uninstall "$copy_proj" >/dev/null || fail "copy-agents --uninstall empty dir cleanup failed"
 [ ! -e "$copy_proj/.agents" ] || fail "empty .agents/ was not removed by --uninstall"
 
-# --uninstall refuses to remove a symlink .agents/skills or .agents/skills.json
+# --uninstall refuses to remove a symlink .agents/skills
 sym_proj="$tmp/sym-proj"
 mkdir -p "$sym_proj/.agents"
 ln -s "$repo_root_dir/skills" "$sym_proj/.agents/skills"
@@ -585,13 +549,6 @@ rc=0
 bash "$scripts_dir/copy-agents.sh" --uninstall "$sym_proj" >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 1 ] || fail "copy-agents --uninstall should refuse symlink (rc=$rc)"
 [ -L "$sym_proj/.agents/skills" ] || fail "copy-agents --uninstall removed symlink despite refusal"
-sym_manifest_proj="$tmp/sym-manifest-proj"
-mkdir -p "$sym_manifest_proj/.agents"
-ln -s "$sentinel" "$sym_manifest_proj/.agents/skills.json"
-rc=0
-bash "$scripts_dir/copy-agents.sh" --uninstall "$sym_manifest_proj" >/dev/null 2>&1 || rc=$?
-[ "$rc" -eq 1 ] || fail "copy-agents --uninstall should refuse symlink skills.json (rc=$rc)"
-[ -L "$sym_manifest_proj/.agents/skills.json" ] || fail "copy-agents --uninstall removed symlink skills.json despite refusal"
 
 # Test obscura detection across all 3 states (absent, bundled fallback, on $PATH)
 out_absent=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents failed when obscura absent"
@@ -608,7 +565,7 @@ mkdir -p "$cwd_copy_proj"
 (cd "$cwd_copy_proj" && bash "$scripts_dir/copy-agents.sh") >/dev/null || fail "copy-agents no-arg CWD copy failed"
 [ -d "$cwd_copy_proj/.agents/skills" ] && [ ! -L "$cwd_copy_proj/.agents/skills" ] || fail "no-arg copy-agents did not create real .agents/skills dir"
 [ -d "$cwd_copy_proj/.agents/scripts" ] && [ ! -L "$cwd_copy_proj/.agents/scripts" ] || fail "no-arg copy-agents did not create real .agents/scripts dir"
-[ -f "$cwd_copy_proj/.agents/skills.json" ] && [ ! -L "$cwd_copy_proj/.agents/skills.json" ] || fail "no-arg copy-agents did not create real .agents/skills.json"
+[ ! -e "$cwd_copy_proj/.agents/skills.json" ] && [ ! -L "$cwd_copy_proj/.agents/skills.json" ] || fail "no-arg copy-agents should not create .agents/skills.json"
 [ -z "$(find "$cwd_copy_proj/.agents" -type l)" ] || fail "no-arg copy-agents left symlinks inside .agents/"
 [ -z "$(find "$cwd_copy_proj/.agents" -name '.DS_Store')" ] || fail "no-arg copy-agents copied .DS_Store into .agents/"
 (cd "$cwd_copy_proj" && bash "$scripts_dir/copy-agents.sh" --uninstall) >/dev/null || fail "copy-agents no-arg --uninstall failed"

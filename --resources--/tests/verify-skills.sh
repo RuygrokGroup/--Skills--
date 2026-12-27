@@ -150,10 +150,10 @@ for coll_path in targets:
                     coll_errors.append(f"README.md missing directory link for {folder}")
 
         # ASCII-safety & LaTeX math check across WEB-LLM-SKILLS text files
-        # (Arabic/RTL script examples in 06-ui-ui-visual-polish/references/{rtl,signs}.md are allowed)
+        # (Arabic/RTL script examples in ui-ui-visual-polish/references/{rtl,signs}.md are allowed)
         rtl_allow = {
-            "skills/06-ui-ui-visual-polish/references/rtl.md",
-            "skills/06-ui-ui-visual-polish/references/signs.md",
+            "skills/ui-ui-visual-polish/references/rtl.md",
+            "skills/ui-ui-visual-polish/references/signs.md",
         }
         for root_dir, dirs, files in os.walk(coll_path):
             dirs[:] = [d for d in dirs if not d.startswith(".")]
