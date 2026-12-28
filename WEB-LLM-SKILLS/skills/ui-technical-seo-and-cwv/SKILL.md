@@ -1,6 +1,6 @@
 ---
 name: ui-technical-seo-and-cwv
-description: "Stack-agnostic build-time SEO standard and technical SEO audit checklist for public websites: metadata, sitemaps, robots.txt, escaped JSON-LD, canonicals, Core Web Vitals & JS bundle profiling, and existing analytics preservation (Next.js recommended for new public sites)."
+description: "Use when optimizing public pages for search, crawlability or Core Web Vitals. Check rendered metadata, canonicals, sitemaps, structured data, bundle size and Lighthouse results."
 metadata:
   invocation: on-demand
 ---
@@ -153,7 +153,7 @@ export function JsonLd({ schema }: { schema: Record<string, unknown> }) {
   - `404` / `410`: Deleted content. **Never return soft-404s** (rendering a visual "not found" page with a `200` HTTP response).
 - **Self-Referencing Canonicals:** Every genuinely indexable page should declare its preferred self-referencing canonical URL.
 - **LCP Image Priority:** The primary above-the-fold/hero image must have `priority` set on Next.js `<Image>`. **NEVER lazy-load the LCP hero image**; lazy loading hero images degrades Core Web Vitals.
-- **SSR vs. Hydrated Diff (Obscura Tier-1, optional; `$PATH` or `--resources--/core-tools/obscura`):** Compare `obscura fetch http://localhost:<port> --allow-private-network --dump original` vs. `--dump html` / `--dump assets` (or `curl`) to verify pre-JS `<title>`, canonicals, JSON-LD, and `<a href>` links; verify `301`/`308`/`404` statuses via `curl -ILs`/Playwright and CWV via Chromium.
+- **SSR vs. Hydrated Diff:** Resolve Obscura via `OBSCURA=$(bash .agents/scripts/resolve-obscura.sh)` (use `.claude/scripts` for Claude). On success compare `"$OBSCURA" fetch http://localhost:<port> --allow-private-network --dump original` vs. `--dump html` / `--dump assets` (or `curl`) to verify pre-JS `<title>`, canonicals, JSON-LD, and `<a href>` links; verify `301`/`308`/`404` statuses via `curl -ILs`/Playwright and CWV via Chromium.
 
 ---
 

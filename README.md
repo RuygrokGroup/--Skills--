@@ -1,7 +1,7 @@
 # Ruygrok Group — LLM Skill Repositories
 
 > **Root Workspace Directory:** `--Skills--/`  
-> **Target Harnesses:** **Google Antigravity**, **Cursor IDE**, and **Claude Code**  
+> **Target Harnesses:** **Google Antigravity**, **Codex**, **Cursor IDE**, and **Claude Code**
 > **Architecture:** Zero-Dependency, Domain-Isolated Skill Collections
 
 ---
@@ -23,7 +23,7 @@ This directory houses the unified, specialized LLM skill collections for **Ruygr
 │   ├── core-tools/                <-- Bundled Tier-1 tools (e.g. Obscura)
 │   │   └── obscura/               <-- Prebuilt Obscura CLI + worker (macOS arm64)
 │   └── additional-tools/          <-- Reserved for optional / extra tools
-├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [37 skills]
+├── WEB-LLM-SKILLS/                <-- Platform Web Stack (Websites, Webapps, Cloud Backend) [36 skills]
 ├── NATIVE-LLM-SKILLS/             <-- Device Applications (iOS, Android, React Native, macOS)
 └── TOOLING-LLM-SKILLS/            <-- Document, Office & Tooling Integrations (docx, pptx, xlsx, pdf, claude-api, mcp-builder, skill-creator, figma-mcp-design-system, jira-issue-workflow)
 ```
@@ -33,7 +33,7 @@ Run the workspace verification suite from the repository root (prefix `--resourc
 bash ./--resources--/tests/run-all.sh
 ```
 
-Optional — put the bundled Obscura binary on `$PATH` so WEB-LLM-SKILLS Tier-1 browser skills pick it up automatically:
+[Web installers](WEB-LLM-SKILLS/README.md#quick-integration) maintain root `AGENTS.md` for the copy installation or `CLAUDE.md` for the Claude symlinks. Both audit Obscura and save its verified location for the agent without editing shell configuration. To use the bundled browser directly from this terminal, you can also add it to `$PATH` for the current session.
 ```bash
 export PATH="/Users/alexanderruygrok/Developer/--Skills--/--resources--/core-tools/obscura:$PATH"
 ```
@@ -49,7 +49,7 @@ export PATH="/Users/alexanderruygrok/Developer/--Skills--/--resources--/core-too
 | **Frontend Technologies** | Next.js 15+ App Router, React 19, Tailwind CSS, TypeScript | Swift, SwiftUI, Kotlin, Jetpack Compose, React Native, Expo | N/A |
 | **Backend & Cloud** | NestJS on Fastify (AWS Lambda), Neon Postgres, Drizzle, Rust, Python, Go | Local SQLite, Cloudflare R2 Presigned URLs, On-Device AI models | Python OpenXML, defusedxml, PyPDF2/pdfplumber, Anthropic SDK |
 | **Design Standards** | 1440x900 viewport math, trade palettes, 4px scale, Core Web Vitals | Platform Human Interface Guidelines (HIG), Material 3 | ECMA-376 / ISO-IEC 29500-4 schemas, corporate templates |
-| **Status** | **Curated Production Core** (37 skills) | **Device Staging & Skill Home** | **Standalone Tooling Suite** (9 skills) |
+| **Status** | **Curated Production Core** (36 skills) | **Device Staging & Skill Home** | **Standalone Tooling Suite** (9 skills) |
 
 ---
 

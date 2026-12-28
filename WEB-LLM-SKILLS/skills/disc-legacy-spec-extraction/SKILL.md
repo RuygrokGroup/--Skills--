@@ -1,6 +1,6 @@
 ---
 name: disc-legacy-spec-extraction
-description: "Extracts flat behavioral specs (Requirement and Invariant blocks with metadata anchors) from brownfield codebases under docs/specs/{capability}/spec.md without prerequisite skills."
+description: "Use when reverse-engineering an existing codebase into behavioral specifications. Extract requirements and invariants from implementation evidence for docs/specs/."
 metadata:
   invocation: user-workflow
 ---

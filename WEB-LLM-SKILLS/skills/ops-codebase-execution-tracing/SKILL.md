@@ -1,6 +1,6 @@
 ---
 name: ops-codebase-execution-tracing
-description: "Deeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, and documenting dependencies to inform new development."
+description: "Use when exploring an unfamiliar codebase or tracing how a feature works. Follow entry points, data flow, dependencies and side effects across layers before changing code."
 metadata:
   invocation: user-workflow
 ---

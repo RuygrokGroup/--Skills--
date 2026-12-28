@@ -1,6 +1,6 @@
 ---
 name: back-system-architecture
-description: "Unified software architecture specialist for system topology, domain boundaries, type design invariants, and scalable implementation blueprints. On-demand when designing new features, evaluating trade-offs, or refactoring subsystems."
+description: "Use when designing a system, splitting a subsystem, choosing service boundaries or weighing architectural trade-offs. Map data flow, domain invariants and scaling constraints, then record the decision."
 metadata:
   invocation: on-demand
 ---

@@ -1,6 +1,6 @@
 ---
 name: eng-universal-engineering-standards
-description: "Universal software engineering invariants, quality floor guards, anti-sycophancy discipline, security/boundary safety, testing integrity, and git hygiene across any language or stack."
+description: "Use before writing, editing or refactoring code in any language. Follow project conventions, preserve tests and quality checks, validate trust boundaries and keep changes scoped."
 metadata:
   invocation: proactive-model
 ---
@@ -96,7 +96,7 @@ Load these focused references on demand when needed:
 * **Git Workflow, Context Modes & IDE Tooling Notes:** [references/development-and-git-workflow.md](references/development-and-git-workflow.md)
 * **Illustrative Examples by Stack (TS, React/Web, Python, Go, Rust):** [references/stack-example-notes.md](references/stack-example-notes.md)
 
-Cooperate with proactive companion baselines and on-demand / workflow specialists:
+Read only the companion skills relevant to the current task and stage. Always apply `eng-pre-completion-verification` before claiming changes are complete.
 * **Proactive Core Baselines:** `disc-official-docs-grounding`, `eng-test-driven-development`, `eng-root-cause-debugging`, `eng-pre-completion-verification`, `eng-code-and-pr-review`
 * **Discovery, Planning & Governance:** `gov-session-pattern-extractor`, `disc-intent-elicitation`, `disc-solution-design-discovery`, `disc-specification-authoring`, `disc-legacy-spec-extraction`, `plan-execution`
 * **Engineering & Quality:** `eng-minimal-defect-patching`, `eng-behavior-preserving-refactoring`, `eng-review-feedback-triage`, `eng-browser-e2e-testing`, `eng-compiler-and-build-repair`, `eng-quality-constraints-contract`

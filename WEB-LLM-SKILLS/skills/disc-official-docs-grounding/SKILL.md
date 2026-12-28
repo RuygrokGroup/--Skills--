@@ -1,6 +1,6 @@
 ---
 name: disc-official-docs-grounding
-description: Grounds every framework, library, and API implementation decision in current official documentation. Uses Context7 MCP as primary lookup with official vendor documentation URLs as fallback, enforcing retrieval prompt-injection safety and explicit source citations.
+description: "Use before answering or implementing framework, library, SDK or API questions. Verify current syntax, configuration and migrations with Context7 or official vendor documentation and cite sources."
 metadata:
   invocation: proactive-model
 ---
@@ -47,8 +47,8 @@ If Context7 MCP tools are exposed in your environment (e.g. `resolve-library-id`
 When Context7 is unavailable or lacks the specific page, fetch the exact relevant documentation page (never a generic homepage or full site crawl):
 
 **Retrieval tool priority (when Context7 lacks coverage):**
-1. **Obscura CLI (`$PATH` or `--resources--/core-tools/obscura`, if available & network available):** `obscura fetch <official-url> --dump markdown` (add `--selector` or `--wait-until networkidle2` for SPA docs; **never** pass `--allow-private-network` on external doc URLs).
-2. **Built-in web fetch / `curl` fallback:** Use immediately when `obscura` is missing, shell networking is sandboxed, or the page is static HTML.
+1. **Obscura CLI:** Resolve with `OBSCURA=$(bash .agents/scripts/resolve-obscura.sh)` (use `.claude/scripts` for Claude). On success run `"$OBSCURA" fetch <official-url> --dump markdown` (add `--selector` or `--wait-until networkidle2` for SPA docs; **never** pass `--allow-private-network` on external doc URLs).
+2. **Built-in web fetch / `curl` fallback:** Use when Obscura is unavailable or fails. Static HTML can also be read directly without a browser.
 
 | Priority | Source | Example |
 |---|---|---|

@@ -1,6 +1,6 @@
 ---
 name: plan-execution
-description: Use when executing an approved implementation plan task-by-task -- unified workflow supporting both direct single-session execution and delegated subagent runs with shared .agent-plans/ briefs, TDD verification, progress.md ledger, and final diff review.
+description: "Use when executing an approved implementation plan task by task. Follow task briefs, verify each step with tests, update progress.md and review the final diff."
 metadata:
   invocation: user-workflow
 ---

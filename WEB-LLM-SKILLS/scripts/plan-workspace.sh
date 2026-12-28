@@ -85,33 +85,39 @@ case "$plan_abs" in
   *)         plan_id=$plan_abs ;;
 esac
 
-# True when the workspace at $1 is (or becomes) this plan's: an existing
-# marker must name this plan; a missing marker means a new workspace or a
-# pre-marker legacy one, and either way the plan claims it by writing one.
-owns() {
-  if [ -e "$1/plan-path" ]; then
-    [ "$(cat "$1/plan-path")" = "$plan_id" ]
-  else
-    mkdir -p "$1"
-    printf '%s\n' "$plan_id" > "$1/plan-path"
-  fi
+# Only an existing, readable marker for another plan is a collision.
+# Stop immediately on filesystem errors instead of retrying new names.
+workspace_error() {
+  echo "plan-workspace: $1" >&2
+  exit 2
 }
-
-dir="$base/$slug"
-if ! owns "$dir"; then
-  parent=$(basename "$plan_dir")
-  dir="$base/$slug-$parent"
-  if ! owns "$dir"; then
-    n=2
-    while ! owns "$base/$slug-$parent-$n"; do n=$((n + 1)); done
-    dir="$base/$slug-$parent-$n"
+[[ ! -L $base ]] || workspace_error "refusing linked workspace $base"
+mkdir -p "$base" || workspace_error "cannot create $base"
+parent=$(basename "$plan_dir")
+for ((n=0; n<100; n++)); do
+  case $n in
+    0) dir="$base/$slug" ;;
+    1) dir="$base/$slug-$parent" ;;
+    *) dir="$base/$slug-$parent-$n" ;;
+  esac
+  marker="$dir/plan-path"
+  [[ ! -L $dir && ! -L $marker ]] || workspace_error "refusing linked workspace or marker in $dir"
+  mkdir -p "$dir" || workspace_error "cannot create $dir"
+  if [[ -e $marker ]]; then
+    [[ -f $marker ]] || workspace_error "invalid marker $marker"
+    owner=$(cat "$marker") || workspace_error "cannot read $marker"
+    [[ $owner == "$plan_id" ]] || continue
+  else
+    printf '%s\n' "$plan_id" > "$marker" || workspace_error "cannot write $marker"
   fi
-fi
+  break
+done
+((n < 100)) || workspace_error "too many workspace collisions for $slug"
 
 # Create-only inside the target repository: a repo may commit its own
 # .gitignore here (e.g. to version progress.md ledgers); overwriting it
 # would revert that on every run.
-[ -e "$base/.gitignore" ] || printf '*\n' > "$base/.gitignore"
+[[ -e $base/.gitignore || -L $base/.gitignore ]] || printf '*\n' > "$base/.gitignore" || workspace_error "cannot write .gitignore"
 
 # On Windows (Git Bash, MSYS2, Cygwin) print C:/Users/... rather than
 # /c/Users/... or /tmp/...: the caller may be PowerShell or another native

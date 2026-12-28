@@ -1,6 +1,6 @@
 ---
 name: back-relational-database-engineering
-description: "Relational database engineering & SQL review patterns: indexing (B-tree/GIN/BRIN/partial/covering), query plan (EXPLAIN) diagnostics, keyset pagination, schema types, multi-tenant RLS isolation, connection pooling, and SKIP LOCKED queues. PostgreSQL shown as primary illustrative example."
+description: "Use when designing relational schemas, tuning SQL, choosing indexes or reviewing EXPLAIN plans. Check pagination, connection pools, row-level security and locking in PostgreSQL and similar databases."
 metadata:
   invocation: on-demand
 ---

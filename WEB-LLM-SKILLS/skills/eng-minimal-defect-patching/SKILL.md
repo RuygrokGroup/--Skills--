@@ -1,6 +1,6 @@
 ---
 name: eng-minimal-defect-patching
-description: Fix bugs and small behavior defects at the narrowest responsible layer. Enforces strict zero-drift guardrails, minimal diffs, regression proof, and prohibits unrelated cleanups.
+description: "Use when applying a targeted bug fix after identifying the root cause. Patch the responsible layer, add regression coverage and keep unrelated cleanup out of the diff."
 metadata:
   invocation: on-demand
 ---

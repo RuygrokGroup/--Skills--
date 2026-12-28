@@ -1,6 +1,6 @@
 ---
 name: back-zero-downtime-migrations
-description: "Deprecation and migration: systematic lifecycle for sunsetting endpoints/schemas, HTTP Deprecation/Sunset headers, and zero-downtime Expand/Migrate/Contract database and API transitions."
+description: "Use when deprecating APIs or rolling out database schema changes while older clients or services are live. Plan backward-compatible expansion, migration and cleanup."
 metadata:
   invocation: on-demand
 ---

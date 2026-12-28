@@ -1,6 +1,6 @@
 ---
 name: eng-code-and-pr-review
-description: "Unified polyglot code review, PR audit, and silent-failure detection specialist. Enforces at least 80% confidence filtering, proof for HIGH/CRITICAL findings, Senior Engineer Simplicity checks, and zero manufactured nits."
+description: "Use when reviewing code, a local diff, commits or a pull request. Inspect changes read-only for regressions, silent failures, security risks and unnecessary complexity. Report evidence-backed findings."
 metadata:
   invocation: proactive-model
 ---

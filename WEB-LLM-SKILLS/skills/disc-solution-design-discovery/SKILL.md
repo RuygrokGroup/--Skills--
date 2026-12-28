@@ -1,6 +1,6 @@
 ---
 name: disc-solution-design-discovery
-description: "Structured divergent/convergent brainstorming and idea refinement for creative and engineering work: sharpening raw prompts (HMW, SCAMPER, 12-month pre-mortem), Socratic design discovery, evaluating concrete approaches, and writing approved design docs before planning."
+description: "Use when brainstorming, comparing possible solutions or turning an early idea into a design. Explore trade-offs, test assumptions and agree on an approach before implementation planning."
 metadata:
   invocation: on-demand
 ---
@@ -68,7 +68,7 @@ Ask a question only when the answer changes what gets built and neither the requ
 - **Get them describing first:** Ask open questions without steering menus until you know *why* they want it. Once you know why, sketch concrete named options with trade-offs and your recommendation.
 - **How it gets made:** Match existing repo tools and stack. Make routine technical calls and state them in one line; surface trade-offs when the user asks about or owns the "how".
 - **Ground to cover (territory, not a script):** what makes this distinct; why now and success criteria; goals, non-goals, and anti-goals; prior art; current state; details they care about.
-- **Show, don't tell:** Use crisp terminal ASCII / Markdown sketches, tables, or flow diagrams whenever layout, sequence, or structure is easier to see than read. For live UI visual inspection after building or prototyping, use the environment's native browser / Chrome DevTools (CDP) tools.
+- **Show, don't tell:** Use crisp terminal ASCII / Markdown sketches, tables, or flow diagrams whenever layout, sequence, or structure is easier to see than read. Use Obscura first for prototype content and DOM checks. Use a full browser or Chrome DevTools for visual inspection.
 - **Spike to feel things out:** Offer a small throwaway spike when empirical proof is cheaper than guessing. Spikes stay explicitly labeled throwaway; turning a spike into production work comes back through the design gate.
 
 ### Lay Out the Approaches

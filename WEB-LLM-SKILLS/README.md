@@ -2,54 +2,73 @@
 
 > A curated, high-density collection of language-agnostic engineering standards, architecture patterns, workflow protocols, and specialist skills for AI coding assistants (**Cursor IDE**, **Claude Code**, **Google Antigravity**, and **Codex**).
 
-* **Zero Dependencies (Terminal-Only):** Pure Markdown skills plus centralized POSIX/Bash utilities in `scripts/` (with `jq` / `python3` stdlib fallback where JSON parsing is required). No `node_modules`, no Node.js runtime scripts, and no background daemons.
-* **Duty-Based 1-Level Taxonomy:** Every capability lives as a clean, non-overlapping `SKILL.md` package under `skills/<domain>-<duty>/`, preserving 100% 1-level auto-discovery compatibility across AI coding harnesses.
-* **Two-Tier Autonomous Progressive Loading:** Keep `6` universal guardrails (`proactive-model`) active at startup while the AI assistant autonomously matches your natural prompt to specialist (`on-demand`) or workflow (`user-workflow`) skills just-in-time -- zero memorization or manual tags required.
-* **Stack-Open Core + Opinionated Web Preset:** Base coding standards define clean, general engineering logic once (`eng-universal-engineering-standards`) so models adapt naturally to the repository's active stack, paired with deep opt-in playbooks when working in web/Next.js/Tailwind or persistence layers.
-* **Invocation Clarity:** Every skill declares `metadata.invocation` as **`[Proactive Standard]`** (`proactive-model`, Tier 1 always active), **`[On-Demand]`** (`on-demand`, Tier 2 autonomously loaded on demand), or **`[User Workflow]`** (`user-workflow`, multi-step playbooks triggered explicitly or when relevant).
-
----
+The collection combines portable Markdown skills with Bash utilities. Installation needs Bash and standard command-line tools. Some engineering utilities use `jq` or Python 3 for JSON. Obscura is optional.
 
 ## Quick Integration
 
-Install this skill collection into any target project using the command for your AI coding tool:
+Run the command for your agent from the target project root. Append a quoted project path to install from elsewhere.
 
-### Claude Code (`.claude/` -- Live Symlinks)
-
-**Run directly inside your project root** (copy & paste -- defaults to current directory):
-
-```bash
-bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh
-```
-
-**Or target a specific project path from anywhere:**
-
-```bash
-bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh /path/to/your-target-project
-```
-
-* Sets up `.claude/skills/` -> symlinked to `WEB-LLM-SKILLS/skills/` (live updates propagate with zero drift).
-* Sets up `.claude/scripts/` -> symlinked to `WEB-LLM-SKILLS/scripts/` (enforces floor guards, diff builders, and quality gates).
-* *To detach cleanly later, run `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh --unlink` inside your project root (or append `/path/to/your-target-project`).*
-
-### Antigravity & Codex (`.agents/` -- Direct Local Copy, No Symlinks)
-
-**Run directly inside your project root** (copy & paste -- defaults to current directory):
+### Antigravity and Codex
 
 ```bash
 bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh
 ```
 
-**Or target a specific project path from anywhere:**
+This installs **`AGENTS.md` in the project root** and standalone copies in `.agents/skills/` and `.agents/scripts/`. Reinstalling refreshes the managed files, including local edits to those files. Use `--uninstall` to remove them and the managed instructions.
+
+### Claude Code
 
 ```bash
-bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh /path/to/your-target-project
+bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/link-claude.sh
 ```
 
-* Sets up `.agents/skills/` and `.agents/scripts/` as full local copies (no symlinks; skips `.DS_Store`; re-running refreshes cleanly and removes stale files).
-* *To uninstall cleanly later, run `bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-agents.sh --uninstall` inside your project root (or append `/path/to/your-target-project`).*
+This installs **`CLAUDE.md` in the project root** and individual live links under `.claude/skills/` and `.claude/scripts/`. Edits to linked resources propagate immediately. Rerun the command for new or retired skills, scripts and root instructions. Use `--unlink` to remove managed links and instructions.
 
----
+### Existing projects and upgrades
+
+Both commands accept an optional project directory after the flag. For example, from the Skills workspace:
+
+```bash
+bash WEB-LLM-SKILLS/scripts/copy-agents.sh "/path/to/project"
+bash WEB-LLM-SKILLS/scripts/link-claude.sh "/path/to/project"
+```
+
+- Each installation keeps a `.web-llm-skills.manifest` under its own hidden directory. Keep it with the installation. Refresh removes retired managed files. Untracked project resources remain in place.
+- Create project skills in a separate, uniquely named directory at `.agents/skills/<name>/SKILL.md` or `.claude/skills/<name>/SKILL.md`. Never edit through a shared link for project-only changes.
+- Name collisions, unexpected links and malformed manifests stop the operation. For a confirmed older Web copy without a manifest, review existing files first. The one-time `copy-agents.sh --adopt-legacy` option replaces matching paths, including local edits. Existing whole-directory links pointing to this collection migrate on reinstall.
+- The installer stages files and rolls back failed changes. If interrupted with `.web-llm-skills.install` still present, review its backups before retrying.
+- The two installations can coexist. Each manages only its own root file and installation paths. Neither creates `GEMINI.md`.
+- Existing root instructions stay in place. The installer appends or refreshes a section between `WEB-LLM-SKILLS` HTML comments. Keep project-specific edits outside it. Removal deletes the root file only when the managed block was its sole content.
+- Conflicting markers or a symlinked instruction file stop installation before changes. Resolve the conflict in the project and rerun the installer.
+- Start a fresh agent session after installation to pick up new instructions.
+
+### How skills activate
+
+The root file tells agents to apply engineering standards before coding and verify completed changes. For the other tasks it names the relevant skills, including debugging, test-driven development, API research, code review and browser testing. Read only matching `SKILL.md` files and their relevant references.
+
+Skill names and descriptions support automatic selection. Some clients expose only names initially. The `metadata.invocation` labels are repository classifications checked by our validator. They do not force automatic loading or restrict manual use.
+
+| Classification | Intended use |
+|---|---|
+| `proactive-model` | Apply the standard when its engineering stage is reached. |
+| `on-demand` | Select the specialist when its domain matches the request. |
+| `user-workflow` | Follow a dedicated workflow when requested or clearly applicable. |
+
+For example, a flaky login test calls for root-cause debugging and browser testing. A review of a pull request calls for read-only code review. A request to polish a dashboard calls for UI visual polish. Agents can also open a skill directly at `.agents/skills/<name>/SKILL.md` or `.claude/skills/<name>/SKILL.md`, including through Cursor file references.
+
+### Obscura browser audit
+
+Both installers check the CLI on `$PATH`, its version, the adjacent `obscura-worker` executable and an offline HTML-to-text smoke test. If the CLI fails, the installer tries the sibling `--resources--/core-tools/obscura/obscura` bundle or the binary specified by `OBSCURA_BUNDLED_PATH`. Keep the bundled CLI and worker together. The smoke test checks DOM rendering only.
+
+A warning leaves the skills installed. The installer never downloads binaries or changes shell startup files. The installer saves the verified executable path in `.web-llm-skills.obscura` next to the manifest. Keep this machine-specific hint local. In a trusted project run `bash .agents/scripts/resolve-obscura.sh` or `bash .claude/scripts/resolve-obscura.sh`. The resolver checks PATH and revalidates the fallback, printing only a working path on stdout. Set `OBSCURA_BUNDLED_PATH` to override the fallback after moving the bundle.
+
+Prefer Obscura for DOM interactions, SSR, asset checks and lightweight browser journeys. Use a full browser directly for rendering fidelity, WebGL, performance measurements, traces or cross-browser coverage. Playwright can also drive Obscura over CDP. See [browser testing](skills/eng-browser-e2e-testing/SKILL.md) and [CLI examples](skills/eng-browser-e2e-testing/references/obscura-patterns.md).
+
+## Verification
+
+From the workspace root run `bash ./--resources--/tests/run-all.sh WEB-LLM-SKILLS`. QA uses Python 3 plus PyYAML or Ruby's YAML library. The installers remain Bash-only. The suite exercises disposable projects, rollback, scanner results, link integrity, frontmatter, template routing and shared UI references.
+
+For checks in an installed project, use the scripts in the relevant agent directory. `scan-source.sh` reports matching filenames with values withheld. Exit 0 means no matches, 1 means review required and 2 means incomplete. `quality-gate.sh` accepts one JSON document per report, including a single array of axe pages. Invalid scanner output exits 2.
 
 ## Quick Navigation & Structure
 
@@ -57,7 +76,11 @@ bash /Users/alexanderruygrok/Developer/--Skills--/WEB-LLM-SKILLS/scripts/copy-ag
 WEB-LLM-SKILLS/
 |-- README.md       # Master catalog (all 36 skills), usage guides & intake governance
 |-- LICENSE         # MIT License (with CC-BY-4.0 notice for ui-ui-visual-polish)
-|-- scripts/        # Centralized pure Bash/POSIX utilities (zero JS)
+|-- templates/      # AGENTS.md and CLAUDE.md for target project roots
+|-- scripts/        # Bash/POSIX utilities
+|   |-- lib/install.bash
+|   |-- resolve-obscura.sh
+|   |-- scan-source.sh
 |   |-- plan-repo.sh
 |   |-- plan-workspace.sh
 |   |-- extract-task-brief.sh
@@ -77,34 +100,6 @@ WEB-LLM-SKILLS/
     |-- work-read-only-side-question/
     `-- ...
 ```
-
----
-
-## How to Use Across AI Tools
-
-### 1. Project Installation Commands
-Install all 36 skills and utility scripts into any target project using the script matching your tool (omit the path when running directly inside your project root):
-```bash
-# Claude Code (.claude/ -- live symlinks; detach with --unlink)
-bash WEB-LLM-SKILLS/scripts/link-claude.sh [/path/to/your-project]
-
-# Antigravity & Codex (.agents/ -- full direct local copy, no symlinks; remove with --uninstall)
-bash WEB-LLM-SKILLS/scripts/copy-agents.sh [/path/to/your-project]
-```
-`link-claude.sh` creates live symlinks `.claude/skills` -> `WEB-LLM-SKILLS/skills` and `.claude/scripts` -> `WEB-LLM-SKILLS/scripts` so updates propagate automatically. `copy-agents.sh` writes standalone local directories under `.agents/skills` and `.agents/scripts` (skipping `.DS_Store`), and re-running it refreshes cleanly and removes stale files.
-
-### 2. In Cursor IDE
-* **Reference Any Skill in Chat/Composer:** Type `@.agents/skills/<skill-folder>/SKILL.md` or `@.claude/skills/<skill-folder>/SKILL.md` (or `@skills/<skill-folder>/SKILL.md` directly inside this repo).
-* **Universal User Rule (Skills + Auto-Clarity Chat Mode):** Add to Cursor / Claude Code / Antigravity User Rules:
-  > *"Before executing any non-trivial task, check `.claude/skills/` or `.agents/skills/` and load the matching specialist `SKILL.md`. Default chat replies to terse, high-signal bullets/fragments with zero filler (keeping exact paths, symbols, commands, and errors), but expand to full clear prose for plans, specs, `SKILL.md`/docs authoring, security/irreversible warnings, technical dissent, required structured reports/menus, and whenever the user asks to explain or requests `normal mode`."*
-
-### 3. In Claude Code, Google Antigravity & Codex
-* **Claude Code** natively scans `.claude/skills/` (symlinked via `link-claude.sh`) and `skills/` one level deep.
-* **Google Antigravity & Codex** natively scan `.agents/skills/` (direct local copies via `copy-agents.sh`) and `skills/` one level deep.
-* Each tool auto-activates matching skills from their `name` and `description`.
-
-### 4. Optional Tier-1 Headless Browser (`obscura` CLI)
-* `WEB-LLM-SKILLS` remains 100% zero-dependency, but [disc-official-docs-grounding](skills/disc-official-docs-grounding/SKILL.md), [eng-browser-e2e-testing](skills/eng-browser-e2e-testing/SKILL.md), and [ui-technical-seo-and-cwv](skills/ui-technical-seo-and-cwv/SKILL.md) prefer `obscura` when available on `$PATH` **or** via the workspace bundle at `--resources--/core-tools/obscura/` (else install from GitHub Releases / `cargo install`) for fast docs/DOM/SSR checks before escalating to Chromium/Playwright (`obscura mcp` is optional). `scripts/link-claude.sh` and `scripts/copy-agents.sh` detect both locations.
 
 ---
 
@@ -173,6 +168,8 @@ bash WEB-LLM-SKILLS/scripts/copy-agents.sh [/path/to/your-project]
 3. **Immutability, Openness & Safety First:**
    Keep base standards general and adaptable across stacks; enforce zero hardcoded credentials, schema validation at trust boundaries, and immutable data flow.
 4. **Token Density & Progressive Disclosure:**
+   Start each single-line description with "Use when", "Use before" or "Use after". Aim for 150-250 characters. Keep detailed procedures in the body. Review descriptions over 350 characters and keep root templates under 150 words.
+
    Keep `SKILL.md` entrypoints focused and clean (<~300 lines / <=1,650 words), offloading deep specifications or large examples into `references/`. Keep formatting crisp and ASCII-safe (`[PASS]`, `[FAIL]`, `[GOOD]`, `[BAD]`).
 5. **Strict Git Governance (Zero Auto Git Mutation):**
    AI assistants may prepare, validate, and summarize changes, but **MUST NEVER** create/switch branches, add worktrees, commit, push, or open PRs unless the user explicitly authorized that action in this session. Staying on `main`/`master` with uncommitted edits is a valid default. Present exact verification results and suggested commit details for the human developer to review and commit manually.

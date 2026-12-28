@@ -1,6 +1,6 @@
 ---
 name: back-performance-and-profiling
-description: "Backend and systems performance profiling specialist: CPU/heap/event-loop profiling, latency SLOs (p50/p95/p99), SQL query tuning, bounded concurrency, backpressure streaming, and cache hit optimization."
+description: "Use when diagnosing slow endpoints, CPU spikes, memory growth, blocked event loops or queue backlogs. Profile backend workloads, SQL, concurrency and cache behavior."
 metadata:
   invocation: on-demand
 ---

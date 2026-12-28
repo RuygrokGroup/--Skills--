@@ -1,13 +1,6 @@
 ---
 name: ui-brand-website-craft
-description: >-
-  Builds and refactors company websites and web applications at the craft level of figma.com and x.ai.
-  Enforces the shared anti-AI tells contract, default Set B Part 2 hero + Part 3 section structure for every
-  marketing page, 12-column geometry, one type family / two text colours / one accent, authentic product
-  cutouts and photographs (zero mood stock), and native prebuilt Chrome DevTools visual verification.
-  Trigger ONLY for frontend web design, landing pages, web applications (React, Next.js, HTML), UI styling,
-  and layout verification. DO NOT trigger for backend APIs, database schemas,
-  DevOps/CI pipelines, or video editing.
+description: "Use when building or redesigning a brand, company or product website. Establish visual direction, page composition, typography, imagery and responsive geometry, then verify rendering in Chromium."
 metadata:
   invocation: user-workflow
 ---
@@ -85,7 +78,7 @@ Calibrated variables and font pairings live in `library/palettes.json` and `libr
 - **Step 4 -- Palette & Fonts:** Apply non-`briefOnly` tokens from `library/type.json` and `library/palettes.json` unless the brief overrides.
 - **Step 5 -- Throttled Visual Verification (Native CDP):**
   > **Do NOT run CDP/screenshots on routine CSS tweaks or minor edits.** Run browser verification **only** on initial full-page builds, persistent layout bugs, or explicit requests. Test `1440x900`, `1024x768`, `768x1024`, and `390x844` (`scrollWidth === clientWidth`, `>= 44x44px` touch targets).
-  - **Engine boundary:** Optional fast broken-asset smoke checks (`--dump assets`) may use `obscura`, but layout/typography parity, touch targets, WebGL, and [references/perf.md](references/perf.md) CPU/LCP budgets require real Chromium CDP.
+  - **Engine boundary:** Prefer Obscura for asset checks (`--dump assets`). Layout/typography parity, touch targets, WebGL, and [references/perf.md](references/perf.md) CPU/LCP budgets require real Chromium CDP.
 - **Step 6 -- Unified Pre-Ship Gate:** Run the full gate in [anti-ai-tells-contract.md](references/anti-ai-tells-contract.md) (Set A + Part 1 + Part 2 + Part 3) and fix anything that slipped in.
 
 ---

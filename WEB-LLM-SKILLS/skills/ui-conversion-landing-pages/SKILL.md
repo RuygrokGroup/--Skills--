@@ -1,10 +1,6 @@
 ---
 name: ui-conversion-landing-pages
-description: >-
-  Complete system for building high-converting landing pages: conversion structure, layout archetypes,
-  copywriting formulas, SEO/AEO, and strict visual rules. Defaults to the shared anti-AI tells contract and
-  Set B Part 2 hero + Part 3 section structure. Use for marketing landing pages and conversion funnels;
-  DO NOT use for backend APIs or database schemas.
+description: "Use when creating or optimizing a landing page or conversion funnel. Align the offer, audience, copy, proof and call to action with one conversion goal and search intent."
 metadata:
   invocation: on-demand
 ---

@@ -1,6 +1,6 @@
 ---
 name: disc-intent-elicitation
-description: Clarifies what the user actually wants (one-question-at-a-time interview with 70% codebase-backed auto-decisions up to ~95% intent confidence) and produces a contract-bound implementation plan before coding. Works in both normal agent sessions and planning mode.
+description: "Use when requirements are unclear or the user requests a discovery interview. Inspect the codebase, ask one focused question at a time and agree on scope before planning."
 metadata:
   invocation: user-workflow
 ---

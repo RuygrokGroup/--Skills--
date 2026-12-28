@@ -1,6 +1,6 @@
 ---
 name: eng-root-cause-debugging
-description: "Use when encountering any ambiguous bug, flaky test, or unexpected behavior before proposing fixes. Enforces read-only root-cause investigation, falsification-ranked hypothesis testing, and root-mechanism proof."
+description: "Use when a bug, flaky test, regression or unexpected behavior appears. Reproduce the failure, test competing explanations and establish the root cause before proposing fixes."
 metadata:
   invocation: proactive-model
 ---

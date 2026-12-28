@@ -1,6 +1,6 @@
 ---
 name: work-read-only-side-question
-description: "Answer a quick side question read-only without interrupting or losing context from the current task. Resume active work cleanly immediately after answering."
+description: "Use when the user asks a read-only side question during active work. Answer without editing files or losing the original task, then resume unless directed otherwise."
 metadata:
   invocation: user-workflow
 ---

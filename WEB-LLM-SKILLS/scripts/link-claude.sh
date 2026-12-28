@@ -12,11 +12,13 @@ usage() {
   cat >&2 <<'EOF'
 usage: link-claude.sh [OPTIONS] [target-project-dir]
 
+Installs project-root CLAUDE.md guidance and checks Obscura (optional).
+
 Arguments:
   target-project-dir  Target project directory (defaults to current directory '.')
 
 Options:
-  --unlink    Remove the .claude/skills and .claude/scripts symlinks cleanly
+  --unlink    Remove managed links and the managed CLAUDE.md section
   -h, --help  Show this help message
 EOF
 }
@@ -52,83 +54,6 @@ fi
 
 here=$(cd "$(dirname "$0")" && pwd -P)
 repo_root=$(cd "$here/.." && pwd -P)
-skills_src="$repo_root/skills"
-scripts_src="$repo_root/scripts"
-
 target_abs=$(cd "$target_dir" && pwd -P)
-if [[ "$target_abs" == "$repo_root" || "$target_abs" == "$repo_root/"* ]]; then
-  echo "link-claude: refusing to link inside WEB-LLM-SKILLS repository: $target_abs" >&2
-  exit 1
-fi
-
-if [[ ! -d "$skills_src" ]]; then
-  echo "link-claude: source skills/ directory not found at $skills_src" >&2
-  exit 1
-fi
-
-claude_dir="$target_abs/.claude"
-skills_link="$claude_dir/skills"
-scripts_link="$claude_dir/scripts"
-
-if [[ "$unlink_mode" -eq 1 ]]; then
-  if [[ -L "$skills_link" ]]; then
-    rm "$skills_link"
-    echo "link-claude: removed symlink $skills_link"
-  elif [[ -e "$skills_link" ]]; then
-    echo "link-claude: refusing to remove non-symlink $skills_link" >&2
-    exit 1
-  else
-    echo "link-claude: no symlink found at $skills_link"
-  fi
-
-  if [[ -L "$scripts_link" ]]; then
-    rm "$scripts_link"
-    echo "link-claude: removed symlink $scripts_link"
-  elif [[ -e "$scripts_link" ]]; then
-    echo "link-claude: refusing to remove non-symlink $scripts_link" >&2
-    exit 1
-  fi
-
-  # Remove .claude/ only if completely empty
-  if [[ -d "$claude_dir" ]] && [[ -z "$(ls -A "$claude_dir")" ]]; then
-    rmdir "$claude_dir"
-  fi
-  exit 0
-fi
-
-mkdir -p "$claude_dir"
-
-if [[ -L "$skills_link" ]]; then
-  rm "$skills_link"
-elif [[ -e "$skills_link" ]]; then
-  echo "link-claude: error: $skills_link exists and is not a symlink; refusing to overwrite." >&2
-  exit 1
-fi
-
-ln -s "$skills_src" "$skills_link"
-echo "link-claude: linked $skills_link -> $skills_src"
-
-if [[ ! -d "$scripts_src" ]]; then
-  echo "link-claude: warning: source scripts/ directory not found at $scripts_src" >&2
-else
-  if [[ -L "$scripts_link" ]]; then
-    rm "$scripts_link"
-  elif [[ -e "$scripts_link" ]]; then
-    echo "link-claude: error: $scripts_link exists and is not a symlink; refusing to overwrite." >&2
-    exit 1
-  fi
-  ln -s "$scripts_src" "$scripts_link"
-  echo "link-claude: linked $scripts_link -> $scripts_src"
-fi
-
-# Prefer $PATH; fall back to the workspace-bundled binary under --resources--/core-tools/obscura.
-bundled_obscura="${OBSCURA_BUNDLED_PATH:-$(cd "$repo_root/.." && pwd -P)/--resources--/core-tools/obscura/obscura}"
-if obscura_path=$(command -v obscura 2>/dev/null); then
-  echo "link-claude: obscura detected at $obscura_path (Tier-1 headless browser ready)."
-elif [[ -x "$bundled_obscura" ]]; then
-  echo "link-claude: obscura detected at $bundled_obscura (bundled core-tools fallback; Tier-1 ready)."
-  echo "link-claude: tip: keep that directory on \$PATH (e.g. ~/.zshrc) so shells and agents resolve 'obscura' without an absolute path."
-else
-  echo "link-claude: note: optional Tier-1 browser 'obscura' not found on \$PATH or in --resources--/core-tools/obscura (skills fall back to Playwright/curl)."
-  echo "link-claude: install via prebuilt release (https://github.com/h4ckf0r0day/obscura/releases) or: cargo install --git https://github.com/h4ckf0r0day/obscura.git -p obscura-cli --bins"
-fi
+source "$here/lib/install.bash"
+install_collection link .claude CLAUDE.md "$unlink_mode"

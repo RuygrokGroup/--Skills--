@@ -95,6 +95,16 @@ if [ -z "$runner" ]; then
   runner=$(detect_runner)
 fi
 
+run_tests() {
+  local rc=0
+  sh -c "$1" _ "${@:2}" </dev/null >"$runner_log" 2>&1 || rc=$?
+  if [[ $rc != 0 ]]; then
+    tail -n 20 "$runner_log" >&2
+    echo "find-test-polluter: runner failed (status $rc). Investigation incomplete." >&2
+    exit 2
+  fi
+}
+
 run_target_batch() {
   local args=()
   local item pkg existing seen runner_bin
@@ -102,7 +112,7 @@ run_target_batch() {
   case "$runner_bin" in
     bash|sh|zsh|node|python|python3)
       for item in "$@"; do
-        sh -c "$runner \"\$1\"" _ "$item" < /dev/null > /dev/null 2>&1 || true
+        run_tests "$runner \"\$1\"" "$item"
         if [ -e "$POLLUTION_CHECK" ]; then
           return 0
         fi
@@ -130,7 +140,7 @@ run_target_batch() {
         ;;
     esac
   done
-  sh -c "$runner \"\$@\"" _ "${args[@]}" < /dev/null > /dev/null 2>&1 || true
+  run_tests "$runner \"\$@\"" "${args[@]}"
 }
 
 echo "[SEARCH] Searching for test that creates: $POLLUTION_CHECK"
@@ -156,8 +166,8 @@ echo "Found $TOTAL test files"
 echo ""
 
 if [ "$TOTAL" -eq 0 ]; then
-  echo "[PASS] No matching test files found."
-  exit 0
+  echo "No matching tests. Investigation incomplete." >&2
+  exit 2
 fi
 
 report_polluter() {
@@ -175,6 +185,9 @@ report_polluter() {
   echo "  cat \"$culprit\"        # Review test code"
   exit 1
 }
+
+runner_log=$(mktemp) || exit 2
+trap 'rm -f "$runner_log"' EXIT
 
 if [ "$linear" = true ]; then
   COUNT=0

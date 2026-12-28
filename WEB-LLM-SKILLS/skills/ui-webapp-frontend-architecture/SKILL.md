@@ -1,6 +1,6 @@
 ---
 name: ui-webapp-frontend-architecture
-description: "Core stack-agnostic frontend architecture specification. Governs SSR/ISR public websites vs. CSR/SPA private webapps, Critical First Paint & prefetching (Option A/B), Zero-Value number inputs, inline vs. modal error recovery, 5-state Data Contracts, Zero-LocalStorage Auth Law, and mobile ergonomics (React/Next.js examples)."
+description: "Use when designing frontend architecture, choosing SSR or client rendering, or building application shells and data-driven components. Address UI states, auth storage and React rendering performance."
 metadata:
   invocation: on-demand
 ---

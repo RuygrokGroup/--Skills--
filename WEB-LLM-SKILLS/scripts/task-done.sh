@@ -6,6 +6,7 @@
 # Usage: task-done.sh [-C DIR] PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]
 # Exit: the test command's exit status.
 set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
 
 if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
   echo "usage: task-done.sh [-C DIR] PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]"
@@ -32,7 +33,6 @@ plan=$1
 n=$2
 base=$3
 shift 4
-here=$(cd "$(dirname "$0")" && pwd)
 
 repo=$("${BASH:-bash}" "$here/plan-repo.sh" --with-commit)
 base_sha=$(git -C "$repo" rev-parse --verify --quiet "$base" 2>/dev/null) || { echo "bad BASE: $base" >&2; exit 2; }

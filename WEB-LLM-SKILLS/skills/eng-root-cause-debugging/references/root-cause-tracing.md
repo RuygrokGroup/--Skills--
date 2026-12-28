@@ -99,6 +99,8 @@ async function gitInit(directory: string) {
 
 If something appears during tests but you don't know which test:
 
+Treat exit 2 (runner failure, no matches or setup error) as an incomplete investigation. Exit 1 indicates observed pollution. Only exit 0 indicates a clean run.
+
 Use the bisection script `scripts/find-test-polluter.sh` (`.claude/scripts/find-test-polluter.sh` or `.agents/scripts/find-test-polluter.sh` in installed projects):
 
 ```bash

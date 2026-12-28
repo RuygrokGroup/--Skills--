@@ -1,6 +1,6 @@
 ---
 name: back-rest-api-contracts
-description: REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs.
+description: "Use when designing, changing or reviewing REST endpoints. Define resource URLs, HTTP status codes, error responses, pagination, filters, versioning and rate limits."
 metadata:
   invocation: on-demand
 ---

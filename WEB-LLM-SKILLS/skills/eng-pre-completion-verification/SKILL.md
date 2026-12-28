@@ -1,6 +1,6 @@
 ---
 name: eng-pre-completion-verification
-description: "Pre-completion verification loop across build, typecheck, lint, test coverage, secret/debug scans, and git diff checks before claiming work is done."
+description: "Use before reporting implementation complete or a bug fixed. Run fresh build, type, lint, test and security checks after the last edit, review the diff and report any gaps."
 metadata:
   invocation: proactive-model
 ---
@@ -72,23 +72,15 @@ Report:
 - Failed: X
 - Coverage: X%
 
-### Phase 5: Security Scan
-```bash
-# Check for secret tokens across code files (excluding vendor/build dirs)
-grep -rn --exclude-dir={node_modules,.git,dist,build,.next,target,__pycache__,vendor} \
-  -E "(sk-[a-zA-Z0-9]{20,}|api[_-]?key\s*[:=])" \
-  --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" \
-  --include="*.py" --include="*.go" --include="*.rs" --include="*.java" \
-  . 2>/dev/null | head -n 10 || true
+### Phase 5: Security and debug checks
 
-# Check for leftover debug statements across active source files (excluding tests/vendor)
-grep -rn --exclude-dir={node_modules,.git,dist,build,.next,target,__pycache__,vendor,tests,__tests__} \
-  --exclude="*.test.*" --exclude="*.spec.*" \
-  -E "(console\.(log|debug)|debugger;|print\(|fmt\.Print|println!)" \
-  --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" \
-  --include="*.py" --include="*.go" --include="*.rs" \
-  . 2>/dev/null | head -n 10 || true
+Run the project's configured scanners with redaction enabled. Also run the lightweight source check from the installed scripts directory. Select `.agents/scripts`, `.claude/scripts` or the collection's `scripts` as appropriate.
+
+```bash
+bash .agents/scripts/scan-source.sh
 ```
+
+The helper reports filenames only. Exit 0 means no pattern matches, 1 requires local review, and 2 means the check is inconclusive. Never paste matched lines, secrets or raw scanner logs. A clean pattern scan cannot replace the project's security tools. Report unavailable checks as NOT RUN and scanner errors as INCONCLUSIVE. Do not mark work READY while a required check is missing, inconclusive or has unresolved findings.
 
 ### Phase 6: Diff Review
 ```bash
@@ -115,7 +107,7 @@ Build:     [PASS/FAIL]
 Types:     [PASS/FAIL] (X errors)
 Lint:      [PASS/FAIL] (X warnings)
 Tests:     [PASS/FAIL] (X/Y passed, Z% coverage)
-Security:  [PASS/FAIL] (X issues)
+Security:  [PASS/FAIL/NOT RUN/INCONCLUSIVE] (X issues or reason)
 Diff:      [X files changed]
 
 Overall:   [READY/NOT READY] for completion / PR

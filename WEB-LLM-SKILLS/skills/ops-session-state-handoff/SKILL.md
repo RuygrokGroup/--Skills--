@@ -1,6 +1,6 @@
 ---
 name: ops-session-state-handoff
-description: "Save and resume structured coding session handoffs (verified wins, failed approaches NOT to retry, file states, exact next step) and manage git workflow checkpoints without external daemon scripts."
+description: "Use when saving or resuming work across sessions or handing a task to another developer. Record verified progress, failed attempts, changed files and the next action."
 metadata:
   invocation: user-workflow
 ---

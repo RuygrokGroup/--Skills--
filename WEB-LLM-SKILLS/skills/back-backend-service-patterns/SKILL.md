@@ -1,6 +1,6 @@
 ---
 name: back-backend-service-patterns
-description: "Stack-agnostic backend architecture patterns: controller/service/repository layering, atomic transactions, caching/TTL/lock hygiene, durable queues, distributed rate limiting, container security, and structured logging."
+description: "Use when building backend services, workers or queues. Organize controllers and repositories, manage transactions, handle async failures, and design caching, retries and rate limits."
 metadata:
   invocation: on-demand
 ---

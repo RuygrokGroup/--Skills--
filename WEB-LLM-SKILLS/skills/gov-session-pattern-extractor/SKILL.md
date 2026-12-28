@@ -1,6 +1,6 @@
 ---
 name: gov-session-pattern-extractor
-description: "Extract reusable engineering patterns, workarounds, and debugging insights from the current session, evaluate overlap/quality before persisting as a skill, and export portable instincts."
+description: "Use when asked to turn a session's lessons, debugging techniques or repeated workflows into reusable skills. Check for overlap and extract portable guidance."
 metadata:
   invocation: user-workflow
 ---
@@ -21,7 +21,7 @@ Distill non-trivial session insights into clean, reusable skills -- strictly gat
 
 ## 2. Evaluate Location & Overlap Before Writing
 
-1. **Determine Scope:** Ask whether the pattern applies across multiple repos (**Global** `WEB-LLM-SKILLS/skills/`, only on explicit global addition) or solely to the current repo (**Project**). Check `[ -L .claude/skills ]` and `[ -L .agents/skills ]` first: **never** write project-only skills into symlinked `.claude/skills/` or managed `.agents/skills/` (re-running `copy-agents.sh` refreshes `.agents/skills/` and removes extra files) -- write them to a non-managed project path such as `.claude/project-skills/<pattern-name>/SKILL.md`, `.agents/project-skills/<pattern-name>/SKILL.md`, or `docs/patterns/<pattern-name>.md`. Never default uncertain project quirks to Global.
+1. **Determine scope.** Only add to the shared `WEB-LLM-SKILLS/skills/` collection with explicit approval. For a project skill, use a new, unique `.agents/skills/<name>/SKILL.md` or `.claude/skills/<name>/SKILL.md` directory for the active agent. Check the install manifest and existing paths first. Never write through symlinks or inside managed packages. If the skills directory itself is a legacy symlink, upgrade the installation first. Preserve project-specific patterns locally.
 2. **Real Overlap Audit (Read Actual Files First):**
    - [ ] Search existing `skills/` and memory docs for semantic overlap
    - [ ] Check whether appending (**Absorb**) to an existing skill is cleaner than creating a new directory

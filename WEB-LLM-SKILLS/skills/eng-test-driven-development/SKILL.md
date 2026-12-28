@@ -1,6 +1,6 @@
 ---
 name: eng-test-driven-development
-description: "Test-Driven Development workflow enforcing write-tests-first (RED-GREEN-REFACTOR), native runner detection, 80%+ coverage, edge-case testing, and factual TDD evidence reporting."
+description: "Use before implementing features, changing behavior or fixing bugs. Write a failing test first, make it pass, then refactor and verify meaningful coverage with the project's test runner."
 metadata:
   invocation: proactive-model
 ---

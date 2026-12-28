@@ -1,6 +1,6 @@
 ---
 name: disc-specification-authoring
-description: Creates Phase 0 Capability Maps, Phase 1 Specifications, and Delta Specs under docs/specs/ before coding when starting projects/features or evolving shipped specs.
+description: "Use when writing or updating a feature specification before coding. Capture capabilities, requirements and changes to shipped behavior in capability maps, specs and delta specs under docs/specs/."
 metadata:
   invocation: user-workflow
 ---

@@ -38,10 +38,10 @@ run_jq() {
          and (.results | type == "array")
          and (.errors | type == "array" and length == 0)
          and (.paths | type == "object")
-         and (.paths.scanned | type == "array" and length > 0)
+         and (.paths.scanned | type == "array" and length > 0 and all(type == "string" and length > 0))
       then
         (.results | map(.extra.severity // null)) as $levels |
-        if ($levels | all(. as $l | ["INFO","WARNING","ERROR","LOW","MEDIUM","HIGH","CRITICAL"] | index($l) != null)) then
+        if ($levels | all(type == "string" and (. as $l | ["INFO","WARNING","ERROR","LOW","MEDIUM","HIGH","CRITICAL"] | index($l) != null))) then
           ($levels | map(select(. == "ERROR" or . == "HIGH" or . == "CRITICAL")) | length) as $b |
           "\($levels | length) \($b)"
         else
@@ -58,11 +58,11 @@ run_jq() {
          and ($pages | all(
            (type == "object")
            and (.violations | type == "array")
-           and (.url | type == "string" and test("^(https?://[^/[:space:]]+|file://[^[:space:]]+)"; "i"))
+           and (.url | type == "string" and test("^(https?://[^/?#[:space:]]+[^[:space:]]*|file://[^[:space:]]+)\\z"; "i"))
          ))
       then
         ([$pages[].violations[] | (.impact // null)]) as $levels |
-        if ($levels | all(. as $l | ["minor","moderate","serious","critical"] | index($l) != null)) then
+        if ($levels | all(type == "string" and (. as $l | ["minor","moderate","serious","critical"] | index($l) != null))) then
           ($levels | map(select(. == "serious" or . == "critical")) | length) as $b |
           "\($levels | length) \($b)"
         else
@@ -73,14 +73,15 @@ run_jq() {
       end
     '
   fi
-  jq -er "$filter" "$file" 2>/dev/null
+  # Slurp only to check cardinality. An axe page array is one document.
+  jq -ser 'if length == 1 then .[0] else error("Expected one report") end | '"$filter" < "$file" 2>/dev/null
 }
 
 run_python() {
   python3 - "$tool" "$file" <<'PY' 2>/dev/null
 import json
 import sys
-from urllib.parse import urlparse
+import re
 
 tool, path = sys.argv[1], sys.argv[2]
 with open(path, "r", encoding="utf-8") as fh:
@@ -95,6 +96,7 @@ if tool == "semgrep":
         or not isinstance(report.get("paths"), dict)
         or not isinstance(report["paths"].get("scanned"), list)
         or len(report["paths"]["scanned"]) == 0
+        or not all(isinstance(p, str) and p for p in report["paths"]["scanned"])
     ):
         raise ValueError("Incomplete scan")
     levels = [
@@ -113,9 +115,7 @@ else:
         url = page.get("url")
         if not isinstance(url, str):
             raise ValueError("Incomplete scan")
-        parsed = urlparse(url)
-        scheme = parsed.scheme.lower()
-        if not ((scheme in ("http", "https") and parsed.netloc) or (scheme == "file" and parsed.path)):
+        if not re.fullmatch(r"(https?://[^/?#\s]+\S*|file://\S+)", url, re.I):
             raise ValueError("Incomplete scan")
     levels = [
         v.get("impact") if isinstance(v, dict) else None
@@ -155,7 +155,8 @@ case "$parser" in
     ;;
 esac
 
-if ! printf '%s\n' "$counts" | grep -Eq '^[0-9]+ [0-9]+$'; then
+count_format='^[0-9]+ [0-9]+$'
+if [[ ! $counts =~ $count_format ]]; then
   echo "quality-gate: unreadable, incomplete, or unsupported report; check the scanner output" >&2
   exit 2
 fi
@@ -163,7 +164,7 @@ fi
 total=${counts%% *}
 blocking=${counts#* }
 echo "${tool}: ${total} findings, ${blocking} blocking"
-if [ "$blocking" -gt 0 ]; then
+if [[ $blocking != 0 ]]; then
   exit 1
 fi
 exit 0

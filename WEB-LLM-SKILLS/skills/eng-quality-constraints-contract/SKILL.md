@@ -1,6 +1,6 @@
 ---
 name: eng-quality-constraints-contract
-description: "Codifies project quality bars as CONSTRAINTS.md contracts with sane numeric defaults, de facto tool wiring, and diff-scoped floor guards (floor-guard.sh / quality-gate.sh) so agents cannot silently weaken standards."
+description: "Use when defining project quality thresholds or wiring automated checks for coverage, accessibility or performance. Document them in CONSTRAINTS.md and enforce them with the quality and floor guards."
 metadata:
   invocation: user-workflow
 ---

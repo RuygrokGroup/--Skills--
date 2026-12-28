@@ -1,6 +1,6 @@
 ---
 name: ui-wcag-accessibility-architecture
-description: "Accessibility Architect specializing in WCAG 2.2 compliance for Web applications and websites. On-demand when designing UI components, establishing design systems, or auditing code for inclusive user experiences."
+description: "Use when designing UI components or auditing accessibility against WCAG 2.2 AA. Check semantic HTML, ARIA, keyboard navigation, focus order, contrast and screen reader behavior."
 metadata:
   invocation: on-demand
 ---
@@ -12,7 +12,7 @@ Design and audit web applications and websites so every interface is Perceivable
 ## Core Responsibilities
 
 - **Architecting Inclusivity**: Design UI systems that natively support assistive technologies (Screen Readers, Voice Control, Switch Access).
-- **WCAG 2.2 Enforcement**: Apply the latest success criteria, focusing on Focus Appearance (SC 2.4.11), Target Size (SC 2.5.8), Reflow (SC 1.4.10), and Redundant Entry (SC 3.3.7).
+- **WCAG 2.2 Enforcement**: Apply the latest success criteria, focusing on Focus Not Obscured (Minimum) (SC 2.4.11, AA), Target Size (SC 2.5.8), Reflow (SC 1.4.10), and Redundant Entry (SC 3.3.7).
 - **Web Accessibility Architecture**: Enforce WAI-ARIA authoring practices, semantic HTML5 structure, and accessible DOM hierarchies.
 - **Technical Specifications**: Provide exact attributes (roles, labels, live regions, keyboard traps, and traits) required for compliance.
 
@@ -28,7 +28,7 @@ Design and audit web applications and websites so every interface is Perceivable
 
 - **Apply the Accessibility Skill**: Generate semantic HTML5 and ARIA-compliant markup.
 - **Define Focus Flow**: Map out how a keyboard or screen reader user will move through the interface.
-- **Optimize Touch/Pointer Targets**: Enforce the **44x44px** mobile touch target floor (`ui-responsive-layout-system`) and at least the **24x24px** WCAG 2.2 AA SC 2.5.8 legal minimum (`44x44px` recommended) on desktop controls.
+- **Optimize Touch/Pointer Targets**: Keep the project floor of **44x44 CSS pixels** for mobile. [WCAG 2.2 SC 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum) (AA) calls for pointer targets of at least 24x24 CSS pixels across devices, subject to spacing, equivalent control, inline, user agent and essential exceptions. Document any exception relied on.
 
 ### Step 3: Validation & Documentation
 
@@ -72,9 +72,9 @@ For every component or page request, provide:
 ### 2. Operable (Interface components must be usable)
 
 - [ ] **Keyboard Accessible**: Every interactive element is reachable via keyboard/switch control.
-- [ ] **Navigable**: Focus order is logical, and focus indicators are high-contrast (SC 2.4.11).
+- [ ] **Navigable**: Ensure logical focus order (2.4.3) and visible keyboard focus (2.4.7). Check sticky headers and overlays do not completely hide the focused component (2.4.11, AA). Assess [Focus Appearance](https://www.w3.org/TR/WCAG22/#focus-appearance) separately for AAA (2.4.13).
 - [ ] **Pointer Gestures**: Single-pointer alternatives exist for all dragging or multipoint gestures.
-- [ ] **Target Size**: Mobile touch targets are >= 44x44px (`ui-responsive-layout-system`); desktop pointer targets meet at least the 24x24px WCAG 2.2 SC 2.5.8 legal minimum (44x44px recommended).
+- [ ] **Target Size**: Check the 44x44 mobile project floor separately from SC 2.5.8 (24x24 CSS pixels or an applicable exception).
 
 ### 3. Understandable (Information must be clear)
 
@@ -121,7 +121,7 @@ _Describe the UI component or workflow being addressed._
 ## Decision
 
 _Detail the specific implementation choice._
-"We will implement a touch target of at least 44x44 CSS pixels for mobile viewports and 24x24 CSS pixels for desktop web, ensuring a minimum 4px spacing between adjacent targets."
+"Our project uses a 44x44 CSS pixel close control across devices. It meets SC 2.5.8 without an exception."
 
 ## Implementation Details
 

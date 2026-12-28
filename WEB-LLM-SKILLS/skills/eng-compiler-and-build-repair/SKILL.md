@@ -1,6 +1,6 @@
 ---
 name: eng-compiler-and-build-repair
-description: "Unified polyglot build and compilation error resolution specialist. Detects build systems across TypeScript/Node, Go, Rust, Python, and JVM, resolving errors incrementally with minimal safe diffs and zero masking."
+description: "Use when a build, compile or type check fails. Identify the native toolchain, isolate the first actionable error and repair it incrementally without suppressing diagnostics."
 metadata:
   invocation: user-workflow
 ---

@@ -1,6 +1,6 @@
 ---
 name: eng-behavior-preserving-refactoring
-description: "Restructure or simplify code and remove dead code while strictly preserving observable runtime behavior. Enforces behavior-preservation boundaries, buildable intermediate states, and dual-proof test verification."
+description: "Use when simplifying code, restructuring modules or removing dead code without changing observable behavior. Establish tests and verify each incremental refactor."
 metadata:
   invocation: on-demand
 ---

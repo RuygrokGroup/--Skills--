@@ -9,6 +9,7 @@
 #   brief: <path to the task's brief file>
 #   base:  <full SHA of HEAD>
 set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
 
 if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
   echo "usage: task-start.sh [-C DIR] PLAN_FILE TASK_NUMBER"
@@ -33,7 +34,6 @@ fi
 
 plan=$1
 n=$2
-here=$(cd "$(dirname "$0")" && pwd)
 
 repo=$("${BASH:-bash}" "$here/plan-repo.sh" --with-commit)
 out=$("${BASH:-bash}" "$here/extract-task-brief.sh" "$plan" "$n")

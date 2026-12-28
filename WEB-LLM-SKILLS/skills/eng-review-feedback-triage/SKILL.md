@@ -1,6 +1,6 @@
 ---
 name: eng-review-feedback-triage
-description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation.
+description: "Use when evaluating code review feedback or requested PR changes. Check each suggestion against the code and tests before accepting, disputing or implementing it."
 metadata:
   invocation: on-demand
 ---

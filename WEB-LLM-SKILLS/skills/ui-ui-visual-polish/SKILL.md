@@ -1,6 +1,6 @@
 ---
 name: ui-ui-visual-polish
-description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then strips AI tells across spacing, color, icons, copy, type, layout, details, visuals, and motion in 9 sequential passes. Use when the user asks to unslop, polish, redesign, or remove purple gradients, glows, emoji labels, sparkle badges, or uniform SaaS card slop in React, Tailwind, HTML, or CSS. Defer marketing conversion strategy/copy to ui-conversion-landing-pages and full-site 1440x900 trade archetypes/CDP visual inspection to ui-brand-website-craft (user workflow).
+description: "Use when polishing an existing UI, cleaning up a dashboard or removing generic AI styling. Refine spacing, typography, color, icons, copy and motion while preserving product identity."
 license: CC-BY-4.0
 metadata:
   invocation: on-demand
@@ -33,7 +33,7 @@ Vibecoded UI fails predictably: glowing surfaces, emoji labels, random spacing, 
 
 ## Execution Protocol
 
-1. **Inspect Visually (Throttled CDP):** Review the codebase or render locally first. Only spin up native Chrome DevTools (CDP) screenshots for a major redesign overhaul, when stuck on a stubborn visual layout defect, or when the user explicitly requests it--never on routine minor edits.
+1. **Inspect Visually (Throttled CDP):** Review the codebase first. Prefer Obscura for DOM and asset checks. Use a full browser for visual judgments. Only spin up native Chrome DevTools (CDP) screenshots for a major redesign overhaul, when stuck on a stubborn visual layout defect, or when the user explicitly requests it--never on routine minor edits.
 2. **Audit Against AI Tells:** Record concrete issues via [references/signs.md](references/signs.md) (read [references/rtl.md](references/rtl.md) first for RTL locales -- RTL rules win where different). Check visual craft against [references/refs.md](references/refs.md) and [references/visuals.md](references/visuals.md).
 3. **Scope the Intervention:**
    - **Heavy slop:** Run full Direction + 9 passes.

@@ -1,6 +1,6 @@
 ---
 name: back-application-security-audit
-description: "Stack-agnostic security vulnerability detection, OWASP Top 10 checklist, secrets/injection/SSRF remediation, session/RLS auth checks, and agent/MCP surface auditing. On-demand when implementing auth, user input, API endpoints, file uploads, payments, or sensitive data."
+description: "Use when implementing or reviewing authentication, permissions, user input, uploads, payments, sensitive data or agent tools. Check OWASP risks, secrets, injection, SSRF and access boundaries."
 metadata:
   invocation: on-demand
 ---

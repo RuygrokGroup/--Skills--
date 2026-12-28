@@ -6,28 +6,27 @@ Companion reference for `eng-browser-e2e-testing`. Provides Tier-1 headless CLI 
 
 ## 1. Availability Check & CLI Basics
 
-Check availability before invoking (`$PATH` first, then the Skills workspace bundle):
+From the project root, use the same resolver as installation. Substitute `.claude/scripts` for Claude or `scripts` in the source collection. It checks PATH, then the explicit `OBSCURA_BUNDLED_PATH` or saved installation path. Diagnostics go to stderr. Use the returned path only after successful resolution. Otherwise use the full browser.
+
 ```bash
-command -v obscura >/dev/null 2>&1 \
-  || [[ -x "/Users/alexanderruygrok/Developer/--Skills--/--resources--/core-tools/obscura/obscura" ]]
-# If only the bundle exists, either export that directory on $PATH or invoke the absolute binary.
+OBSCURA=$(bash .agents/scripts/resolve-obscura.sh)
 ```
 
 Common `obscura fetch` flags:
 ```bash
 # Extract LLM-ready Markdown from a JS-rendered external page (NO --allow-private-network)
-obscura fetch https://example.com/docs --dump markdown
+"$OBSCURA" fetch https://example.com/docs --dump markdown
 
 # Compare raw SSR HTML vs. post-hydration DOM on local dev server
-obscura fetch http://localhost:3000 --allow-private-network --dump original
-obscura fetch http://localhost:3000 --allow-private-network --dump html
+"$OBSCURA" fetch http://localhost:3000 --allow-private-network --dump original
+"$OBSCURA" fetch http://localhost:3000 --allow-private-network --dump html
 
 # Wait for a SPA selector or collect hydrated assets (keep adaptive settle enabled)
-obscura fetch http://localhost:3000 --allow-private-network --selector "[data-testid='app']"
-obscura fetch http://localhost:3000 --allow-private-network --dump assets
+"$OBSCURA" fetch http://localhost:3000 --allow-private-network --selector "[data-testid='app']"
+"$OBSCURA" fetch http://localhost:3000 --allow-private-network --dump assets
 
 # Persistent auth cookies/storage directory for authenticated local journeys
-obscura fetch http://localhost:3000/dashboard --allow-private-network --storage-dir /tmp/obscura-auth --dump html
+"$OBSCURA" fetch http://localhost:3000/dashboard --allow-private-network --storage-dir /tmp/obscura-auth --dump html
 ```
 
 ---
@@ -37,7 +36,7 @@ obscura fetch http://localhost:3000/dashboard --allow-private-network --storage-
 Start Obscura as a local CDP target (track PID for cleanup, use a free port if `9222` is occupied):
 ```bash
 PORT="${OBSCURA_PORT:-9222}"
-obscura serve --port "$PORT" --allow-private-network &
+"$OBSCURA" serve --port "$PORT" --allow-private-network &
 OBSCURA_PID=$!
 trap 'kill "$OBSCURA_PID" 2>/dev/null || true' EXIT
 ```
@@ -68,7 +67,7 @@ try {
 - **Playwright Parity Limits:** Playwright `trace`, `page.video()`, cross-browser WebKit/Firefox, and origin-scoped `storageState()` `localStorage` fidelity are limited/unsupported on Obscura CDP--use `--storage-dir` or `context.addCookies()` for auth, and escalate to Tier-2 Chromium when those features are needed.
 - **V8 `--eval` `const` Gotcha:** Multi-statement `--eval` snippets starting with `const` can return `null` in V8. Wrap multi-statement expressions in an IIFE:
   ```bash
-  obscura fetch http://localhost:3000 --allow-private-network --eval "(function(){ const h = document.querySelector('h1'); return h ? h.textContent : null; })()"
+  "$OBSCURA" fetch http://localhost:3000 --allow-private-network --eval "(function(){ const h = document.querySelector('h1'); return h ? h.textContent : null; })()"
   ```
 - **Render-Only Flags:** `--font-dir <path>` and `browser_screenshot`/`browser_pdf` require a render-enabled Obscura build (`--features render`, default on `obscura-cli`).
 - **When to Escalate to Tier-2 (Real Chromium):** Always use real Chromium + Playwright / Lighthouse / `axe-core` for visual CSS/layout sign-off (`scrollWidth === clientWidth`, layout parity), WebGL/Canvas shaders, Service Workers, Core Web Vitals timings, and WCAG accessibility audits.

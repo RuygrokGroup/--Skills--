@@ -351,7 +351,9 @@ END {
       } else if (i < add_cnt && add_file[i + 1] == f && t ~ /(^|[^[:alnum:]_])catch[[:space:]]*(\([^)]*\)[[:space:]]*)?\{[[:space:]]*$/ && add_text[i + 1] ~ /^[[:space:]]*\}[[:space:]]*(finally|else|;|$)/) {
         flag("unfinished-work", f, t " " trim(add_text[i + 1]))
       }
-      if (t ~ /(\.(skip|todo|only)([^[:alnum:]_]|$)|(^|[^[:alnum:]_])(xit|xdescribe|fit|fdescribe)\(|@pytest\.mark\.skip|@unittest\.skip|t\.Skip\(|#\[ignore|@Disabled|@Ignore)/) {
+      if (t ~ /(^|[^[:alnum:]_])(it|test|describe|suite|context)(\.concurrent|\.serial|\.parallel|\.describe)?\.(skip|todo|only)([^[:alnum:]_]|$)/ ||
+          t ~ /@pytest\.mark\.skip|@unittest\.skip/ ||
+          (is_test(f) && t ~ /(\.(skip|todo|only)([^[:alnum:]_]|$)|(^|[^[:alnum:]_])(xit|xdescribe|fit|fdescribe)\(|t\.Skip\(|#\[ignore|@Disabled|@Ignore)/)) {
         flag("test-made-easier", f, t)
       }
       if (is_test(f) && t ~ /(^|[^[:alnum:]_])(expect|assert|should)([^[:alnum:]_]|$)/) {

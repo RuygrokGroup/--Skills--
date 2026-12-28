@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # verify-skills.sh — Universal structural, frontmatter, link, and budget integrity validator.
 # Validates WEB-LLM-SKILLS, NATIVE-LLM-SKILLS, TOOLING-LLM-SKILLS, or any specific target directory.
-# Zero external dependencies (pure Bash + python3 stdlib).
+# Web QA parses YAML with PyYAML or Ruby standard-library Psych.
 #
 # Usage:
 #   bash ./--resources--/tests/verify-skills.sh              # Validates all skill collections at root
@@ -18,6 +18,10 @@ target="${1:-all}"
 
 python3 - "$root" "$target" <<'PY'
 import glob
+import json
+import shutil
+import subprocess
+from pathlib import Path
 import os
 import re
 import sys
@@ -46,6 +50,35 @@ else:
         sys.exit(1)
     targets = [cand]
 
+def parse_web_headers(headers):
+    """Use one safe parser per batch. Neither parser is needed at installation."""
+    try:
+        import yaml
+    except ImportError:
+        if not shutil.which("ruby"):
+            raise SystemExit("Web QA needs Ruby with YAML or Python with PyYAML")
+        program = """
+          JSON.parse(STDIN.read).each do |name, header|
+            document = begin
+              YAML.safe_load(header)
+            rescue Psych::Exception
+              nil
+            end
+            puts JSON.generate([name, document])
+          end
+        """
+        result = subprocess.run(["ruby", "-ryaml", "-rjson", "-e", program],
+                                input=json.dumps(headers), text=True, capture_output=True, check=True)
+        return dict(json.loads(line) for line in result.stdout.splitlines())
+    parsed = {}
+    for name, header in headers.items():
+        try:
+            parsed[name] = yaml.safe_load(header)
+        except yaml.YAMLError:
+            parsed[name] = None
+    return parsed
+
+
 total_errors = 0
 total_skills = 0
 
@@ -73,6 +106,15 @@ for coll_path in targets:
     on_demand = []
     user_workflow = []
 
+    if coll_name == "WEB-LLM-SKILLS":
+        headers = {}
+        for folder in skill_dirs:
+            path = Path(skills_dir, folder, "SKILL.md")
+            if path.is_file():
+                match = re.match(r"^---\n(.*?)^---[ \t]*$", path.read_text(encoding="utf-8"), re.S | re.M)
+                headers[folder] = match.group(1) if match else ""
+        parsed = parse_web_headers(headers)
+
     for folder in skill_dirs:
         skill_path = os.path.join(skills_dir, folder)
         skill_md = os.path.join(skill_path, "SKILL.md")
@@ -80,7 +122,7 @@ for coll_path in targets:
             coll_errors.append(f"Missing SKILL.md in skills/{folder}")
             continue
 
-        with open(skill_md, "r", encoding="utf-8") as fh:
+        with open(skill_md, "r", encoding="utf-8", newline="") as fh:
             text = fh.read()
 
         if "\r\n" in text:
@@ -103,6 +145,21 @@ for coll_path in targets:
         inv = m_inv.group(1).strip().strip("\"'") if m_inv else ""
         has_disable = bool(re.search(r"^disable-model-invocation:\s*true\s*$", fm, re.M))
 
+        if coll_name == "WEB-LLM-SKILLS":
+            doc = parsed.get(folder)
+            if not isinstance(doc, dict) or not isinstance(doc.get("metadata"), dict):
+                coll_errors.append(f"{folder}: invalid YAML or missing metadata mapping")
+                continue
+            if doc.get("name") != folder or not isinstance(doc.get("description"), str):
+                coll_errors.append(f"{folder}: invalid YAML name or description")
+                continue
+            # Safe loaders may silently take the last occurrence of a duplicate key.
+            for key in ("name", "description", "metadata", "invocation"):
+                if len(re.findall(rf"^[ \t]*{key}:", headers[folder], re.M)) != 1:
+                    coll_errors.append(f"{folder}: missing or duplicate {key} field")
+            inv = doc["metadata"].get("invocation")
+            has_disable = has_disable or bool(doc.get("disable-model-invocation", False))
+
         if coll_name == "WEB-LLM-SKILLS" and has_disable:
             coll_errors.append(f"{folder}: WEB-LLM-SKILLS uses routerless invocation and must not set disable-model-invocation: true")
 
@@ -121,6 +178,18 @@ for coll_path in targets:
         lines = len(text.splitlines())
         words = len(text.split())
         if coll_name == "WEB-LLM-SKILLS":
+            # Web uses single-line descriptions so task cues stay visible in compact listings.
+            description = doc["description"]
+            if "\n" in description or not re.search(r"^description:[ \t]*[^\n]*Use ", fm, re.M):
+                coll_errors.append(f"{folder}: use a single-line description")
+            if not description.startswith(("Use when ", "Use before ", "Use after ")):
+                coll_errors.append(f"{folder}: start the description with a task trigger")
+            if len(description) > 350:
+                print(f"  [WARN] {folder}: consider shortening the {len(description)} character description")
+            if len(description) > 1024:
+                coll_errors.append(f"{folder}: description exceeds 1024 characters")
+            if folder == "eng-browser-e2e-testing" and "Obscura" not in description:
+                coll_errors.append("Browser skill must advertise Obscura")
             if lines > 300:
                 coll_errors.append(f"{folder}/SKILL.md exceeds 300 lines ({lines})")
             if words > 1650:
@@ -136,6 +205,35 @@ for coll_path in targets:
     if coll_name == "WEB-LLM-SKILLS":
         if len(proactive) > 8:
             coll_errors.append(f"Too many proactive-model skills ({len(proactive)} > 8): {proactive}")
+
+        for mirror in Path(skills_dir).glob("*/references/*.md"):
+            contents = mirror.read_text(encoding="utf-8")
+            if mirror.parent.parent.name not in ("ui-ui-visual-polish", "ui-conversion-landing-pages"):
+                continue
+            if mirror.name in ("anti-ai-tells-contract.md", "product-page-default.md"):
+                source = Path(skills_dir, "ui-brand-website-craft", "references", mirror.name)
+                body = re.sub(r"^<!-- Mirror of [^\n]+ -->\n\n", "", contents)
+                if not source.is_file() or body != source.read_text(encoding="utf-8"):
+                    coll_errors.append(f"Shared UI reference differs from source: {mirror}")
+
+        for file in Path(coll_path, "scripts").rglob("*"):
+            if file.suffix in (".sh", ".bash") and subprocess.run(["bash", "-n", file]).returncode:
+                coll_errors.append(f"Invalid Bash syntax: {file}")
+
+        for filename, directory in [("AGENTS.md", ".agents"), ("CLAUDE.md", ".claude")]:
+            path = os.path.join(coll_path, "templates", filename)
+            if not os.path.isfile(path):
+                coll_errors.append(f"Missing {filename} template")
+                continue
+            with open(path, encoding="utf-8") as fh:
+                guidance = fh.read()
+            if len(guidance.split()) > 150 or f"{directory}/skills/" not in guidance:
+                coll_errors.append(f"{filename}: check word count and skills path")
+            for skill in proactive + ["eng-browser-e2e-testing"]:
+                if f"`{skill}`" not in guidance or skill not in skill_dirs:
+                    coll_errors.append(f"{filename}: missing or unknown skill {skill}")
+            if "Obscura first" not in guidance:
+                coll_errors.append(f"{filename}: missing Obscura preference")
 
         count = len(skill_dirs)
         readme_path = os.path.join(coll_path, "README.md")
@@ -160,7 +258,7 @@ for coll_path in targets:
             for fn in sorted(files):
                 if fn.startswith("."):
                     continue
-                if not fn.endswith((".md", ".sh", ".json")):
+                if not fn.endswith((".md", ".sh", ".bash", ".json")):
                     continue
                 fp = os.path.join(root_dir, fn)
                 rel_fp = os.path.relpath(fp, coll_path).replace(os.sep, "/")

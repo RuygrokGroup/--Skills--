@@ -412,8 +412,8 @@ link_proj="$tmp/linked-proj"
 mkdir -p "$link_proj"
 
 bash "$scripts_dir/link-claude.sh" "$link_proj" >/dev/null || fail "link-claude initial link failed"
-[ -L "$link_proj/.claude/skills" ] || fail ".claude/skills is not a symlink"
-[ -L "$link_proj/.claude/scripts" ] || fail ".claude/scripts is not a symlink"
+[ -L "$link_proj/.claude/skills/plan-execution" ] || fail "Claude skill is not a symlink"
+[ -L "$link_proj/.claude/scripts/task-start.sh" ] || fail "Claude script is not a symlink"
 [ ! -e "$link_proj/.agents" ] || fail "link-claude should not create .agents/"
 [ ! -e "$link_proj/.claude/AGENTS.md" ] || fail "link-claude should not create .claude/AGENTS.md"
 [ -f "$link_proj/.claude/skills/eng-universal-engineering-standards/SKILL.md" ] || fail "symlinked engineering standards SKILL.md not reachable"
@@ -439,34 +439,44 @@ rm -f "$link_proj/.claude/settings.json"
 bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null || fail "link-claude --unlink empty dir cleanup failed"
 [ ! -e "$link_proj/.claude" ] || fail "empty .claude/ was not removed by --unlink"
 
-# Refuses to overwrite or unlink a non-symlink .claude/skills
-mkdir -p "$link_proj/.claude/skills"
+# Refuses to overwrite or unlink a regular file at .claude/skills
+mkdir -p "$link_proj/.claude"
+touch "$link_proj/.claude/skills"
 rc=0
 bash "$scripts_dir/link-claude.sh" "$link_proj" >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 1 ] || fail "link-claude should refuse to overwrite non-symlink (rc=$rc)"
 rc=0
 bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 1 ] || fail "link-claude --unlink should refuse to remove non-symlink (rc=$rc)"
-rmdir "$link_proj/.claude/skills" "$link_proj/.claude"
+rm "$link_proj/.claude/skills"
+rmdir "$link_proj/.claude"
 
 # Test obscura detection across all 3 states (absent, bundled fallback, on $PATH)
 mkdir -p "$tmp/bin"
-printf '#!/usr/bin/env bash\nexit 0\n' > "$tmp/bin/obscura"
-chmod +x "$tmp/bin/obscura"
-out_absent=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj") || fail "link-claude failed when obscura absent"
+cat > "$tmp/bin/obscura" <<'EOF'
+#!/usr/bin/env bash
+case "$1" in
+  --version) echo "obscura 1.0" ;;
+  fetch) echo "obscura-ready" ;;
+  *) exit 1 ;;
+esac
+EOF
+touch "$tmp/bin/obscura-worker"
+chmod +x "$tmp/bin/obscura" "$tmp/bin/obscura-worker"
+out_absent=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj" 2>&1) || fail "link-claude failed when obscura absent"
 printf '%s\n' "$out_absent" | grep -q 'not found on \$PATH' || fail "link-claude missing obscura absent notice: $out_absent"
-out_bundled=$(OBSCURA_BUNDLED_PATH="$tmp/bin/obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj") || fail "link-claude failed with bundled obscura"
+out_bundled=$(OBSCURA_BUNDLED_PATH="$tmp/bin/obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj" 2>&1) || fail "link-claude failed with bundled obscura"
 printf '%s\n' "$out_bundled" | grep -q 'bundled core-tools fallback' || fail "link-claude missing bundled obscura notice: $out_bundled"
-out_present=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj") || fail "link-claude failed when obscura present"
-printf '%s\n' "$out_present" | grep -q 'obscura detected at' || fail "link-claude missing obscura detected message: $out_present"
+out_present=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/link-claude.sh" "$link_proj" 2>&1) || fail "link-claude failed when obscura present"
+printf '%s\n' "$out_present" | grep -q 'Obscura ready on PATH' || fail "link-claude missing obscura detected message: $out_present"
 bash "$scripts_dir/link-claude.sh" --unlink "$link_proj" >/dev/null || fail "link-claude cleanup --unlink failed"
 
 # Default to current working directory when no path argument is passed
 cwd_link_proj="$tmp/cwd-linked-proj"
 mkdir -p "$cwd_link_proj"
 (cd "$cwd_link_proj" && bash "$scripts_dir/link-claude.sh") >/dev/null || fail "link-claude no-arg CWD link failed"
-[ -L "$cwd_link_proj/.claude/skills" ] || fail "no-arg link-claude did not create .claude/skills symlink"
-[ -L "$cwd_link_proj/.claude/scripts" ] || fail "no-arg link-claude did not create .claude/scripts symlink"
+[ -L "$cwd_link_proj/.claude/skills/plan-execution" ] || fail "no-arg link-claude missing skill link"
+[ -L "$cwd_link_proj/.claude/scripts/task-start.sh" ] || fail "no-arg link-claude missing script link"
 (cd "$cwd_link_proj" && bash "$scripts_dir/link-claude.sh" --unlink) >/dev/null || fail "link-claude no-arg --unlink failed"
 [ ! -e "$cwd_link_proj/.claude" ] && [ ! -L "$cwd_link_proj/.claude" ] || fail "no-arg --unlink did not clean up .claude/"
 
@@ -500,14 +510,15 @@ printf '\nLOCAL_EDIT_MARKER\n' >> "$copied_skill"
 src_cksum_after=$(cksum "$src_skill" | awk '{print $1, $2}')
 [ "$src_cksum_before" = "$src_cksum_after" ] || fail "mutating copied skill altered source file!"
 
-# Refresh removes stale files, restores mutated files, and preserves sibling files (including any stale skills.json with a notice)
+# Refresh preserves unowned files, restores managed files, and preserves sibling files (including any stale skills.json with a notice)
 printf 'stale skill\n' > "$copy_proj/.agents/skills/stale.md"
 printf 'stale script\n' > "$copy_proj/.agents/scripts/stale.sh"
 printf 'custom agent note\n' > "$copy_proj/.agents/custom.md"
 printf '{"legacy": true}\n' > "$copy_proj/.agents/skills.json"
 out_stale_manifest=$(bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents refresh failed"
-[ ! -e "$copy_proj/.agents/skills/stale.md" ] || fail "copy-agents refresh left stale skill file"
-[ ! -e "$copy_proj/.agents/scripts/stale.sh" ] || fail "copy-agents refresh left stale script file"
+grep -q "stale skill" "$copy_proj/.agents/skills/stale.md" || fail "refresh lost unowned skill"
+grep -q "stale script" "$copy_proj/.agents/scripts/stale.sh" || fail "refresh lost unowned script"
+rm "$copy_proj/.agents/skills/stale.md" "$copy_proj/.agents/scripts/stale.sh"
 ! grep -q 'LOCAL_EDIT_MARKER' "$copied_skill" || fail "copy-agents refresh did not restore mutated file"
 [ -f "$copy_proj/.agents/custom.md" ] || fail "copy-agents refresh removed sibling .agents/custom.md"
 [ -f "$copy_proj/.agents/skills.json" ] || fail "copy-agents refresh removed existing .agents/skills.json"
@@ -551,12 +562,12 @@ bash "$scripts_dir/copy-agents.sh" --uninstall "$sym_proj" >/dev/null 2>&1 || rc
 [ -L "$sym_proj/.agents/skills" ] || fail "copy-agents --uninstall removed symlink despite refusal"
 
 # Test obscura detection across all 3 states (absent, bundled fallback, on $PATH)
-out_absent=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents failed when obscura absent"
+out_absent=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj" 2>&1) || fail "copy-agents failed when obscura absent"
 printf '%s\n' "$out_absent" | grep -q 'not found on \$PATH' || fail "copy-agents missing obscura absent notice: $out_absent"
-out_bundled=$(OBSCURA_BUNDLED_PATH="$tmp/bin/obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents failed with bundled obscura"
+out_bundled=$(OBSCURA_BUNDLED_PATH="$tmp/bin/obscura" PATH="/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj" 2>&1) || fail "copy-agents failed with bundled obscura"
 printf '%s\n' "$out_bundled" | grep -q 'bundled core-tools fallback' || fail "copy-agents missing bundled obscura notice: $out_bundled"
-out_present=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj") || fail "copy-agents failed when obscura present"
-printf '%s\n' "$out_present" | grep -q 'obscura detected at' || fail "copy-agents missing obscura detected message: $out_present"
+out_present=$(OBSCURA_BUNDLED_PATH="$tmp/no-such-obscura" PATH="$tmp/bin:/usr/bin:/bin" bash "$scripts_dir/copy-agents.sh" "$copy_proj" 2>&1) || fail "copy-agents failed when obscura present"
+printf '%s\n' "$out_present" | grep -q 'Obscura ready on PATH' || fail "copy-agents missing obscura detected message: $out_present"
 bash "$scripts_dir/copy-agents.sh" --uninstall "$copy_proj" >/dev/null || fail "copy-agents cleanup --uninstall failed"
 
 # Default to current working directory when no path argument is passed
@@ -576,5 +587,8 @@ rc=0
 (cd "$scripts_dir" && bash "$scripts_dir/copy-agents.sh") >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 1 ] || fail "copy-agents should refuse subdirectory inside WEB-LLM-SKILLS (rc=$rc)"
 echo "  copy-agents.sh: PASS"
+
+python3 "$here/test-web-install.py" "$scripts_dir"
+python3 "$here/test-web-guards.py" "$scripts_dir"
 
 echo "test-scripts: ALL PASSED"
