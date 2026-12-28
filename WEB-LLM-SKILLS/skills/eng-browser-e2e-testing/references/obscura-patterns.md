@@ -6,7 +6,7 @@ Companion reference for `eng-browser-e2e-testing`. Provides Tier-1 headless CLI 
 
 ## 1. Availability Check & CLI Basics
 
-From the project root, use the same resolver as installation. Substitute `.claude/scripts` for Claude or `scripts` in the source collection. It checks PATH, then the explicit `OBSCURA_BUNDLED_PATH` or saved installation path. Diagnostics go to stderr. Use the returned path only after successful resolution. Otherwise use the full browser.
+From the project root, use the same resolver as installation. Substitute `.claude/scripts` for Claude or `scripts` in the source collection. It checks PATH, any explicit `OBSCURA_BUNDLED_PATH`, then the project-local executable. Diagnostics go to stderr. Use the returned path only after successful resolution. Otherwise use the full browser.
 
 ```bash
 OBSCURA=$(bash .agents/scripts/resolve-obscura.sh)

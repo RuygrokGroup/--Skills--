@@ -3,7 +3,7 @@
 set -euo pipefail
 case "${1:-}" in
   --help|-h) echo "usage: resolve-obscura.sh"; exit 0 ;;
-  "") ;;
+  ""|--check-copy) ;;
   *) exit 2 ;;
 esac
 
@@ -47,18 +47,21 @@ check_obscura() {
   echo "$version at $exe - offline DOM smoke test passed."
 }
 
-here=$(cd "$(dirname "$0")" && pwd -P)
-hint=${here%/*}/.web-llm-skills.obscura
-bundle=${OBSCURA_BUNDLED_PATH:-}
-fallback_kind=bundle
-if [[ -z $bundle && -f $hint && ! -L $hint ]]; then
-  # Read the verified location as data, never as shell instructions.
-  if { IFS= read -r kind && IFS= read -r saved; } < "$hint" &&
-     [[ ( $kind == path || $kind == bundle ) && $saved == /*/obscura ]]; then
-    bundle=$saved
-    fallback_kind=$kind
-  fi
+check_local_browser() {
+  local dir=$1 origin=bundle
+  [[ -d $dir && ! -L $dir && -f $dir/obscura && ! -L $dir/obscura && ! -L $dir/obscura-worker ]] || return 1
+  if [[ -f $dir/standalone ]]; then origin=path; fi
+  check_obscura "$dir/obscura" "$origin" >&2 || return 1
+  printf '%s\n' "$dir/obscura"
+}
+
+if [[ ${1:-} == --check-copy ]]; then
+  check_local_browser "${2:?missing local browser directory}"
+  exit 0
 fi
+
+here=$(cd "$(dirname "$0")" && pwd -P)
+bundle=${OBSCURA_BUNDLED_PATH:-}
 if [[ -z $bundle && ${here%/*} == */WEB-LLM-SKILLS ]]; then
   bundle=${here%/*/*}/--resources--/core-tools/obscura/obscura
 fi
@@ -67,24 +70,23 @@ if [[ -n $found ]]; then
   origin=path
   if [[ $found -ef $bundle ]]; then
     found=$bundle
-    origin=$fallback_kind
+    origin=bundle
   fi
   if check_obscura "$found" "$origin" >&2; then
     echo "Obscura ready on PATH." >&2
     printf '%s\n' "$found"
     exit 0
   fi
-else
-  echo 'Warning: obscura not found on $PATH.' >&2
 fi
-if [[ -e $bundle && ! $found -ef $bundle ]] && check_obscura "$bundle" "$fallback_kind" >&2; then
-  if [[ $fallback_kind == bundle ]]; then
-    echo "Using bundled core-tools fallback." >&2
-  else
-    echo "Using saved Obscura CLI path." >&2
-  fi
+if [[ -e $bundle && ! $found -ef $bundle ]] && check_obscura "$bundle" bundle >&2; then
+  echo "Using bundled core-tools fallback." >&2
   printf '%s\n' "$bundle"
   exit 0
 fi
+if check_local_browser "${here%/*}/.web-llm-skills-local"; then
+  echo "Using project-local Obscura." >&2
+  exit 0
+fi
+if [[ -z $found ]]; then echo 'Warning: obscura not found on $PATH.' >&2; fi
 echo "Warning: Obscura unavailable. Use a full browser or curl when appropriate." >&2
 exit 1

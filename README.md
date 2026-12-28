@@ -33,7 +33,7 @@ Run the workspace verification suite from the repository root (prefix `--resourc
 bash ./--resources--/tests/run-all.sh
 ```
 
-[Web installers](WEB-LLM-SKILLS/README.md#quick-integration) maintain root `AGENTS.md` for the copy installation or `CLAUDE.md` for the Claude symlinks. Both audit Obscura and save its verified location for the agent without editing shell configuration. To use the bundled browser directly from this terminal, you can also add it to `$PATH` for the current session.
+[Web installers](WEB-LLM-SKILLS/README.md#quick-integration) maintain root `AGENTS.md` for the copy installation or `CLAUDE.md` for the Claude symlinks. Both audit Obscura and install a Git-ignored local copy for the agent without editing shell configuration. To use the bundled browser directly from this terminal, you can also add it to `$PATH` for the current session.
 ```bash
 export PATH="/Users/alexanderruygrok/Developer/--Skills--/--resources--/core-tools/obscura:$PATH"
 ```

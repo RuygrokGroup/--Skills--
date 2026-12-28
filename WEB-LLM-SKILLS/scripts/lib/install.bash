@@ -156,7 +156,11 @@ check_resource() {
   local skill='^skills/[a-z0-9-]+/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+[.][A-Za-z0-9._-]+$'
   local script='^scripts/(lib/)?[a-z0-9-]+[.](sh|bash)$'
   if [[ $kind == link ]]; then skill='^skills/[a-z0-9-]+$'; fi
-  if [[ ! $rel =~ $skill && ! $rel =~ $script && $rel != .web-llm-skills.obscura ]]; then
+  # Accept the old managed hint solely so refresh and uninstall can retire it.
+  local runtime='^[.]web-llm-skills-local/([.]gitignore|obscura|obscura-worker|standalone)$'
+  local local_file=0
+  if [[ $rel =~ $runtime || $rel == .web-llm-skills.obscura ]]; then local_file=1; fi
+  if [[ ! $rel =~ $skill && ! $rel =~ $script && $local_file == 0 ]]; then
     echo "Invalid Web installation manifest entry: $rel" >&2
     return 1
   fi
@@ -168,11 +172,11 @@ check_resource() {
     fi
   done
   if [[ ! -e $dest && ! -L $dest ]]; then return 0; fi
-  if [[ $kind == copy && ${adopt:-0} == 1 && $rel != .web-llm-skills.obscura && -f $dest && ! -L $dest ]]; then
+  if [[ $kind == copy && ${adopt:-0} == 1 && $local_file == 0 && -f $dest && ! -L $dest ]]; then
     return 0
   fi
   if [[ $owned == *$'\n'"$rel"$'\n'* ]]; then
-    if [[ $kind == link && $rel != .web-llm-skills.obscura ]]; then
+    if [[ $kind == link && $local_file == 0 ]]; then
       if [[ -L $dest && $(readlink "$dest") == "$repo_root/$rel" ]]; then return 0; fi
     elif [[ -f $dest && ! -L $dest ]]; then
       return 0
@@ -182,11 +186,32 @@ check_resource() {
   return 1
 }
 
+# A link to a host binary still needs access to its target. Clone regular
+# files on APFS when possible and fall back to a normal copy elsewhere.
+copy_browser_binary() {
+  if [[ $OSTYPE == darwin* ]] && cp -cL "$1" "$2" 2>/dev/null; then return 0; fi
+  cp -L "$1" "$2"
+}
+
+stage_browser() {
+  local selected=$1 dir=$2 worker
+  worker="$(dirname "$selected")/obscura-worker"
+  mkdir "$dir" || return 1
+  printf '*\n' > "$dir/.gitignore" || return 1
+  copy_browser_binary "$selected" "$dir/obscura" || return 1
+  if [[ -f $worker && -x $worker ]]; then
+    copy_browser_binary "$worker" "$dir/obscura-worker" || return 1
+  else
+    : > "$dir/standalone" || return 1
+  fi
+  bash "$here/resolve-obscura.sh" --check-copy "$dir" >/dev/null
+}
+
 install_collection() (
   local kind=$1 base="$target_abs/$2" name=$3 remove=$4
   local stage="$target_abs/.web-llm-skills.install" manifest="$base/.web-llm-skills.manifest"
   local count=0 changed=() actions=() rel dir src owned new selected
-  local header="WEB-LLM-SKILLS v1 $kind" browser_kind
+  local header="WEB-LLM-SKILLS v1 $kind"
   local bundle="${OBSCURA_BUNDLED_PATH:-${repo_root%/*}/--resources--/core-tools/obscura/obscura}"
   if [[ $target_abs == "$repo_root" || $target_abs == "$repo_root/"* || ! -d "$repo_root/skills" ]]; then
     echo "Refusing invalid source or target inside the collection." >&2
@@ -244,15 +269,18 @@ install_collection() (
         ln -s "$src" "$stage/new/${src#"$repo_root/"}"
       done
     fi
-    # Record a validated location even when the installing terminal has PATH
-    # configured but the next desktop agent does not.
     if selected=$(OBSCURA_BUNDLED_PATH="$bundle" bash "$here/resolve-obscura.sh"); then
-      [[ $selected == /* ]] || selected="$PWD/$selected"
-      browser_kind=path
-      if [[ $selected -ef $bundle ]]; then browser_kind=bundle; fi
-      printf '%s\n%s\n' "$browser_kind" "$selected" > "$stage/new/.web-llm-skills.obscura"
+      if stage_browser "$selected" "$stage/browser"; then
+        mv "$stage/browser" "$stage/new/.web-llm-skills-local"
+      else
+        echo "Warning: could not prepare a project-local Obscura copy." >&2
+      fi
     fi
     (cd "$stage/new" && find . -name .DS_Store -prune -o ! -type d -print | sed 's|^\./||') > "$stage/current"
+  fi
+  # A refresh without a usable source should leave the previous local copy intact.
+  if [[ $remove == 0 && ! -d $stage/new/.web-llm-skills-local ]]; then
+    sed -n '/^[.]web-llm-skills-local\//p' "$stage/previous" >> "$stage/current"
   fi
   new=$'\n'$(cat "$stage/current")$'\n'
   LC_ALL=C sort -u "$stage/previous" "$stage/current" > "$stage/all"
@@ -263,6 +291,7 @@ install_collection() (
   while IFS= read -r rel; do
     src=''
     if [[ $new == *$'\n'"$rel"$'\n'* ]]; then src="$stage/new/$rel"; fi
+    if [[ $src == "$stage/new/.web-llm-skills-local/"* && ! -d $stage/new/.web-llm-skills-local ]]; then continue; fi
     if [[ -n $src && -L $src && -L $base/$rel ]]; then continue; fi
     replace_resource "$base/$rel" "$src"
   done < "$stage/all"

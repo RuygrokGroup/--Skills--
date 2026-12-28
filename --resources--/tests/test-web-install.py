@@ -265,12 +265,17 @@ exec /bin/mv "$@"
         result = subprocess.run(["bash", script], env={"PATH": "/usr/bin:/bin"},
                                 capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(Path(result.stdout.strip()).resolve(), self.cli.resolve())
+        self.assertEqual(Path(result.stdout.strip()).resolve(), (script.parents[1]/".web-llm-skills-local/obscura").resolve())
 
     def test_runtime_browser_fallback(self):
-        self.fake_cli(self.bundle)
+        subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)
         for spec in INSTALLERS:
+            self.fake_cli(self.bundle)
             self.install(spec)
+            root = self.project / spec[2]
+            runtime = root / ".web-llm-skills-local"
+            self.bundle.unlink()
+            self.bundle.with_name("obscura-worker").unlink()
             script = self.project / spec[2] / "scripts/resolve-obscura.sh"
             for broken in (False, True):
                 if broken:
@@ -280,9 +285,32 @@ exec /bin/mv "$@"
                 result = subprocess.run(["bash", str(script)], env=env, cwd=self.base,
                                         capture_output=True, text=True, timeout=15)
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(Path(result.stdout.strip()).resolve(), self.bundle.resolve())
+                self.assertEqual(Path(result.stdout.strip()).resolve(), (runtime/"obscura").resolve())
                 if broken:
                     self.cli.unlink()
+
+            for name in ("obscura", "obscura-worker", ".gitignore"):
+                resource = runtime / name
+                self.assertTrue(resource.is_file() and not resource.is_symlink())
+                subprocess.run(["git", "check-ignore", "-q", resource.relative_to(self.project)],
+                               cwd=self.project, check=True)
+            self.assertFalse((root / ".web-llm-skills.obscura").exists())
+            self.install(spec, remove=True)
+            self.assertFalse(runtime.exists())
+
+    def test_migrate_managed_machine_hint(self):
+        self.fake_cli(self.bundle)
+        for spec in INSTALLERS:
+            self.install(spec)
+            root = self.project / spec[2]
+            manifest = root / ".web-llm-skills.manifest"
+            hint = root / ".web-llm-skills.obscura"
+            hint.write_text("bundle\n/Users/example/obscura\n")
+            with manifest.open("a") as f:
+                f.write(hint.name + "\n")
+            self.install(spec)
+            self.assertFalse(hint.exists())
+            self.assertNotIn(hint.name, manifest.read_text())
 
     @staticmethod
     def fake_cli(path, fetch="echo obscura-ready"):
